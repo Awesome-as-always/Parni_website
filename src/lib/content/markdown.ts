@@ -1,0 +1,195 @@
+import matter from 'gray-matter';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkRehype from 'remark-rehype';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
+import rehypeStringify from 'rehype-stringify';
+import remarkGfm from 'remark-gfm';
+import rehypeSlug from 'rehype-slug';
+import { logger } from '../logger';
+import path from 'path';
+
+export interface PostMetadata {
+  title: string;
+  date: string;
+  description?: string;
+  categories?: string[];
+  tags?: string[];
+  draft?: boolean;
+  image?: string;
+  shareBlurbs?: {
+    facebook?: string;
+    twitter?: string;
+    linkedin?: string;
+  };
+  author?: string;
+  authorImage?: string;
+  authorBio?: string;
+  coverImage?: string;
+  readingTime?: string;
+  bullets?: string[];
+  key_points?: string[];
+  show_bullets?: boolean;
+  hide?: string[];
+  displayStyle?: string;
+  render_as?: 'normal' | 'chat';
+}
+
+/**
+ * Parse frontmatter from markdown content
+ * @param content The markdown content to parse
+ * @returns The parsed frontmatter and content
+ */
+export function parseFrontmatter(content: string): {
+  metadata: PostMetadata;
+  content: string;
+} {
+  try {
+    const { data, content: markdownContent } = matter(content);
+    
+    // Ensure required fields have default values
+    const metadata: PostMetadata = {
+      title: data.title || 'Untitled',
+      date: data.date ? new Date(data.date).toISOString() : new Date().toISOString(),
+      description: data.description || '',
+      categories: Array.isArray(data.categories) ? data.categories : 
+                 data.categories ? [data.categories] : [],
+      tags: Array.isArray(data.tags) ? data.tags : 
+           data.tags ? [data.tags] : [],
+      draft: data.draft || false,
+      image: data.image || '',
+      shareBlurbs: data.shareBlurbs || {},
+      author: data.author || '',
+      authorImage: data.authorImage || '',
+      authorBio: data.authorBio || '',
+      coverImage: data.coverImage || '',
+      bullets: Array.isArray(data.bullets) ? data.bullets : [],
+      key_points: Array.isArray(data.key_points) ? data.key_points : [],
+      show_bullets: data.show_bullets || false,
+      hide: Array.isArray(data.hide) ? data.hide : [],
+      displayStyle: data.displayStyle || 'default',
+      render_as: data.render_as === 'chat' ? 'chat' : 'normal',
+    };
+    
+    return { metadata, content: markdownContent };
+  } catch (error) {
+    logger.error(`Error parsing frontmatter: ${error}`);
+    return {
+      metadata: {
+        title: 'Error',
+        date: new Date().toISOString(),
+      },
+      content: 'Error parsing frontmatter',
+    };
+  }
+}
+
+/**
+ * Convert markdown to HTML
+ * @param content The markdown content to convert
+ * @param filePath Optional file path to determine if special handling is needed
+ * @returns The HTML content
+ */
+export async function markdownToHtml(content: string, filePath?: string): Promise<string> {
+  try {
+    // Create a custom schema that extends the default but allows scripts for specific files
+    const isContactPage = filePath && path.basename(filePath) === 'contact.md';
+    
+    // Create a processor pipeline
+    const processor = unified()
+      .use(remarkParse)
+      .use(remarkGfm)
+      .use(remarkRehype, { allowDangerousHtml: true })
+      .use(rehypeRaw);
+    
+    // Only apply sanitization if it's not the contact page
+    if (!isContactPage) {
+      processor.use(rehypeSanitize);
+    }
+    
+    // Continue with the rest of the pipeline
+    processor
+      .use(rehypeSlug)
+      .use(rehypeStringify);
+    
+    const result = await processor.process(content);
+    
+    return result.toString();
+  } catch (error) {
+    logger.error(`Error converting markdown to HTML: ${error}`);
+    return `<p>Error converting markdown to HTML: ${error}</p>`;
+  }
+}
+
+/**
+ * Generate an excerpt from markdown content
+ * @param content The markdown content to generate an excerpt from
+ * @param maxLength The maximum length of the excerpt
+ * @param filePath Optional file path to determine if special handling is needed
+ * @returns The generated excerpt
+ */
+export async function generateExcerpt(content: string, maxLength: number = 160, filePath?: string): Promise<string> {
+  // Check for the more tag (handle both formats: <!--more--> and <!-- more -->)
+  let moreTagIndex = content.indexOf('<!--more-->');
+  if (moreTagIndex === -1) {
+    moreTagIndex = content.indexOf('<!-- more -->');
+  }
+  
+  let excerptMarkdown = '';
+  
+  if (moreTagIndex !== -1) {
+    // Get the content before the more tag
+    excerptMarkdown = content.slice(0, moreTagIndex).trim();
+  } else {
+    // Otherwise, use the first paragraph or a portion of it
+    const firstParagraphMatch = content.match(/^(.*?)(?:\n\n|$)/);
+    if (firstParagraphMatch && firstParagraphMatch[1]) {
+      const firstParagraph = firstParagraphMatch[1].trim();
+      
+      // Remove any markdown formatting for length calculation
+      const plainText = firstParagraph
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Remove links
+        .replace(/[*_~`]/g, '') // Remove emphasis markers
+        .replace(/#+\s/g, '') // Remove headings
+        .trim();
+      
+      if (plainText.length <= maxLength) {
+        excerptMarkdown = firstParagraph; // Return with markdown intact
+      } else {
+        // For longer content, we'll need to truncate
+        // This is more complex with markdown, so we'll just return a truncated plain text
+        excerptMarkdown = plainText.slice(0, maxLength - 3) + '...';
+      }
+    }
+  }
+  
+  // Convert the excerpt markdown to HTML
+  if (excerptMarkdown) {
+    try {
+      return await markdownToHtml(excerptMarkdown, filePath);
+    } catch (error) {
+      logger.error(`Error converting excerpt to HTML: ${error}`);
+      return excerptMarkdown; // Fallback to the markdown if conversion fails
+    }
+  }
+  
+  // Fallback to empty excerpt
+  return '';
+}
+
+/**
+ * Split HTML content by horizontal rules for chat-like rendering
+ * @param html The HTML content to split
+ * @returns An array of HTML segments
+ */
+export function splitContentByHorizontalRule(html: string): string[] {
+  // Split by <hr> tags (horizontal rules)
+  // This regex matches both <hr> and <hr /> formats
+  const segments = html.split(/<hr\s*\/?>/i);
+  
+  // Filter out empty segments and trim whitespace
+  return segments
+    .map(segment => segment.trim())
+    .filter(segment => segment.length > 0);
+} 

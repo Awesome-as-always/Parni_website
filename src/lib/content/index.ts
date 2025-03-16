@@ -1,0 +1,200 @@
+import path from 'path';
+import { readDirectoryRecursively, readMarkdownFile, getContentDirectory, getAbsolutePath } from './filesystem';
+import { parseFrontmatter, markdownToHtml, generateExcerpt, PostMetadata } from './markdown';
+import { generateSlug, getParentSlug, getSectionFromSlug, isIndexSlug } from './slugs';
+import { logger } from '../logger';
+import { cache } from 'react';
+
+export interface Post {
+  slug: string;
+  path: string[];
+  content: string;
+  html: string;
+  excerpt: string;
+  metadata: PostMetadata;
+  isIndex: boolean;
+  childPosts: Post[];
+  childSlugs: string[];
+  parentSlug?: string;
+  sectionId?: string;
+  sectionName?: string;
+}
+
+/**
+ * Process a single markdown file into a Post object
+ * @param filePath The path to the markdown file
+ * @returns The processed Post object
+ */
+export async function processMarkdownFile(filePath: string): Promise<Post | null> {
+  try {
+    const absolutePath = getAbsolutePath(filePath);
+    const content = await readMarkdownFile(absolutePath);
+    
+    if (!content) {
+      return null;
+    }
+    
+    const { metadata, content: markdownContent } = parseFrontmatter(content);
+    const html = await markdownToHtml(markdownContent, filePath);
+    const excerpt = await generateExcerpt(markdownContent, 160, filePath);
+    
+    // Generate slug from file path
+    const slug = generateSlug(filePath);
+    
+    // Determine if this is an index file
+    // Check if the file path ends with 'index.md' or the slug ends with '/index'
+    const isIndex = filePath.endsWith('index.md') || slug.endsWith('/index') || slug === 'index';
+    
+    // Get the path segments
+    const pathSegments = slug.split('/').filter(Boolean);
+    
+    // Get the parent slug
+    const parentSlug = getParentSlug(slug);
+    
+    // Get the section ID
+    const sectionId = getSectionFromSlug(slug);
+    
+    return {
+      slug,
+      path: pathSegments,
+      content: markdownContent,
+      html,
+      excerpt,
+      metadata,
+      isIndex,
+      childPosts: [],
+      childSlugs: [],
+      parentSlug: parentSlug || undefined,
+      sectionId,
+      sectionName: sectionId, // Will be updated later with proper section name
+    };
+  } catch (error) {
+    logger.error(`Error processing markdown file ${filePath}: ${error}`);
+    return null;
+  }
+}
+
+/**
+ * Build parent-child relationships between posts
+ * @param posts The array of posts to process
+ * @returns The processed posts with parent-child relationships
+ */
+export function buildPostRelationships(posts: Post[]): Post[] {
+  // Create a map of slugs to posts for quick lookup
+  const postMap = new Map<string, Post>();
+  posts.forEach(post => {
+    postMap.set(post.slug, post);
+  });
+  
+  // Build parent-child relationships
+  posts.forEach(post => {
+    if (post.parentSlug) {
+      const parentPost = postMap.get(post.parentSlug);
+      if (parentPost) {
+        parentPost.childSlugs.push(post.slug);
+      }
+    }
+  });
+  
+  // Populate childPosts arrays
+  posts.forEach(post => {
+    post.childPosts = post.childSlugs
+      .map(slug => postMap.get(slug))
+      .filter((post): post is Post => post !== undefined);
+  });
+  
+  return posts;
+}
+
+/**
+ * Get all content from the content directory
+ * @returns An array of all posts
+ */
+export async function getAllContent(): Promise<Post[]> {
+  try {
+    const contentDir = getContentDirectory();
+    const filePaths = await readDirectoryRecursively(contentDir);
+    
+    // Process all markdown files
+    const postsPromises = filePaths.map(async filePath => {
+      return await processMarkdownFile(filePath);
+    });
+    
+    // Wait for all promises to resolve
+    const posts = (await Promise.all(postsPromises)).filter((post): post is Post => post !== null);
+    
+    // Build parent-child relationships
+    const processedPosts = buildPostRelationships(posts);
+    
+    return processedPosts;
+  } catch (error) {
+    logger.error(`Error getting all content: ${error}`);
+    return [];
+  }
+}
+
+/**
+ * Get content for a specific section
+ * @param section The section to get content for
+ * @returns An array of posts in the section
+ */
+export async function getSectionContent(section: string): Promise<Post[]> {
+  const allContent = await getAllContent();
+  return allContent.filter(post => post.sectionId === section);
+}
+
+/**
+ * Get a specific post by slug
+ * @param slug The slug to get the post for
+ * @returns The post with the specified slug, or null if not found
+ */
+export async function getPostBySlug(slug: string): Promise<Post | null> {
+  const allContent = await getAllContent();
+  return allContent.find(post => post.slug === slug) || null;
+}
+
+/**
+ * Get all child posts for a given slug
+ * @param slug The slug to get child posts for
+ * @returns An array of child posts
+ */
+export async function getChildPosts(slug: string): Promise<Post[]> {
+  const allContent = await getAllContent();
+  return allContent.filter(post => post.parentSlug === slug);
+}
+
+/**
+ * Get all sections from the content directory
+ * @returns An array of section objects
+ */
+export async function getSections(): Promise<{ id: string; name: string }[]> {
+  try {
+    const contentDir = getContentDirectory();
+    const entries = await readDirectoryRecursively(contentDir, []);
+    
+    // Get unique section IDs (first segment of each file path)
+    const sectionIds = new Set<string>();
+    entries.forEach(entry => {
+      const sectionId = entry.split('/')[0];
+      if (sectionId) {
+        sectionIds.add(sectionId);
+      }
+    });
+    
+    // Convert to array of section objects
+    return Array.from(sectionIds).map(id => ({
+      id,
+      name: id.charAt(0).toUpperCase() + id.slice(1), // Capitalize first letter
+    }));
+  } catch (error) {
+    logger.error(`Error getting sections: ${error}`);
+    return [];
+  }
+}
+
+// Cache the content functions to avoid redundant filesystem reads
+export const getCachedAllContent = cache(getAllContent);
+export const getCachedSectionContent = cache(getSectionContent);
+export const getCachedPostBySlug = cache(getPostBySlug);
+export const getCachedChildPosts = cache(getChildPosts);
+export const getCachedSections = cache(getSections); 
