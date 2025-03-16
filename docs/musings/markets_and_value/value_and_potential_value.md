@@ -1,0 +1,117 @@
+---
+title: "Value and Potential Value: The first principles of existance"
+date: 2023-11-15
+author: "Ian Derrington + Claude"
+tags: ["philosophy", "physics", "economics", "value theory"]
+shareBlurbs:
+  facebook: "What if the laws of physics and human values aren't so different after all? I've been exploring how both share a fundamental drive: persistence.
+  
+  Strip away all the complexity, and what does value actually mean? I'd argue it's simply this: something has value when it helps sustain existence. Not just immediate survival, but the rich, ongoing experiment of life itself."
+  
+  linkedin: "I've been exploring the fundamental principles that connect physics and human values, and I've come to believe they share a common foundation: the drive for persistence.
+  
+  When we examine what truly creates value - not just price or profit, but actual worth - we find that it's ultimately about sustaining existence. Something has value when it helps maintain or enhance the ongoing experiment of life itself.
+  
+  This perspective reveals several important insights:
+  
+  1. Duration matters tremendously. Things that benefit us for longer periods create more value than fleeting pleasures or temporary solutions. A viral app might generate billions in economic activity, but a water purification technique that serves generations creates far more actual value.
+  
+  2. Markets are brilliant tools but terrible masters. They efficiently allocate resources but often conflate price with value, measuring only what can be captured privately in the near term while remaining blind to value that's shared widely or realized in the distant future.
+  
+  3. The distinction between creating value and extracting it is crucial. Creating value means leaving the world with more potential for sustained existence than you found it. Extracting value means capturing existing value without adding to it—or worse, reducing the total.
+  
+  4. Existence precedes everything else. Without existence, there can be no value, no meaning, no experience. This suggests that preserving and expanding the sphere of conscious existence is the bedrock upon which all other values must be built.
+  
+  The ultimate challenge for individuals, organizations, and civilizations is simple but profound: create more value than you consume. This isn't just a moral sentiment—it's the mathematical requirement for sustainable existence.
+  
+  What gives me hope is that once we view the world through this lens, many seemingly intractable problems become more solvable. Not easy, but at least clear in principle.
+  
+  How do you think about value creation versus extraction in your work? #ValueTheory #Sustainability #FirstPrinciples"
+  
+  twitter: "What if physics and human values share a common foundation? I argue that true value is about sustaining existence - and this perspective changes everything from how we should think about markets to what makes something truly worthwhile. #ValueTheory #FirstPrinciples"
+---
+
+# Value and Potential Value: First Principles of Existence
+
+## The Hidden Bridge Between Physics and Human Worth
+
+I've always been fascinated by how the laws of physics might secretly govern aspects more complex, like life and humanity. Think about it: our universe runs on time, energy, and entropy, while we humans build societies on value, meaning, and connection. Are these worlds really so separate?
+
+What I've come to believe is that both realms—the physical and the human—share a fundamental drive: persistence. From the way atoms cling to their electrons to how we humans fight to preserve our cultures and lives, everything seems to be saying the same thing: "I want to keep existing."
+
+## What Really Makes Something Valuable?
+
+Strip away all the complexity, and what does value actually mean? I'd argue it's simply this: something has value when it helps sustain existence. Not just immediate survival, but the rich, ongoing experiment of life itself.
+
+When I buy groceries, I'm not just exchanging paper for food—I'm trading for continued existence. When communities protect watersheds or pass down knowledge, they're investing in collective survival. Even art and music, seemingly "non-essential," feed the psychological existence that makes being human worthwhile.
+
+This isn't just philosophical navel-gazing. It changes how we should think about everything from personal spending to public policy.
+
+## Duration Matters: The Time-Value of Everything
+
+I've noticed something peculiar about value: things that benefit us for longer periods tend to matter more. A one-time pleasure is nice, but knowledge that serves you for decades is transformative. An investment that helps one person is good, but one that helps generations is revolutionary.
+
+Consider two innovations:
+1. A viral social media app that captivates users for six months
+2. A water purification technique accessible to everyone
+
+Both might generate billions in economic activity, but which creates more actual value? The app provides fleeting entertainment before becoming digital dust. The water system sustains life for generations. Their market values might be identical, but their true values couldn't be more different.
+
+## Markets: Brilliant Tools, Terrible Masters
+
+I'm not anti-market—I'm in awe of how markets efficiently allocate resources. But I've watched how easily they conflate price with value, often with disastrous results.
+
+Take Tesla and Twitter. One company focuses on sustainable energy for humanity's future; the other sells attention and controversy. Which represents more potential value for our collective existence? Yet market valuations have, at times, suggested Twitter was worth more.
+
+This isn't to dismiss profit—it's to recognize that markets measure only what can be captured privately in the near term. They're blind to value that's shared widely or realized far in the future. That's not a moral failing of markets; it's simply how they're designed.
+
+## Value Creation vs. Value Extraction
+
+The most important distinction might be between creating value and extracting it. Many of our economic incentives reward the latter while pretending it's the former.
+
+Creating value means leaving the world with more potential for sustained existence than you found it. Teaching someone to read creates value. Building infrastructure creates value. Developing medical treatments creates value.
+
+Extracting value means capturing existing value without adding to it—or worse, reducing the total. Monopolistic pricing extracts value. Polluting for profit extracts value. Misleading marketing extracts value.
+
+The tragedy is how often we reward extraction over creation.
+
+## Existence: The Only Fundamental Currency
+
+*[New section on existence as requested]*
+
+When we drill down to first principles, one truth emerges above all: existence precedes everything else. Without existence, there can be no value, no meaning, no experience, no anything.
+
+This isn't just philosophical—it's practical. It suggests that preserving and expanding the sphere of conscious existence is the bedrock upon which all other values must be built. Not just human existence, but the rich tapestry of life that makes our existence possible.
+
+What fascinates me is how this perspective cuts through so many false dichotomies. If continued existence is the fundamental value, then the supposed tensions between individual and collective, between short-term and long-term, largely dissolve. What truly serves one usually serves all.
+
+This concept deserves its own exploration in depth (as you suggested, a separate blog post), but the implications are profound: our measure of success—as individuals, organizations, and civilizations—should ultimately be whether we've expanded the possibility space for continued conscious existence.
+
+## Creating Value Systems That Last
+
+Physics teaches us that entropy always increases—order naturally dissolves into disorder. Yet life itself represents a temporary reversal of this trend, creating islands of increasing complexity and order.
+
+Our human value systems face the same entropic pressures. Short-term thinking is easier than long-term planning. Consumption feels better than conservation. Individual benefit is more visible than collective good.
+
+The challenge isn't just creating value, but creating systems that continue generating value with minimal input—what I think of as "value flywheels." These might include:
+
+- Educational institutions that produce both knowledge and knowledge-creators
+- Environmental protections that preserve regenerative ecological systems
+- Cultural traditions that provide both meaning and meaning-makers
+- Economic systems that reward true value creation over extraction
+
+These are the highest achievements of human civilization—not because they're profitable, but because they create conditions for ongoing flourishing.
+
+## The Ultimate Challenge: Create More Than You Consume
+
+If I could distill this entire essay into one imperative, it would be this: create more value than you consume.
+
+This isn't just a moral sentiment—it's the mathematical requirement for sustainable existence. Systems that consistently consume more value than they create eventually collapse. This is true for individuals, organizations, economies, and civilizations.
+
+The good news is that humans are astonishingly good at value creation when properly motivated and organized. Our capacity for innovation, cooperation, and foresight gives us the potential to build systems that generate more value than they consume, potentially for eons to come.
+
+The question isn't whether we can create such systems, but whether we will choose to.
+
+What gives me hope is that once you view the world through this lens—seeing value as potential for continued existence—many of our seemingly intractable problems become more solvable. Not easy, but at least clear in principle.
+
+And clarity about first principles is often where the most meaningful progress begins.
