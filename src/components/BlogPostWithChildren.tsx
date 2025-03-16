@@ -54,9 +54,9 @@ const BlogPostWithChildren: React.FC<BlogPostWithChildrenProps> = ({ post, child
       {/* Navigation */}
       {post.parentSlug && (
         <div className="mt-8 pt-4 border-t">
-          <Link
-            href={`/${post.parentSlug}`}
-            className="text-blue-600 hover:text-blue-800 flex items-center mb-6"
+          <Link 
+            href={`/blog/${post.parentSlug}`}
+            className="text-blue-600 hover:text-blue-800"
           >
             ← Back to parent article
           </Link>

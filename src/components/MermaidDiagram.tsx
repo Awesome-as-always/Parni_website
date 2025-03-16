@@ -32,12 +32,7 @@ const MermaidDiagram: React.FC<MermaidDiagramProps> = ({ chart }) => {
       }
     };
 
-      renderDiagram();
-    } catch (initError) {
-      const errorMessage = initError instanceof Error ? initError.message : 'Unknown error';
-      clientLogger.error('Failed to initialize mermaid:', initError);
-      setError(`Failed to initialize mermaid: ${errorMessage}`);
-    }
+    renderDiagram();
   }, [chart, elementId]);
 
   if (loading) {

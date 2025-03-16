@@ -16,15 +16,6 @@
     --primary: 217.2 91.2% 59.8%;
     --primary-foreground: 222.2 47.4% 11.2%;
   }
-  
-  /* Ensure full width layout */
-  html, body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    margin: 0;
-    padding: 0;
-  }
 }
 
 /* Fixed layout to prevent bounce */

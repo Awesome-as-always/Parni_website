@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import { BlogPostProps } from '@/lib/getBlogPosts'; // Import only the types, not the server functions
+import { BlogPostProps } from '@/lib/getBlogPosts';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import BlogCard from '@/components/BlogCard';
 import Link from 'next/link';
@@ -61,27 +61,12 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
 
   // Get all main folders for sidebar
   const mainFolders = React.useMemo(() => {
-    // If we're in a specific directory, show its subfolders
-    if (currentPath.length > 0) {
-      const currentPrefix = currentPath.join('/');
-      return Array.from(new Set(
-        posts
-          .filter(post => post.slug.startsWith(currentPrefix + '/'))
-          .map(post => {
-            const parts = post.slug.slice(currentPrefix.length + 1).split('/');
-            return parts.length > 0 ? parts[0] : '';
-          })
-          .filter(folder => folder && !EXCLUDED_FOLDERS.includes(folder.toLowerCase()))
-      )).sort();
-    }
-    
-    // At root level, show top-level directories
     return Array.from(new Set(
       posts
         .map(post => post.slug.split('/')[0])
-        .filter(folder => folder && !EXCLUDED_FOLDERS.includes(folder.toLowerCase()))
+        .filter(folder => folder !== 'index' && folder !== 'images')
     )).sort();
-  }, [posts, currentPath]);
+  }, [posts]);
 
   // Get content for current path
   const getCurrentContent = React.useCallback(() => {
@@ -244,26 +229,20 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
       const maxAttempts = 3;
       
       const tryLoadContent = () => {
-        console.debug(`Attempt ${attempts + 1} to load content for ${folderPath}`);
         const content = getCurrentContent();
-        if (content.folders.length > 0 || content.posts.length > 0 || content.index) {
-          console.debug(`Content loaded successfully for ${folderPath}: ${content.folders.length} folders, ${content.posts.length} posts, index: ${content.index ? 'yes' : 'no'}`);
+        if (content.folders.length > 0 || content.posts.length > 0) {
           setContentLoaded(true);
           setIsLoading(false);
         } else if (attempts < maxAttempts) {
           attempts++;
-          console.debug(`No content found for ${folderPath}, retrying in ${100 * attempts}ms`);
-          setTimeout(tryLoadContent, 100 * attempts);
+          setTimeout(tryLoadContent, 100);
         } else {
-          console.debug(`Failed to load content for ${folderPath} after ${maxAttempts} attempts`);
           setIsLoading(false);
-          setRetryCount(prev => prev + 1);
         }
       };
       
       tryLoadContent();
     } catch (e) {
-      console.error(`Error navigating to ${folderPath}:`, e);
       setIsLoading(false);
       logger.error(`Navigation error: ${e}`);
     }
@@ -271,11 +250,9 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
 
   // Get content on path change
   React.useEffect(() => {
-    if (pathname) {
-      const content = getCurrentContent();
-      if (content.index) {
-        setSelectedPost(null);
-      }
+    const content = getCurrentContent();
+    if (content.index) {
+      setSelectedPost(null);
     }
   }, [pathname, getCurrentContent]);
 
@@ -385,16 +362,13 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
   // Show loading or initial state
   if (!mounted || isLoading) {
     return (
-      <div className="flex min-h-screen w-full bg-gray-900" data-testid="blog-list-loading-container">
-        <div className="flex items-center justify-center w-full" data-testid="blog-list-loading-wrapper">
-          <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-blue-500" data-testid="blog-list-loading-spinner"></div>
+      <div className="flex min-h-screen w-full bg-gray-900">
+        <div className="flex items-center justify-center w-full">
+          <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-blue-500"></div>
         </div>
       </div>
     );
   }
-
-  // Special case for single post view (when rootIndex is provided and matches the only post)
-  const isSinglePostView = rootIndex && posts.length === 1 && posts[0].slug === rootIndex.slug;
 
   return (
     <ErrorBoundary fallback={
@@ -470,7 +444,6 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
             <div className="flex-1 p-4 md:p-8 
               bg-gray-50 dark:bg-gray-900 
               transition-colors duration-200"
-              data-testid="blog-list-content-area"
             >
               {/* Always show breadcrumbs */}
               <Breadcrumb path={currentPath} />

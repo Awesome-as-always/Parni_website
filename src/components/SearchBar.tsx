@@ -204,9 +204,10 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
                   )}
                 </Link>
               ))}
-              <Link 
-                href={`/search?q=${encodeURIComponent(searchQuery)}`}
-                className="text-blue-600 hover:underline text-sm"
+              <Link
+                href={`/blog/search?q=${encodeURIComponent(searchQuery)}`}
+                className="block px-4 py-2 text-sm text-blue-300 
+                  hover:bg-blue-500/10 font-medium text-center"
                 onClick={() => setIsExpanded(false)}
               >
                 See all results →

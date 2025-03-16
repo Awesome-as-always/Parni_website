@@ -54,27 +54,6 @@ const nextConfig = {
       }
     ];
   },
-  async rewrites() {
-    return [
-      // Handle hyphens in URLs for blog posts
-      {
-        source: '/blog/fiction/super-control',
-        destination: '/blog/fiction/super_control',
-      },
-      // Generic rule for handling hyphens in URLs
-      {
-        source: '/blog/:path*',
-        has: [
-          {
-            type: 'query',
-            key: '_rsc',
-            value: '(?<rsc>.*)',
-          },
-        ],
-        destination: '/blog/:path*?_rsc=:rsc',
-      },
-    ];
-  },
   poweredByHeader: false,
   // Configure webpack for better development experience
   webpack: (config, { dev, isServer }) => {

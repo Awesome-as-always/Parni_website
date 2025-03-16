@@ -1,11 +1,10 @@
 // src/lib/getBlogPosts.ts
-import { contentConfig } from './urlUtils';
+import fs from 'fs/promises';
 import path from 'path';
+import matter from 'gray-matter';
+import { markdownToHtml } from './markdownToHtml';
+import { processPostContent } from './postUtils';
 import { logger } from './logger';
-import { normalizeSlug, normalizeForUrlComparison } from './slugUtils';
-
-// Configuration for content directories
-const { contentRootDir, blogContentDir, blogPostsDir } = contentConfig;
 
 export interface BlogPostProps {
   slug: string;
@@ -581,133 +580,10 @@ async function processDirectoryRecursively(dirPath: string, parentPath: string[]
       return null;
     });
 
-        const { markdownToHtml } = await import('./markdownToHtml');
-        const [htmlContent, htmlExcerpt] = await Promise.all([
-          markdownToHtml(fullContent, fullPath),
-          markdownToHtml(excerpt, fullPath)
-        ]);
-
-        // Create normalized slug
-        const normalizedParentPath = parentPath.map(normalizeSlug);
-        const normalizedName = normalizeSlug(entry.name.replace(/\.mdx?$/, ''));
-        
-        // Special handling for index files
-        let slug;
-        if (normalizedName === 'index') {
-          // For index files, use the parent path as the slug
-          slug = normalizedParentPath.join('/');
-        } else {
-          // For regular files, include the file name in the slug
-          slug = [...normalizedParentPath, normalizedName].join('/');
-        }
-
-        results.push({
-          slug,
-          title: data.title || normalizedName.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-          date: new Date(data.date || Date.now()).toISOString(),
-          content: markdownContent,
-          htmlContent,
-          excerpt: htmlExcerpt,
-          description: data.description || '',
-          categories: Array.isArray(data.categories) ? data.categories : [],
-          bullets: Array.isArray(data.bullets) ? data.bullets : [],
-          draft: !!data.draft,
-          path: normalizedParentPath,
-          childPosts: [],
-          childSlugs: [],
-          displayStyle: data.displayStyle || 'standard',
-          hierarchicalSlug: slug,
-          parentSlug: normalizedParentPath.length > 0 ? normalizedParentPath.join('/') : undefined,
-          coverImage: data.coverImage,
-          author: data.author,
-          authorImage: data.authorImage,
-          authorBio: data.authorBio,
-          readingTime: data.readingTime,
-          tags: Array.isArray(data.tags) ? data.tags : []
-        });
-      } catch (e) {
-        logger.error(`Error processing ${fullPath}:`, e);
-      }
-    }
-    
-    // Process all subdirectories
-    for (const subdir of subdirectories) {
-      const subdirPath = path.join(dirPath, subdir.name);
-      const normalizedDirName = normalizeSlug(subdir.name);
-      
-      // Process the subdirectory recursively
-      const subdirPosts = await processDirectory(subdirPath, [...parentPath, normalizedDirName], depth + 1);
-      results.push(...subdirPosts);
-    }
-    
-    return results;
+    const results = await Promise.all(postsPromises);
+    return results.flat().filter((post): post is BlogPostProps => post !== null);
   } catch (e) {
-    logger.error(`Error processing directory ${dirPath}:`, e);
+    logger.error('Error processing directory:', e);
     return [];
   }
-}
-
-// Create a client-safe version of getBlogPosts that uses the API
-export async function getBlogPosts(): Promise<BlogPostProps[]> {
-  // If we're on the server, use the cached posts if available
-  if (typeof window === 'undefined') {
-    try {
-      // Server-side implementation would go here
-      // For now, return an empty array to avoid errors
-      return [];
-    } catch (error) {
-      logger.error('Error fetching blog posts:', error);
-      return [];
-    }
-  } else {
-    // Client-side implementation
-    try {
-      const response = await fetch('/api/posts');
-      if (!response.ok) {
-        throw new Error(`Failed to fetch posts: ${response.status} ${response.statusText}`);
-      }
-      const data = await response.json();
-      return data.posts || [];
-    } catch (error) {
-      logger.error('Error fetching blog posts:', error);
-      return [];
-    }
-  }
-}
-
-// Create a case-insensitive map for directory lookups
-export async function createCaseInsensitivePathMap(rootDir: string): Promise<Map<string, string>> {
-  const localPathMap = new Map<string, string>();
-  
-  async function processDir(dir: string, relativePath: string = '') {
-    try {
-      const entries = await fs.readdir(dir, { withFileTypes: true });
-      
-      for (const entry of entries) {
-        const entryRelativePath = relativePath ? `${relativePath}/${entry.name}` : entry.name;
-        const normalizedPath = normalizeSlug(entryRelativePath);
-        const fullPath = path.join(dir, entry.name);
-        
-        // Store the mapping from normalized path to actual path
-        localPathMap.set(normalizedPath, entryRelativePath);
-        
-        // Also store URL-friendly version (with underscores converted to hyphens)
-        const urlFriendlyPath = normalizeForUrlComparison(normalizedPath);
-        if (urlFriendlyPath !== normalizedPath) {
-          localPathMap.set(urlFriendlyPath, entryRelativePath);
-          logger.debug(`Added URL-friendly mapping: ${urlFriendlyPath} -> ${entryRelativePath}`);
-        }
-        
-        // Recursively process subdirectories
-        if (entry.isDirectory() && !entry.name.startsWith('.')) {
-          await processDir(fullPath, entryRelativePath);
-        }
-      }
-    } catch (e) {
-      logger.error(`Error creating case-insensitive path map for ${dir}:`, e);
-    }
-  }
-  
-  await processDir(rootDir);
-  return localPathMap;
 }

@@ -10,7 +10,7 @@ interface SidebarItemProps {
 
 const SidebarItem: React.FC<SidebarItemProps> = ({ post, currentSlug, level = 0 }) => (
   <Link 
-    href={`/${post.slug}`}
+    href={`/blog/${post.slug}`}
     className={`
       block py-2 pl-${level * 4} hover:bg-gray-100
       ${currentSlug === post.slug ? 'bg-blue-50 text-blue-600 font-medium' : 'text-gray-700'}

@@ -1,16 +1,14 @@
 'use client';
 
-import React from 'react';
 import { BlogPostProps } from '@/lib/getBlogPosts';
-import Link from 'next/link';
+import BlogCard from '@/components/BlogCard';
 
 interface SearchUIProps {
   query: string;
-  results: BlogPostProps[];
-  onClose: () => void;
+  searchResults: BlogPostProps[];
 }
 
-const SearchUI: React.FC<SearchUIProps> = ({ query, results, onClose }) => {
+export default function SearchUI({ query, searchResults }: SearchUIProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <h1 className="text-4xl font-bold text-white mb-8 font-display">
@@ -28,9 +26,7 @@ const SearchUI: React.FC<SearchUIProps> = ({ query, results, onClose }) => {
             No results found for &quot;{query}&quot;
           </p>
         </div>
-      </div>
+      )}
     </div>
   );
-};
-
-export default SearchUI; 
+} 

@@ -3,9 +3,6 @@
 
 import React, { useEffect, useState } from 'react';
 
-// Import the client logger
-import { clientLogger } from '@/utils/clientLogger';
-
 const ScrollDepthTracker: React.FC = () => {
   const [scrollPercentages, setScrollPercentages] = useState<number[]>([]);
 
@@ -19,11 +16,8 @@ const ScrollDepthTracker: React.FC = () => {
       thresholds.forEach(threshold => {
         if (scrollPercentage >= threshold && !scrollPercentages.includes(threshold)) {
           setScrollPercentages(prev => [...prev, threshold]);
-          // Track scroll depth for analytics
-          clientLogger.info(`Reached ${threshold}% scroll depth`);
-          
-          // You could also send this to an analytics service
-          // Example: analytics.track('scroll_depth', { depth: threshold });
+          // You can add your own analytics tracking here
+          console.log(`Reached ${threshold}% scroll depth`);
         }
       });
     };

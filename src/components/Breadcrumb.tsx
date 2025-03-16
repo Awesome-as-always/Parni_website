@@ -17,8 +17,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ path }) => {
   
   // Always show at least the section link
   return (
-    <nav className="flex mb-8 text-sm" data-testid="breadcrumb-container">
-      {/* Root link */}
+    <nav className="flex mb-8 text-sm">
       <Link 
         href={`/${section}`}
         className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
