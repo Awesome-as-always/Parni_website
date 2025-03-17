@@ -51,7 +51,7 @@ export function parseFrontmatter(content: string): {
     // Ensure required fields have default values
     const metadata: PostMetadata = {
       title: data.title || 'Untitled',
-      date: data.date ? new Date(data.date).toISOString() : new Date().toISOString(),
+      date: data.date || new Date().toISOString().split('T')[0],
       description: data.description || '',
       categories: Array.isArray(data.categories) ? data.categories : 
                  data.categories ? [data.categories] : [],
@@ -78,7 +78,7 @@ export function parseFrontmatter(content: string): {
     return {
       metadata: {
         title: 'Error',
-        date: new Date().toISOString(),
+        date: new Date().toISOString().split('T')[0],
       },
       content: 'Error parsing frontmatter',
     };
@@ -93,13 +93,33 @@ export function parseFrontmatter(content: string): {
  */
 export async function markdownToHtml(content: string, filePath?: string): Promise<string> {
   try {
-    // Create a processor pipeline
     const processor = unified()
       .use(remarkParse)
       .use(remarkGfm)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
       .use(rehypeSlug)
+      .use(rehypeSanitize, {
+        ...defaultSchema,
+        tagNames: [
+          ...(defaultSchema.tagNames || []),
+          'script'
+        ],
+        attributes: {
+          ...defaultSchema.attributes,
+          script: [
+            'charset',
+            'type',
+            'src',
+            'defer',
+            'async'
+          ],
+          div: [
+            ...(defaultSchema.attributes?.div || []),
+            'id'
+          ]
+        }
+      })
       .use(rehypeStringify);
     
     const result = await processor.process(content);

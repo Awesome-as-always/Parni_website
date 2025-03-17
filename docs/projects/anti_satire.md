@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2022-01-01
+date: 2024-10-01
 title: "AntiSatire.org"
 description: "A tongue-in-cheek project addressing the challenges of excessive satire online"
 image: ./images/social_share_v1.png

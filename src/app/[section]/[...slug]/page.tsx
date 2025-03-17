@@ -11,6 +11,7 @@ import Link from 'next/link';
 import SafeImage from '@/components/SafeImage';
 import ImageDebug from '@/components/ImageDebug';
 import dynamic from 'next/dynamic';
+import { formatDate } from '@/lib/utils/dates';
 
 // Dynamically import the ChatRenderer component with no SSR
 // This is necessary because it uses browser APIs like IntersectionObserver
@@ -266,7 +267,7 @@ function PostComponent({ post }: PostComponentProps) {
             {!isTopLevelMd && (
               <div className="text-sm text-gray-500 dark:text-gray-400 mb-4 text-center">
                 {post.metadata.date && (
-                  <span>{new Date(post.metadata.date).toLocaleDateString()}</span>
+                  <span>{formatDate(post.metadata.date)}</span>
                 )}
                 
                 {post.metadata.categories && post.metadata.categories.length > 0 && (
@@ -567,15 +568,6 @@ function PostCard({ post, section }: PostCardProps) {
       </Link>
     </div>
   );
-}
-
-// Helper function to format dates
-function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
 }
 
 interface FolderCardProps {

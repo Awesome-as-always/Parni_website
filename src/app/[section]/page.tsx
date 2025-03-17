@@ -43,6 +43,16 @@ const DEFAULT_IMAGES = {
   }
 };
 
+// Add type definitions at the top of the file
+type FolderItem = {
+  slug: string;
+  fullSlug: string;
+  posts: Post[];
+  indexPost?: Post;
+};
+
+type CombinedItem = FolderItem | Post;
+
 // Helper function to get image path
 function getImagePath(imagePath: string | undefined, section: string, subfolder?: string): string {
   // console.log(`getImagePath called with imagePath: "${imagePath}", section: "${section}", subfolder: "${subfolder}"`);
@@ -243,158 +253,96 @@ export default async function SectionPage({ params }: SectionPageProps) {
       </div>
       
       <div className="container mx-auto px-4 max-w-7xl">
-        {/* Render folder collections FIRST */}
-        {sortedFolderItems.length > 0 && (
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold mb-4 border-b border-gray-200 dark:border-gray-700 pb-2 text-center">Collections</h2>
-            <div className="flex flex-wrap justify-center gap-2">
-              {sortedFolderItems.map(item => {
-                const folderName = item.slug;
-                
-                // Skip rendering if this folder is the same as the section
-                if (folderName === section) {
-                  return null;
-                }
-                
-                // Use title from index post if available, otherwise generate from folder name
-                const folderTitle = item.indexPost?.metadata.title || 
-                                   folderName.charAt(0).toUpperCase() + folderName.slice(1).replace(/-/g, ' ');
-                
-                // Use the description from the index post if available, otherwise use the excerpt
-                // If neither is available, leave it empty (the FolderCard will show post count)
-                let folderExcerpt = '';
-                if (item.indexPost?.metadata.description) {
-                  folderExcerpt = item.indexPost.metadata.description;
-                } else if (item.indexPost?.excerpt) {
-                  // Strip HTML tags for safety
-                  folderExcerpt = item.indexPost.excerpt.replace(/<[^>]*>/g, '');
-                } else {
-                  folderExcerpt = `${item.posts.length} ${item.posts.length === 1 ? 'post' : 'posts'}`;
-                }
-                
-                // Get the image from the index post if available, otherwise use default
-                const imagePath = item.indexPost?.metadata.image 
-                  ? getImagePath(item.indexPost.metadata.image, section, item.slug !== section ? item.slug.replace(/-/g, '_') : undefined)
-                  : DEFAULT_IMAGES.collection;
-                
-                return (
-                  <FolderCard 
-                    key={item.fullSlug} 
-                    slug={item.fullSlug} 
-                    title={folderTitle} 
-                    excerpt={folderExcerpt}
-                    postCount={item.posts.length}
-                    imagePath={imagePath}
-                  />
-                );
-              })}
-            </div>
-          </div>
-        )}
-        
-        {/* Render direct child posts SECOND */}
-        {sortedDirectChildPosts.length > 0 && (
-          <div className="mb-8">
-            <h2 className="text-2xl font-bold mb-4 border-b border-gray-200 dark:border-gray-700 pb-2 text-center">Posts</h2>
-            <div className="flex flex-wrap justify-center gap-2">
-              {sortedDirectChildPosts.map(post => (
-                <PostCard 
-                  key={post.slug} 
-                  post={post} 
-                  section={section}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        {/* Combined grid for both collections and posts */}
+        <div className="flex flex-wrap justify-center gap-4">
+          {([...sortedFolderItems, ...sortedDirectChildPosts] as CombinedItem[]).map((item) => {
+            if ('posts' in item) { // This is a folder/collection
+              const folderName = item.slug;
+              
+              // Skip rendering if this folder is the same as the section
+              if (folderName === section) {
+                return null;
+              }
+              
+              const folderTitle = item.indexPost?.metadata.title || 
+                                folderName.charAt(0).toUpperCase() + folderName.slice(1).replace(/-/g, ' ');
+              
+              let folderExcerpt = '';
+              if (item.indexPost?.metadata.description) {
+                folderExcerpt = item.indexPost.metadata.description;
+              } else if (item.indexPost?.excerpt) {
+                folderExcerpt = item.indexPost.excerpt.replace(/<[^>]*>/g, '');
+              } else {
+                folderExcerpt = `${item.posts.length} ${item.posts.length === 1 ? 'post' : 'posts'}`;
+              }
+              
+              const imagePath = item.indexPost?.metadata.image 
+                ? getImagePath(item.indexPost.metadata.image, section, item.slug !== section ? item.slug.replace(/-/g, '_') : undefined)
+                : DEFAULT_IMAGES.collection;
+              
+              return (
+                <div key={item.fullSlug} className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
+                  <Link href={`/${item.fullSlug}`} className="folder-card folder-card-stacked w-full">
+                    <div className="folder-card-image-container">
+                      <div className="folder-card-stack-effect"></div>
+                      <SafeImage 
+                        src={imagePath}
+                        alt={folderTitle || 'Collection image'}
+                        width={300}
+                        height={200}
+                        className="folder-card-image"
+                      />
+                    </div>
+                    <div className="folder-card-content">
+                      <h3 className="folder-card-title">{folderTitle}</h3>
+                      <p className="folder-card-description">{folderExcerpt}</p>
+                      <div className="folder-card-action">
+                        <span>Browse collection</span>
+                        <span className="folder-card-arrow">→</span>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              );
+            } else { // This is a regular post
+              const post = item as Post;
+              const slug = post.slug.replace(`${section}/`, '');
+              let subfolder = slug.includes('/') ? slug.split('/')[0] : undefined;
+              if (subfolder) {
+                subfolder = subfolder.replace(/-/g, '_');
+              }
+              
+              const imagePath = getImagePath(post.metadata.image, section, subfolder);
+              const cleanSlug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;
+              
+              return (
+                <div key={post.slug} className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
+                  <Link href={`/${section}/${cleanSlug}`} className="post-card w-full">
+                    <div className="post-card-image-container">
+                      <SafeImage 
+                        src={imagePath}
+                        alt={post.metadata.title || 'Post image'}
+                        width={300}
+                        height={200}
+                        className="post-card-image"
+                      />
+                    </div>
+                    <div className="post-card-content">
+                      <h3 className="post-card-title">{post.metadata.title}</h3>
+                      {post.metadata.date && (
+                        <p className="post-card-date">{formatDate(post.metadata.date)}</p>
+                      )}
+                      {post.metadata.description && (
+                        <p className="post-card-description">{post.metadata.description}</p>
+                      )}
+                    </div>
+                  </Link>
+                </div>
+              );
+            }
+          })}
+        </div>
       </div>
-    </div>
-  );
-}
-
-function PostCard({ post, section }: { post: any; section: string }) {
-  // Extract the subfolder from the post slug
-  const slug = post.slug.replace(`${section}/`, '');
-  
-  // Extract subfolder and convert hyphens to underscores for the file path
-  let subfolder = slug.includes('/') ? slug.split('/')[0] : undefined;
-  if (subfolder) {
-    subfolder = subfolder.replace(/-/g, '_');
-  }
-  
-  const imagePath = getImagePath(post.metadata.image, section, subfolder);
-  
-  // Remove section prefix from slug if it exists to avoid duplication
-  const cleanSlug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;
-  
-  return (
-    <div className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
-      <Link href={`/${section}/${cleanSlug}`} className="post-card w-full">
-        <div className="post-card-image-container">
-          <SafeImage 
-            src={imagePath}
-            alt={post.metadata.title || 'Post image'}
-            width={300}
-            height={200}
-            className="post-card-image"
-          />
-        </div>
-        <div className="post-card-content">
-          <h3 className="post-card-title">{post.metadata.title}</h3>
-          {post.metadata.date && (
-            <p className="post-card-date">{formatDate(post.metadata.date)}</p>
-          )}
-          {post.metadata.description && (
-            <p className="post-card-description">{post.metadata.description}</p>
-          )}
-        </div>
-      </Link>
-    </div>
-  );
-}
-
-function FolderCard({ slug, title, excerpt, postCount, imagePath }: { 
-  slug: string; 
-  title: string; 
-  excerpt: string;
-  postCount: number;
-  imagePath: string;
-}) {
-  // Keep the original slug format (with underscores) for the URL
-  // This ensures we match the actual file name
-  
-  // Check if the excerpt already contains the post count
-  const hasPostCountInExcerpt = excerpt.includes(`${postCount} ${postCount === 1 ? 'post' : 'posts'}`);
-  
-  return (
-    <div className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
-      <Link href={`/${slug}`} className="folder-card w-full">
-        <div className="folder-card-image-container">
-          <SafeImage 
-            src={imagePath}
-            alt={title || 'Collection image'}
-            width={300}
-            height={200}
-            className="folder-card-image"
-          />
-        </div>
-        <div className="folder-card-content">
-          <h3 className="folder-card-title">{title}</h3>
-          
-          {!hasPostCountInExcerpt && (
-            <p className="folder-card-count">{postCount} {postCount === 1 ? 'post' : 'posts'}</p>
-          )}
-          
-          {excerpt && (
-            <p className="folder-card-description">{excerpt}</p>
-          )}
-          
-          <div className="folder-card-action">
-            <span>Browse collection</span>
-            <span className="folder-card-arrow">→</span>
-          </div>
-        </div>
-      </Link>
     </div>
   );
 }

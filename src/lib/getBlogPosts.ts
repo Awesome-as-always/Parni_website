@@ -112,7 +112,7 @@ export async function getBlogPosts(section: string = 'blog') {
       rootIndex = {
         slug: `${section}`,  // Changed from ${section}/index to just ${section}
         title: data.title || section.charAt(0).toUpperCase() + section.slice(1),
-        date: new Date(data.date || Date.now()).toISOString(),
+        date: data.date || new Date().toISOString().split('T')[0],
         content: markdownContent,
         htmlContent,
         excerpt: htmlExcerpt,
@@ -140,7 +140,7 @@ export async function getBlogPosts(section: string = 'blog') {
       rootIndex = {
         slug: section,
         title: sectionTitle,
-        date: new Date().toISOString(),
+        date: new Date().toISOString().split('T')[0],
         content: `# ${sectionTitle}\n\nWelcome to the ${sectionTitle} section of the blog.`,
         htmlContent: `<h1>${sectionTitle}</h1><p>Welcome to the ${sectionTitle} section of the blog.</p>`,
         excerpt: `Welcome to the ${sectionTitle} section of the blog.`,
@@ -164,7 +164,7 @@ export async function getBlogPosts(section: string = 'blog') {
       try {
         const indexContent = `---
 draft: false
-date: ${new Date().toISOString()}
+date: ${new Date().toISOString().split('T')[0]}
 title: "${sectionTitle}"
 description: "${sectionTitle} section"
 ---
@@ -505,7 +505,7 @@ async function processDirectoryRecursively(dirPath: string, parentPath: string[]
           return {
             slug,
             title: data.title || entry.name.replace(/\.mdx?$/, ''),
-            date: new Date(data.date || Date.now()).toISOString(),
+            date: data.date || new Date().toISOString().split('T')[0],
             content: markdownContent,
             htmlContent,
             excerpt: htmlExcerpt,
@@ -513,7 +513,7 @@ async function processDirectoryRecursively(dirPath: string, parentPath: string[]
             categories: Array.isArray(data.categories) ? data.categories : [],
             bullets: Array.isArray(data.bullets) ? data.bullets : [],
             draft: !!data.draft,
-            path: normalizedParentPath,
+            path: parentPath,
             childPosts: [],
             childSlugs: [],
             displayStyle: data.displayStyle || (isIndexFile ? 'collection' : 'standard'),
@@ -538,9 +538,9 @@ async function processDirectoryRecursively(dirPath: string, parentPath: string[]
           logger.error(`Error processing ${fullPath}:`, e);
           // Return a fallback post instead of failing
           return {
-            slug: [...parentPath.map(normalizeSlug), normalizeSlug(entry.name.replace(/\.mdx?$/, ''))].join('/'),
+            slug: [...parentPath.map(p => normalizeSlug(p)), normalizeSlug(entry.name.replace(/\.mdx?$/, ''))].join('/'),
             title: `Error loading: ${entry.name}`,
-            date: new Date().toISOString(),
+            date: new Date().toISOString().split('T')[0],
             content: 'Error loading content',
             htmlContent: '<p>Error loading content</p>',
             excerpt: 'Error loading content',
@@ -548,7 +548,7 @@ async function processDirectoryRecursively(dirPath: string, parentPath: string[]
             categories: [],
             bullets: [],
             draft: false,
-            path: parentPath.map(normalizeSlug),
+            path: parentPath,
             childPosts: [],
             childSlugs: [],
             displayStyle: 'standard',

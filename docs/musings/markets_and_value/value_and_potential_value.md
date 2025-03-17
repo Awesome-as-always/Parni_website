@@ -5,7 +5,7 @@ author: "Ian Derrington + Claude"
 tags: ["philosophy", "physics", "economics", "value theory"]
 image: ./images/wisdom_value.jpeg
 shareBlurbs:
-  facebook: "What if the laws of physics and human values aren't so different after all? I've been exploring how both share a fundamental drive: persistence.
+  facebook: "What if the laws of physics and our daily lives aren't so different after all? I've been exploring how both share a fundamental drive: persistence.
   
   Strip away all the complexity, and what does value actually mean? I'd argue it's simply this: something has value when it helps sustain existence. Not just immediate survival, but the rich, ongoing experiment of life itself."
   
@@ -36,9 +36,9 @@ shareBlurbs:
 
 ## The Hidden Bridge Between Physics and Human Worth
 
-I've always been fascinated by how the laws of physics might secretly govern aspects more complex, like life and humanity. Think about it: our universe runs on time, energy, and entropy, while we humans build societies on value, meaning, and connection. Are these worlds really so separate?
+I'm fascinated by how the laws of physics might secretly govern of more complex aspects of our daily existance to broader scale thigns like humanity and life itself. Our universe runs on time, energy, and matter, with entropy and causality changing things up. How do those come into play on the different scales? 
 
-What I've come to believe is that both realms—the physical and the human—share a fundamental drive: persistence. From the way atoms cling to their electrons to how we humans fight to preserve our cultures and lives, everything seems to be saying the same thing: "I want to keep existing."
+What I've come to see is that both realms—the physical and the human—share a fundamental drive: persistence. From the way atoms cling to their electrons, changing state primarily when 'excited' to how we humans fight to preserve our cultures and lives, everything seems to be saying the same thing: "I want to keep existing."
 
 ## What Really Makes Something Valuable?
 

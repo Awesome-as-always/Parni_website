@@ -943,4 +943,57 @@ h1, h2, h3, h4, h5, h6 {
 .dark .typing-box-preview.typing-box-highlight {
   background-color: rgba(96, 165, 250, 0.1);
   border: 1px dashed #60a5fa;
+}
+
+/* Stacked Card Effect */
+.folder-card-stacked {
+  position: relative;
+}
+
+.folder-card-stacked::before,
+.folder-card-stacked::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: inherit;
+  border-radius: 0.5rem;
+  z-index: -1;
+  transition: transform 0.3s ease;
+}
+
+.folder-card-stacked::before {
+  transform: rotate(2deg);
+  opacity: 0.7;
+}
+
+.folder-card-stacked::after {
+  transform: rotate(-2deg);
+  opacity: 0.5;
+}
+
+.folder-card-stacked:hover::before {
+  transform: rotate(4deg);
+}
+
+.folder-card-stacked:hover::after {
+  transform: rotate(-4deg);
+}
+
+.folder-card-stack-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0,0,0,0.1) 0%, rgba(255,255,255,0.1) 100%);
+  border-radius: 0.5rem;
+  z-index: 1;
+}
+
+/* Make collection cards slightly larger */
+.folder-card-stacked .folder-card-image-container {
+  height: 220px;
 } 
