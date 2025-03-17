@@ -1,11 +1,11 @@
 # Blog System Rebuild
 
-- [ ] Fix the contact site
+- [x] Fix the contact site
 - [ ] Fix Blog aggregation of all conett 
 - [ ] Social sharing appropraitely mapped to cards (og) 
 - [ ] Ability to copy content with different clicks on it so that it can be shared more easily (save as). 
 - [ ] Double check /fix tracking
-- [ ] Fix Main page
+- [ ] Fix Main page --> Make General
 - [ ] Get all of th eother images working
 - [ ] Connect with LLM 
 - [ ] Unify tags and categories
