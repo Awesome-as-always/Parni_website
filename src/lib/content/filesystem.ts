@@ -96,9 +96,11 @@ export function normalizePath(filePath: string): string {
 
 /**
  * Get the content directory path
+ * @param filePath Optional file path to determine which directory to use
  * @returns The absolute path to the content directory
  */
-export function getContentDirectory(): string {
+export function getContentDirectory(filePath?: string): string {
+  // Always use the docs directory as the primary content source
   return path.join(process.cwd(), 'docs');
 }
 

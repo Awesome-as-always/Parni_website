@@ -1,6 +1,5 @@
 ---
-hide:
-  - navigation
+
 title: "Contact"
 description: "Get in touch with me"
 

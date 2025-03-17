@@ -93,28 +93,16 @@ export function parseFrontmatter(content: string): {
  */
 export async function markdownToHtml(content: string, filePath?: string): Promise<string> {
   try {
-    // Create a custom schema that extends the default but allows scripts for specific files
-    const isContactPage = filePath && path.basename(filePath) === 'contact.md';
-    
     // Create a processor pipeline
     const processor = unified()
       .use(remarkParse)
       .use(remarkGfm)
       .use(remarkRehype, { allowDangerousHtml: true })
-      .use(rehypeRaw);
-    
-    // Only apply sanitization if it's not the contact page
-    if (!isContactPage) {
-      processor.use(rehypeSanitize);
-    }
-    
-    // Continue with the rest of the pipeline
-    processor
+      .use(rehypeRaw)
       .use(rehypeSlug)
       .use(rehypeStringify);
     
     const result = await processor.process(content);
-    
     return result.toString();
   } catch (error) {
     logger.error(`Error converting markdown to HTML: ${error}`);

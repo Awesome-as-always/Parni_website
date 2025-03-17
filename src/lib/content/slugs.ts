@@ -12,6 +12,16 @@ export function generateSlug(filePath: string): string {
     slug = slug.replace(/\/index$/, '');
   }
   
+  // Handle top-level .md files - preserve the directory structure
+  if (!slug.endsWith('index')) {
+    const parts = slug.split('/');
+    const lastPart = parts[parts.length - 1];
+    if (lastPart.endsWith('.md')) {
+      parts[parts.length - 1] = lastPart.replace(/\.md$/, '');
+      slug = parts.join('/');
+    }
+  }
+  
   // Normalize slug
   slug = slug
     .toLowerCase()

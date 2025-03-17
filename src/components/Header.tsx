@@ -71,10 +71,10 @@ export default function Header({ sections, orderedSectionIds }: HeaderProps) {
               {orderedSections.map(section => (
                 <Link
                   key={section.id}
-                  href={`/${section.id}`}
+                  href={`/${section.id.replace(/\.md$/, '')}`}
                   className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
-                  {section.name}
+                  {section.name.replace(/\.md$/, '')}
                 </Link>
               ))}
             </nav>
@@ -111,11 +111,11 @@ export default function Header({ sections, orderedSectionIds }: HeaderProps) {
               {orderedSections.map(section => (
                 <Link
                   key={section.id}
-                  href={`/${section.id}`}
+                  href={`/${section.id.replace(/\.md$/, '')}`}
                   className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  {section.name}
+                  {section.name.replace(/\.md$/, '')}
                 </Link>
               ))}
             </div>

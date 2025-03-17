@@ -3,6 +3,7 @@ draft: false
 date: 2021-01-01
 title: "IsXY!?"
 description: "A scalable solution to help people evaluate and share online content"
+image: ./images/isxy.png
 categories:
   - Non-Profit
   - Information
@@ -23,7 +24,7 @@ To provide a scaleable solution to help people evaluate and share online content
 
 ## The Vision
 
-IsXY!? aims to create a more transparent and accountable information ecosystem by:
+IsXY!? aimed to create a more transparent and accountable information ecosystem by:
 
 1. **Providing evaluation tools** - Helping users assess the quality and reliability of online content
 2. **Enabling better sharing** - Creating mechanisms for sharing content with appropriate context

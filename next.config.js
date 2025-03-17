@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  reactStrictMode: true,
+  pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
   // Enable image optimization for all domains
   images: {
     remotePatterns: [
@@ -45,6 +47,10 @@ const nextConfig = {
       {
         source: '/:section/:path*/:filename.svg',
         destination: '/api/docs/:section/:path*/:filename.svg',
+      },
+      {
+        source: '/:section.md',
+        destination: '/:section',
       },
     ];
   },

@@ -3,6 +3,7 @@ title: "Value and Potential Value: The first principles of existance"
 date: 2023-11-15
 author: "Ian Derrington + Claude"
 tags: ["philosophy", "physics", "economics", "value theory"]
+image: ./images/wisdom_value.jpeg
 shareBlurbs:
   facebook: "What if the laws of physics and human values aren't so different after all? I've been exploring how both share a fundamental drive: persistence.
   
@@ -77,11 +78,9 @@ The tragedy is how often we reward extraction over creation.
 
 ## Existence: The Only Fundamental Currency
 
-*[New section on existence as requested]*
-
 When we drill down to first principles, one truth emerges above all: existence precedes everything else. Without existence, there can be no value, no meaning, no experience, no anything.
 
-This isn't just philosophical—it's practical. It suggests that preserving and expanding the sphere of conscious existence is the bedrock upon which all other values must be built. Not just human existence, but the rich tapestry of life that makes our existence possible.
+This is practical. Preserving and expanding the sphere of conscious existence is the bedrock upon which all other values must be built. Not just human existence, but the rich history of life that has made our existence.
 
 What fascinates me is how this perspective cuts through so many false dichotomies. If continued existence is the fundamental value, then the supposed tensions between individual and collective, between short-term and long-term, largely dissolve. What truly serves one usually serves all.
 

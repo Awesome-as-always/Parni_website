@@ -1,8 +1,9 @@
 ---
 draft: false
-date: 2019-01-01
+date: 2019-12-20
 title: "Make Truth Matter"
 description: "Promoting thoughtful interaction with information and critical thinking"
+image: ./images/MTM_logo.jpeg
 categories:
   - Non-Profit
   - Information

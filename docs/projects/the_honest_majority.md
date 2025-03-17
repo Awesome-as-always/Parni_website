@@ -3,6 +3,7 @@ draft: false
 date: 2020-01-01
 title: "The Honest Majority"
 description: "An initiative encouraging thoughtful and effective honesty beyond zero-sum outcomes"
+image: ./images/thm.png
 categories:
   - Non-Profit
   - Information

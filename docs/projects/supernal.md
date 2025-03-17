@@ -3,6 +3,7 @@ draft: true
 date: 2025-03-14
 title: "Supernal AI"
 description: "An advanced AI platform for enhancing human creativity and problem-solving capabilities"
+image: ./images/SAI_Logo.png
 categories:
   - AI
   - Creativity

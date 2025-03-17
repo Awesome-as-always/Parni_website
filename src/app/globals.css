@@ -284,14 +284,13 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Card Styles */
 .post-card, .folder-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   background-color: white;
   border-radius: 0.5rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
-  height: 100%;
   width: 100%;
-  max-width: 100%;
   transform: translateY(0);
   overflow: hidden;
 }
@@ -308,37 +307,32 @@ h1, h2, h3, h4, h5, h6 {
 .post-card-image-container, .folder-card-image-container {
   position: relative;
   width: 100%;
+  height: 200px;
   overflow: hidden;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background-color: #f3f4f6;
-  min-height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.dark .post-card-image-container, .dark .folder-card-image-container {
-  background-color: #1f2937;
+  background-color: transparent;
 }
 
 .post-card-image, .folder-card-image {
   max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
   object-fit: contain;
-  transition: transform 0.3s ease;
 }
 
 .post-card-content, .folder-card-content {
   padding: 1rem;
   display: flex;
   flex-direction: column;
-  height: calc(100% - 10rem);
+  gap: 0.5rem;
 }
 
 .post-card-title, .folder-card-title {
   font-size: 1.125rem;
   font-weight: 700;
-  margin-bottom: 0.25rem;
   color: #111827;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -353,7 +347,6 @@ h1, h2, h3, h4, h5, h6 {
 .post-card-date, .folder-card-count {
   font-size: 0.75rem;
   color: #6b7280;
-  margin-bottom: 0.5rem;
 }
 
 .dark .post-card-date, .dark .folder-card-count {
@@ -362,8 +355,6 @@ h1, h2, h3, h4, h5, h6 {
 
 .post-card-description, .folder-card-description {
   color: #4b5563;
-  margin-bottom: 0.5rem;
-  flex-grow: 1;
   font-size: 0.875rem;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -452,14 +443,14 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   width: 100%;
   height: 100%;
-  background-color: #f3f4f6;
+  background-color: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .dark .safe-image-container .image-container {
-  background-color: #374151;
+  background-color: transparent;
 }
 
 .image-placeholder {
@@ -472,14 +463,17 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   justify-content: center;
   z-index: 1;
+  background-color: transparent;
 }
 
 .safe-image {
   position: relative;
   z-index: 2;
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
   transition: opacity 0.3s ease;
 }
 

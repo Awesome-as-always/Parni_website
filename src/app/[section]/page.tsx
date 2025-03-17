@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { isIndexSlug } from '@/lib/content/slugs';
 import SafeImage from '@/components/SafeImage';
 import ImageDebug from '@/components/ImageDebug';
+import BlogList from '@/components/BlogList';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -44,7 +45,7 @@ const DEFAULT_IMAGES = {
 
 // Helper function to get image path
 function getImagePath(imagePath: string | undefined, section: string, subfolder?: string): string {
-  console.log(`getImagePath called with imagePath: "${imagePath}", section: "${section}", subfolder: "${subfolder}"`);
+  // console.log(`getImagePath called with imagePath: "${imagePath}", section: "${section}", subfolder: "${subfolder}"`);
   
   if (!imagePath) {
     console.log(`No image path provided for section ${section}, using default`);
@@ -71,18 +72,18 @@ function getImagePath(imagePath: string | undefined, section: string, subfolder?
       // Make sure we don't duplicate the section name in the path
       if (folderName === section) {
         const resolvedPath = `/${section}/${imageName}`;
-        console.log(`Resolved relative path (./) for section: ${resolvedPath}`);
+        // console.log(`Resolved relative path (./) for section: ${resolvedPath}`);
         return resolvedPath;
       }
       
       const resolvedPath = `/${section}/${folderName}/${imageName}`;
-      console.log(`Resolved relative path (./) with subfolder to: ${resolvedPath}`);
+      // console.log(`Resolved relative path (./) with subfolder to: ${resolvedPath}`);
       return resolvedPath;
     }
     
     // Otherwise, just make it relative to the section
     const resolvedPath = `/${section}/${imageName}`;
-    console.log(`Resolved relative path (./) to: ${resolvedPath}`);
+    // console.log(`Resolved relative path (./) to: ${resolvedPath}`);
     return resolvedPath;
   }
   
@@ -95,16 +96,39 @@ function getImagePath(imagePath: string | undefined, section: string, subfolder?
 export default async function SectionPage({ params }: SectionPageProps) {
   const { section } = params;
   
-  // Validate section
+  // Validate section - try both with and without .md extension
   const sections = await getCachedSections();
-  const sectionInfo = sections.find(s => s.id === section);
+  const sectionInfo = sections.find(s => 
+    s.id === section || 
+    s.id === `${section}.md` || 
+    s.id.replace(/\.md$/, '') === section
+  );
   
   if (!sectionInfo) {
     notFound();
   }
   
   // Get posts for this section
-  const posts = await getCachedSectionContent(section);
+  const posts = await getCachedSectionContent(sectionInfo.id);
+  
+  // For top-level .md files, find the actual markdown content
+  const isTopLevelMd = sectionInfo.id.endsWith('.md');
+  if (isTopLevelMd) {
+    // The slug will be just the base name without .md
+    const baseSlug = sectionInfo.id.replace(/\.md$/, '');
+    const post = posts.find(p => p.slug === baseSlug);
+    
+    if (post) {
+      return (
+        <div className="container mx-auto px-4 py-8">
+          <div className="prose prose-lg max-w-none dark:prose-invert mx-auto bg-white dark:bg-gray-800 rounded-xl p-4 md:p-8 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-600 dark:prose-p:text-gray-300">
+            <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display">{post.metadata.title || sectionInfo.name}</h1>
+            <SafeHTML html={post.html} className="text-left" />
+          </div>
+        </div>
+      );
+    }
+  }
   
   // Find the index post for this section
   const indexPost = posts.find(post => post.isIndex && post.slug === section);

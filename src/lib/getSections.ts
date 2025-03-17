@@ -97,16 +97,41 @@ async function determineSectionStructure(dirPath: string): Promise<'direct' | 'p
  */
 export const getSections = cache(async (): Promise<Section[]> => {
   try {
+    const sectionsWithContent = [];
+    const rootDirectory = process.cwd();
     const docsDirectory = path.join(process.cwd(), 'docs');
-    const entries = await fs.readdir(docsDirectory, { withFileTypes: true });
-    
-    // Filter for directories only and exclude hidden directories
-    const dirEntries = entries.filter(entry => 
+
+    // First, handle top-level .md files in root directory
+    const rootEntries = await fs.readdir(rootDirectory, { withFileTypes: true });
+    const rootMdFiles = rootEntries.filter(entry => 
+      entry.isFile() && (entry.name.endsWith('.md') || entry.name.endsWith('.mdx'))
+      && !entry.name.startsWith('.') // Skip hidden files
+      && !['README.md', 'CHANGELOG.md', 'LICENSE.md'].includes(entry.name) // Skip common repo files
+    );
+
+    for (const file of rootMdFiles) {
+      // Remove the .md or .mdx extension for the ID
+      const id = file.name.replace(/\.(md|mdx)$/, '');
+      
+      // Convert filename to a more readable format
+      const name = id
+        .split('_')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+      
+      sectionsWithContent.push({
+        id: file.name, // Keep the .md extension in the ID
+        name,
+        path: `/${id}`,
+        structure: 'direct' as const
+      });
+    }
+
+    // Then, handle directories in docs folder
+    const docsEntries = await fs.readdir(docsDirectory, { withFileTypes: true });
+    const dirEntries = docsEntries.filter(entry => 
       entry.isDirectory() && !entry.name.startsWith('.')
     );
-    
-    // Check each directory for markdown files
-    const sectionsWithContent = [];
     
     for (const dir of dirEntries) {
       const dirPath = path.join(docsDirectory, dir.name);

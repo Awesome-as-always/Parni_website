@@ -1,15 +1,14 @@
 # Blog System Rebuild
 
-- [ ] 
 - [ ] Fix the contact site
+- [ ] Fix Blog aggregation of all conett 
 - [ ] Social sharing appropraitely mapped to cards (og) 
 - [ ] Ability to copy content with different clicks on it so that it can be shared more easily (save as). 
 - [ ] Double check /fix tracking
 - [ ] Fix Main page
 - [ ] Get all of th eother images working
 - [ ] Connect with LLM 
-- [ ] ./images/nanopore_dawn.jpg doesn't render properly on colelction vs not
-
+- [ ] Unify tags and categories
 
 ## Current Status
 

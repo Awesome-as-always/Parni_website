@@ -1,8 +1,8 @@
 ---
 draft: false
-date: 2025-02-03
+date: 2022-02-03
 title: "The Wisdom Economy"
-description: "The Future of Survival"
+description: "The Wisdom Economy"
 categories:
   - Business
   - Technology

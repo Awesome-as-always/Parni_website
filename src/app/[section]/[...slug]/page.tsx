@@ -46,16 +46,13 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-  // Normalize path segments consistently
-  const normalizedSegments = slugSegments.map(segment => 
-    segment.replace(/ /g, '_').replace(/-/g, '_')
-  );
+  // Get the directory path by removing the markdown file from slugSegments
+  const dirPath = slugSegments
+    .slice(0, -1) // Remove the markdown file name
+    .map(s => s.replace(/-/g, '_'));
 
-  // Build the path using the normalized segments
-  const dirPath = normalizedSegments.length > 0 ? `/${normalizedSegments.join('/')}` : '';
-  const finalPath = `/${section}${dirPath}/${cleanImagePath}`;
-
-  return finalPath;
+  // Build the path relative to the markdown file's location
+  return `/${[section, ...dirPath, cleanImagePath].join('/')}`;
 }
 
 // Generate static params for all posts
@@ -105,6 +102,32 @@ export default async function SlugPage({ params }: SlugPageProps) {
   
   if (!sectionInfo) {
     notFound();
+  }
+  
+  // Handle top-level .md files (like contact.md)
+  if (slug.length === 1 && slug[0].endsWith('.md')) {
+    console.log('DEBUG - Handling top-level .md file:', { section, slug });
+    
+    // Remove .md extension for the slug
+    const cleanSlug = slug[0].replace(/\.md$/, '');
+    const fullSlug = `${section}/${cleanSlug}`;
+    
+    // Try with the section prefix first
+    let post = await getCachedPostBySlug(fullSlug);
+    
+    // If not found, try without the section prefix
+    if (!post) {
+      post = await getCachedPostBySlug(cleanSlug);
+    }
+    
+    if (post) {
+      console.log('DEBUG - Found post content:', { 
+        hasHtml: !!post.html, 
+        htmlLength: post.html?.length,
+        content: post.content.substring(0, 100)
+      });
+      return <PostComponent post={post} />;
+    }
   }
   
   // Construct the full slug
@@ -230,32 +253,37 @@ function PostComponent({ post }: PostComponentProps) {
   // If rendering as chat, split the content by horizontal rules
   const contentSegments = renderAsChat ? splitContentByHorizontalRule(post.html) : [];
   
+  // Check if this is a top-level .md file
+  const isTopLevelMd = slugSegments.length === 1 && post.slug.endsWith('.md');
+  
   return (
     <div className="page-transition-container">
       <div className="bg-white dark:bg-gray-800 py-8 mb-8 shadow-sm">
-        <div className="container mx-auto px-4 max-w-4xl text-center">
+        <div className="container mx-auto px-4 max-w-4xl">
           <header className="mb-4">
-            <h1 className="text-4xl font-bold mb-4">{post.metadata.title}</h1>
+            <h1 className="text-4xl font-bold mb-4 text-center">{post.metadata.title}</h1>
             
-            <div className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-              {post.metadata.date && (
-                <span>{new Date(post.metadata.date).toLocaleDateString()}</span>
-              )}
-              
-              {post.metadata.categories && post.metadata.categories.length > 0 && (
-                <span className="ml-4">
-                  {post.metadata.categories.join(', ')}
-                </span>
-              )}
-            </div>
+            {!isTopLevelMd && (
+              <div className="text-sm text-gray-500 dark:text-gray-400 mb-4 text-center">
+                {post.metadata.date && (
+                  <span>{new Date(post.metadata.date).toLocaleDateString()}</span>
+                )}
+                
+                {post.metadata.categories && post.metadata.categories.length > 0 && (
+                  <span className="ml-4">
+                    {post.metadata.categories.join(', ')}
+                  </span>
+                )}
+              </div>
+            )}
           </header>
         </div>
       </div>
       
       <div className="container mx-auto px-4">
         <article className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-          {/* Featured image */}
-          {!renderAsChat && (
+          {/* Featured image - only show for non-top-level .md files */}
+          {!isTopLevelMd && !renderAsChat && post.metadata.image && (
             <div className="relative w-full bg-gray-200 dark:bg-gray-700 flex justify-center">
               <SafeImage 
                 src={imagePath} 
@@ -288,7 +316,7 @@ function PostComponent({ post }: PostComponentProps) {
                 </div>
               </>
             ) : (
-              <div className="prose max-w-none dark:prose-invert">
+              <div className="prose max-w-none dark:prose-invert text-left">
                 {post.html && <SafeHTML html={post.html} />}
               </div>
             )}
@@ -317,7 +345,7 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
   
   // Get the image path for the collection
   const collectionImagePath = post.metadata.image 
-    ? getImagePath(post.metadata.image, section, slugSegments)
+    ? getImagePath(post.metadata.image, section, [...slugSegments, 'index.md'])
     : DEFAULT_IMAGES.collection;
   
   // Filter out ALL index posts from the list of posts
@@ -430,8 +458,8 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
           </div>
           
           {post.html && (
-            <div className="prose max-w-none dark:prose-invert mx-auto">
-              <SafeHTML html={post.html} />
+            <div className="prose max-w-none dark:prose-invert mx-auto text-left">
+              <SafeHTML html={post.html} className="text-left" />
             </div>
           )}
         </div>
@@ -462,7 +490,7 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
                 
                 // Get the image from the index post if available
                 const imagePath = item.indexPost?.metadata.image 
-                  ? getImagePath(item.indexPost.metadata.image, section, folderPathSegments)
+                  ? getImagePath(item.indexPost.metadata.image, section, [...folderPathSegments, 'index.md'])
                   : DEFAULT_IMAGES.collection;
                 
                 return (

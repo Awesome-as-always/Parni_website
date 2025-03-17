@@ -42,7 +42,6 @@ export async function processMarkdownFile(filePath: string): Promise<Post | null
     const slug = generateSlug(filePath);
     
     // Determine if this is an index file
-    // Check if the file path ends with 'index.md' or the slug ends with '/index'
     const isIndex = filePath.endsWith('index.md') || slug.endsWith('/index') || slug === 'index';
     
     // Get the path segments
@@ -66,7 +65,7 @@ export async function processMarkdownFile(filePath: string): Promise<Post | null
       childSlugs: [],
       parentSlug: parentSlug || undefined,
       sectionId,
-      sectionName: sectionId, // Will be updated later with proper section name
+      sectionName: sectionId,
     };
   } catch (error) {
     logger.error(`Error processing markdown file ${filePath}: ${error}`);
@@ -175,16 +174,25 @@ export async function getSections(): Promise<{ id: string; name: string }[]> {
     // Get unique section IDs (first segment of each file path)
     const sectionIds = new Set<string>();
     entries.forEach(entry => {
-      const sectionId = entry.split('/')[0];
-      if (sectionId) {
-        sectionIds.add(sectionId);
+      // If it's a top-level .md file, use it as a section
+      if (!entry.includes('/')) {
+        sectionIds.add(entry);
+      } else {
+        // Otherwise use the first directory as the section
+        const sectionId = entry.split('/')[0];
+        if (sectionId) {
+          sectionIds.add(sectionId);
+        }
       }
     });
     
     // Convert to array of section objects
     return Array.from(sectionIds).map(id => ({
       id,
-      name: id.charAt(0).toUpperCase() + id.slice(1), // Capitalize first letter
+      // For .md files, use the filename without extension as the name
+      name: id.endsWith('.md') ? 
+        id.slice(0, -3).charAt(0).toUpperCase() + id.slice(0, -3).slice(1) : 
+        id.charAt(0).toUpperCase() + id.slice(1),
     }));
   } catch (error) {
     logger.error(`Error getting sections: ${error}`);
