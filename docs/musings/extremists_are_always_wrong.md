@@ -5,7 +5,7 @@ title: "Extremists Are Always Wrong"
 description: "Why that statement sounds paradoxical and how to resolve it"
 categories:
   - Critical Thinking
-
+image: ./images/default-musings.jpg
 bullets:
   - Paradox
   - Dogmatism
@@ -33,7 +33,6 @@ But let's break it down and see why there's *actually* no contradiction once we 
 
 ---
 
-## Defining "Extremist"
 ## Defining “Extremist”
 An **extremist** is someone who holds a belief about how the real world works—and **refuses** to change that belief **no matter what** evidence or measurements come along. They won’t even consider new information. In other words, an extremist says, “I’m right, and nothing you show me—photos, scientific data, or logical arguments—can make me change my mind.”
 

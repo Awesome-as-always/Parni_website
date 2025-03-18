@@ -40,6 +40,8 @@ export interface BlogPostProps {
     facebook?: string;
     twitter?: string;
     linkedin?: string;
+    medium?: string;
+    substack?: string;
   };
 }
 

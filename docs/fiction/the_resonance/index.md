@@ -6,4 +6,4 @@ description: "'The Resonance' are a speculative form of life based on plasma-bas
 image: ./images/resonance_7.jpeg
 ---
 
-'The Resonance' are a speculative form of life based on plasma-based. Evolving from the collaboration between humanity and artificial superintelligence, these beings may provide the bridge to new universes. 
+'The Resonance' are a speculative form of life based on plasma. Evolving from the collaboration between humanity and artificial superintelligence, these beings may provide the bridge to new universes. 

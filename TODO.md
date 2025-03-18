@@ -1,19 +1,188 @@
 # Blog System Rebuild
 
-- [x] Fix the contact site
-- [ ] Social sharing appropriately mapped to cards (og)
-- [ ] When hovering over share button add ctrl+copy sharing that will share blog content for pasting into that location. 
-   - [ ] Include medium and substack when doing control hover
-- [ ] Get breadcrumbs
-- [ ] Fix Blog aggregation of all content
+Add to todo: TTS rendering system that puts information in a manner that can be hosted/shared. 
 
-- [ ] Ability to copy content with different clicks on it so that it can be shared more easily (save as). 
-- [ ] Double check /fix tracking
+## High Priority Tasks
+- [ ] Fix the contact site (WTF THIS GOT BROKEN?)
+- [ ] Social sharing integration:
+  - [ ] Fix visibility of share buttons:
+    - [ ] Update to simple-style icons for better visual consistency: Make these night/day aware mode and black/white/grey versions
+    - [x] Add hover-triggered share button on blog cards
+      - [x] Make this look good - presently it has bad hovering behavior. It should fade out everything other than the local share circle to make it easy. 
+      - [x] Position the share icon more inside the share card for better visual balance
+      - [ ] Make this not circle on mobile devices but use a standard modal
+    - [ ] Add persistent share button on collection and blog 
+    - [ ] Add platform-specific content formatting
+      - [ ] Enable appropriate sharing behavior with the content-stubs being filled properly (according general to example_share.tsx)  
+       - [ ] Make it so that content is populated and we're populating the appropriate OG (etc) content for the cards. 
+    - [ ] Enable COMMAND+hover for additional platforms (Medium, Substack) as originally intended (not ctrl as ctrl clicking is bad)
+    - [ ] Fix the floating share button positioning - currently fixed at the bottom instead of bottom-right, sh
+    - [ ] Implement scroll-aware behavior (show on scroll up, hide on scroll down)
+  ould be fixed on screen. Moving down would make it fade  away (so that it is not distracting) but moving up would make it reappear
+    - [ ] Add copy success indicators and tooltips. Make it so these are enlarging the share icon and make it look like something happened on that, not using words. 
+  - [x] Mobile optimization:
+    - [x] Cards looks like shit 
+    - [ ] Add floating share button for mobile
+    - [ ] Implement touch-friendly interactions
+    - [ ] Add collapsible share menu (have one, need to make it click-focus instead of displacing) 
+  - [ ] Styling and theming:
+    - [x] Add proper z-index management
+    - [ ] Implement dark mode support
+    - [x] Add transition animations
+
+- [ ] Get it fucking deployed
+- [x] Fix ending page aesthetics
+- [x] Make it look good on mobile 
+- [ ] Get breadcrumbs working
+- [ ] Fix Blog aggregation of all content
+- [ ] Fix admonition rendering (GitHub-style blockquotes)
+
+## Medium Priority Tasks
+- [ ] Chat Integration:
+  - [ ] Create bottom-left drawer chat UI
+  - [ ] Implement draggable/resizable chat window
+  - [ ] Add content dimming when chat is focused
+  - [ ] Add mobile-friendly touch interactions
+  - [ ] Implement proper z-index management
 - [ ] Fix Main page --> Make General
-- [ ] Get all of the other images working
-- [ ] Connect with LLM 
-- [ ] Unify tags and categories
-- [ ] Fix admonition rendering (GitHub-style blockquotes not working properly)
+- [ ] Get all images working with proper handling
+- [ ] Implement tag system:
+  - [ ] Unify tags and categories
+  - [ ] Add tag-based sorting and filtering
+  - [ ] Implement tag inheritance and relationships
+- [ ] New version that is a 'save as gif' or other things
+
+## Low Priority Tasks
+- [ ] Add chat backend integration:
+  - [ ] Implement Next.js orchestrator
+  - [ ] Add bot detection
+  - [ ] Implement IP-based rate limiting
+  - [ ] Add analytics tracking
+- [ ] Double check/fix tracking
+- [ ] Add advanced copy features for content sharing
+
+## Scalability Requirements
+
+### Performance Optimization
+1. Server-Side Implementation:
+   - [ ] Implement server-side pagination
+   - [ ] Create API routes for filtered content delivery
+   - [ ] Add sorting parameters to API endpoints
+   - [ ] Implement efficient search indexing
+
+2. Data Structure Optimization:
+   - [ ] Create lightweight post indices:
+     ```typescript
+     interface PostIndex {
+       slug: string;
+       title: string;
+       date: string;
+       tags: string[];
+       excerpt: string;
+       readingTime?: number;
+       lastModified?: string;
+     }
+     ```
+   - [ ] Implement hierarchical caching:
+     - Full content cache
+     - Index-only cache
+     - Tag relationship cache
+   - [ ] Add metadata-only loading for list views
+   - [ ] Implement partial content loading for previews
+
+3. Frontend Optimization:
+   - [ ] Add virtual scrolling for large lists
+   - [ ] Implement infinite scroll with intersection observer
+   - [ ] Add progressive loading for images
+   - [ ] Implement efficient React state management
+   - [ ] Add component-level code splitting
+
+4. Caching Strategy:
+   - [ ] Implement Redis/similar for server-side caching
+   - [ ] Add browser-side cache management
+   - [ ] Implement cache invalidation strategy
+   - [ ] Add cache warming for common queries
+
+### API Design
+```typescript
+interface PaginatedRequest {
+  page: number;
+  pageSize: number;
+  sortBy?: 'date' | 'title' | 'popularity';
+  sortOrder?: 'asc' | 'desc';
+  tags?: string[];
+  search?: string;
+}
+
+interface PaginatedResponse {
+  items: PostIndex[];
+  totalItems: number;
+  currentPage: number;
+  totalPages: number;
+  hasMore: boolean;
+}
+```
+
+### Performance Targets
+1. Initial Load:
+   - Time to First Byte (TTFB): < 100ms
+   - First Contentful Paint (FCP): < 1s
+   - Largest Contentful Paint (LCP): < 2.5s
+
+2. Runtime Performance:
+   - List rendering: < 100ms for 50 items
+   - Search response: < 200ms
+   - Scroll performance: 60fps
+   - Memory usage: < 50MB on client
+
+3. Caching Efficiency:
+   - Cache hit ratio: > 90%
+   - Cache update time: < 1s
+   - Cache invalidation: < 100ms
+
+### Implementation Phases
+
+Phase 1: Basic Scalability
+- [ ] Implement basic server-side pagination
+- [ ] Create lightweight post indices
+- [ ] Add simple caching layer
+- [ ] Implement virtual scrolling
+
+Phase 2: Advanced Features
+- [ ] Add full-text search indexing
+- [ ] Implement hierarchical caching
+- [ ] Add advanced filtering and sorting
+- [ ] Optimize image loading and processing
+
+Phase 3: Performance Optimization
+- [ ] Implement Redis caching
+- [ ] Add cache warming strategies
+- [ ] Optimize bundle size
+- [ ] Implement code splitting
+
+### Monitoring and Analytics
+- [ ] Add performance monitoring
+- [ ] Implement error tracking
+- [ ] Add usage analytics
+- [ ] Create performance dashboards
+
+## Current Implementation Status
+
+The blog system is being rebuilt to support a more flexible and maintainable architecture. The current implementation includes:
+
+- Basic file system reading
+- Markdown processing
+- HTML conversion
+- Directory structure processing
+- Slug generation
+- Collection association
+- Navigation components
+- Proper nested collection handling with folder cards
+- Smooth page transitions
+- Proper excerpt rendering in cards
+- Proper index.md handling (displayed at top, not as cards)
+- Anti-scraping measures to protect content from unauthorized LLM training
+- Improved image handling with consistent path resolution
 
 ## Blog Page Restructuring Plan
 
@@ -255,210 +424,86 @@ Phase 5: Performance & Polish
    - Breaking changes
    - Upgrade paths
 
-## Current Status
+## Social Sharing & Chat Integration Details
 
-The blog system is being rebuilt to support a more flexible and maintainable architecture. The current implementation includes:
-
-- Basic file system reading
-- Markdown processing
-- HTML conversion
-- Directory structure processing
-- Slug generation
-- Collection association
-- Navigation components
-- Proper nested collection handling with folder cards
-- Smooth page transitions
-- Proper excerpt rendering in cards
-- Proper index.md handling (displayed at top, not as cards)
-- Anti-scraping measures to protect content from unauthorized LLM training
-- Improved image handling with consistent path resolution
-
-## Completed Tasks
-
-- ✅ Set up basic file system reading
-- ✅ Implement markdown processing
-- ✅ Add HTML conversion
-- ✅ Create directory structure processing
-- ✅ Implement slug generation
-- ✅ Add collection association
-- ✅ Build navigation components
-- ✅ Fix module loading errors
-- ✅ Improve mobile navigation
-- ✅ Implement proper nested collection handling
-- ✅ Fix duplicate collection cards
-- ✅ Enhance page transitions with smoother animations
-- ✅ Fix excerpt rendering in cards to properly display HTML content
-- ✅ Fix page transition bounce with proper container sizing
-- ✅ Fix index.md rendering to ensure it's displayed at the top of the page and not as a card
-- ✅ Fix card content rendering to properly display HTML content from excerpts
-- ✅ Improve index file detection to prevent index files from appearing as cards
-- ✅ Implement anti-scraping measures to protect content from LLM training
-- ✅ Fix image path resolution for relative paths in markdown content
-- ✅ Clean up API route for serving files from docs directory
-- ✅ Implement consistent image loading with SafeImage component
-
-## Next Steps
-
-- URL handling (pretty URLs, canonical URLs)
-- Metadata and SEO improvements
-- Social sharing functionality
-- Blog aggregation view
-- Performance optimization
-- Error handling
-
-## Implementation Notes
-
-- Separation of concerns between content processing and rendering
-- Consistent URL structure
-- Robust error handling
-- Hierarchical display of content
-- Prevention of duplicate collection cards
-- Configurable content ordering using `.pages` configuration files
-- Proper handling of index.md files (displayed at top, not as cards)
-- Proper rendering of HTML content in card excerpts
-- Consistent image path resolution for both frontmatter and inline markdown images
-
-## Design Insights
-
-- The blog system should maintain a clear hierarchy of content
-- Collections should be visually distinct from individual posts
-- Navigation should be intuitive and consistent
-- Content should be easily discoverable
-- Excerpts should properly render HTML content from markdown
-- Index.md files provide context for collections and should be displayed at the top
-- Images should load consistently regardless of how they are referenced in markdown
-
-## Fixed Issues
-
-- Module loading errors resolved by updating import paths
-- Mobile navigation improved with responsive design
-- Page transition bounce fixed with proper container sizing and CSS transitions
-- Duplicate collection cards eliminated with proper filtering
-- Excerpt rendering now properly converts markdown to HTML and displays it in cards
-- Index.md files now correctly displayed at the top of the page and not as cards
-- Card content now properly displays HTML content from excerpts
-- Improved index file detection to prevent index files from appearing as cards
-- Fixed image path resolution for relative paths in markdown content
-- Cleaned up API route for serving files from docs directory
-- Implemented consistent image loading with SafeImage component
-- Fixed SafeHTML component to properly handle relative image paths in markdown content
-
-## Remaining Issues
-
-- Left-side bar needs fixing
-- Header appearance needs improvement
-- Mobile display needs consistency
-- Rendering of collections and related posts needs refinement
-
-## Image Handling Principles
-
-- Image paths in frontmatter are resolved based on their format:
-  - Absolute paths (starting with `/`) are used as-is
-  - Relative paths (starting with `./`) are resolved relative to the section
-  - Other paths are assumed to be relative to the section
-- Inline images in markdown content are processed by the SafeHTML component to ensure proper path resolution
-- The API route for serving files from the docs directory follows a clean, principled approach without special cases
-- The SafeImage component provides consistent loading behavior with placeholders and transitions
-
-## Social Sharing & Chat Integration Plan
-
-### Social Share Integration
-1. Card Integration:
-   - [ ] Add SocialShare component to BlogCard component
-   - [ ] Position share button consistently across different card sizes
-   - [ ] Ensure proper z-index handling for hover states
-   - [ ] Add ShareModal support for mobile devices
+### Share Button Requirements
+1. Core Features:
+   - Floating button in bottom-right (mobile-friendly)
+   - Platform-specific sharing templates
+   - Ctrl+hover for additional platforms (Medium, Substack)
+   - Improved copy-to-clipboard indicators
+   - Theme-aware styling
 
 2. Mobile Optimization:
-   - [ ] Position share button in bottom-right corner (thumb-friendly)
-   - [ ] Implement touch-friendly interaction patterns
-   - [ ] Add haptic feedback for interactions
-   - [ ] Ensure proper spacing from chat button
+   - Collapsible menu
+   - Touch-friendly interactions
+   - Proper spacing from chat button
+   - Platform-specific mobile handlers
 
-3. Share Button Features:
-   - [ ] Maintain existing social platform support
-   - [ ] Add platform-specific share text templates
-   - [ ] Implement analytics tracking for shares
-   - [ ] Add copy-with-context feature
+### Chat Button Requirements
+1. Core Features:
+   - Bottom-left drawer layout
+   - Draggable/resizable window
+   - Content dimming when focused
+   - Minimizable to single line
+   - Full-screen support on mobile
 
-### Chat Integration
-1. Core Chat Features:
-   - [ ] Create ChatButton component for site-wide access
-   - [ ] Position in bottom-left corner
-   - [ ] Implement "Talk with Ian's site" functionality
-   - [ ] Add context awareness for current page/content
+2. Technical Implementation:
+   - Next.js orchestrator
+   - IP-based rate limiting
+   - No initial persistence/history
+   - Basic bot detection
 
-2. UI/UX Requirements:
-   - [ ] Design chat button to complement share button
-   - [ ] Implement smooth transitions for chat window
-   - [ ] Add loading states and animations
-   - [ ] Ensure accessibility compliance
+### Visual Feedback Requirements
+- Share success: Open new page or copy and redirect
+- Mobile sharing: Open mobile-specific handlers
+- Chat states: Minimized, partial, full-screen
+- Theme-aware styling for all components
 
-3. Mobile Considerations:
-   - [ ] Optimize button placement for mobile
-   - [ ] Implement collapsible behavior when scrolling
-   - [ ] Add gesture support for chat window
-   - [ ] Handle keyboard interactions properly
+# Share Button Implementation
 
-4. Integration Points:
-   - [ ] Connect with existing chat backend
-   - [ ] Add content-aware chat initialization
-   - [ ] Implement history/context preservation
-   - [ ] Add typing indicators and status
+## Completed Tasks
+- [x] Created a new `FloatingShareButton` component for the page-level share button that appears in the bottom right corner
+- [x] Updated the `BlogCard` component to show the share button in the top right corner on hover
+- [x] Fixed positioning issues with the `SocialShare` component
+- [x] Updated terminal pages to use the `FloatingShareButton` instead of `ScrollAwareShare`
+- [x] Updated collection pages to use `SocialShare` properly positioned in cards
+- [x] Ensured consistent styling and behavior across different components
+- [x] Fixed card share buttons to extend beyond card boundaries by removing overflow-hidden
+- [x] Updated floating share button to stay visible at top of page and fade out when scrolling down
+- [x] Made share buttons visible on mobile by redesigning the menu system
+- [x] Added proper z-index management for share buttons
+- [x] Ensured card share buttons work correctly on touch devices
+- [x] Card Component Standardization (March 18, 2024):
+  - Created unified styling for all card types (post cards, folder cards, blog cards)
+  - Implemented consistent card sizing, spacing, and responsive behavior
+  - Added standardized image handling with consistent aspect ratios
+  - Created unified hover effects and transitions
+  - Added card-wrapper class for consistent responsive grid layout
+  - Improved social share button positioning and behavior
+  - Removed duplicate CSS definitions and standardized all card styling
+- [x] Card Enhancement and Refinement (March 19, 2024):
+  - Refined card dimensions for more compact, professional appearance
+  - Improved grid layout for better responsiveness and alignment
+  - Enhanced image placeholder system with auto-generated colorful placeholders
+  - Added compact mode for share buttons
+  - Reduced visual weight with subtler shadows and transitions
+  - Optimized spacing and typography for better readability
+  - Created consistent card spacing in grid layout
 
-### Questions to Resolve:
-1. Chat Integration (Low priority):
-   - ✓ Chat backend system: Next.js orchestrator with API calls
-   - ✓ Chat history: No persistence initially
-   - ✓ Context passing: None initially
-   - ✓ Authentication: IP-based rate limiting with bot detection, using lower-cost model
+## Remaining Tasks
+- [ ] Test share functionality across different social media platforms
+- [ ] Add ability to customize share buttons in content metadata
 
-2. Design Decisions:
-   - ✓ Mobile button collapse: Yes, implement collapsible menu
-   - Visual indicators needed for:
-     - [ ] When chat is processing/thinking
-     - [ ] When new messages are available
-     - [ ] When share action is successful
-     - [ ] When copy-to-clipboard is successful
-   - Content overlap concerns:
-     - [ ] How should chat window overlay content?
-     - [ ] Should content shift or dim when chat is open?
-     - [ ] How to handle chat window on small screens?
-   - ✓ Theme awareness: Yes, implement for both buttons
+## Design Insights
+- The share button should be positioned in the upper right corner of cards and appear on hover
+- The floating share button for terminal pages should be positioned in the lower right corner
+- Show/hide behavior based on scroll position enhances the user experience without cluttering the UI
+- Consistent z-index values are crucial for proper layering of UI elements, especially when components are stacked
+- Mobile share buttons require a different UI approach than desktop - dropdown menus work better than circular menus
 
-### Implementation Priority Updates
+## Webpack Cache Issues
 
-1. High Priority:
-   - [ ] Implement collapsible floating buttons for mobile
-   - [ ] Add theme-aware styling for both buttons
-   - [ ] Implement basic share functionality with platform support
-   - [ ] Add ctrl+copy feature for platform-specific sharing
-
-2. Medium Priority:
-   - [ ] Add visual feedback for user actions
-   - [ ] Implement chat button UI without backend
-   - [ ] Add mobile-friendly touch interactions
-   - [ ] Implement proper z-index management
-
-3. Low Priority:
-   - [ ] Add chat backend integration
-   - [ ] Implement bot detection
-   - [ ] Add rate limiting
-   - [ ] Add analytics tracking
-
-### Component Structure
-```typescript
-interface FloatingButtonsProps {
-  position: 'bottom-left' | 'bottom-right';
-  showChat?: boolean;
-  showShare?: boolean;
-  onChatClick?: () => void;
-  onShareClick?: () => void;
-  context?: {
-    title?: string;
-    description?: string;
-    tags?: string[];
-    url?: string;
-  };
-}
-```
+- [x] Fixed webpack cache issue with CSS files by removing the `.next` directory
+- [ ] Consider adding a cache cleanup script to `package.json` to address this issue in the future
+- [ ] Investigate root cause of "invalid block type" errors in the webpack cache related to CSS files

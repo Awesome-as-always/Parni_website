@@ -4,7 +4,7 @@
 
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { formatDate } from "@/utils/dateFormatter";
 import { BlogPostProps } from "@/lib/getBlogPosts";
@@ -12,8 +12,7 @@ import { FaGithub, FaTwitter, FaLinkedin, FaUser } from "react-icons/fa";
 import RelatedPosts from "./RelatedPosts";
 import ErrorBoundary from "./ErrorBoundary";
 import ScrollProgressBar from "./ScrollProgressBar";
-import SocialShare from "./SocialShare";
-import ClientSideImage from "./ClientSideImage";
+import FloatingShareButton from "./FloatingShareButton";
 import Image from 'next/image';
 import SafeContent from './SafeContent';
 import TableOfContents from './TableOfContents';
@@ -115,13 +114,16 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
             {post.title}
           </h1>
           
-          <ErrorBoundary fallback={<div>Error loading social share</div>}>
-            <SocialShare 
-              title={post.title || "Untitled Post"} 
-              description={post.excerpt}
-              tags={post.tags}
-            />
-          </ErrorBoundary>
+          <div className="relative">
+            <ErrorBoundary fallback={<div>Error loading social share</div>}>
+              <FloatingShareButton
+                title={post.title}
+                description={post.excerpt || ''}
+                tags={post.tags}
+                shareBlurbs={post.shareBlurbs}
+              />
+            </ErrorBoundary>
+          </div>
           
           <SafeContent html={post.htmlContent} />
         </div>

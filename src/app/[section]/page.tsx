@@ -11,6 +11,10 @@ import { isIndexSlug } from '@/lib/content/slugs';
 import SafeImage from '@/components/SafeImage';
 import ImageDebug from '@/components/ImageDebug';
 import BlogList from '@/components/BlogList';
+import ScrollAwareShare from '@/components/ScrollAwareShare';
+import ErrorBoundary from '@/components/ErrorBoundary';
+import SocialShare from '@/components/SocialShare';
+import SearchUI from '@/components/SearchUI';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -236,26 +240,29 @@ export default async function SectionPage({ params }: SectionPageProps) {
     }
   }
   
+  const sectionTitle = sectionInfo.name;
+  const items = [...sortedFolderItems, ...sortedDirectChildPosts] as CombinedItem[];
+  
   return (
-    <div className="page-transition-container">
-      {/* Header section with title and index content */}
-      <div className="bg-white dark:bg-gray-800 py-8 mb-8 shadow-sm">
+    <div className="page-transition-container w-full">
+      {/* Enhanced header section with title and index content */}
+      <div className="bg-white dark:bg-gray-800 py-8 mb-6 shadow-sm border-b border-gray-100 dark:border-gray-700">
         <div className="container mx-auto px-4 max-w-4xl text-center">
-          <h1 className="text-4xl font-bold mb-4">{sectionInfo.name}</h1>
+          <h1 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">{sectionTitle}</h1>
           
           {/* Only render the index content if it exists */}
           {indexPost && indexPost.html && (
-            <div className="prose max-w-none dark:prose-invert mx-auto">
+            <div className="prose max-w-none dark:prose-invert mx-auto text-gray-600 dark:text-gray-300">
               <SafeHTML html={indexPost.html} />
             </div>
           )}
         </div>
       </div>
       
-      <div className="container mx-auto px-4 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 py-8">
         {/* Combined grid for both collections and posts */}
-        <div className="flex flex-wrap justify-center gap-4">
-          {([...sortedFolderItems, ...sortedDirectChildPosts] as CombinedItem[]).map((item) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 justify-items-center">
+          {items.map((item) => {
             if ('posts' in item) { // This is a folder/collection
               const folderName = item.slug;
               
@@ -281,27 +288,38 @@ export default async function SectionPage({ params }: SectionPageProps) {
                 : DEFAULT_IMAGES.collection;
               
               return (
-                <div key={item.fullSlug} className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
-                  <Link href={`/${item.fullSlug}`} className="folder-card folder-card-stacked w-full">
-                    <div className="folder-card-image-container">
-                      <div className="folder-card-stack-effect"></div>
-                      <SafeImage 
-                        src={imagePath}
-                        alt={folderTitle || 'Collection image'}
-                        width={300}
-                        height={200}
-                        className="folder-card-image"
+                <div key={item.fullSlug} className="card-wrapper">
+                  <div className="folder-card folder-card-stacked w-full relative group">
+                    <Link href={`/${item.fullSlug}`}>
+                      <div className="folder-card-image-container">
+                        <div className="folder-card-stack-effect"></div>
+                        <SafeImage 
+                          src={imagePath}
+                          alt={folderTitle || 'Collection image'}
+                          width={300}
+                          height={200}
+                          className="folder-card-image"
+                        />
+                      </div>
+                      <div className="folder-card-content">
+                        <h3 className="folder-card-title">{folderTitle}</h3>
+                        <p className="folder-card-description">{folderExcerpt}</p>
+                        <div className="folder-card-action">
+                          <span>Browse collection</span>
+                          <span className="folder-card-arrow">→</span>
+                        </div>
+                      </div>
+                    </Link>
+                    <div className="card-share-button">
+                      <SocialShare
+                        title={folderTitle}
+                        description={folderExcerpt}
+                        tags={item.indexPost?.metadata.tags}
+                        isCircular={true}
+                        isCompact={true}
                       />
                     </div>
-                    <div className="folder-card-content">
-                      <h3 className="folder-card-title">{folderTitle}</h3>
-                      <p className="folder-card-description">{folderExcerpt}</p>
-                      <div className="folder-card-action">
-                        <span>Browse collection</span>
-                        <span className="folder-card-arrow">→</span>
-                      </div>
-                    </div>
-                  </Link>
+                  </div>
                 </div>
               );
             } else { // This is a regular post
@@ -316,27 +334,38 @@ export default async function SectionPage({ params }: SectionPageProps) {
               const cleanSlug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;
               
               return (
-                <div key={post.slug} className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
-                  <Link href={`/${section}/${cleanSlug}`} className="post-card w-full">
-                    <div className="post-card-image-container">
-                      <SafeImage 
-                        src={imagePath}
-                        alt={post.metadata.title || 'Post image'}
-                        width={300}
-                        height={200}
-                        className="post-card-image"
+                <div key={post.slug} className="card-wrapper">
+                  <div className="post-card w-full relative group">
+                    <Link href={`/${section}/${cleanSlug}`} className="block">
+                      <div className="post-card-image-container">
+                        <SafeImage 
+                          src={imagePath}
+                          alt={post.metadata.title || 'Post image'}
+                          width={300}
+                          height={200}
+                          className="post-card-image"
+                        />
+                      </div>
+                      <div className="post-card-content">
+                        <h3 className="post-card-title">{post.metadata.title}</h3>
+                        {post.metadata.date && (
+                          <p className="post-card-date">{formatDate(post.metadata.date)}</p>
+                        )}
+                        {post.metadata.description && (
+                          <p className="post-card-description">{post.metadata.description}</p>
+                        )}
+                      </div>
+                    </Link>
+                    <div className="card-share-button">
+                      <SocialShare
+                        title={post.metadata.title}
+                        description={post.metadata.description}
+                        tags={post.metadata.tags}
+                        isCircular={true}
+                        isCompact={true}
                       />
                     </div>
-                    <div className="post-card-content">
-                      <h3 className="post-card-title">{post.metadata.title}</h3>
-                      {post.metadata.date && (
-                        <p className="post-card-date">{formatDate(post.metadata.date)}</p>
-                      )}
-                      {post.metadata.description && (
-                        <p className="post-card-description">{post.metadata.description}</p>
-                      )}
-                    </div>
-                  </Link>
+                  </div>
                 </div>
               );
             }

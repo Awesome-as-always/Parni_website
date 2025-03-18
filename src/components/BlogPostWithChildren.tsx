@@ -2,8 +2,26 @@ import React from 'react';
 import Link from 'next/link';
 import { BlogPostProps } from '@/lib/getBlogPosts';
 import BlogCard from './BlogCard';
-import SocialShare from './SocialShare';
-import ErrorBoundary from './ErrorBoundary';
+import FloatingShareButton from './FloatingShareButton';
+
+// Add adapter for compatibility with BlogCard component
+interface BlogPost {
+  metadata: {
+    title: string;
+    description?: string;
+    date?: string;
+    categories?: string[];
+    tags?: string[];
+    shareBlurbs?: {
+      twitter?: string;
+      facebook?: string;
+      linkedin?: string;
+    };
+  };
+  url: string;
+  childPosts?: BlogPost[];
+  displayStyle?: string;
+}
 
 interface BlogPostWithChildrenProps {
   post: BlogPostProps;
@@ -11,6 +29,19 @@ interface BlogPostWithChildrenProps {
 }
 
 const BlogPostWithChildren: React.FC<BlogPostWithChildrenProps> = ({ post, childPosts }) => {
+  // Create adapter posts for BlogCard
+  const adaptedChildPosts = childPosts.map(p => ({
+    metadata: {
+      title: p.title || '',
+      description: p.excerpt,
+      date: p.date,
+      categories: p.categories,
+      tags: p.tags,
+      shareBlurbs: p.shareBlurbs
+    },
+    url: p.slug ? `/blog/${p.slug}` : '#'
+  } as BlogPost));
+
   return (
     <div className="space-y-8">
       {/* Main post content */}
@@ -27,15 +58,6 @@ const BlogPostWithChildren: React.FC<BlogPostWithChildrenProps> = ({ post, child
           ))}
         </div>
         
-        {/* Add SocialShare component */}
-        <ErrorBoundary fallback={<div>Error loading social share</div>}>
-          <SocialShare 
-            title={post.title || "Untitled Post"} 
-            description={post.excerpt}
-            tags={post.tags}
-          />
-        </ErrorBoundary>
-        
         <div dangerouslySetInnerHTML={{ __html: post.htmlContent }} />
       </article>
 
@@ -44,8 +66,8 @@ const BlogPostWithChildren: React.FC<BlogPostWithChildrenProps> = ({ post, child
         <section className="mt-12">
           <h2 className="text-2xl font-bold mb-6">Related Articles</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {childPosts.map((childPost) => (
-              <BlogCard key={childPost.slug} post={childPost} />
+            {adaptedChildPosts.map((childPost, index) => (
+              <BlogCard key={`child-${index}`} post={childPost} />
             ))}
           </div>
         </section>
@@ -62,6 +84,13 @@ const BlogPostWithChildren: React.FC<BlogPostWithChildrenProps> = ({ post, child
           </Link>
         </div>
       )}
+
+      <FloatingShareButton 
+        title={post.title || "Untitled Post"} 
+        description={post.excerpt}
+        tags={post.tags}
+        shareBlurbs={post.shareBlurbs}
+      />
     </div>
   );
 };

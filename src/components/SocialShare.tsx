@@ -1,25 +1,32 @@
 // src/components/SocialShare.tsx
-'use client';
+"use client";
 
-import React, { useEffect, useState, useRef } from 'react';
-import { FaTwitter, FaFacebook, FaLinkedin, FaWhatsapp, FaLink, FaShare } from 'react-icons/fa';
-import { SiBluesky } from 'react-icons/si';
+import React, { useEffect, useState, useRef, KeyboardEvent } from 'react';
+import { FaTwitter, FaFacebook, FaLinkedin, FaWhatsapp, FaLink } from 'react-icons/fa';
+import { SiBluesky, SiMedium, SiSubstack } from 'react-icons/si';
 import { TbBrandThreads } from 'react-icons/tb';
 import { RiTwitterXFill } from 'react-icons/ri';
 import { IconType } from 'react-icons';
+import { FiShare2 } from 'react-icons/fi';
+import { toast } from 'react-hot-toast';
 
-interface SocialShareProps {
+export interface SocialShareProps {
   title: string;
   description?: string;
   tags?: string[];
   shareBlurbs?: {
+    twitter?: string;
     facebook?: string;
     linkedin?: string;
-    twitter?: string;
+    medium?: string;
+    substack?: string;
   };
+  isAlwaysVisible?: boolean;
+  isCircular?: boolean;
+  isCompact?: boolean;
 }
 
-type SharePlatformName = 'twitter' | 'facebook' | 'linkedin' | 'whatsapp' | 'threads' | 'bluesky' | 'copyLink';
+type SharePlatformName = 'twitter' | 'facebook' | 'linkedin' | 'whatsapp' | 'threads' | 'bluesky' | 'copyLink' | 'medium' | 'substack';
 
 interface SharePlatform {
   name: SharePlatformName;
@@ -27,78 +34,88 @@ interface SharePlatform {
   label: string;
   bgColor: string;
   textColor: string;
+  requiresCtrl?: boolean;
   getShareUrl?: (url: string, title: string, description?: string, tags?: string[]) => string;
 }
 
-const SocialShare: React.FC<SocialShareProps> = ({ 
-  title, 
-  description = '', 
+const SocialShare = ({
+  title,
+  description = '',
   tags = [],
-  shareBlurbs = {} 
-}) => {
+  shareBlurbs = {},
+  isAlwaysVisible = false,
+  isCircular = true,
+  isCompact = false
+}: SocialShareProps) => {
   const [currentUrl, setCurrentUrl] = useState<string>('');
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipText, setTooltipText] = useState('Link copied!');
   const [isHovering, setIsHovering] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [windowWidth, setWindowWidth] = useState<number>(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [isCtrlPressed, setIsCtrlPressed] = useState(false);
+  const [isMac, setIsMac] = useState(false);
   const shareButtonRef = useRef<HTMLDivElement>(null);
   
+  // Show menu based on isAlwaysVisible prop or hover/expanded state or on mobile when expanded
+  const showMenu = isAlwaysVisible || isExpanded || (isHovering && !isMobile);
+  
   useEffect(() => {
-    // Only set the URL on the client side
+    // Set the URL and check mobile state
     setCurrentUrl(window.location.href);
+    setIsMobile(window.innerWidth < 768);
     
-    // Set initial window width and check if mobile
-    const checkWindowSize = () => {
-      setWindowWidth(window.innerWidth);
+    // Listen for window resize to update mobile state
+    const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
     };
     
-    checkWindowSize();
-    
-    // Update window width on resize
-    window.addEventListener('resize', checkWindowSize);
-    
-    // Listen for toggle event from mobile nav
-    const handleToggleSocialShare = () => {
-      setIsExpanded(!isExpanded);
+    // Detect if user is on Mac
+    setIsMac(/Mac|iPod|iPhone|iPad/.test(navigator.platform));
+
+    // Add keyboard event listeners for Ctrl/Cmd key
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Control' || (isMac && e.key === 'Meta')) {
+        setIsCtrlPressed(true);
+      }
     };
-    
-    window.addEventListener('toggle-social-share', handleToggleSocialShare);
-    
+
+    const handleKeyUp = (e: KeyboardEvent) => {
+      if (e.key === 'Control' || (isMac && e.key === 'Meta')) {
+        setIsCtrlPressed(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    document.addEventListener('keydown', handleKeyDown as any);
+    document.addEventListener('keyup', handleKeyUp as any);
+
     return () => {
-      window.removeEventListener('resize', checkWindowSize);
-      window.removeEventListener('toggle-social-share', handleToggleSocialShare);
+      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('keydown', handleKeyDown as any);
+      document.removeEventListener('keyup', handleKeyUp as any);
     };
-  }, [isExpanded]);
+  }, [isMac]);
 
   const handleCopyLink = (e: React.MouseEvent) => {
+    // Restrict event handling to this component only
     e.preventDefault();
+    
     if (navigator.clipboard && currentUrl) {
-      // Check if Ctrl/Cmd key is pressed and we have a platform-specific blurb
-      if (e.ctrlKey || e.metaKey) {
-        // Default to LinkedIn blurb if available, otherwise use description
-        const blurb = shareBlurbs.linkedin || description;
-        navigator.clipboard.writeText(`${blurb}\n\n${currentUrl}`);
-        setTooltipText('Link and blurb copied!');
-      } else {
-        navigator.clipboard.writeText(currentUrl);
-        setTooltipText('Link copied!');
-      }
+      navigator.clipboard.writeText(currentUrl);
+      toast(`Link copied!`);
+      setTooltipText(`Link copied!`);
       setShowTooltip(true);
       setTimeout(() => setShowTooltip(false), 2000);
     }
   };
 
-  // Limit to fewer platforms on mobile
-  const mobilePlatforms = ['copyLink', 'twitter', 'facebook', 'linkedin'];
-  
-  const sharePlatforms: SharePlatform[] = [
+  // Regular platforms always shown
+  const mainPlatforms: SharePlatform[] = [
     {
       name: 'copyLink',
       icon: FaLink,
-      label: 'Copy Link (Ctrl+Click for blurb)',
+      label: 'Copy Link',
       bgColor: 'bg-gray-600',
       textColor: 'text-white'
     },
@@ -108,11 +125,9 @@ const SocialShare: React.FC<SocialShareProps> = ({
       label: 'Twitter',
       bgColor: 'bg-black',
       textColor: 'text-white',
-      getShareUrl: (url, title, description, tags) => {
-        const hashtags = tags?.join(',') || '';
-        // Use Twitter-specific blurb if available
-        const text = shareBlurbs.twitter || (description ? `${title}\n\n${description}` : title);
-        return `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}${hashtags ? `&hashtags=${hashtags}` : ''}`;
+      getShareUrl: (url, title, description) => {
+        const text = description ? `${title}\n\n${description}` : title;
+        return `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
       }
     },
     {
@@ -122,7 +137,6 @@ const SocialShare: React.FC<SocialShareProps> = ({
       bgColor: 'bg-[#4267B2]',
       textColor: 'text-white',
       getShareUrl: (url) => {
-        // Facebook doesn't support custom text in the share URL
         return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
       }
     },
@@ -133,9 +147,7 @@ const SocialShare: React.FC<SocialShareProps> = ({
       bgColor: 'bg-[#0077B5]',
       textColor: 'text-white',
       getShareUrl: (url, title, description) => {
-        // Use LinkedIn-specific blurb if available
-        const summary = shareBlurbs.linkedin || description;
-        return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}${summary ? `&summary=${encodeURIComponent(summary)}` : ''}`;
+        return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`;
       }
     },
     {
@@ -144,9 +156,8 @@ const SocialShare: React.FC<SocialShareProps> = ({
       label: 'WhatsApp',
       bgColor: 'bg-[#25D366]',
       textColor: 'text-white',
-      getShareUrl: (url, title, description) => {
-        const text = description ? `${title}\n\n${description}\n\n${url}` : `${title}\n\n${url}`;
-        return `https://wa.me/?text=${encodeURIComponent(text)}`;
+      getShareUrl: (url, title) => {
+        return `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`;
       }
     },
     {
@@ -155,200 +166,232 @@ const SocialShare: React.FC<SocialShareProps> = ({
       label: 'Threads',
       bgColor: 'bg-black',
       textColor: 'text-white',
-      getShareUrl: (url, title, description) => {
-        const text = description ? `${title}\n\n${description}\n\n${url}` : `${title}\n\n${url}`;
-        return `https://www.threads.net/intent/post?text=${encodeURIComponent(text)}`;
+      getShareUrl: (url) => {
+        return `https://www.threads.net/share?url=${encodeURIComponent(url)}`;
       }
     },
     {
       name: 'bluesky',
       icon: SiBluesky,
       label: 'Bluesky',
-      bgColor: 'bg-blue-500',
+      bgColor: 'bg-[#1DA1F2]',
       textColor: 'text-white',
-      getShareUrl: (url, title, description) => {
-        const text = description ? `${title}\n\n${description}\n\n${url}` : `${title}\n\n${url}`;
-        return `https://bsky.app/intent/compose?text=${encodeURIComponent(text)}`;
+      getShareUrl: (url, title) => {
+        return `https://bsky.app/intent/compose?text=${encodeURIComponent(`${title} ${url}`)}`;
       }
     }
   ];
 
-  // Filter platforms for mobile if needed
-  const displayPlatforms = isMobile 
-    ? sharePlatforms.filter(p => mobilePlatforms.includes(p.name))
-    : sharePlatforms;
+  // Ctrl-only platforms (shown only when Ctrl is pressed)
+  const ctrlPlatforms: SharePlatform[] = [
+    {
+      name: 'medium',
+      icon: SiMedium,
+      label: 'Medium',
+      bgColor: 'bg-black',
+      textColor: 'text-white',
+      requiresCtrl: true,
+      getShareUrl: (url, title) => {
+        return `https://medium.com/new-story?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`;
+      }
+    },
+    {
+      name: 'substack',
+      icon: SiSubstack,
+      label: 'Substack',
+      bgColor: 'bg-[#FF6719]',
+      textColor: 'text-white',
+      requiresCtrl: true,
+      getShareUrl: (url, title, description) => {
+        const text = description ? `${title}\n\n${description}` : title;
+        return `https://substack.com/publish?text=${encodeURIComponent(text + '\n\n' + url)}`;
+      }
+    }
+  ];
+  
+  // Combine platforms based on ctrl state
+  const allPlatforms = isCtrlPressed 
+    ? [...mainPlatforms, ...ctrlPlatforms]
+    : mainPlatforms;
 
-  // Calculate if we need to adjust the position of the share menu
-  // to ensure it stays on screen on smaller devices
-  const adjustPosition = () => {
-    if (!shareButtonRef.current || windowWidth === 0) return {};
-    
-    const buttonRect = shareButtonRef.current.getBoundingClientRect();
-    const menuRadius = 45; // Same as the radius used for positioning
-    const rightEdge = buttonRect.right + menuRadius;
-    const bottomEdge = buttonRect.bottom + menuRadius;
-    
-    let adjustX = 0;
-    let adjustY = 0;
-    
-    // Check if menu would go off the right edge
-    if (rightEdge > windowWidth) {
-      adjustX = windowWidth - rightEdge - 10; // 10px buffer
-    }
-    
-    // Check if menu would go off the bottom edge
-    if (bottomEdge > window.innerHeight) {
-      adjustY = window.innerHeight - bottomEdge - 10; // 10px buffer
-    }
-    
-    return {
-      transform: `translate(${adjustX}px, ${adjustY}px)`
-    };
+  // Limit to fewer platforms on mobile but still include the most popular ones
+  const mobilePlatforms = ['copyLink', 'twitter', 'facebook', 'linkedin', 'whatsapp', 'threads'];
+  
+  // Filter platforms based on mobile status
+  const displayPlatforms = isMobile 
+    ? allPlatforms.filter(p => mobilePlatforms.includes(p.name))
+    : allPlatforms;
+
+  const handleShareButtonClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsExpanded(!isExpanded);
   };
 
-  // Fixed position for mobile share menu (bottom right corner)
-  const mobileShareMenuStyle = {
-    position: 'fixed',
-    bottom: '80px',
-    right: '20px',
-    zIndex: 1000
-  } as React.CSSProperties;
-
-  // Integrated share button with circular menu
   return (
     <div 
       ref={shareButtonRef}
-      className={isMobile ? "hidden" : "absolute top-4 right-4 z-40"}
+      className={`inline-block relative ${isMobile ? 'mobile-share-visible' : ''}`}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
+      style={{ opacity: 1, transform: 'scale(1)', pointerEvents: 'auto' }}
     >
-      {/* Main share button - only visible on desktop */}
+      {/* Main share button */}
       <button
-        className="flex items-center justify-center p-2.5 rounded-full bg-gray-200/80 dark:bg-gray-800/80 hover:bg-gray-300 dark:hover:bg-gray-700 text-gray-700 dark:text-white shadow-sm transition-all duration-300"
-        aria-label="Share this post"
-        title="Share this post"
-        onClick={() => setIsExpanded(!isExpanded)}
+        onClick={handleShareButtonClick}
+        className={`${
+          isCircular 
+            ? `rounded-full ${isCompact ? 'w-8 h-8' : 'w-12 h-12'} flex items-center justify-center` 
+            : 'px-3 py-2 rounded-lg flex items-center gap-2'
+        } bg-white dark:bg-gray-800 text-gray-700 dark:text-white border border-gray-200 dark:border-gray-700 shadow-md hover:bg-blue-50 dark:hover:bg-gray-700 relative z-10 ${
+          isCompact ? 'scale-90' : ''
+        }`}
+        aria-label="Share content"
       >
-        <FaShare className="w-4 h-4" />
+        <FiShare2 className={isCompact ? "w-4 h-4" : "w-6 h-6"} />
       </button>
 
-      {/* Circular options - desktop version */}
-      <div 
-        className={`absolute top-0 left-0 transition-all duration-300 ${(isHovering || isExpanded) ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
-        style={adjustPosition()}
-      >
-        {displayPlatforms.map((platform, index) => {
-          // Calculate position in a circle
-          const totalItems = displayPlatforms.length;
-          const angle = (index * (2 * Math.PI / totalItems)) - Math.PI/2; // Start from top
-          const radius = 45; // Distance from center
-          const left = radius * Math.cos(angle);
-          const top = radius * Math.sin(angle);
-
-          return (
-            <div 
-              key={platform.name} 
-              className="absolute transition-all duration-300 group"
-              style={{
-                transform: (isHovering || isExpanded) 
-                  ? `translate(${left}px, ${top}px) scale(1)` 
-                  : 'translate(0, 0) scale(0.5)',
-                opacity: (isHovering || isExpanded) ? 1 : 0,
-                zIndex: (isHovering || isExpanded) ? 10 : -1
-              }}
-            >
-              {platform.name === 'copyLink' ? (
-                <button
-                  onClick={handleCopyLink}
-                  className="flex items-center justify-center p-2 rounded-full bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-110"
-                  aria-label={platform.label}
-                  title={platform.label}
-                >
-                  <platform.icon className="w-4 h-4 text-gray-700 dark:text-white" />
-                </button>
-              ) : (
-                <a
-                  href={platform.getShareUrl?.(currentUrl, title, description, tags)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center p-2 rounded-full bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 shadow-md hover:shadow-lg transition-all duration-200 transform hover:scale-110"
-                  aria-label={platform.label}
-                  title={platform.label}
-                >
-                  <platform.icon className="w-4 h-4 text-gray-700 dark:text-white" />
-                </a>
-              )}
-              
-              {/* Label tooltip on hover */}
-              <div className="absolute top-full mt-1 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-2 py-0.5 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                {platform.label}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Copy link tooltip */}
-      {showTooltip && (
-        <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-2 py-1 rounded text-xs whitespace-nowrap z-30">
-          {tooltipText}
-        </div>
-      )}
-
-      {/* Mobile share menu - fixed position, quarter circle */}
-      {isMobile && isExpanded && (
-        <div 
-          className="fixed z-[9999] transition-all duration-300"
-          style={mobileShareMenuStyle}
-        >
+      {isCircular ? (
+        /* Circular menu - NO OVERLAY */
+        <div className={`
+          absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
+          ${isCompact ? 'w-[180px] h-[180px]' : 'w-[240px] h-[240px]'} rounded-full 
+          transition-all duration-300 ease-in-out
+          ${showMenu ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}
+          z-[9999]
+        `}>
+          {/* Platform buttons arranged in a circle */}
           {displayPlatforms.map((platform, index) => {
-            // Calculate position in a quarter circle (bottom right)
-            const totalItems = displayPlatforms.length;
-            // Angle range from -π/2 (top) to 0 (right)
-            const angleRange = Math.PI / 2;
-            const angle = -Math.PI/2 + (index * (angleRange / (totalItems - 1)));
-            const radius = 60; // Slightly larger for mobile
-            const left = radius * Math.cos(angle);
-            const top = radius * Math.sin(angle);
-
+            // Calculate position
+            // For many buttons, arrange in a perfect circle
+            const numPlatforms = displayPlatforms.length;
+            // Full circle (360 degrees), evenly spaced
+            const angle = ((index * (360 / numPlatforms)) * Math.PI) / 180;
+            
+            // Reduced radius to bring icons closer to center but avoid overlap
+            const radius = isCompact ? 50 : 70;
+            
+            // Calculate position
+            const centerPoint = isCompact ? 90 : 120; // Center point (half of width/height)
+            const left = Math.cos(angle) * radius + centerPoint; 
+            const top = Math.sin(angle) * radius + centerPoint;
+            
             return (
               <div 
-                key={platform.name} 
-                className="absolute transition-all duration-300 group"
+                key={platform.name}
                 style={{
-                  transform: `translate(${left}px, ${top}px)`,
-                  opacity: 1
+                  position: 'absolute',
+                  left: `${left - 15}px`, // Adjust for button size (30/2)
+                  top: `${top - 15}px`,   // Adjust for button size (30/2)
+                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                  transform: showMenu ? 'scale(1)' : 'scale(0)',
+                  opacity: showMenu ? 1 : 0,
+                  zIndex: 9999
                 }}
+                className={platform.requiresCtrl && !isCtrlPressed ? 'opacity-40' : ''}
               >
                 {platform.name === 'copyLink' ? (
                   <button
                     onClick={handleCopyLink}
-                    className="flex items-center justify-center p-3 rounded-full bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 shadow-md hover:shadow-lg transition-all duration-200"
-                    aria-label={platform.label}
-                    title={platform.label}
+                    className={`
+                      ${isCompact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full shadow-lg
+                      flex items-center justify-center
+                      ${platform.bgColor} ${platform.textColor}
+                      hover:opacity-90 transform hover:scale-110
+                      transition-all duration-200
+                      ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 cursor-not-allowed' : ''}
+                    `}
+                    title={platform.requiresCtrl ? `Press ${isMac ? 'Cmd' : 'Ctrl'} for ${platform.label}` : platform.label}
+                    disabled={platform.requiresCtrl && !isCtrlPressed}
                   >
-                    <platform.icon className="w-5 h-5 text-gray-700 dark:text-white" />
+                    <platform.icon className={isCompact ? "w-4 h-4" : "w-5 h-5"} />
                   </button>
                 ) : (
                   <a
                     href={platform.getShareUrl?.(currentUrl, title, description, tags)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center p-3 rounded-full bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 shadow-md hover:shadow-lg transition-all duration-200"
-                    aria-label={platform.label}
-                    title={platform.label}
+                    className={`
+                      ${isCompact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full shadow-lg
+                      flex items-center justify-center
+                      ${platform.bgColor} ${platform.textColor}
+                      hover:opacity-90 transform hover:scale-110
+                      transition-all duration-200
+                      ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 pointer-events-none' : ''}
+                    `}
+                    title={platform.requiresCtrl ? `Press ${isMac ? 'Cmd' : 'Ctrl'} for ${platform.label}` : platform.label}
+                    onClick={(e) => {
+                      if (platform.requiresCtrl && !isCtrlPressed) {
+                        e.preventDefault();
+                      }
+                    }}
                   >
-                    <platform.icon className="w-5 h-5 text-gray-700 dark:text-white" />
+                    <platform.icon className={isCompact ? "w-4 h-4" : "w-5 h-5"} />
                   </a>
                 )}
-                
-                {/* Label tooltip */}
-                <div className="absolute top-full mt-1 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-2 py-0.5 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                  {platform.label}
-                </div>
               </div>
             );
           })}
+        </div>
+      ) : (
+        /* Simple dropdown menu for non-circular */
+        <div className={`
+          absolute top-full right-0 mt-2 
+          bg-white dark:bg-gray-800 
+          rounded-lg shadow-xl
+          border border-gray-200 dark:border-gray-700
+          transition-all duration-200 
+          z-[9999]
+          ${showMenu ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}
+          w-48
+        `}>
+          {displayPlatforms.map((platform) => (
+            <div key={platform.name} className="p-2">
+              {platform.name === 'copyLink' ? (
+                <button
+                  onClick={handleCopyLink}
+                  className={`
+                    flex items-center w-full px-3 py-2 rounded-md 
+                    ${platform.bgColor} ${platform.textColor}
+                    hover:opacity-90 disabled:opacity-50
+                    ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 cursor-not-allowed' : ''}
+                  `}
+                  disabled={platform.requiresCtrl && !isCtrlPressed}
+                >
+                  <platform.icon className="w-5 h-5 mr-2" />
+                  <span className="text-sm">{platform.label}</span>
+                  {platform.requiresCtrl && <span className="ml-auto text-xs">{isMac ? 'Cmd' : 'Ctrl'}</span>}
+                </button>
+              ) : (
+                <a
+                  href={platform.getShareUrl?.(currentUrl, title, description, tags)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`
+                    flex items-center w-full px-3 py-2 rounded-md
+                    ${platform.bgColor} ${platform.textColor}
+                    hover:opacity-90
+                    ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 pointer-events-none' : ''}
+                  `}
+                  onClick={(e) => {
+                    if (platform.requiresCtrl && !isCtrlPressed) {
+                      e.preventDefault();
+                    }
+                  }}
+                >
+                  <platform.icon className="w-5 h-5 mr-2" />
+                  <span className="text-sm">{platform.label}</span>
+                  {platform.requiresCtrl && <span className="ml-auto text-xs">{isMac ? 'Cmd' : 'Ctrl'}</span>}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Tooltip for copy success */}
+      {showTooltip && (
+        <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-black text-white text-sm rounded-md z-[9999]">
+          {tooltipText}
         </div>
       )}
     </div>

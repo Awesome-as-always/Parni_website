@@ -13,7 +13,8 @@ shareBlurbs:
 Who is Ian? 
 
 Gen AI engineer and developer 
-PhD Physcis
-Inventor of [Nanopore Sequencing Tech](./research/)
-Creator of [Managen AI](https://www.managen.ai)
-Creator of [Make Truth Matter](https://www.maketruthmatter.org)
+PhD Physics
+
+* Inventor of [Nanopore Sequencing Tech](./research/)
+* Creator of [Managen AI](https://www.managen.ai)
+* Creator of [Make Truth Matter](https://www.maketruthmatter.org)

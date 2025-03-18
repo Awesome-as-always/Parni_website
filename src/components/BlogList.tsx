@@ -12,7 +12,7 @@ import SafeContent from './SafeContent';
 import SearchBar from './SearchBar';
 import { logger } from '@/lib/logger';
 import TableOfContents from './TableOfContents';
-import SocialShare from './SocialShare';
+import FloatingShareButton from './FloatingShareButton';
 import { BlogContext } from '@/app/providers';
 import { Menu, X } from 'lucide-react';
 import { Post } from '@/lib/content';
@@ -462,11 +462,11 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
                 <div className="prose prose-lg max-w-none mb-12 bg-white dark:bg-gray-800 rounded-xl p-4 md:p-8 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-600 dark:prose-p:text-gray-300 dark:prose-invert transition-colors duration-200 relative text-left">
                   <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display text-left">{selectedPost.title}</h1>
                   
-                  {/* Social share button */}
+                  {/* FloatingShareButton */}
                   <div className="absolute top-4 right-4 z-40">
-                    <SocialShare 
-                      title={selectedPost.title}
-                      description={selectedPost.description}
+                    <FloatingShareButton
+                      title={selectedPost.title || ""}
+                      description={selectedPost.excerpt || ""}
                       tags={selectedPost.tags}
                       shareBlurbs={selectedPost.shareBlurbs}
                     />
@@ -478,11 +478,11 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
                 <div className="prose prose-lg prose-p:text-left prose-headings:text-left max-w-none mb-12 bg-white dark:bg-gray-800 rounded-xl p-4 md:p-8 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-600 dark:prose-p:text-gray-300 dark:prose-invert transition-colors duration-200 relative">
                   <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display text-left">{content.index.title}</h1>
                   
-                  {/* Social share button */}
+                  {/* FloatingShareButton */}
                   <div className="absolute top-4 right-4 z-40">
-                    <SocialShare 
-                      title={content.index.title}
-                      description={content.index.description}
+                    <FloatingShareButton
+                      title={content.index.title || ""}
+                      description={content.index.excerpt || ""}
                       tags={content.index.tags}
                       shareBlurbs={content.index.shareBlurbs}
                     />
@@ -568,13 +568,12 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
                   </button>
                 </div>
                 <div className="p-6 relative">
-                  <ErrorBoundary fallback={<div>Error loading social share</div>}>
-                    <SocialShare 
-                      title={selectedPost.title || "Untitled Post"} 
-                      description={selectedPost.excerpt}
-                      tags={selectedPost.tags}
-                    />
-                  </ErrorBoundary>
+                  <FloatingShareButton
+                    title={selectedPost.title || ""}
+                    description={selectedPost.excerpt || ""}
+                    tags={selectedPost.tags}
+                    shareBlurbs={selectedPost.shareBlurbs}
+                  />
                   
                   <SafeContent html={selectedPost.htmlContent} />
                 </div>

@@ -32,6 +32,8 @@ body {
   flex-direction: column;
   min-height: 100vh;
   position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 #__next, main {
@@ -39,6 +41,7 @@ body {
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow: visible;
 }
 
 /* Enhanced page transitions */
@@ -48,8 +51,7 @@ body {
   animation: fadeInUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
-  min-height: calc(100vh - 80px); /* Ensure consistent height */
+  overflow: visible;
   position: relative;
 }
 
@@ -278,76 +280,99 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Center cards in grid when they wrap to odd numbers */
 .grid.justify-center {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 1rem;
 }
 
-/* Card Styles */
+/* Card wrapper for consistent sizing */
+.card-wrapper {
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+/* Card grid layout */
+.grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-4.xl\:grid-cols-5 {
+  gap: 0.5rem;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-4.xl\:grid-cols-5 > div {
+  width: 100%;
+  max-width: 300px;
+  min-width: 280px;
+  margin: 0.5rem;
+}
+
+/* Unified Card Styles */
 .post-card, .folder-card {
-  margin-top: 2.5rem;
-  height: 480px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   background-color: white;
   border-radius: 0.75rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
   width: 100%;
-  transform: translateY(0);
-  overflow: hidden;
+  height: 400px;
 }
 
 .dark .post-card, .dark .folder-card {
   background-color: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-/* Regular post card hover effect */
-.post-card:hover {
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-  transform: translateY(-4px) scale(1.02);
+/* Unified hover effect */
+.post-card:hover, .folder-card:hover {
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  border-color: rgba(59, 130, 246, 0.2);
 }
 
-/* Collection card specific styles */
-.folder-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
-  box-shadow: 
-    0 8px 16px rgba(59, 130, 246, 0.15),
-    0 2px 4px rgba(59, 130, 246, 0.1);
-  border: 2px solid rgba(59, 130, 246, 0.1);
-  padding: 0.5rem;
+.dark .post-card:hover, .dark .folder-card:hover {
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  border-color: rgba(96, 165, 250, 0.2);
 }
 
-.dark .folder-card {
-  background: linear-gradient(135deg, #1f2937 0%, #1e3a8a 100%);
-  border: 2px solid rgba(96, 165, 250, 0.1);
+/* Enhanced hover effects */
+.post-card:hover, .folder-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 246, 0.25);
 }
 
-/* Enhanced collection card hover effect */
-.folder-card:hover {
-  box-shadow: 
-    0 20px 30px rgba(59, 130, 246, 0.2),
-    0 12px 20px rgba(59, 130, 246, 0.15);
-  transform: translateY(-8px) scale(1.03);
-  border-color: rgba(59, 130, 246, 0.3);
-}
-
-.dark .folder-card:hover {
-  box-shadow: 
-    0 20px 30px rgba(96, 165, 250, 0.2),
-    0 12px 20px rgba(96, 165, 250, 0.15);
+.dark .post-card:hover, .dark .folder-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   border-color: rgba(96, 165, 250, 0.3);
 }
 
-/* Image container - make consistent for both types */
+/* Enhanced image hover effect */
+.post-card:hover .post-card-image, .folder-card:hover .folder-card-image {
+  transform: scale(1.03);
+  filter: brightness(1.03);
+}
+
+/* Image container - consistent for both types */
 .post-card-image-container, .folder-card-image-container {
-  margin-top: 0.75rem;
-  margin-left: 0.75rem;
-  margin-right: 0.75rem;
   position: relative;
-  width: calc(100% - 1.5rem);
-  height: 260px;
-  border-radius: 0.5rem;
+  width: 100%;
+  height: 220px;
   overflow: hidden;
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
 }
 
 /* Image styling - ensure consistent sizing */
@@ -355,51 +380,230 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-/* Content area - ensure consistent height */
+/* Content area - ensure consistent height and padding */
 .post-card-content, .folder-card-content {
   flex: 1;
-  padding: 1.25rem;
+  padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
+  height: 180px;
+  overflow: hidden;
+  background-color: #fff;
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
 }
 
-/* Title styling - ensure consistent height */
+/* Title styling - ensure consistent height and text truncation */
 .post-card-title, .folder-card-title {
-  font-size: 1.25rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 0.25rem;
   margin-bottom: 0.5rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  color: #111827;
 }
 
 .dark .post-card-title, .dark .folder-card-title {
-  color: white;
+  color: #f3f4f6;
 }
 
+/* Post date and folder count styling */
 .post-card-date, .folder-card-count {
   font-size: 0.75rem;
   color: #6b7280;
+  position: absolute;
+  bottom: 0.75rem;
+  left: 1.25rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.post-card-date::before, .folder-card-count::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+  margin-right: 6px;
+  opacity: 0.6;
 }
 
 .dark .post-card-date, .dark .folder-card-count {
   color: #9ca3af;
 }
 
-/* Description styling - ensure consistent height */
+/* Description styling - ensure consistent height and text truncation */
 .post-card-description, .folder-card-description {
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  line-height: 1.5;
+  line-height: 1.4;
+  font-size: 0.85rem;
+  color: #4b5563;
+  margin-bottom: 0.75rem;
+  flex: 1;
+  opacity: 1;
 }
 
 .dark .post-card-description, .dark .folder-card-description {
   color: #d1d5db;
+  opacity: 1;
+}
+
+/* Date and tags positioning at the bottom */
+.text-sm.mt-auto.text-gray-400 {
+  margin-top: auto;
+  position: absolute;
+  bottom: 0.75rem;
+  left: 1rem;
+  right: 1rem;
+}
+
+/* Folder card action styling */
+.folder-card-action {
+  display: flex;
+  align-items: center;
+  padding-top: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #3b82f6;
+  border-top: 1px solid rgba(59, 130, 246, 0.1);
+  transition: color 0.2s ease;
+  position: absolute;
+  bottom: 0.75rem;
+  left: 1rem;
+  right: 1rem;
+  margin: 0;
+}
+
+.dark .folder-card-action {
+  color: #60a5fa;
+  border-top-color: rgba(96, 165, 250, 0.1);
+}
+
+.folder-card:hover .folder-card-action {
+  color: #2563eb;
+}
+
+/* Enhanced folder arrow transition */
+.folder-card-arrow {
+  margin-left: 0.25rem;
+  transition: transform 0.2s ease;
+}
+
+.folder-card:hover .folder-card-arrow {
+  transform: translateX(4px);
+}
+
+/* Social share button positioning */
+.post-card .absolute, .folder-card .absolute {
+  transition: all 0.3s ease;
+}
+
+.post-card:hover .absolute, .folder-card:hover .absolute {
+  opacity: 1 !important;
+}
+
+/* Stack effect for folder cards */
+.folder-card-stack-effect {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  background-color: rgba(59, 130, 246, 0.03);
+  border-radius: 0.5rem;
+  z-index: -1;
+  transform: rotate(0.5deg);
+  transition: all 0.2s ease;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.dark .folder-card-stack-effect {
+  background-color: rgba(96, 165, 250, 0.03);
+  border: 1px solid rgba(96, 165, 250, 0.1);
+}
+
+.folder-card:hover .folder-card-stack-effect {
+  transform: rotate(1deg) translate(1px, -1px);
+}
+
+/* Enhanced folder stack effect */
+.folder-card-stack-effect {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background-color: rgba(59, 130, 246, 0.05);
+  border-radius: 0.75rem;
+  z-index: -1;
+  transform: rotate(1deg);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.07);
+}
+
+.folder-card:hover .folder-card-stack-effect {
+  transform: rotate(2deg) translate(3px, -3px);
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.1);
+}
+
+/* Card social share button positioning */
+.card-share-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 50;
+  transition: all 0.25s ease-out;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.15));
+  background: transparent;
+}
+
+.post-card:hover .card-share-button,
+.folder-card:hover .card-share-button {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.2));
+}
+
+/* Better styling for share button */
+.card-share-button .share-button {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.dark .card-share-button .share-button {
+  background-color: rgba(31, 41, 55, 0.9) !important;
+}
+
+.card-share-button .share-button:hover {
+  transform: scale(1.05);
+}
+
+/* Ensure share button always appears above card content */
+.card-share-button > div {
+  z-index: 60;
 }
 
 /* Image Debug Styles */
@@ -490,16 +694,53 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .image-placeholder {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #f0f0f0;
+  font-family: var(--font-space-grotesk, sans-serif);
+  position: relative;
+}
+
+.image-placeholder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.07) 100%);
+  z-index: 0;
+}
+
+.image-placeholder::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm32-63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='rgba(255,255,255,.075)' fill-rule='evenodd'/%3E%3C/svg%3E");
+  background-size: 20px;
+  opacity: 0.5;
   z-index: 1;
-  background-color: transparent;
+}
+
+.dark .image-placeholder::after {
+  opacity: 0.2;
+}
+
+.dark .image-placeholder::before {
+  background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.07) 100%);
+}
+
+.image-placeholder > * {
+  position: relative;
+  z-index: 2;
+  font-size: 3rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 .safe-image {
@@ -519,30 +760,6 @@ h1, h2, h3, h4, h5, h6 {
 
 .safe-image.loaded {
   opacity: 1;
-}
-
-.folder-card-action {
-  color: #3b82f6;
-  font-weight: 500;
-  margin-top: auto;
-  padding-top: 0.5rem;
-  display: flex;
-  align-items: center;
-  border-top: 1px solid rgba(59, 130, 246, 0.1);
-}
-
-.dark .folder-card-action {
-  color: #60a5fa;
-  border-top-color: rgba(96, 165, 250, 0.1);
-}
-
-.folder-card-arrow {
-  margin-left: 0.25rem;
-  transition: margin-left 0.3s ease;
-}
-
-.folder-card:hover .folder-card-arrow {
-  margin-left: 0.5rem;
 }
 
 .featured-image {
@@ -1069,171 +1286,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .dark .folder-card-content {
-  background: rgba(31, 41, 55, 0.9);
-}
-
-.folder-card-action {
-  color: #3b82f6;
-  font-weight: 500;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  display: flex;
-  align-items: center;
-  border-top: 2px solid rgba(59, 130, 246, 0.1);
-}
-
-.dark .folder-card-action {
-  color: #60a5fa;
-  border-top-color: rgba(96, 165, 250, 0.1);
-}
-
-.folder-card-arrow {
-  transition: transform 0.3s ease;
-  display: inline-block;
-  margin-left: 0.5rem;
-}
-
-.folder-card:hover .folder-card-arrow {
-  transform: translateX(4px);
+  background-color: #1f2937;
 }
 
 /* Card grid container */
 .flex.flex-wrap.justify-center.gap-4 {
   margin-top: 4rem;
-}
-
-/* Base card styles */
-.post-card, .folder-card {
-  margin-top: 2.5rem;
-  height: 480px;
-  display: flex;
-  flex-direction: column;
-  background-color: white;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  width: 100%;
-  transform: translateY(0);
-  overflow: hidden;
-}
-
-/* Collection card specific styles - make them more distinct */
-.folder-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
-  box-shadow: 
-    0 8px 16px rgba(59, 130, 246, 0.15),
-    0 2px 4px rgba(59, 130, 246, 0.1);
-  border: 2px solid rgba(59, 130, 246, 0.1);
-  padding: 0.5rem;
-}
-
-.dark .folder-card {
-  background: linear-gradient(135deg, #1f2937 0%, #1e3a8a 100%);
-  border: 2px solid rgba(96, 165, 250, 0.1);
-}
-
-/* Enhanced collection card hover effect */
-.folder-card:hover {
-  box-shadow: 
-    0 20px 30px rgba(59, 130, 246, 0.2),
-    0 12px 20px rgba(59, 130, 246, 0.15);
-  transform: translateY(-8px) scale(1.03);
-  border-color: rgba(59, 130, 246, 0.3);
-}
-
-.dark .folder-card:hover {
-  box-shadow: 
-    0 20px 30px rgba(96, 165, 250, 0.2),
-    0 12px 20px rgba(96, 165, 250, 0.15);
-  border-color: rgba(96, 165, 250, 0.3);
-}
-
-/* Collection card stacked effect */
-.folder-card-stacked::before,
-.folder-card-stacked::after {
-  content: '';
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  right: 4px;
-  bottom: 4px;
-  border-radius: 0.75rem;
-  z-index: -1;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  background: inherit;
-  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.15);
-}
-
-.folder-card-stacked::before {
-  transform: rotate(3deg) translateY(4px);
-  opacity: 0.7;
-}
-
-.folder-card-stacked::after {
-  transform: rotate(-3deg) translateY(4px);
-  opacity: 0.5;
-}
-
-.folder-card-stacked:hover::before {
-  transform: rotate(4deg) translateY(6px);
-  opacity: 0.8;
-}
-
-.folder-card-stacked:hover::after {
-  transform: rotate(-4deg) translateY(6px);
-  opacity: 0.6;
-}
-
-/* Collection card content */
-.folder-card-content {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 0.5rem;
-  margin-top: 0.5rem;
-  padding: 1.25rem;
-}
-
-.dark .folder-card-content {
-  background: rgba(31, 41, 55, 0.9);
-}
-
-/* Collection title */
-.folder-card-title {
-  color: #1e40af;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.dark .folder-card-title {
-  color: #60a5fa;
-}
-
-/* Browse collection action */
-.folder-card-action {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 2px solid rgba(59, 130, 246, 0.1);
-  color: #2563eb;
-  font-weight: 600;
-}
-
-.dark .folder-card-action {
-  border-top-color: rgba(96, 165, 250, 0.1);
-  color: #60a5fa;
-}
-
-.folder-card-arrow {
-  transition: transform 0.3s ease;
-  display: inline-block;
-  margin-left: 0.5rem;
-}
-
-.folder-card:hover .folder-card-arrow {
-  transform: translateX(4px);
-}
-
-/* Make collection cards slightly larger */
-.folder-card-stacked .folder-card-image-container {
-  height: 220px;
 }
 
 /* Admonition Styles */
@@ -1382,4 +1440,193 @@ blockquote[data-type="quote"] > p:first-child, .admonition.quote .admonition-tit
 .dark .admonition.quote .admonition-title { background: rgba(158, 158, 158, 0.2); }
 .dark .admonition.bug .admonition-title { background: rgba(245, 0, 87, 0.2); }
 .dark .admonition.example .admonition-title { background: rgba(124, 77, 255, 0.2); }
-.dark .admonition.abstract .admonition-title { background: rgba(0, 191, 165, 0.2); } 
+.dark .admonition.abstract .admonition-title { background: rgba(0, 191, 165, 0.2); }
+
+/* Share button extends beyond card */
+.post-card, .folder-card {
+  overflow: visible !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Share buttons should only capture events when visible */
+.post-card .share-button,
+.folder-card .share-button {
+  pointer-events: auto;
+}
+
+/* Share buttons styling and positioning */
+.post-card .absolute, .folder-card .absolute {
+  z-index: 100;
+  pointer-events: none; /* Default state - no event capture */
+}
+
+.post-card:hover .absolute, .folder-card:hover .absolute {
+  pointer-events: auto; /* Capture events when visible */
+}
+
+/* Ensure overlay circles don't get clipped */
+body:has(.fixed.inset-0.bg-black\/50.backdrop-blur-sm) {
+  overflow: hidden;
+}
+
+/* Style adjustments for share buttons */
+.inline-block.relative button.rounded-full {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease-in-out;
+}
+
+.inline-block.relative button.rounded-full:hover {
+  transform: scale(1.05);
+}
+
+/* Ctrl key notification for Medium/Substack */
+.ctrl-required:after {
+  content: 'Ctrl';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 2px 4px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Ensure social buttons have proper z-index but don't block mouse events when hidden */
+.opacity-0.invisible {
+  pointer-events: none !important;
+}
+
+/* Social share menu overlay effects */
+.fixed.inset-0.bg-black\/50.backdrop-blur-sm {
+  user-select: none;
+  cursor: pointer;
+}
+
+/* Ensure circular menu has proper spacing */
+.w-\[300px\].h-\[300px\].rounded-full {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Improve dismiss button visibility */
+.w-16.h-16.rounded-full {
+  z-index: 20;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Add the missing dark mode placeholder style back */
+.dark .image-placeholder {
+  background-color: #2a3441;
+}
+
+/* Improved content area styles */
+.post-card-content, .folder-card-content {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+}
+
+.dark .post-card-content, .dark .folder-card-content {
+  background-color: #1f2937;
+}
+
+/* Improved title styling */
+.post-card-title, .folder-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+/* Card animations */
+.post-card, .folder-card {
+  animation: cardFadeIn 0.5s forwards;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered card animations */
+.card-wrapper:nth-child(1) .post-card,
+.card-wrapper:nth-child(1) .folder-card {
+  animation-delay: 0.05s;
+}
+
+.card-wrapper:nth-child(2) .post-card,
+.card-wrapper:nth-child(2) .folder-card {
+  animation-delay: 0.1s;
+}
+
+.card-wrapper:nth-child(3) .post-card,
+.card-wrapper:nth-child(3) .folder-card {
+  animation-delay: 0.15s;
+}
+
+.card-wrapper:nth-child(4) .post-card,
+.card-wrapper:nth-child(4) .folder-card {
+  animation-delay: 0.2s;
+}
+
+.card-wrapper:nth-child(5) .post-card,
+.card-wrapper:nth-child(5) .folder-card {
+  animation-delay: 0.25s;
+}
+
+.card-wrapper:nth-child(n+6) .post-card,
+.card-wrapper:nth-child(n+6) .folder-card {
+  animation-delay: 0.3s;
+}
+
+/* Bottom content area with fixed height */
+.post-card-content::after,
+.folder-card-content::after {
+  content: '';
+  display: block;
+  height: 25px; /* Fixed space for date or action items */
+  width: 100%;
+}
+
+/* Make share buttons visible on mobile without requiring hover */
+.mobile-share-visible {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  pointer-events: auto !important;
+}
+
+.card-share-button .mobile-share-visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: scale(1) !important;
+}
+
+@media (max-width: 768px) {
+  .card-share-button {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+} 

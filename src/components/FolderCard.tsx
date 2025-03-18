@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import SafeImage from './SafeImage';
+import SocialShare from './SocialShare';
 
 interface FolderCardProps {
   slug: string;
@@ -19,23 +20,38 @@ export default function FolderCard({ slug, title, excerpt, postCount, imagePath,
   const cleanSlug = slug.startsWith(`${section}/`) ? slug.substring(section.length + 1) : slug;
   
   return (
-    <div className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
-      <Link href={`/${section}/${cleanSlug}`} className="post-card w-full">
-        <div className="post-card-image-container">
-          <SafeImage 
-            src={imagePath}
-            alt={title || 'Folder image'}
-            width={300}
-            height={200}
-            className="post-card-image"
+    <div className="card-wrapper">
+      <div className="folder-card folder-card-stacked w-full relative group">
+        <Link href={`/${section}/${cleanSlug}`} className="block">
+          <div className="folder-card-stack-effect"></div>
+          <div className="folder-card-image-container">
+            <SafeImage 
+              src={imagePath}
+              alt={title || 'Folder image'}
+              width={300}
+              height={200}
+              className="folder-card-image"
+            />
+          </div>
+          <div className="folder-card-content">
+            <h3 className="folder-card-title">{title}</h3>
+            <p className="folder-card-description">{excerpt}</p>
+            <p className="folder-card-count">{postCount} {postCount === 1 ? 'post' : 'posts'}</p>
+            <div className="folder-card-action">
+              <span>Browse collection</span>
+              <span className="folder-card-arrow">→</span>
+            </div>
+          </div>
+        </Link>
+        
+        <div className="card-share-button absolute top-2 right-2">
+          <SocialShare
+            title={title}
+            description={excerpt}
+            isCompact={true}
           />
         </div>
-        <div className="post-card-content">
-          <h3 className="post-card-title">{title}</h3>
-          <p className="post-card-description">{excerpt}</p>
-          <p className="post-card-count">{postCount} {postCount === 1 ? 'post' : 'posts'}</p>
-        </div>
-      </Link>
+      </div>
     </div>
   );
 } 

@@ -7,6 +7,7 @@ import { getCachedSections } from '@/lib/content';
 import ClientLayout from './client-layout';
 import { getRootPagesConfig } from '@/lib/content/pages-config';
 import AntiScraping from '@/components/AntiScraping';
+import { Toaster } from 'react-hot-toast';
 
 const inter = Inter({ subsets: ['latin'] });
 const spaceGrotesk = Space_Grotesk({ 
@@ -82,6 +83,7 @@ export default async function RootLayout({
             </footer>
           </div>
         </ClientLayout>
+        <Toaster position="bottom-center" />
       </body>
     </html>
   );

@@ -12,6 +12,8 @@ import SafeImage from '@/components/SafeImage';
 import ImageDebug from '@/components/ImageDebug';
 import dynamic from 'next/dynamic';
 import { formatDate } from '@/lib/utils/dates';
+import FloatingShareButton from '@/components/FloatingShareButton';
+import SocialShare from '@/components/SocialShare';
 
 // Dynamically import the ChatRenderer component with no SSR
 // This is necessary because it uses browser APIs like IntersectionObserver
@@ -324,6 +326,13 @@ function PostComponent({ post }: PostComponentProps) {
           </div>
         </article>
       </div>
+
+      <FloatingShareButton
+        title={post.metadata.title}
+        description={post.metadata.description}
+        tags={post.metadata.tags}
+        shareBlurbs={post.metadata.shareBlurbs}
+      />
     </div>
   );
 }
@@ -527,6 +536,13 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
           </div>
         )}
       </div>
+
+      <FloatingShareButton
+        title={post.metadata.title}
+        description={post.metadata.description}
+        tags={post.metadata.tags}
+        shareBlurbs={post.metadata.shareBlurbs}
+      />
     </div>
   );
 }
@@ -546,26 +562,41 @@ function PostCard({ post, section }: PostCardProps) {
   
   return (
     <div className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
-      <Link href={`/${section}/${slug}`} className="post-card w-full">
-        <div className="post-card-image-container">
-          <SafeImage 
-            src={imagePath}
-            alt={post.metadata.title || 'Post image'}
-            width={300}
-            height={200}
-            className="post-card-image"
+      <div className="post-card w-full relative group">
+        <Link href={`/${section}/${slug}`} className="block">
+          <div className="post-card-image-container">
+            <SafeImage 
+              src={imagePath}
+              alt={post.metadata.title || 'Post image'}
+              width={300}
+              height={200}
+              className="post-card-image"
+            />
+          </div>
+          <div className="post-card-content">
+            <h3 className="post-card-title">{post.metadata.title}</h3>
+            {post.metadata.date && (
+              <p className="post-card-date">{formatDate(post.metadata.date)}</p>
+            )}
+            {post.metadata.description && (
+              <p className="post-card-description">{post.metadata.description}</p>
+            )}
+          </div>
+        </Link>
+
+        {/* Share button that appears on hover, positioned to extend beyond card */}
+        <div className="absolute top-0 right-0 -mt-6 -mr-6 z-[9999] transition-all duration-300
+          opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100
+          sm:group-hover:translate-y-0 sm:translate-y-[-1rem]"
+        >
+          <SocialShare
+            title={post.metadata.title}
+            description={post.metadata.description}
+            tags={post.metadata.tags}
+            shareBlurbs={post.metadata.shareBlurbs}
           />
         </div>
-        <div className="post-card-content">
-          <h3 className="post-card-title">{post.metadata.title}</h3>
-          {post.metadata.date && (
-            <p className="post-card-date">{formatDate(post.metadata.date)}</p>
-          )}
-          {post.metadata.description && (
-            <p className="post-card-description">{post.metadata.description}</p>
-          )}
-        </div>
-      </Link>
+      </div>
     </div>
   );
 }
@@ -584,41 +615,52 @@ function FolderCard({ slug, title, excerpt, postCount, imagePath, section, folde
   // Strip .md extension from the URL
   const href = `/${slug.replace(/\.md$/, '')}`;
   
-  // Keep the original slug format (with underscores) for the URL
-  // This ensures we match the actual file name
-  
   // Check if the excerpt already contains the post count
   const hasPostCountInExcerpt = excerpt.includes(`${postCount} ${postCount === 1 ? 'post' : 'posts'}`);
   
   return (
     <div className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
-      <Link href={href} className="folder-card w-full">
-        <div className="folder-card-image-container">
-          <SafeImage 
-            src={imagePath}
-            alt={title || 'Collection image'}
-            width={300}
-            height={200}
-            className="folder-card-image"
+      <div className="folder-card w-full relative group">
+        <Link href={href} className="block">
+          <div className="folder-card-image-container">
+            <SafeImage 
+              src={imagePath}
+              alt={title || 'Collection image'}
+              width={300}
+              height={200}
+              className="folder-card-image"
+            />
+          </div>
+          <div className="folder-card-content">
+            <h3 className="folder-card-title">{title}</h3>
+            
+            {!hasPostCountInExcerpt && (
+              <p className="folder-card-count">{postCount} {postCount === 1 ? 'post' : 'posts'}</p>
+            )}
+            
+            {excerpt && (
+              <p className="folder-card-description">{excerpt}</p>
+            )}
+            
+            <div className="folder-card-action">
+              <span>Browse collection</span>
+              <span className="folder-card-arrow">→</span>
+            </div>
+          </div>
+        </Link>
+
+        {/* Share button that appears on hover, positioned to extend beyond card */}
+        <div className="absolute top-0 right-0 -mt-6 -mr-6 z-[9999] transition-all duration-300
+          opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100
+          sm:group-hover:translate-y-0 sm:translate-y-[-1rem]"
+        >
+          <SocialShare
+            title={title}
+            description={excerpt}
+            shareBlurbs={{}}
           />
         </div>
-        <div className="folder-card-content">
-          <h3 className="folder-card-title">{title}</h3>
-          
-          {!hasPostCountInExcerpt && (
-            <p className="folder-card-count">{postCount} {postCount === 1 ? 'post' : 'posts'}</p>
-          )}
-          
-          {excerpt && (
-            <p className="folder-card-description">{excerpt}</p>
-          )}
-          
-          <div className="folder-card-action">
-            <span>Browse collection</span>
-            <span className="folder-card-arrow">→</span>
-          </div>
-        </div>
-      </Link>
+      </div>
     </div>
   );
 } 

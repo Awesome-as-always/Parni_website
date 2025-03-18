@@ -23,6 +23,8 @@ export interface PostMetadata {
     facebook?: string;
     twitter?: string;
     linkedin?: string;
+    medium?: string;
+    substack?: string;
   };
   author?: string;
   authorImage?: string;

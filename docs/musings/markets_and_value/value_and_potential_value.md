@@ -76,7 +76,7 @@ Extracting value means capturing existing value without adding to it—or worse,
 
 The tragedy is how often we reward extraction over creation.
 
-## Existence: The Only Fundamental Currency
+## Existence: The Fundamental Currency
 
 When we drill down to first principles, one truth emerges above all: existence precedes everything else. Without existence, there can be no value, no meaning, no experience, no anything.
 
