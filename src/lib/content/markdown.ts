@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import { logger } from '../logger';
 import path from 'path';
+import remarkGithubBetaBlockquoteAdmonitions from 'remark-github-beta-blockquote-admonitions';
 
 export interface PostMetadata {
   title: string;
@@ -96,27 +97,28 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
     const processor = unified()
       .use(remarkParse)
       .use(remarkGfm)
+      .use(remarkGithubBetaBlockquoteAdmonitions)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
       .use(rehypeSlug)
       .use(rehypeSanitize, {
         ...defaultSchema,
-        tagNames: [
-          ...(defaultSchema.tagNames || []),
-          'script'
-        ],
         attributes: {
           ...defaultSchema.attributes,
-          script: [
-            'charset',
-            'type',
-            'src',
-            'defer',
-            'async'
-          ],
           div: [
             ...(defaultSchema.attributes?.div || []),
-            'id'
+            'class',
+            'id',
+            'data-type'
+          ],
+          blockquote: [
+            ...(defaultSchema.attributes?.blockquote || []),
+            'class',
+            'data-type'
+          ],
+          p: [
+            ...(defaultSchema.attributes?.p || []),
+            'class'
           ]
         }
       })

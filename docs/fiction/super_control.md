@@ -2,18 +2,14 @@
 draft: false
 date: 2024-10-22
 title: "Super Control"
-description: "A cautionary tale about the consolidation of power through artificial superintelligence and technological dominance"
+description: "The consolidation of power through technological dominance and  artificial superintelligence."
 image: ./images/supreme_control.png
 categories:
   - Fiction
   - Power
   - Science
   - Physics
-bullets:
-  - Control extended across space, Earth, Mars, wireless frequencies, electricity, robots, computation, and human minds
-  - Power achieved through combination of ruthless genius and GENASI (General Artificial Super Intelligence)
-  - Only a few disconnected countries remained outside this system of control
-  - The obvious nature of the threat made it seem implausible until it became reality
+
 
 shareBlurbs:
   facebook: "What happens when one entity controls everything from planets to people's minds? 'Super Control' explores a chilling future where technological dominance and artificial superintelligence enable unprecedented power consolidation. This cautionary tale examines how the most obvious threats can seem implausible until they become reality. A reminder that the path to dystopia may be more straightforward than we imagine."
@@ -32,7 +28,7 @@ His initial power came to be due to his ruthless genius. His supreme power came 
 
 Their reach into the digital and into the physical controlled futures short and long. With it, he could accurately delay or deny at will. They prevented information from flowing or even, if required, denying something's —or someone's— existence. 
 
-!!! quote "**Their greedy game of life was almost solved.**"
+> Their greedy game of life was almost solved.
 
 He was such a stereotypical supervillain that no one thought it could become real. It was so obvious that no one could believe it... Science fiction was just that. Fiction, right?
 
