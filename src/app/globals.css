@@ -77,6 +77,11 @@ body {
   flex: 1;
 }
 
+.container.mx-auto.px-4.sm\:px-6.py-8 {
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+}
+
 .prose {
   max-width: 65ch;
   @apply mx-auto;
@@ -135,6 +140,35 @@ body {
 @media (max-width: 768px) {
   .post-grid {
     grid-template-columns: 1fr;
+  }
+  
+  /* Make share buttons visible on mobile without hover */
+  .card-share-button {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+  
+  /* Make cards wider on mobile */
+  .grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-4.xl\:grid-cols-5 > div,
+  .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 > div,
+  .grid.grid-cols-1.md\:grid-cols-2 > div {
+    width: 100%;
+    max-width: 100%;
+    margin: 0.5rem 0;
+  }
+  
+  /* Adjust grid spacing for mobile */
+  .grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-4.xl\:grid-cols-5,
+  .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3,
+  .grid.grid-cols-1.md\:grid-cols-2 {
+    gap: 0.5rem;
+  }
+  
+  /* Adjust container padding for mobile */
+  .container.mx-auto.px-4.sm\:px-6.py-8 {
+    padding: 1rem 0.5rem;
   }
 }
 
@@ -293,7 +327,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.5rem;
   display: flex;
   justify-content: center;
-  margin-top: 0.75rem;
+  margin-top: 0.25rem;
 }
 
 /* Card grid layout */
@@ -303,7 +337,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 .grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-4.xl\:grid-cols-5 > div {
@@ -369,7 +403,7 @@ h1, h2, h3, h4, h5, h6 {
 .post-card-image-container, .folder-card-image-container {
   position: relative;
   width: 100%;
-  height: 220px;
+  height: 250px;
   overflow: hidden;
   border-top-left-radius: 0.75rem;
   border-top-right-radius: 0.75rem;

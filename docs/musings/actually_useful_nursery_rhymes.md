@@ -7,7 +7,7 @@ description: "A collection of nursery Rhymes that are _actually useful_ becaue t
 
 ---
 
-## Twinkle Twinkle Little STar
+## Twinkle Twinkle Little Star
 
 Twinkle twinkle little star, 
 now I know just what you are, 

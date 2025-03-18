@@ -4,32 +4,18 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils/dates';
 import SocialShare from './SocialShare';
-
-interface BlogPost {
-  metadata: {
-    title: string;
-    description?: string;
-    date?: string;
-    categories?: string[];
-    tags?: string[];
-    shareBlurbs?: {
-      twitter?: string;
-      facebook?: string;
-      linkedin?: string;
-    };
-  };
-  url: string;
-  childPosts?: BlogPost[];
-  displayStyle?: string;
-}
+import { BlogPostProps } from '@/lib/getBlogPosts';
 
 interface BlogCardProps {
-  post: BlogPost;
+  post: BlogPostProps;
   compact?: boolean;
 }
 
 export default function BlogCard({ post, compact = false }: BlogCardProps) {
   const [isHovering, setIsHovering] = useState(false);
+  
+  // Construct URL from post slug
+  const url = `/${post.slug}`;
 
   return (
     <div className="card-wrapper">
@@ -38,19 +24,19 @@ export default function BlogCard({ post, compact = false }: BlogCardProps) {
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
       >
-        <Link href={post.url} className="block">
+        <Link href={url} className="block">
           <div className="post-card-content h-full">
-            <h3 className="post-card-title">{post.metadata.title}</h3>
-            {!compact && post.metadata.description && (
-              <p className="post-card-description">{post.metadata.description}</p>
+            <h3 className="post-card-title">{post.title}</h3>
+            {!compact && post.excerpt && (
+              <p className="post-card-description">{post.excerpt}</p>
             )}
             <div className="text-sm mt-auto text-gray-400">
-              {post.metadata.date && (
-                <span className="post-card-date">{formatDate(post.metadata.date)}</span>
+              {post.date && (
+                <span className="post-card-date">{formatDate(post.date)}</span>
               )}
-              {post.metadata.categories && post.metadata.categories.length > 0 && (
+              {post.categories && post.categories.length > 0 && (
                 <span className="ml-4 text-xs">
-                  {post.metadata.categories.join(', ')}
+                  {post.categories.join(', ')}
                 </span>
               )}
             </div>
@@ -59,10 +45,10 @@ export default function BlogCard({ post, compact = false }: BlogCardProps) {
 
         <div className="card-share-button absolute top-2 right-2">
           <SocialShare
-            title={post.metadata.title}
-            description={post.metadata.description}
-            tags={post.metadata.tags}
-            shareBlurbs={post.metadata.shareBlurbs}
+            title={post.title}
+            description={post.description || post.excerpt}
+            tags={post.tags}
+            shareBlurbs={post.shareBlurbs}
             isCompact={true}
           />
         </div>

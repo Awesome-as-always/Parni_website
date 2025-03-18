@@ -11,7 +11,6 @@ import { isIndexSlug } from '@/lib/content/slugs';
 import SafeImage from '@/components/SafeImage';
 import ImageDebug from '@/components/ImageDebug';
 import BlogList from '@/components/BlogList';
-import ScrollAwareShare from '@/components/ScrollAwareShare';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import SocialShare from '@/components/SocialShare';
 import SearchUI from '@/components/SearchUI';
