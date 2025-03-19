@@ -1,4 +1,5 @@
-import fs from 'fs/promises';
+import fs from 'fs';
+import { promises as fsPromises } from 'fs';
 import path from 'path';
 import { logger } from '../logger';
 
@@ -15,7 +16,7 @@ export async function readDirectoryRecursively(
   const files: string[] = [];
   
   try {
-    const entries = await fs.readdir(dirPath, { withFileTypes: true });
+    const entries = await fsPromises.readdir(dirPath, { withFileTypes: true });
     
     for (const entry of entries) {
       const fullPath = path.join(dirPath, entry.name);
@@ -62,7 +63,7 @@ export async function readDirectoryRecursively(
  */
 export async function readMarkdownFile(filePath: string): Promise<string> {
   try {
-    const content = await fs.readFile(filePath, 'utf-8');
+    const content = await fsPromises.readFile(filePath, 'utf-8');
     return content;
   } catch (error) {
     logger.error(`Error reading file ${filePath}: ${error}`);
@@ -77,7 +78,7 @@ export async function readMarkdownFile(filePath: string): Promise<string> {
  */
 export async function fileExists(filePath: string): Promise<boolean> {
   try {
-    await fs.access(filePath);
+    await fsPromises.access(filePath);
     return true;
   } catch {
     return false;
@@ -100,8 +101,33 @@ export function normalizePath(filePath: string): string {
  * @returns The absolute path to the content directory
  */
 export function getContentDirectory(filePath?: string): string {
+  // Support custom content directory from environment variable for deployments
+  if (process.env.CONTENT_DIRECTORY) {
+    return process.env.CONTENT_DIRECTORY;
+  }
+  
+  // For local development and production builds, use the docs directory
+  const docsPath = path.join(process.cwd(), 'docs');
+  
+  // If we're in production and docs doesn't exist, try public/docs as a fallback
+  if (process.env.NODE_ENV === 'production') {
+    try {
+      // Check synchronously if the docs directory exists
+      if (!fs.existsSync(docsPath)) {
+        const publicDocsPath = path.join(process.cwd(), 'public', 'docs');
+        // If public/docs exists, use it
+        if (fs.existsSync(publicDocsPath)) {
+          return publicDocsPath;
+        }
+      }
+    } catch (error) {
+      // Fall back to the default path if there's an error
+      logger.error(`Error checking content directories: ${error}`);
+    }
+  }
+  
   // Always use the docs directory as the primary content source
-  return path.join(process.cwd(), 'docs');
+  return docsPath;
 }
 
 /**

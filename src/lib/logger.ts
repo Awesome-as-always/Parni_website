@@ -1,4 +1,10 @@
-import { env, isDev, isLoggingEnabled } from './env';
+import { env, isLoggingEnabled } from './env';
+
+// Check if we're running in a browser environment
+const isBrowser = typeof window !== 'undefined';
+
+// Determine whether to show logs in production
+const shouldLogInProduction = env.ENABLE_LOGS || process.env.NODE_ENV !== 'production';
 
 /**
  * Logging is disabled by default for a cleaner console experience.
@@ -10,7 +16,7 @@ import { env, isDev, isLoggingEnabled } from './env';
  */
 
 /**
- * Simple logger utility for consistent logging
+ * Simple logger utility for consistent logging that works in both browser and server environments
  */
 export const logger = {
   /**
@@ -18,8 +24,12 @@ export const logger = {
    * @param message The message to log
    */
   info: (message: string) => {
-    if (isLoggingEnabled) {
-      console.log(`[INFO] ${message}`);
+    if (isLoggingEnabled && shouldLogInProduction) {
+      if (isBrowser) {
+        console.log(`[CLIENT:INFO] ${message}`);
+      } else {
+        console.log(`[SERVER:INFO] ${message}`);
+      }
     }
   },
   
@@ -28,8 +38,12 @@ export const logger = {
    * @param message The message to log
    */
   debug: (message: string) => {
-    if (isLoggingEnabled) {
-      console.log(`[DEBUG] ${message}`);
+    if (isLoggingEnabled && shouldLogInProduction) {
+      if (isBrowser) {
+        console.log(`[CLIENT:DEBUG] ${message}`);
+      } else {
+        console.log(`[SERVER:DEBUG] ${message}`);
+      }
     }
   },
   
@@ -38,8 +52,12 @@ export const logger = {
    * @param message The message to log
    */
   warn: (message: string) => {
-    if (isLoggingEnabled) {
-      console.warn(`[WARN] ${message}`);
+    if (isLoggingEnabled && shouldLogInProduction) {
+      if (isBrowser) {
+        console.warn(`[CLIENT:WARN] ${message}`);
+      } else {
+        console.warn(`[SERVER:WARN] ${message}`);
+      }
     }
   },
   
@@ -48,9 +66,13 @@ export const logger = {
    * @param message The message to log
    */
   error: (message: string) => {
-    if (isLoggingEnabled) {
-      // Only log errors if logging is enabled
-      console.error(`[ERROR] ${message}`);
+    if (isLoggingEnabled || process.env.NODE_ENV === 'development') {
+      // Always log errors in development
+      if (isBrowser) {
+        console.error(`[CLIENT:ERROR] ${message}`);
+      } else {
+        console.error(`[SERVER:ERROR] ${message}`);
+      }
     }
   }
 }; 

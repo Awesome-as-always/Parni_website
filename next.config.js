@@ -11,7 +11,25 @@ const nextConfig = {
         port: '3000',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.ianderrington.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ianderrington.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.vercel.app',
+        pathname: '/**',
+      },
     ],
+    // Don't disable optimization in production as it can lead to issues
+    // Instead, configure domains properly
+    domains: ['localhost', 'ianderrington.com', 'www.ianderrington.com', 'vercel.app'],
   },
   
   // Pass environment variables to the client-side
