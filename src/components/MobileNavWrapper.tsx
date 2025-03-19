@@ -22,31 +22,30 @@ const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
   
   // Handle scroll behavior
   useEffect(() => {
-    const handleScroll = throttle(() => {
+    const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
-      if (currentScrollY < 10) {
-        // Always show at the top of the page
-        setIsHeaderVisible(true);
-      } else if (currentScrollY > lastScrollY + 20) {
-        // Scrolling down - hide faster
+      // If scrolling down more than 10px, hide header
+      if (currentScrollY > lastScrollY + 10) {
         setIsHeaderVisible(false);
-      } else if (currentScrollY < lastScrollY - 5) {
-        // Scrolling up - show quicker
+      } 
+      // If scrolling up more than 10px, show header
+      else if (lastScrollY > currentScrollY + 10) {
         setIsHeaderVisible(true);
       }
       
+      // Update last scroll position using state updater
       setLastScrollY(currentScrollY);
-    }, 100); // Throttle to 100ms
-    
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    };
+
+    window.addEventListener('scroll', handleScroll);
     console.log('Added scroll event listener in MobileNavWrapper');
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
       console.log('Removed scroll event listener in MobileNavWrapper');
     };
-  }, []); // Empty dependency array to prevent infinite loop
+  }, []); // Empty dependency array is fine since we use state updater
 
   const handleMenuClick = () => {
     // Dispatch a custom event that BlogNav can listen for

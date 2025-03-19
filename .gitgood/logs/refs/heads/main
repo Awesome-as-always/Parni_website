@@ -1,0 +1,13 @@
+0000000000000000000000000000000000000000 227992abde450425e991bd4dd38a30877edd50b5 Ian Derrington <ian.derrington@gmail.com> 1740158691 -0800	clone: from github.com:Dicklesworthstone/nextjs-github-markdown-blog.git
+227992abde450425e991bd4dd38a30877edd50b5 6b3d118893835ff42b129311ae6134e78d404440 Ian Derrington <ian.derrington@gmail.com> 1740186661 -0800	commit: this kind of works
+6b3d118893835ff42b129311ae6134e78d404440 2e84e6f48025479da2dfff7be7fa98e449462329 Ian Derrington <ian.derrington@gmail.com> 1740202103 -0800	commit: good
+2e84e6f48025479da2dfff7be7fa98e449462329 45e329a5b6bee5a43c9c30a8750c04facdc50f4f Ian Derrington <ian.derrington@gmail.com> 1740244754 -0800	commit: Looking better
+45e329a5b6bee5a43c9c30a8750c04facdc50f4f 2a4b3dcd6ad2478313c5ec771d4509e711108b64 Ian Derrington <ian.derrington@gmail.com> 1740255757 -0800	commit: this is royally fucked: cursor is sucking
+2a4b3dcd6ad2478313c5ec771d4509e711108b64 af84346ea424a245cab6e969b8c7c44ab1284550 Ian Derrington <ian.derrington@gmail.com> 1740255830 -0800	commit: this is royally fucked: cursor is sucking
+af84346ea424a245cab6e969b8c7c44ab1284550 ddbaa8f95ff205786d2a479ba70bd4cb591703a6 Ian Derrington <ian.derrington@gmail.com> 1740514800 -0800	commit: updates that fix it
+ddbaa8f95ff205786d2a479ba70bd4cb591703a6 bd8926b7d8fac9784fc3340330d4ee22a8068eea Ian Derrington <ian.derrington@gmail.com> 1740555727 -0800	commit: This has nice share hovering and hopefully working with that
+bd8926b7d8fac9784fc3340330d4ee22a8068eea 41de0fb54a52d0f4944edf528d01043ecb1d1cf3 Ian Derrington <ian.derrington@gmail.com> 1740605642 -0800	commit: Improving the other pages
+41de0fb54a52d0f4944edf528d01043ecb1d1cf3 621b1ddd7768e93eef7b8c3567e9017ef48ac2e4 Ian Derrington <ian.derrington@gmail.com> 1741416649 -0800	commit: fix infintie recursion
+621b1ddd7768e93eef7b8c3567e9017ef48ac2e4 e91d1a70b9badaf1eec178f34fe59463b5abccb0 Ian Derrington <ian.derrington@gmail.com> 1741417634 -0800	commit: This fixed it
+e91d1a70b9badaf1eec178f34fe59463b5abccb0 a9d8fe2254562fd13d3c4cc74200f171484cd922 Ian Derrington <ian.derrington@gmail.com> 1741624585 -0700	commit: fucked
+a9d8fe2254562fd13d3c4cc74200f171484cd922 a7d387cded4ef19533335d427c8645a108141462 Ian Derrington <ian.derrington@gmail.com> 1742167502 -0700	commit (merge): fucked

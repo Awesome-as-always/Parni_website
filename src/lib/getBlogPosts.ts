@@ -2,7 +2,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import matter from 'gray-matter';
-import { markdownToHtml } from './markdownToHtml';
+import { markdownToHtml } from './content/markdown';
 import { processPostContent } from './postUtils';
 import { logger } from './logger';
 
@@ -134,7 +134,7 @@ export async function getBlogPosts(section: string = 'blog') {
         shareBlurbs: data.shareBlurbs || undefined
       };
     } catch (e) {
-      logger.error(`Error reading root index for ${section}:`, e);
+      logger.error(`Error reading root index for ${section}: ${e}`);
       
       // If no index.md exists, create a default one with a better title and content
       const sectionTitle = section.charAt(0).toUpperCase() + section.slice(1).replace(/-/g, ' ');
@@ -176,7 +176,7 @@ Welcome to the ${sectionTitle} section of the blog.`;
         await fs.writeFile(rootIndexPath, indexContent, 'utf8');
         logger.debug(`Created default index.md for ${section}`);
       } catch (writeError) {
-        logger.error(`Error creating default index.md for ${section}:`, writeError);
+        logger.error(`Error creating default index.md for ${section}: ${writeError}`);
       }
     }
 
@@ -436,11 +436,11 @@ Welcome to the ${sectionTitle} section of the blog.`;
       }
     }
 
-    logger.debug(`Found ${uniquePosts.length} posts for section ${section}:`, uniquePosts.map(p => p.slug));
+    logger.debug(`Found ${uniquePosts.length} posts for section ${section}: ${uniquePosts.map(p => p.slug).join(', ')}`);
     
     return uniquePosts;
   } catch (e) {
-    logger.error(`Error in getBlogPosts for ${section}:`, e);
+    logger.error(`Error in getBlogPosts for ${section}: ${e}`);
     return []; // Return empty array instead of throwing
   }
 }
@@ -537,7 +537,7 @@ async function processDirectoryRecursively(dirPath: string, parentPath: string[]
             shareBlurbs: data.shareBlurbs || undefined
           } as BlogPostProps;
         } catch (e) {
-          logger.error(`Error processing ${fullPath}:`, e);
+          logger.error(`Error processing ${fullPath}: ${e}`);
           // Return a fallback post instead of failing
           return {
             slug: [...parentPath.map(p => normalizeSlug(p)), normalizeSlug(entry.name.replace(/\.mdx?$/, ''))].join('/'),
@@ -585,7 +585,7 @@ async function processDirectoryRecursively(dirPath: string, parentPath: string[]
     const results = await Promise.all(postsPromises);
     return results.flat().filter((post): post is BlogPostProps => post !== null);
   } catch (e) {
-    logger.error('Error processing directory:', e);
+    logger.error(`Error processing directory: ${e}`);
     return [];
   }
 }

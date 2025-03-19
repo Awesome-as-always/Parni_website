@@ -1,0 +1,7 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+
+- You should make code that is agnostic of titles and names that are within the docs directory for this is supposed to enable the switching to different markdown nested databases. 

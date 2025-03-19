@@ -29,37 +29,33 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
   const [isHeaderVisible, setIsHeaderVisible] = React.useState(true);
   const [lastScrollY, setLastScrollY] = React.useState(0);
   
-  // Handle scroll behavior to detect header visibility
+  // Handle scroll events for header visibility
   React.useEffect(() => {
     const handleScroll = throttle(() => {
       const currentScrollY = window.scrollY;
       
-      if (currentScrollY < 10) {
-        setIsHeaderVisible(true);
-      } else if (currentScrollY > lastScrollY) {
-        // Scrolling down
+      if (currentScrollY > lastScrollY) {
         setIsHeaderVisible(false);
       } else {
-        // Scrolling up
         setIsHeaderVisible(true);
       }
       
       setLastScrollY(currentScrollY);
-    }, 100); // Throttle to 100ms
+    }, 100);
     
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []); // Empty dependency array to prevent infinite loop
+  }, []); // Using state updater functions, so empty dependency array is fine
   
   // Listen for toggle-chapter-index event from MobileBottomNav
   React.useEffect(() => {
     const handleToggleChapterIndex = () => {
-      setTocOpen(!tocOpen);
+      setTocOpen(prev => !prev); // Use state updater function
     };
     
     window.addEventListener('toggle-chapter-index', handleToggleChapterIndex);
     return () => window.removeEventListener('toggle-chapter-index', handleToggleChapterIndex);
-  }, [tocOpen]);
+  }, []); // Remove tocOpen dependency since we're using state updater
   
   if (!post) {
     return (

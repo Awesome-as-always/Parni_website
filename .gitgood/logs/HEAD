@@ -1,0 +1,77 @@
+0000000000000000000000000000000000000000 227992abde450425e991bd4dd38a30877edd50b5 Ian Derrington <ian.derrington@gmail.com> 1740158691 -0800	clone: from github.com:Dicklesworthstone/nextjs-github-markdown-blog.git
+227992abde450425e991bd4dd38a30877edd50b5 6b3d118893835ff42b129311ae6134e78d404440 Ian Derrington <ian.derrington@gmail.com> 1740186661 -0800	commit: this kind of works
+6b3d118893835ff42b129311ae6134e78d404440 2e84e6f48025479da2dfff7be7fa98e449462329 Ian Derrington <ian.derrington@gmail.com> 1740202103 -0800	commit: good
+2e84e6f48025479da2dfff7be7fa98e449462329 45e329a5b6bee5a43c9c30a8750c04facdc50f4f Ian Derrington <ian.derrington@gmail.com> 1740244754 -0800	commit: Looking better
+45e329a5b6bee5a43c9c30a8750c04facdc50f4f 2a4b3dcd6ad2478313c5ec771d4509e711108b64 Ian Derrington <ian.derrington@gmail.com> 1740255757 -0800	commit: this is royally fucked: cursor is sucking
+2a4b3dcd6ad2478313c5ec771d4509e711108b64 af84346ea424a245cab6e969b8c7c44ab1284550 Ian Derrington <ian.derrington@gmail.com> 1740255830 -0800	commit: this is royally fucked: cursor is sucking
+af84346ea424a245cab6e969b8c7c44ab1284550 af84346ea424a245cab6e969b8c7c44ab1284550 Ian Derrington <ian.derrington@gmail.com> 1740255836 -0800	reset: moving to HEAD
+af84346ea424a245cab6e969b8c7c44ab1284550 af84346ea424a245cab6e969b8c7c44ab1284550 Ian Derrington <ian.derrington@gmail.com> 1740256426 -0800	checkout: moving from main to fuckthis
+af84346ea424a245cab6e969b8c7c44ab1284550 45634a07bbd48a003092eb9ac7bffd9a614286f3 Ian Derrington <ian.derrington@gmail.com> 1740256431 -0800	commit: fuck this
+45634a07bbd48a003092eb9ac7bffd9a614286f3 60baab5b52a8693e10d1166c3422614ff34a00fd Ian Derrington <ian.derrington@gmail.com> 1740257735 -0800	commit: this sucks
+60baab5b52a8693e10d1166c3422614ff34a00fd 60baab5b52a8693e10d1166c3422614ff34a00fd Ian Derrington <ian.derrington@gmail.com> 1740257767 -0800	checkout: moving from fuckthis to restored
+60baab5b52a8693e10d1166c3422614ff34a00fd 9a352ab08b9cff397bfc3858473afcf939c073b5 Ian Derrington <ian.derrington@gmail.com> 1740257776 -0800	commit: before it all got fucked
+9a352ab08b9cff397bfc3858473afcf939c073b5 60baab5b52a8693e10d1166c3422614ff34a00fd Ian Derrington <ian.derrington@gmail.com> 1740257783 -0800	checkout: moving from restored to fuckthis
+60baab5b52a8693e10d1166c3422614ff34a00fd 5c9b29a9150c4ec9915ca0e8139d3ec219d83874 Ian Derrington <ian.derrington@gmail.com> 1740258840 -0800	commit: fuck this
+5c9b29a9150c4ec9915ca0e8139d3ec219d83874 bd5e91e7ccbb75e6359092b6d4e562e9f9b7e7f1 Ian Derrington <ian.derrington@gmail.com> 1740259257 -0800	commit: maybe this worked?
+bd5e91e7ccbb75e6359092b6d4e562e9f9b7e7f1 6eea2fd6e11db591f39fc4417fbe21ae6cf11b6f Ian Derrington <ian.derrington@gmail.com> 1740266231 -0800	commit: maybe this works
+6eea2fd6e11db591f39fc4417fbe21ae6cf11b6f 6eea2fd6e11db591f39fc4417fbe21ae6cf11b6f Ian Derrington <ian.derrington@gmail.com> 1740420387 -0800	checkout: moving from fuckthis to fuckthis2
+6eea2fd6e11db591f39fc4417fbe21ae6cf11b6f 397c6e0833b44b6360de2dd7069ab8592845b97a Ian Derrington <ian.derrington@gmail.com> 1740420406 -0800	commit: this is fucked
+397c6e0833b44b6360de2dd7069ab8592845b97a 7bebe7c57f29cd086b8877d055a4fac5e3572d45 Ian Derrington <ian.derrington@gmail.com> 1740438454 -0800	commit: royally fucked
+7bebe7c57f29cd086b8877d055a4fac5e3572d45 af84346ea424a245cab6e969b8c7c44ab1284550 Ian Derrington <ian.derrington@gmail.com> 1740438457 -0800	checkout: moving from fuckthis2 to main
+af84346ea424a245cab6e969b8c7c44ab1284550 6eea2fd6e11db591f39fc4417fbe21ae6cf11b6f Ian Derrington <ian.derrington@gmail.com> 1740438485 -0800	checkout: moving from main to fuckthis
+6eea2fd6e11db591f39fc4417fbe21ae6cf11b6f 6eea2fd6e11db591f39fc4417fbe21ae6cf11b6f Ian Derrington <ian.derrington@gmail.com> 1740438735 -0800	checkout: moving from fuckthis to trying-tofix
+6eea2fd6e11db591f39fc4417fbe21ae6cf11b6f c837d032c1ca76253370a910732b53c8e915096d Ian Derrington <ian.derrington@gmail.com> 1740457400 -0800	commit: updates
+c837d032c1ca76253370a910732b53c8e915096d 45e329a5b6bee5a43c9c30a8750c04facdc50f4f Ian Derrington <ian.derrington@gmail.com> 1740502049 -0800	checkout: moving from trying-tofix to 45e329a5b6bee5a43c9c3
+45e329a5b6bee5a43c9c30a8750c04facdc50f4f 45e329a5b6bee5a43c9c30a8750c04facdc50f4f Ian Derrington <ian.derrington@gmail.com> 1740502054 -0800	checkout: moving from 45e329a5b6bee5a43c9c30a8750c04facdc50f4f to revert-to-fixed
+45e329a5b6bee5a43c9c30a8750c04facdc50f4f af84346ea424a245cab6e969b8c7c44ab1284550 Ian Derrington <ian.derrington@gmail.com> 1740502097 -0800	checkout: moving from revert-to-fixed to main
+af84346ea424a245cab6e969b8c7c44ab1284550 2a4b3dcd6ad2478313c5ec771d4509e711108b64 Ian Derrington <ian.derrington@gmail.com> 1740502118 -0800	checkout: moving from main to 2a4b3dcd6ad2478313c
+2a4b3dcd6ad2478313c5ec771d4509e711108b64 2a4b3dcd6ad2478313c5ec771d4509e711108b64 Ian Derrington <ian.derrington@gmail.com> 1740514449 -0800	checkout: moving from 2a4b3dcd6ad2478313c5ec771d4509e711108b64 to dunno
+2a4b3dcd6ad2478313c5ec771d4509e711108b64 0b1eb86768c1ca202944f9337e0b5aa17896f4fa Ian Derrington <ian.derrington@gmail.com> 1740514457 -0800	commit: dunno
+0b1eb86768c1ca202944f9337e0b5aa17896f4fa 6afc1e30305be86bf6db5b2d5ce2911e16cd3df7 Ian Derrington <ian.derrington@gmail.com> 1740514593 -0800	commit: i hate this
+6afc1e30305be86bf6db5b2d5ce2911e16cd3df7 45e329a5b6bee5a43c9c30a8750c04facdc50f4f Ian Derrington <ian.derrington@gmail.com> 1740514606 -0800	checkout: moving from dunno to revert-to-fixed
+45e329a5b6bee5a43c9c30a8750c04facdc50f4f af84346ea424a245cab6e969b8c7c44ab1284550 Ian Derrington <ian.derrington@gmail.com> 1740514655 -0800	checkout: moving from revert-to-fixed to main
+af84346ea424a245cab6e969b8c7c44ab1284550 ddbaa8f95ff205786d2a479ba70bd4cb591703a6 Ian Derrington <ian.derrington@gmail.com> 1740514800 -0800	commit: updates that fix it
+ddbaa8f95ff205786d2a479ba70bd4cb591703a6 bd8926b7d8fac9784fc3340330d4ee22a8068eea Ian Derrington <ian.derrington@gmail.com> 1740555727 -0800	commit: This has nice share hovering and hopefully working with that
+bd8926b7d8fac9784fc3340330d4ee22a8068eea 41de0fb54a52d0f4944edf528d01043ecb1d1cf3 Ian Derrington <ian.derrington@gmail.com> 1740605642 -0800	commit: Improving the other pages
+41de0fb54a52d0f4944edf528d01043ecb1d1cf3 621b1ddd7768e93eef7b8c3567e9017ef48ac2e4 Ian Derrington <ian.derrington@gmail.com> 1741416649 -0800	commit: fix infintie recursion
+621b1ddd7768e93eef7b8c3567e9017ef48ac2e4 e91d1a70b9badaf1eec178f34fe59463b5abccb0 Ian Derrington <ian.derrington@gmail.com> 1741417634 -0800	commit: This fixed it
+e91d1a70b9badaf1eec178f34fe59463b5abccb0 e91d1a70b9badaf1eec178f34fe59463b5abccb0 Ian Derrington <ian.derrington@gmail.com> 1741624545 -0700	reset: moving to HEAD
+e91d1a70b9badaf1eec178f34fe59463b5abccb0 a9d8fe2254562fd13d3c4cc74200f171484cd922 Ian Derrington <ian.derrington@gmail.com> 1741624585 -0700	commit: fucked
+a9d8fe2254562fd13d3c4cc74200f171484cd922 41de0fb54a52d0f4944edf528d01043ecb1d1cf3 Ian Derrington <ian.derrington@gmail.com> 1741624588 -0700	checkout: moving from main to 41de0fb54a52d0f49
+41de0fb54a52d0f4944edf528d01043ecb1d1cf3 41de0fb54a52d0f4944edf528d01043ecb1d1cf3 Ian Derrington <ian.derrington@gmail.com> 1741624727 -0700	checkout: moving from 41de0fb54a52d0f4944edf528d01043ecb1d1cf3 to this-works
+41de0fb54a52d0f4944edf528d01043ecb1d1cf3 74165f379b6609fcff82711a7b11f483cdb8a11f Ian Derrington <ian.derrington@gmail.com> 1741731023 -0700	commit: fix sides
+74165f379b6609fcff82711a7b11f483cdb8a11f 41749a85d0407b2b7cd65d1e49f599d00fcd9bbe Ian Derrington <ian.derrington@gmail.com> 1741735629 -0700	commit: theoretically this does incremental static rendering
+41749a85d0407b2b7cd65d1e49f599d00fcd9bbe f5994f10929a836638deccc862e7ffc0a1bbdc5b Ian Derrington <ian.derrington@gmail.com> 1741801187 -0700	commit: This is working a bit better
+f5994f10929a836638deccc862e7ffc0a1bbdc5b a3b3f5f03eae862a09de69fc0b835fa4cebab8a5 Ian Derrington <ian.derrington@gmail.com> 1741811546 -0700	commit: this maybe works?
+a3b3f5f03eae862a09de69fc0b835fa4cebab8a5 fdea8908d158673830012b62de43acb3e2b41713 Ian Derrington <ian.derrington@gmail.com> 1741811567 -0700	commit: this maybe works?
+fdea8908d158673830012b62de43acb3e2b41713 fdea8908d158673830012b62de43acb3e2b41713 Ian Derrington <ian.derrington@gmail.com> 1741811577 -0700	reset: moving to HEAD
+fdea8908d158673830012b62de43acb3e2b41713 ac11ea752977f79658d8627d2581e255e8e6db69 Ian Derrington <ian.derrington@gmail.com> 1741817971 -0700	commit: fixing links an getting better
+ac11ea752977f79658d8627d2581e255e8e6db69 9f98cde12a47afeb2e48f08d2d5e4e81cb3bea7d Ian Derrington <ian.derrington@gmail.com> 1741820313 -0700	commit: working better
+9f98cde12a47afeb2e48f08d2d5e4e81cb3bea7d 0a06b241fb6c20fd11f419e0d75ab661c5704318 Ian Derrington <ian.derrington@gmail.com> 1741891543 -0700	commit: Making chronological blog
+0a06b241fb6c20fd11f419e0d75ab661c5704318 826bdf5f88b30c83b4284e7316e8b45158f9c702 Ian Derrington <ian.derrington@gmail.com> 1741891558 -0700	commit: revise docss
+826bdf5f88b30c83b4284e7316e8b45158f9c702 3e4748dea897a718e81f9bedb82c79bf940e021e Ian Derrington <ian.derrington@gmail.com> 1741892776 -0700	commit: Lots of documentation updates
+3e4748dea897a718e81f9bedb82c79bf940e021e eaa3014e80bdf5083544830e8a6c73ae0d043625 Ian Derrington <ian.derrington@gmail.com> 1741901778 -0700	commit: adding docs but broken rendering
+eaa3014e80bdf5083544830e8a6c73ae0d043625 fdea8908d158673830012b62de43acb3e2b41713 Ian Derrington <ian.derrington@gmail.com> 1741901871 -0700	checkout: moving from this-works to fdea8908d15867383
+fdea8908d158673830012b62de43acb3e2b41713 eaa3014e80bdf5083544830e8a6c73ae0d043625 Ian Derrington <ian.derrington@gmail.com> 1741902003 -0700	checkout: moving from fdea8908d158673830012b62de43acb3e2b41713 to this-works
+eaa3014e80bdf5083544830e8a6c73ae0d043625 5436e133044ead53c09b3ef0687caef6d5e29dbf Ian Derrington <ian.derrington@gmail.com> 1741907341 -0700	commit: fucked
+5436e133044ead53c09b3ef0687caef6d5e29dbf ddbaa8f95ff205786d2a479ba70bd4cb591703a6 Ian Derrington <ian.derrington@gmail.com> 1741907360 -0700	checkout: moving from this-works to ddbaa8f95ff205786d2a47
+ddbaa8f95ff205786d2a479ba70bd4cb591703a6 5436e133044ead53c09b3ef0687caef6d5e29dbf Ian Derrington <ian.derrington@gmail.com> 1741907429 -0700	checkout: moving from ddbaa8f95ff205786d2a479ba70bd4cb591703a6 to this-works
+5436e133044ead53c09b3ef0687caef6d5e29dbf 9f98cde12a47afeb2e48f08d2d5e4e81cb3bea7d Ian Derrington <ian.derrington@gmail.com> 1741907460 -0700	checkout: moving from this-works to 9f98cde12a47afeb2e48f08d2d5
+9f98cde12a47afeb2e48f08d2d5e4e81cb3bea7d 5436e133044ead53c09b3ef0687caef6d5e29dbf Ian Derrington <ian.derrington@gmail.com> 1741907571 -0700	checkout: moving from 9f98cde12a47afeb2e48f08d2d5e4e81cb3bea7d to this-works
+5436e133044ead53c09b3ef0687caef6d5e29dbf 5436e133044ead53c09b3ef0687caef6d5e29dbf Ian Derrington <ian.derrington@gmail.com> 1741907584 -0700	checkout: moving from this-works to this-works
+5436e133044ead53c09b3ef0687caef6d5e29dbf 5436e133044ead53c09b3ef0687caef6d5e29dbf Ian Derrington <ian.derrington@gmail.com> 1741974547 -0700	checkout: moving from this-works to rebuild
+5436e133044ead53c09b3ef0687caef6d5e29dbf 500e9c4d7b8d3b0c7c3408c4638fe7a47c0fe4e4 Ian Derrington <ian.derrington@gmail.com> 1741974576 -0700	commit: Changing to behave better.
+500e9c4d7b8d3b0c7c3408c4638fe7a47c0fe4e4 5b33c107a4bd234dbe4941ea4c6bc4c8b17b73c3 Ian Derrington <ian.derrington@gmail.com> 1741995687 -0700	commit: this is improving the results
+5b33c107a4bd234dbe4941ea4c6bc4c8b17b73c3 85b42c9439b28c71ad3464c6e3e82f18e5dad9e7 Ian Derrington <ian.derrington@gmail.com> 1741995703 -0700	commit: this is improving the results
+85b42c9439b28c71ad3464c6e3e82f18e5dad9e7 1e38a536ac93229e0aae72b21c549265fc448e00 Ian Derrington <ian.derrington@gmail.com> 1741995712 -0700	commit: improving docs
+1e38a536ac93229e0aae72b21c549265fc448e00 0875196004593a16e67b68d69569137ac070228e Ian Derrington <ian.derrington@gmail.com> 1742078968 -0700	commit: improvement between different collections
+0875196004593a16e67b68d69569137ac070228e 8d6e2e66d45bda4ae5058594cf450fba89ca28f6 Ian Derrington <ian.derrington@gmail.com> 1742080465 -0700	commit: updates
+8d6e2e66d45bda4ae5058594cf450fba89ca28f6 9b2171b686718fd59d79ed8c9b07946539c9191c Ian Derrington <ian.derrington@gmail.com> 1742108186 -0700	commit: This is getting better
+9b2171b686718fd59d79ed8c9b07946539c9191c 700743221811e254ea740266d471219bd1ff77ff Ian Derrington <ian.derrington@gmail.com> 1742156537 -0700	commit: improvements
+700743221811e254ea740266d471219bd1ff77ff 7ece3c9794a57c37f6028cad0e293b31ce0dad86 Ian Derrington <ian.derrington@gmail.com> 1742161028 -0700	commit: update docs
+7ece3c9794a57c37f6028cad0e293b31ce0dad86 7ece3c9794a57c37f6028cad0e293b31ce0dad86 Ian Derrington <ian.derrington@gmail.com> 1742166153 -0700	checkout: moving from rebuild to everything
+7ece3c9794a57c37f6028cad0e293b31ce0dad86 f61f07654326c7167d7ea09fffdf4135fd731a38 Ian Derrington <ian.derrington@gmail.com> 1742166165 -0700	commit: updates
+f61f07654326c7167d7ea09fffdf4135fd731a38 a9d8fe2254562fd13d3c4cc74200f171484cd922 Ian Derrington <ian.derrington@gmail.com> 1742166170 -0700	checkout: moving from everything to main
+a9d8fe2254562fd13d3c4cc74200f171484cd922 a9d8fe2254562fd13d3c4cc74200f171484cd922 Ian Derrington <ian.derrington@gmail.com> 1742166187 -0700	reset: moving to HEAD
+a9d8fe2254562fd13d3c4cc74200f171484cd922 a7d387cded4ef19533335d427c8645a108141462 Ian Derrington <ian.derrington@gmail.com> 1742167502 -0700	commit (merge): fucked
+a7d387cded4ef19533335d427c8645a108141462 f61f07654326c7167d7ea09fffdf4135fd731a38 Ian Derrington <ian.derrington@gmail.com> 1742167506 -0700	checkout: moving from main to everything

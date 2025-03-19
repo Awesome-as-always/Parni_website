@@ -25,17 +25,8 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
   const skipInProgressRef = useRef(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   
-  // Initialize typed content array with empty strings for each segment
-  useEffect(() => {
-    setTypedContent(Array(segments.length).fill(''));
-    // Start typing the first segment immediately
-    if (segments.length > 0) {
-      startTypingAnimation(0);
-    }
-  }, [segments.length]);
-  
-  // Function to handle typing animation for a specific segment
-  const startTypingAnimation = (segmentIndex: number) => {
+  // Memoize startTypingAnimation to prevent unnecessary recreations
+  const startTypingAnimation = React.useCallback((segmentIndex: number) => {
     if (segmentIndex >= segments.length) return;
     
     const currentSegment = segments[segmentIndex];
@@ -58,16 +49,8 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
     );
     
     typingControlsRef.current = controls;
-  };
-  
-  // When a new segment becomes visible, start typing it
-  useEffect(() => {
-    if (visibleSegments > 0) {
-      const currentSegmentIndex = visibleSegments - 1;
-      startTypingAnimation(currentSegmentIndex);
-    }
-  }, [visibleSegments]);
-  
+  }, [segments]);
+
   const completeCurrentSegment = () => {
     if (!isTyping) return false;
     
@@ -90,14 +73,32 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
     
     return true;
   };
-  
-  const handleProgression = () => {
+
+  // Memoize handleProgression to prevent unnecessary recreations
+  const handleProgression = React.useCallback(() => {
     if (isTyping) {
       completeCurrentSegment();
     } else if (visibleSegments < segments.length) {
       setVisibleSegments(prev => prev + 1);
     }
-  };
+  }, [isTyping, visibleSegments, segments.length, completeCurrentSegment]);
+
+  // When segments change, reset typed content
+  useEffect(() => {
+    setTypedContent(Array(segments.length).fill(''));
+    // Start typing the first segment immediately
+    if (segments.length > 0) {
+      startTypingAnimation(0);
+    }
+  }, [segments.length, startTypingAnimation]);
+  
+  // When a new segment becomes visible, start typing it
+  useEffect(() => {
+    if (visibleSegments > 0) {
+      const currentSegmentIndex = visibleSegments - 1;
+      startTypingAnimation(currentSegmentIndex);
+    }
+  }, [visibleSegments, startTypingAnimation]);
   
   // Handle keyboard events
   useEffect(() => {
@@ -110,7 +111,7 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
     
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [visibleSegments, segments.length, isTyping]);
+  }, [handleProgression]);
   
   // Handle scroll events
   useEffect(() => {
@@ -142,7 +143,7 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('wheel', handleScroll);
     };
-  }, [visibleSegments, segments.length, isTyping]);
+  }, [handleProgression]);
   
   // Add touch events for mobile
   useEffect(() => {
@@ -176,7 +177,7 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchmove', handleTouchMove);
     };
-  }, [visibleSegments, segments.length, isTyping]);
+  }, [handleProgression]);
   
   const handleRevealMore = () => {
     handleProgression();

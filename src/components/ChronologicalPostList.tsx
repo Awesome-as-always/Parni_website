@@ -105,7 +105,7 @@ const ChronologicalPostList: React.FC<ChronologicalPostListProps> = ({ posts, ro
         day: 'numeric'
       });
     } catch (e) {
-      logger.error('Error formatting date:', e);
+      logger.error(`Error formatting date: ${e}`);
       return dateString;
     }
   };

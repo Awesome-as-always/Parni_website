@@ -38,7 +38,7 @@ export async function readPagesConfig(dirPath: string): Promise<PagesConfig | nu
     
     return config || {};
   } catch (error) {
-    logger.error(`Error reading .pages config from ${dirPath}:`, error);
+    logger.error(`Error reading .pages config from ${dirPath}: ${error}`);
     return null;
   }
 }
@@ -124,7 +124,7 @@ export async function getRootPagesConfig(): Promise<PagesConfig | null> {
     const docsPath = path.join(process.cwd(), 'docs');
     return await readPagesConfig(docsPath);
   } catch (error) {
-    logger.error('Error reading root .pages config:', error);
+    logger.error(`Error reading root .pages config: ${error}`);
     return null;
   }
 } 

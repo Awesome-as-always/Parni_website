@@ -1,27 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
-import { BlogPostProps } from '@/lib/getBlogPosts';
 import BlogCard from './BlogCard';
 import FloatingShareButton from './FloatingShareButton';
-
-// Add adapter for compatibility with BlogCard component
-interface BlogPost {
-  metadata: {
-    title: string;
-    description?: string;
-    date?: string;
-    categories?: string[];
-    tags?: string[];
-    shareBlurbs?: {
-      twitter?: string;
-      facebook?: string;
-      linkedin?: string;
-    };
-  };
-  url: string;
-  childPosts?: BlogPost[];
-  displayStyle?: string;
-}
+import { BlogPostProps } from '@/lib/getBlogPosts';
 
 interface BlogPostWithChildrenProps {
   post: BlogPostProps;
@@ -29,18 +10,27 @@ interface BlogPostWithChildrenProps {
 }
 
 const BlogPostWithChildren: React.FC<BlogPostWithChildrenProps> = ({ post, childPosts }) => {
-  // Create adapter posts for BlogCard
-  const adaptedChildPosts = childPosts.map(p => ({
-    metadata: {
-      title: p.title || '',
-      description: p.excerpt,
-      date: p.date,
-      categories: p.categories,
-      tags: p.tags,
-      shareBlurbs: p.shareBlurbs
-    },
-    url: p.slug ? `/blog/${p.slug}` : '#'
-  } as BlogPost));
+  // Adapt child posts to match BlogPostProps interface
+  const adaptedChildPosts = childPosts.map(childPost => ({
+    ...childPost,
+    // Ensure all required properties are present
+    slug: childPost.slug || '',
+    title: childPost.title || 'Untitled',
+    date: childPost.date || new Date().toISOString().split('T')[0],
+    content: childPost.content || '',
+    htmlContent: childPost.htmlContent || '',
+    excerpt: childPost.excerpt || '',
+    description: childPost.description || '',
+    categories: childPost.categories || [],
+    bullets: childPost.bullets || [],
+    draft: childPost.draft || false,
+    path: childPost.path || [],
+    childPosts: childPost.childPosts || [],
+    childSlugs: childPost.childSlugs || [],
+    displayStyle: childPost.displayStyle || 'standard',
+    hierarchicalSlug: childPost.hierarchicalSlug || childPost.slug || '',
+    isIndexFile: childPost.isIndexFile || false
+  }));
 
   return (
     <div className="space-y-8">

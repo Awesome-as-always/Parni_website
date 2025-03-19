@@ -35,7 +35,6 @@ function FloatingShareButton({
   useEffect(() => {
     // Set current URL and initial scroll position
     setCurrentUrl(window.location.href);
-    setLastScrollY(window.scrollY);
     
     const handleScroll = throttle(() => {
       const currentScrollY = window.scrollY;
@@ -70,7 +69,7 @@ function FloatingShareButton({
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('click', handleClickOutside);
     };
-  }, [lastScrollY]);
+  }, []); // Empty dependency array since we're using state updater functions
   
   const toggleMenu = () => {
     setIsOpen(!isOpen);

@@ -36,7 +36,8 @@ export const getAllSectionPosts = cache(async (excludeSections: string[] = []): 
           sectionName: section.name
         }));
       } catch (error) {
-        logger.error(`Error fetching posts from section ${section.id}:`, error);
+        logger.error(`Error fetching posts from section ${section.id}: ${error}`);
+        // Continue with next section even if there's an error
         return [];
       }
     });
@@ -146,7 +147,7 @@ export const getAllSectionPosts = cache(async (excludeSections: string[] = []): 
     
     return sortedPosts;
   } catch (error) {
-    logger.error('Error fetching posts from all sections:', error);
+    logger.error(`Error fetching posts from all sections: ${error}`);
     return [];
   }
 }); 

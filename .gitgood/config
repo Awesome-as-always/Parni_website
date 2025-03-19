@@ -1,0 +1,32 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	ignorecase = true
+	precomposeunicode = true
+[remote "origin"]
+	url = git@github.com:Dicklesworthstone/nextjs-github-markdown-blog.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+	vscode-merge-base = origin/main
+[branch "fuckthis"]
+	vscode-merge-base = origin/main
+[branch "restored"]
+	vscode-merge-base = origin/main
+[branch "fuckthis2"]
+	vscode-merge-base = origin/main
+[branch "trying-tofix"]
+	vscode-merge-base = origin/main
+[branch "revert-to-fixed"]
+	vscode-merge-base = origin/main
+[branch "dunno"]
+	vscode-merge-base = origin/main
+[branch "this-works"]
+	vscode-merge-base = origin/main
+[branch "rebuild"]
+	vscode-merge-base = origin/main
+[branch "everything"]
+	vscode-merge-base = origin/main

@@ -1,0 +1,13 @@
+0000000000000000000000000000000000000000 41de0fb54a52d0f4944edf528d01043ecb1d1cf3 Ian Derrington <ian.derrington@gmail.com> 1741624727 -0700	branch: Created from HEAD
+41de0fb54a52d0f4944edf528d01043ecb1d1cf3 74165f379b6609fcff82711a7b11f483cdb8a11f Ian Derrington <ian.derrington@gmail.com> 1741731023 -0700	commit: fix sides
+74165f379b6609fcff82711a7b11f483cdb8a11f 41749a85d0407b2b7cd65d1e49f599d00fcd9bbe Ian Derrington <ian.derrington@gmail.com> 1741735629 -0700	commit: theoretically this does incremental static rendering
+41749a85d0407b2b7cd65d1e49f599d00fcd9bbe f5994f10929a836638deccc862e7ffc0a1bbdc5b Ian Derrington <ian.derrington@gmail.com> 1741801187 -0700	commit: This is working a bit better
+f5994f10929a836638deccc862e7ffc0a1bbdc5b a3b3f5f03eae862a09de69fc0b835fa4cebab8a5 Ian Derrington <ian.derrington@gmail.com> 1741811546 -0700	commit: this maybe works?
+a3b3f5f03eae862a09de69fc0b835fa4cebab8a5 fdea8908d158673830012b62de43acb3e2b41713 Ian Derrington <ian.derrington@gmail.com> 1741811567 -0700	commit: this maybe works?
+fdea8908d158673830012b62de43acb3e2b41713 ac11ea752977f79658d8627d2581e255e8e6db69 Ian Derrington <ian.derrington@gmail.com> 1741817971 -0700	commit: fixing links an getting better
+ac11ea752977f79658d8627d2581e255e8e6db69 9f98cde12a47afeb2e48f08d2d5e4e81cb3bea7d Ian Derrington <ian.derrington@gmail.com> 1741820313 -0700	commit: working better
+9f98cde12a47afeb2e48f08d2d5e4e81cb3bea7d 0a06b241fb6c20fd11f419e0d75ab661c5704318 Ian Derrington <ian.derrington@gmail.com> 1741891543 -0700	commit: Making chronological blog
+0a06b241fb6c20fd11f419e0d75ab661c5704318 826bdf5f88b30c83b4284e7316e8b45158f9c702 Ian Derrington <ian.derrington@gmail.com> 1741891558 -0700	commit: revise docss
+826bdf5f88b30c83b4284e7316e8b45158f9c702 3e4748dea897a718e81f9bedb82c79bf940e021e Ian Derrington <ian.derrington@gmail.com> 1741892776 -0700	commit: Lots of documentation updates
+3e4748dea897a718e81f9bedb82c79bf940e021e eaa3014e80bdf5083544830e8a6c73ae0d043625 Ian Derrington <ian.derrington@gmail.com> 1741901778 -0700	commit: adding docs but broken rendering
+eaa3014e80bdf5083544830e8a6c73ae0d043625 5436e133044ead53c09b3ef0687caef6d5e29dbf Ian Derrington <ian.derrington@gmail.com> 1741907341 -0700	commit: fucked
