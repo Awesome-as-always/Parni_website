@@ -10,14 +10,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SafeImage from '@/components/SafeImage';
 import ImageDebug from '@/components/ImageDebug';
-import dynamic from 'next/dynamic';
-import { formatDate } from '@/lib/utils/dates';
 import FloatingShareButton from '@/components/FloatingShareButton';
 import SocialShare from '@/components/SocialShare';
-
-// Dynamically import the ChatRenderer component with no SSR
-// This is necessary because it uses browser APIs like IntersectionObserver
-const ChatRenderer = dynamic(() => import('@/components/ChatRenderer'), { ssr: false });
+import type { Metadata, ResolvingMetadata } from 'next';
+import DynamicChatRenderer from '@/components/DynamicChatRenderer';
+import { formatDate } from '@/lib/utils/dates';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -58,6 +55,98 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
   return `/${[section, ...dirPath, cleanImagePath].join('/')}`;
 }
 
+// Generate metadata for dynamic pages
+// @ts-ignore - Next.js 15 has issues with this type
+export async function generateMetadata(
+  props: { params: { section: string; slug: string[] } },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const { section, slug } = props.params;
+  
+  // Construct the full slug
+  const fullSlug = `${section}/${slug.join('/')}`;
+  
+  // Try to find the post with different slug variations
+  let post = await getCachedPostBySlug(fullSlug);
+  
+  if (!post) {
+    // Try with hyphens converted to underscores
+    const underscoreSlug = fullSlug.replace(/-/g, '_');
+    post = await getCachedPostBySlug(underscoreSlug);
+  }
+  
+  if (!post) {
+    // Try with underscores converted to hyphens
+    const hyphenSlug = fullSlug.replace(/_/g, '-');
+    post = await getCachedPostBySlug(hyphenSlug);
+  }
+  
+  if (!post) {
+    // Handle special case for index files
+    if (slug[slug.length - 1] === 'index') {
+      const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
+      post = await getCachedPostBySlug(parentSlug);
+    }
+  }
+  
+  if (!post) {
+    // Return default metadata if post not found
+    const parentMetadata = await parent;
+    return {
+      title: 'Page Not Found',
+      description: 'The requested content could not be found.',
+    };
+  }
+  
+  // Get the image path
+  const slugSegments = post.slug.split('/').slice(1);
+  const imagePath = post.metadata.image 
+    ? getImagePath(post.metadata.image, section, slugSegments)
+    : DEFAULT_IMAGES.post;
+  
+  // Get the absolute URL for images
+  const parentMetadata = await parent;
+  const metadataBase = parentMetadata.metadataBase || new URL('https://www.ianderrington.com');
+  const absoluteImageUrl = imagePath.startsWith('http') 
+    ? imagePath 
+    : new URL(imagePath, metadataBase).toString();
+  
+  // Extract description from metadata or excerpt
+  const description = post.metadata.description || post.excerpt || 'No description available';
+  
+  // Return the metadata
+  return {
+    title: post.metadata.title,
+    description: description,
+    openGraph: {
+      title: post.metadata.title,
+      description: description,
+      url: `/${post.slug}`,
+      siteName: 'Ian Derrington',
+      images: [
+        {
+          url: absoluteImageUrl,
+          width: 1200,
+          height: 630,
+          alt: post.metadata.title,
+        },
+      ],
+      locale: 'en_US',
+      type: 'article',
+      publishedTime: post.metadata.date,
+      authors: post.metadata.author ? [post.metadata.author] : ['Ian Derrington'],
+      tags: post.metadata.tags || post.metadata.categories,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.metadata.title,
+      description: description,
+      images: [absoluteImageUrl],
+      creator: '@ianderrington',
+    },
+  };
+}
+
 // Generate static params for all posts
 export async function generateStaticParams() {
   const sections = await getCachedSections();
@@ -89,15 +178,11 @@ export async function generateStaticParams() {
   return params;
 }
 
-interface SlugPageProps {
-  params: {
-    section: string;
-    slug: string[];
-  };
-}
-
-export default async function SlugPage({ params }: SlugPageProps) {
-  const { section, slug } = params;
+// @ts-ignore - Next.js 15 has issues with this type
+export default async function SlugPage(
+  props: { params: { section: string; slug: string[] } }
+) {
+  const { section, slug } = props.params;
   
   // Validate section
   const sections = await getCachedSections();
@@ -315,7 +400,7 @@ function PostComponent({ post }: PostComponentProps) {
                   </div>
                 )}
                 <div className="chat-container">
-                  <ChatRenderer segments={contentSegments} initialSegmentsToShow={1} />
+                  <DynamicChatRenderer segments={contentSegments} initialSegmentsToShow={1} />
                 </div>
               </>
             ) : (

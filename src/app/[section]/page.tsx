@@ -15,6 +15,7 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import SocialShare from '@/components/SocialShare';
 import SearchUI from '@/components/SearchUI';
 import PostCard from '@/components/PostCard';
+import type { Metadata, ResolvingMetadata } from 'next';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -26,6 +27,82 @@ export async function generateStaticParams() {
   return sections.map(section => ({
     section: section.id,
   }));
+}
+
+// Generate metadata for section pages
+export async function generateMetadata(
+  { params }: { params: { section: string } },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const { section } = params;
+  
+  // Try to get the section information
+  const sections = await getCachedSections();
+  const sectionInfo = sections.find(s => s.id === section);
+  
+  if (!sectionInfo) {
+    return {
+      title: 'Section Not Found',
+      description: 'The requested section could not be found.',
+    };
+  }
+  
+  // Get the section content
+  const contentResult = await getCachedSectionContent(section);
+  const { rootPost, childPosts } = contentResult;
+  
+  // Use the appropriate image
+  let imagePath = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.section.blog;
+  
+  // If we have a root post with an image, use that instead
+  if (rootPost && rootPost.metadata.image) {
+    imagePath = rootPost.metadata.image.startsWith('/') 
+      ? rootPost.metadata.image 
+      : `/${section}/${rootPost.metadata.image}`;
+  }
+  
+  // Get the absolute URL for images
+  const parentMetadata = await parent;
+  const metadataBase = parentMetadata.metadataBase || new URL('https://www.ianderrington.com');
+  const absoluteImageUrl = imagePath.startsWith('http') 
+    ? imagePath 
+    : new URL(imagePath, metadataBase).toString();
+  
+  // Use section name or capitalize the section ID
+  const sectionTitle = sectionInfo.name || section.charAt(0).toUpperCase() + section.slice(1);
+  
+  // Use root post description or a default
+  const description = rootPost?.metadata.description || 
+                     rootPost?.excerpt || 
+                     `Explore ${sectionTitle} content by Ian Derrington`;
+  
+  return {
+    title: sectionTitle,
+    description: description,
+    openGraph: {
+      title: sectionTitle,
+      description: description,
+      url: `/${section}`,
+      siteName: 'Ian Derrington',
+      images: [
+        {
+          url: absoluteImageUrl,
+          width: 1200,
+          height: 630,
+          alt: sectionTitle,
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: sectionTitle,
+      description: description,
+      images: [absoluteImageUrl],
+      creator: '@ianderrington',
+    },
+  };
 }
 
 interface SectionPageProps {

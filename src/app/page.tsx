@@ -1,24 +1,40 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { Metadata } from 'next';
+import dynamic from 'next/dynamic';
+
+// Dynamically import components that use client-side functionality
+const FeatureCard = dynamic(() => import('@/components/home/FeatureCard'), { ssr: true });
+const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
+
+export const metadata: Metadata = {
+  title: 'Ian Derrington',
+  description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
+  openGraph: {
+    title: 'Ian Derrington',
+    description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
+    url: '/',
+    images: [
+      {
+        url: '/images/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Ian Derrington',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Ian Derrington',
+    description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
+    images: ['/images/og-image.jpg'],
+  },
+};
 
 interface FeatureCardProps {
   icon: React.ReactNode;
   title: string;
   description: string;
 }
-
-const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description }) => (
-  <motion.div 
-    whileHover={{ y: -5 }}
-    className="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-  >
-    <div className="text-blue-600 mb-4 text-3xl">{icon}</div>
-    <h3 className="text-xl font-bold mb-3 text-gray-800">{title}</h3>
-    <p className="text-gray-600 leading-relaxed">{description}</p>
-  </motion.div>
-);
 
 // SVG icons
 const LightbulbIcon = () => (
@@ -75,39 +91,7 @@ export default function Home() {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative pt-16 pb-20 lg:pt-24 lg:pb-28">
-            <div className="text-center lg:text-left">
-              <motion.h1 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-gray-900"
-              >
-                <span className="block">Welcome to</span>
-                <span className="block text-blue-600">Ian Derrington&apos;s World</span>
-              </motion.h1>
-              <motion.p 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto lg:mx-0"
-              >
-                Exploring ideas at the intersection of technology, innovation, and human potential.
-                Join me on a journey of discovery and continuous learning.
-              </motion.p>
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="mt-10 flex flex-col sm:flex-row justify-center lg:justify-start gap-4"
-              >
-                <Link
-                  href="/blog"
-                  className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-300 shadow-lg hover:shadow-xl"
-                >
-                  Explore My Blog
-                </Link>
-              </motion.div>
-            </div>
+            <AnimatedHero />
           </div>
         </div>
       </div>
