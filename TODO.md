@@ -1,3 +1,27 @@
+# Build Issues Fixed
+
+## Fixed Issues
+- Fixed `logger.error` and `logger.debug` usage across the codebase to consistently use template literals within a single string parameter
+- Corrected import path for `markdownToHtml` to use `./content/markdown` instead of the problematic implementation
+- Renamed problematic `markdownToHtml.ts` file to `markdownToHtml.ts.bak` to avoid conflicts
+
+## Remaining Issues
+- React Hook dependency warnings in several components:
+  - `src/components/BlogPost.tsx`: Missing dependency `lastScrollY` in `useEffect`
+  - `src/components/ChatRenderer.tsx`: `completeCurrentSegment` function causes dependencies to change on every render
+  - `src/components/FloatingShareButton.tsx`: Missing dependency `lastScrollY` in `useEffect`
+  - `src/components/MobileNavWrapper.tsx`: Missing dependency `lastScrollY` in `useEffect`
+  
+These warnings don't prevent the build from completing but should be addressed in future updates for best practices.
+
+## Future Improvements
+1. Add proper unit tests for components to catch issues before builds
+2. Consider refactoring components with hook dependency issues
+3. Standardize error logging practices across the codebase
+4. Document the logger API to prevent future misuse
+
+---
+
 # Blog System Rebuild
 
 Add to todo: TTS rendering system that puts information in a manner that can be hosted/shared. 
@@ -10,7 +34,7 @@ Add to todo: TTS rendering system that puts information in a manner that can be 
     - [x] Add hover-triggered share button on blog cards
       - [x] Make this look good - presently it has bad hovering behavior. It should fade out everything other than the local share circle to make it easy. 
       - [x] Position the share icon more inside the share card for better visual balance
-      - [ ] Make this not circle on mobile devices but use a standard modal
+      - [ ] Make this not circle on mobile devices but use a standard modal (it doesn't work. )
     - [ ] Add persistent share button on collection and blog 
     - [ ] Add platform-specific content formatting
       - [ ] Enable appropriate sharing behavior with the content-stubs being filled properly (according general to example_share.tsx)  
