@@ -11,7 +11,7 @@ import { toast } from 'react-hot-toast';
 
 interface FloatingShareButtonProps {
   title: string;
-  description: string;
+  description?: string;
   tags?: string[];
   shareBlurbs?: {
     twitter?: string;
@@ -22,7 +22,7 @@ interface FloatingShareButtonProps {
 
 function FloatingShareButton({
   title,
-  description,
+  description = '',
   tags,
   shareBlurbs,
 }: FloatingShareButtonProps) {
