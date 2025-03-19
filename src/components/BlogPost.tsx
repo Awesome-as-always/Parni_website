@@ -4,7 +4,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { formatDate } from "@/utils/dateFormatter";
 import { BlogPostProps } from "@/lib/getBlogPosts";
@@ -17,7 +17,7 @@ import Image from 'next/image';
 import SafeContent from './SafeContent';
 import TableOfContents from './TableOfContents';
 import { BookOpen, X } from 'lucide-react';
-import { throttle } from '@/utils/debounce';
+import { scrollThrottle } from '@/utils/debounce';
 
 interface BlogPostComponentProps {
   post: BlogPostProps;
@@ -27,39 +27,25 @@ interface BlogPostComponentProps {
 const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] }) => {
   const [tocOpen, setTocOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const throttledScrollRef = useRef<Function | null>(null);
+  const prevScrollY = useRef(0);
   
-  // Initialize throttled scroll handler
-  const initThrottledScroll = useCallback(() => {
-    if (!throttledScrollRef.current) {
-      throttledScrollRef.current = throttle((currentScrollY: number) => {
-        setLastScrollY(prevScrollY => {
-          if (currentScrollY > prevScrollY) {
-            setIsHeaderVisible(false);
-          } else {
-            setIsHeaderVisible(true);
-          }
-          return currentScrollY;
-        });
-      }, 200);
-    }
-  }, []);
-  
-  // Handle scroll events for header visibility
+  // Handle scroll events for header visibility with improved scroll throttling
   useEffect(() => {
-    // Initialize the throttled handler
-    initThrottledScroll();
-    
-    const handleScroll = () => {
-      if (throttledScrollRef.current) {
-        throttledScrollRef.current(window.scrollY);
+    const handleScroll = scrollThrottle(() => {
+      const currentScrollY = window.scrollY;
+      
+      if (currentScrollY > prevScrollY.current) {
+        setIsHeaderVisible(false);
+      } else {
+        setIsHeaderVisible(true);
       }
-    };
+      
+      prevScrollY.current = currentScrollY;
+    });
     
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [initThrottledScroll]);
+  }, []);
   
   // Listen for toggle-chapter-index event from MobileBottomNav
   useEffect(() => {

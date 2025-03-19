@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { DocTree, BlogPostProps } from '@/lib/getBlogPosts';
 import { getBlogUrl } from '@/lib/urlUtils';
 import { Menu, X } from 'lucide-react';
-import { throttle } from '@/utils/debounce';
+import { scrollThrottle } from '@/utils/debounce';
 
 interface BlogNavProps {
   tree: DocTree;
@@ -13,30 +13,8 @@ interface BlogNavProps {
 const BlogNav: React.FC<BlogNavProps> = ({ tree, currentSlug }) => {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [scrollPosition, setScrollPosition] = useState(0);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const throttledScrollRef = useRef<Function | null>(null);
-  
-  // Create a throttled scroll handler using useCallback
-  const createThrottledScrollHandler = useCallback(() => {
-    if (!throttledScrollRef.current) {
-      throttledScrollRef.current = throttle((currentScrollY: number) => {
-        setScrollPosition(prevScrollY => {
-          // Determine if header is visible
-          if (currentScrollY < 10) {
-            setIsHeaderVisible(true);
-          } else if (currentScrollY > prevScrollY) {
-            // Scrolling down
-            setIsHeaderVisible(false);
-          } else {
-            // Scrolling up
-            setIsHeaderVisible(true);
-          }
-          return currentScrollY;
-        });
-      }, 200);
-    }
-  }, []);
+  const prevScrollY = useRef(0);
   
   // Handle window resize
   useEffect(() => {
@@ -65,20 +43,28 @@ const BlogNav: React.FC<BlogNavProps> = ({ tree, currentSlug }) => {
     return () => window.removeEventListener('toggle-chapter-index', handleToggleChapterIndex);
   }, [mobileNavOpen]);
   
-  // Handle scroll behavior with proper throttling
+  // Handle scroll behavior with improved scroll throttling
   useEffect(() => {
-    // Initialize the throttled handler
-    createThrottledScrollHandler();
-    
-    const handleScroll = () => {
-      if (throttledScrollRef.current) {
-        throttledScrollRef.current(window.scrollY);
+    const handleScroll = scrollThrottle(() => {
+      const currentScrollY = window.scrollY;
+      
+      // Determine if header is visible
+      if (currentScrollY < 10) {
+        setIsHeaderVisible(true);
+      } else if (currentScrollY > prevScrollY.current) {
+        // Scrolling down
+        setIsHeaderVisible(false);
+      } else {
+        // Scrolling up
+        setIsHeaderVisible(true);
       }
-    };
+      
+      prevScrollY.current = currentScrollY;
+    });
     
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [createThrottledScrollHandler]);
+  }, []);
   
   const renderTree = (node: DocTree, depth = 0) => {
     return Object.entries(node).map(([key, value]) => {

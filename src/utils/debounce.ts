@@ -27,24 +27,82 @@ export function debounce<T extends (...args: any[]) => any>(
 }
 
 /**
- * Creates a throttled function that only invokes func at most once per every wait milliseconds.
+ * Creates a throttled function that only invokes func at most once per animation frame,
+ * with additional time throttling for heavy operations.
+ * 
+ * This implementation is optimized for scroll events to prevent excessive
+ * history API calls that can cause browser throttling warnings.
  * 
  * @param func The function to throttle
- * @param wait The number of milliseconds to throttle invocations to
+ * @param wait The minimum number of milliseconds between invocations
  * @returns A throttled version of the original function
  */
 export function throttle<T extends (...args: any[]) => any>(
   func: T,
-  wait: number
+  wait: number = 100
 ): (...args: Parameters<T>) => void {
   let lastCall = 0;
+  let requestId: number | null = null;
+  let lastArgs: Parameters<T> | null = null;
   
-  return function(...args: Parameters<T>) {
+  // Function to execute on animation frame
+  const executeOnAnimationFrame = () => {
+    requestId = null;
     const now = Date.now();
     
-    if (now - lastCall >= wait) {
+    // Only execute if enough time has passed
+    if (now - lastCall >= wait && lastArgs) {
       lastCall = now;
-      func(...args);
+      func(...lastArgs);
+      lastArgs = null;
+    } else if (lastArgs) {
+      // Still need to execute, but wait for next frame
+      scheduleAnimationFrame();
+    }
+  };
+  
+  // Schedule the execution on the next animation frame
+  const scheduleAnimationFrame = () => {
+    if (!requestId) {
+      requestId = requestAnimationFrame(executeOnAnimationFrame);
+    }
+  };
+  
+  // Return the throttled function
+  return function(...args: Parameters<T>) {
+    // Always capture the latest arguments
+    lastArgs = args;
+    
+    // Schedule execution
+    scheduleAnimationFrame();
+  };
+}
+
+/**
+ * Creates a throttled function specifically optimized for scroll events.
+ * Uses requestAnimationFrame for better performance and reduced CPU usage.
+ * 
+ * @param func The function to execute on scroll
+ * @returns A scroll-optimized throttled function
+ */
+export function scrollThrottle<T extends (...args: any[]) => any>(
+  func: T
+): (...args: Parameters<T>) => void {
+  let ticking = false;
+  let lastArgs: Parameters<T> | null = null;
+  
+  return function(...args: Parameters<T>) {
+    lastArgs = args;
+    
+    if (!ticking) {
+      ticking = true;
+      
+      requestAnimationFrame(() => {
+        if (lastArgs) {
+          func(...lastArgs);
+        }
+        ticking = false;
+      });
     }
   };
 } 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import MobileBottomNav from './MobileBottomNav';
 import { usePathname } from 'next/navigation';
-import { throttle } from '@/utils/debounce';
+import { scrollThrottle } from '@/utils/debounce';
 import { clientLogger } from '@/lib/clientLogger';
 
 interface MobileNavWrapperProps {
@@ -12,9 +12,8 @@ interface MobileNavWrapperProps {
 
 const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const prevScrollY = useRef(0);
   const pathname = usePathname();
-  const throttledScrollRef = useRef<((...args: any[]) => void) | null>(null);
   
   // Only show mobile nav on blog post pages
   const isBlogPost = pathname?.includes('/blog/') && pathname?.split('/').length > 2;
@@ -22,31 +21,23 @@ const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
   // Debug log
   clientLogger.debug(`MobileNavWrapper rendering: ${pathname}, isBlogPost: ${isBlogPost}`);
   
-  // Handle scroll behavior with proper throttling
+  // Handle scroll behavior using the new scrollThrottle utility
   useEffect(() => {
-    // Create the throttled scroll handler only once
-    if (!throttledScrollRef.current) {
-      throttledScrollRef.current = throttle((currentScrollY: number) => {
-        setLastScrollY(prevScrollY => {
-          // If scrolling down more than 10px, hide header
-          if (currentScrollY > prevScrollY + 10) {
-            setIsHeaderVisible(false);
-          } 
-          // If scrolling up more than 10px, show header
-          else if (prevScrollY > currentScrollY + 10) {
-            setIsHeaderVisible(true);
-          }
-          return currentScrollY;
-        });
-      }, 200);
-    }
-
-    const handleScroll = () => {
+    const handleScroll = scrollThrottle(() => {
       const currentScrollY = window.scrollY;
-      if (throttledScrollRef.current) {
-        throttledScrollRef.current(currentScrollY);
+      
+      // If scrolling down more than 10px, hide header
+      if (currentScrollY > prevScrollY.current + 10) {
+        setIsHeaderVisible(false);
+      } 
+      // If scrolling up more than 10px, show header
+      else if (prevScrollY.current > currentScrollY + 10) {
+        setIsHeaderVisible(true);
       }
-    };
+      
+      // Update reference to current scroll position
+      prevScrollY.current = currentScrollY;
+    });
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     clientLogger.debug('Added scroll event listener in MobileNavWrapper');

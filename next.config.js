@@ -91,6 +91,10 @@ const nextConfig = {
     // your project has ESLint errors.
     ignoreDuringBuilds: true,
   },
+  experimental: {
+    // Disable automatic scroll restoration to prevent excessive history calls
+    scrollRestoration: false,
+  },
 };
 
 module.exports = nextConfig; 
