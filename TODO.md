@@ -16,6 +16,10 @@
   - [x] Optimized scroll event handling across all components
   - [x] Fixed the root cause in multiple components (BlogPost, FloatingShareButton, MobileNavWrapper, BlogNav)
 - [x] Fixed Next.js 15 build error by wrapping useSearchParams() in Suspense boundary in ClientLayout component
+- [x] Eliminated deployment throttling warnings by replacing scroll event listeners with IntersectionObserver in key components:
+  - [x] FloatingShareButton - changed to use sentinels instead of scroll position tracking
+  - [x] MobileNavWrapper - replaced scroll events with top/bottom sentinels for nav visibility
+  - [x] BlogPost - implemented observer pattern for header visibility
 
 ## Post URL and Key Handling
 
