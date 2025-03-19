@@ -10,6 +10,11 @@
 - [x] Added error handling for blog page rendering
 - [x] Fixed "Throttling navigation" browser warning due to excessive history.replaceState calls during scrolling
 - [x] Applied proper scroll event throttling in all components with scroll listeners
+- [x] Added fundamental fixes to prevent excessive history API calls:
+  - [x] Disabled Next.js automatic scroll restoration in next.config.js
+  - [x] Implemented requestAnimationFrame-based scroll throttling
+  - [x] Optimized scroll event handling across all components
+  - [x] Fixed the root cause in multiple components (BlogPost, FloatingShareButton, MobileNavWrapper, BlogNav)
 
 ## Post URL and Key Handling
 
