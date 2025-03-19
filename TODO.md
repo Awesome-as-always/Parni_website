@@ -15,6 +15,7 @@
   - [x] Implemented requestAnimationFrame-based scroll throttling
   - [x] Optimized scroll event handling across all components
   - [x] Fixed the root cause in multiple components (BlogPost, FloatingShareButton, MobileNavWrapper, BlogNav)
+- [x] Fixed Next.js 15 build error by wrapping useSearchParams() in Suspense boundary in ClientLayout component
 
 ## Post URL and Key Handling
 

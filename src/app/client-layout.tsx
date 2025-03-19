@@ -1,14 +1,14 @@
 'use client'
 
-import React, { useEffect } from 'react'
+import React, { useEffect, Suspense } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Providers } from './providers'
 import MobileNavWrapper from '@/components/MobileNavWrapper'
 import '@fontsource/inter'
 import { initCardEffects } from './card-effects'
 
-// Implements a proper scroll management solution
-export default function ClientLayout({
+// Wrapper component that uses the hooks inside Suspense
+function ClientLayoutContent({
   children,
 }: {
   children: React.ReactNode
@@ -55,5 +55,20 @@ export default function ClientLayout({
         {children}
       </MobileNavWrapper>
     </Providers>
-  )
+  );
+}
+
+// Implements a proper scroll management solution
+export default function ClientLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <ClientLayoutContent>
+        {children}
+      </ClientLayoutContent>
+    </Suspense>
+  );
 } 
