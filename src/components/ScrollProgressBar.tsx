@@ -1,20 +1,39 @@
 // src/components/ScrollProgressBar.tsx
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 
 const ScrollProgressBar: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
-
+  const ticking = useRef(false);
+  
   useEffect(() => {
-    const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const currentScroll = window.scrollY;
-      const scrollPercentage = (currentScroll / totalScroll) * 100;
-      setScrollProgress(scrollPercentage);
+    const totalHeight = () => document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    
+    const updateProgress = () => {
+      // Only update if document has scrollable area
+      if (totalHeight() > 0) {
+        const currentScroll = window.scrollY;
+        const scrollPercentage = (currentScroll / totalHeight()) * 100;
+        setScrollProgress(scrollPercentage);
+      }
+      ticking.current = false;
     };
-
-    window.addEventListener('scroll', handleScroll);
+    
+    const handleScroll = () => {
+      if (!ticking.current) {
+        // Use requestAnimationFrame for better performance
+        // This prevents excessive state updates during fast scrolling
+        ticking.current = true;
+        requestAnimationFrame(updateProgress);
+      }
+    };
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    
+    // Initial calculation
+    handleScroll();
+    
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 

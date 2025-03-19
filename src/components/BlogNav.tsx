@@ -43,27 +43,42 @@ const BlogNav: React.FC<BlogNavProps> = ({ tree, currentSlug }) => {
     return () => window.removeEventListener('toggle-chapter-index', handleToggleChapterIndex);
   }, [mobileNavOpen]);
   
-  // Handle scroll behavior with improved scroll throttling
+  // Handle scroll behavior with IntersectionObserver instead of scroll events
   useEffect(() => {
-    const handleScroll = scrollThrottle(() => {
-      const currentScrollY = window.scrollY;
-      
-      // Determine if header is visible
-      if (currentScrollY < 10) {
-        setIsHeaderVisible(true);
-      } else if (currentScrollY > prevScrollY.current) {
-        // Scrolling down
-        setIsHeaderVisible(false);
-      } else {
-        // Scrolling up
-        setIsHeaderVisible(true);
-      }
-      
-      prevScrollY.current = currentScrollY;
-    });
+    const topSentinel = document.createElement('div');
+    topSentinel.style.position = 'fixed';
+    topSentinel.style.top = '0';
+    topSentinel.style.height = '5px';
+    topSentinel.style.width = '100%';
+    topSentinel.style.pointerEvents = 'none';
+    topSentinel.style.opacity = '0';
+    document.body.appendChild(topSentinel);
     
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
+          // At top of page or scrolling up
+          setIsHeaderVisible(true);
+        } else {
+          // Check if we're not at the top before hiding
+          if (window.scrollY > 10) {
+            setIsHeaderVisible(false);
+          }
+        }
+      },
+      { 
+        threshold: 0.1,
+        rootMargin: '-5px 0px 0px 0px'
+      }
+    );
+    
+    observer.observe(topSentinel);
+    
+    return () => {
+      observer.disconnect();
+      topSentinel.remove();
+    };
   }, []);
   
   const renderTree = (node: DocTree, depth = 0) => {

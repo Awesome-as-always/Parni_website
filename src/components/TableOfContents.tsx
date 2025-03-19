@@ -40,27 +40,47 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
     return () => window.removeEventListener('resize', checkIsMobile);
   }, []);
 
-  // Handle scroll behavior
+  // Handler scroll behavior with IntersectionObserver instead of scroll events
   React.useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrollPosition(currentScrollY);
-      
-      // Determine if header is visible
-      if (currentScrollY < 10) {
-        setIsHeaderVisible(true);
-      } else if (currentScrollY > scrollPosition) {
-        // Scrolling down
-        setIsHeaderVisible(false);
-      } else {
-        // Scrolling up
-        setIsHeaderVisible(true);
-      }
-    };
+    const headerSentinel = document.createElement('div');
+    headerSentinel.style.position = 'fixed';
+    headerSentinel.style.top = '0';
+    headerSentinel.style.height = '10px';
+    headerSentinel.style.width = '100%';
+    headerSentinel.style.pointerEvents = 'none';
+    headerSentinel.style.opacity = '0';
+    document.body.appendChild(headerSentinel);
     
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [scrollPosition]);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // When top sentinel is visible, show header (scrolling up or at top)
+        // When not visible (scrolled down), check if we're scrolling up or down
+        const entry = entries[0];
+        if (entry.isIntersecting) {
+          // At top of page or scrolling up
+          setIsHeaderVisible(true);
+        } else {
+          // Only hide header if we're not at the top of page
+          if (window.scrollY > 10) {
+            setIsHeaderVisible(false);
+          }
+        }
+      },
+      { threshold: [0, 0.5, 1] }
+    );
+    
+    if (headerSentinel) {
+      observer.observe(headerSentinel);
+    }
+    
+    return () => {
+      if (headerSentinel) {
+        observer.unobserve(headerSentinel);
+        headerSentinel.remove();
+      }
+      observer.disconnect();
+    };
+  }, []);
 
   // Extract headings from content
   React.useEffect(() => {
