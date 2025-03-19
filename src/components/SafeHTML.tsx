@@ -17,50 +17,57 @@ export default function SafeHTML({ html, className = '' }: SafeHTMLProps) {
     // Set the HTML content
     container.innerHTML = html;
 
-    // Execute scripts sequentially
+    // Find all scripts
     const scripts = Array.from(container.getElementsByTagName('script'));
     
-    // Execute loader scripts first, then inline scripts
-    const loaderScripts = scripts.filter(s => s.src);
-    const inlineScripts = scripts.filter(s => !s.src);
-    
-    // Helper to create and execute a script
-    const executeScript = (oldScript: HTMLScriptElement): Promise<void> => {
+    // Separate scripts by type
+    const externalScripts = scripts.filter(script => script.src);
+    const inlineScripts = scripts.filter(script => !script.src);
+
+    // Helper to load a script and wait for it to complete
+    const loadScript = (oldScript: HTMLScriptElement): Promise<void> => {
       return new Promise((resolve) => {
         const newScript = document.createElement('script');
+        
+        // Copy all attributes
         Array.from(oldScript.attributes).forEach(attr => {
           newScript.setAttribute(attr.name, attr.value);
         });
         
-        // For src scripts, wait for load
+        // For external scripts, wait for them to load
         if (oldScript.src) {
           newScript.onload = () => resolve();
-          newScript.onerror = () => resolve(); // Continue on error
-        } else {
+          newScript.onerror = () => resolve(); // Continue even if there's an error
+        }
+        
+        // For inline scripts, just set the content
+        if (!oldScript.src) {
           newScript.innerHTML = oldScript.innerHTML;
         }
         
+        // Replace the script
         oldScript.parentNode?.replaceChild(newScript, oldScript);
         
         // For inline scripts, resolve immediately
         if (!oldScript.src) {
-          resolve();
+          setTimeout(resolve, 0);
         }
       });
     };
 
-    // Execute all scripts in sequence
-    async function executeScripts() {
-      // Execute loaders first
-      for (const script of loaderScripts) {
-        await executeScript(script);
+    // Execute scripts in sequence to ensure dependency order
+    const executeScripts = async () => {
+      // First load all external scripts
+      for (const script of externalScripts) {
+        await loadScript(script);
       }
-      // Then execute inline scripts
+      
+      // Then execute all inline scripts
       for (const script of inlineScripts) {
-        await executeScript(script);
+        await loadScript(script);
       }
-    }
-
+    };
+    
     executeScripts().catch(console.error);
   }, [html]);
 
