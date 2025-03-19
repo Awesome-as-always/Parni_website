@@ -8,6 +8,8 @@
 - [x] Improved client-side useEffect hooks to prevent excessive re-rendering
 - [x] Added proper caching for API routes to improve performance
 - [x] Added error handling for blog page rendering
+- [x] Fixed "Throttling navigation" browser warning due to excessive history.replaceState calls during scrolling
+- [x] Applied proper scroll event throttling in all components with scroll listeners
 
 ## Post URL and Key Handling
 
