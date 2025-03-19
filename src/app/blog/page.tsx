@@ -4,12 +4,24 @@ import blogConfig from '@/lib/content/blog-config';
 import { getAllTags } from '@/lib/content/tags';
 import dynamic from 'next/dynamic';
 
-// Dynamically import client components
-const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), { ssr: true });
+// Dynamically import client components with loading state
+const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
+  ssr: true,
+  loading: () => (
+    <div className="py-10 flex justify-center items-center">
+      <div className="animate-pulse flex space-x-4">
+        <div className="h-6 w-6 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+        <div className="h-6 w-6 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+        <div className="h-6 w-6 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+      </div>
+    </div>
+  )
+});
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
 
+// Export metadata for the blog page
 export const metadata: Metadata = {
   title: blogConfig.title,
   description: blogConfig.description,
@@ -17,11 +29,22 @@ export const metadata: Metadata = {
     title: blogConfig.title,
     description: blogConfig.description,
     type: 'website',
+    siteName: 'Ian Derrington',
+    images: [
+      {
+        url: '/images/default-blog.jpg',
+        width: 1200,
+        height: 630,
+        alt: blogConfig.title,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: blogConfig.title,
     description: blogConfig.description,
+    images: ['/images/default-blog.jpg'],
+    creator: '@ianderrington',
   },
 };
 
@@ -43,63 +66,81 @@ export default async function BlogPage() {
     );
   }
 
-  // Fetch initial posts and tags
-  const allPosts = await getCachedAllContent();
-  
-  // Filter posts by section inclusion/exclusion if configured
-  let filteredPosts = allPosts;
-  
-  if (blogConfig.includeSections.length > 0) {
-    filteredPosts = filteredPosts.filter(post => {
-      const section = post.slug.split('/')[0];
-      return blogConfig.includeSections.includes(section);
+  try {
+    // Fetch initial posts and tags
+    const allPosts = await getCachedAllContent();
+    
+    // Filter posts by section inclusion/exclusion if configured
+    let filteredPosts = allPosts;
+    
+    if (blogConfig.includeSections.length > 0) {
+      filteredPosts = filteredPosts.filter(post => {
+        const section = post.slug.split('/')[0];
+        return blogConfig.includeSections.includes(section);
+      });
+    }
+    
+    if (blogConfig.excludeSections.length > 0) {
+      filteredPosts = filteredPosts.filter(post => {
+        const section = post.slug.split('/')[0];
+        return !blogConfig.excludeSections.includes(section);
+      });
+    }
+    
+    // Filter out index posts and empty posts
+    filteredPosts = filteredPosts.filter(post => 
+      !post.isIndex && 
+      post.html && 
+      post.html.length > 0
+    );
+    
+    // Sort posts by date (newest first)
+    const sortedPosts = [...filteredPosts].sort((a, b) => {
+      const dateA = new Date(a.metadata.date || '').getTime();
+      const dateB = new Date(b.metadata.date || '').getTime();
+      return dateB - dateA;
     });
-  }
-  
-  if (blogConfig.excludeSections.length > 0) {
-    filteredPosts = filteredPosts.filter(post => {
-      const section = post.slug.split('/')[0];
-      return !blogConfig.excludeSections.includes(section);
-    });
-  }
-  
-  // Filter out index posts and empty posts
-  filteredPosts = filteredPosts.filter(post => 
-    !post.isIndex && 
-    post.html && 
-    post.html.length > 0
-  );
-  
-  // Sort posts by date (newest first)
-  const sortedPosts = [...filteredPosts].sort((a, b) => {
-    const dateA = new Date(a.metadata.date || '').getTime();
-    const dateB = new Date(b.metadata.date || '').getTime();
-    return dateB - dateA;
-  });
-  
-  // Get initial page of posts
-  const initialPosts = sortedPosts.slice(0, blogConfig.postsPerPage);
-  
-  // Get tags if enabled
-  const tags = blogConfig.enableTags ? getAllTags(filteredPosts) : [];
-  
-  // Calculate if there are more posts
-  const hasMoreInitial = initialPosts.length < sortedPosts.length;
+    
+    // Get initial page of posts
+    const initialPosts = sortedPosts.slice(0, blogConfig.postsPerPage);
+    
+    // Get tags if enabled (limit to tags that have posts)
+    const tags = blogConfig.enableTags ? getAllTags(filteredPosts) : [];
+    
+    // Calculate if there are more posts
+    const hasMoreInitial = initialPosts.length < sortedPosts.length;
 
-  return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-4">{blogConfig.title}</h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>
+    return (
+      <div className="container mx-auto px-4 py-12">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold mb-4">{blogConfig.title}</h1>
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>
+        </div>
+        
+        <div className="max-w-6xl mx-auto">
+          <BlogGridClient 
+            initialPosts={initialPosts}
+            tags={tags}
+            hasMoreInitial={hasMoreInitial}
+          />
+        </div>
       </div>
-      
-      <div className="max-w-6xl mx-auto">
-        <BlogGridClient 
-          initialPosts={initialPosts}
-          tags={tags}
-          hasMoreInitial={hasMoreInitial}
-        />
+    );
+  } catch (error) {
+    console.error('Error rendering blog page:', error);
+    return (
+      <div className="container mx-auto px-4 py-12">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold mb-4">{blogConfig.title}</h1>
+          <p className="text-lg text-gray-600 dark:text-gray-400">{blogConfig.description}</p>
+        </div>
+        <div className="mt-12 text-center bg-red-50 dark:bg-red-900/20 p-6 rounded-lg">
+          <h2 className="text-xl font-bold text-red-600 dark:text-red-400 mb-2">Error Loading Blog</h2>
+          <p className="text-gray-700 dark:text-gray-300">
+            There was a problem loading the blog content. Please try refreshing the page.
+          </p>
+        </div>
       </div>
-    </div>
-  );
+    );
+  }
 } 

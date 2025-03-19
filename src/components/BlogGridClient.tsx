@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { Post } from '@/lib/content';
 import { TagInfo } from '@/lib/content/tags';
 import BlogGrid from './BlogGrid';
@@ -20,29 +20,38 @@ export default function BlogGridClient({
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(hasMoreInitial);
+  const [initialFilteredPosts, setInitialFilteredPosts] = useState<Post[]>(initialPosts);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  // Set mounted flag on initial render to prevent useEffect from running during SSR
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleTagSelected = useCallback((tag: string) => {
     if (tag === 'clear-all') {
       setSelectedTags([]);
       setPage(1);
-      setHasMore(true);
+      setHasMore(hasMoreInitial);
+      setInitialFilteredPosts(initialPosts);
       return;
     }
     
     setSelectedTags(prev => {
       const isTagSelected = prev.includes(tag);
-      const newTags = isTagSelected 
+      return isTagSelected 
         ? prev.filter(t => t !== tag) 
         : [...prev, tag];
-      
-      return newTags;
     });
     setPage(1);
-    setHasMore(true);
-  }, []);
+  }, [hasMoreInitial, initialPosts]);
 
   const loadMorePosts = useCallback(async () => {
     try {
+      if (isLoading) return [];
+      
+      setIsLoading(true);
       const nextPage = page + 1;
       const queryParams = new URLSearchParams({
         page: nextPage.toString(),
@@ -64,23 +73,32 @@ export default function BlogGridClient({
       const data = await response.json();
       setPage(nextPage);
       setHasMore(data.pagination.hasMore);
+      setIsLoading(false);
       
       return data.posts as Post[];
     } catch (error) {
       console.error('Error loading more posts:', error);
+      setIsLoading(false);
       return [];
     }
-  }, [page, selectedTags]);
+  }, [page, selectedTags, isLoading]);
 
-  React.useEffect(() => {
+  // This effect fetches filtered posts when tags change
+  useEffect(() => {
+    // Skip if not mounted yet (prevent SSR issues)
+    if (!isMounted) return;
+    
+    // Skip unnecessary fetches for empty tag selections
     if (selectedTags.length === 0) {
       setInitialFilteredPosts(initialPosts);
       setHasMore(hasMoreInitial);
       return;
     }
     
-    const fetchPostsForTags = async () => {
+    // Use a timeout to debounce the fetch
+    const timer = setTimeout(async () => {
       try {
+        setIsLoading(true);
         const queryParams = new URLSearchParams({
           page: '1',
           limit: blogConfig.postsPerPage.toString(),
@@ -97,23 +115,18 @@ export default function BlogGridClient({
         }
         
         const data = await response.json();
-        return {
-          posts: data.posts as Post[],
-          hasMore: data.pagination.hasMore
-        };
+        setInitialFilteredPosts(data.posts);
+        setHasMore(data.pagination.hasMore);
       } catch (error) {
         console.error('Error fetching posts for tags:', error);
-        return { posts: [], hasMore: false };
+        // On error, just keep showing what we had
+      } finally {
+        setIsLoading(false);
       }
-    };
+    }, 300); // 300ms debounce
     
-    fetchPostsForTags().then(({ posts, hasMore }) => {
-      setInitialFilteredPosts(posts);
-      setHasMore(hasMore);
-    });
-  }, [selectedTags, initialPosts, hasMoreInitial]);
-
-  const [initialFilteredPosts, setInitialFilteredPosts] = useState<Post[]>(initialPosts);
+    return () => clearTimeout(timer);
+  }, [selectedTags, initialPosts, hasMoreInitial, isMounted]);
 
   return (
     <BlogGrid
