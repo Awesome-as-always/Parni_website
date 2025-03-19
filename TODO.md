@@ -20,6 +20,10 @@
   - [x] FloatingShareButton - changed to use sentinels instead of scroll position tracking
   - [x] MobileNavWrapper - replaced scroll events with top/bottom sentinels for nav visibility
   - [x] BlogPost - implemented observer pattern for header visibility
+  - [x] TableOfContents - replaced scroll tracking with IntersectionObserver for header visibility
+  - [x] BlogNav - implemented sentinel-based visibility detection
+  - [x] ScrollProgressBar - optimized with requestAnimationFrame to prevent excessive updates
+  - [x] ScrollToTopButton - replaced scroll listener with IntersectionObserver for button visibility
 
 ## Post URL and Key Handling
 
