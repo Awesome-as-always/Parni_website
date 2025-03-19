@@ -1,5 +1,27 @@
 # Build Issues Fixed
 
+- [x] Fixed logger formatting issues
+- [x] Resolved import path conflicts
+- [x] Fixed missing dependencies in useEffect hooks
+- [x] Updated OG metadata generation for proper social sharing
+
+## Post URL and Key Handling
+
+### Current Approach
+- [x] Use direct post slugs as React keys for consistency with URL structure
+- [x] Keep URL sharing and component keys aligned to support analytics tracking
+- [x] Created tools to identify and fix duplicate slugs rather than masking with synthetic keys
+- [x] Added scripts to easily add custom slugs to markdown frontmatter when needed
+
+### Tools
+- [x] `find-duplicate-slugs.js` - Identifies any duplicate slug conflicts in content
+- [x] `add-custom-slug.js` - Adds a custom slug to a markdown file's frontmatter
+
+### Best Practices
+- [ ] When creating new content, ensure unique paths and slugs
+- [ ] For posts with duplicate paths, add explicit slugs in frontmatter
+- [ ] Use consistent naming conventions for content files
+- [ ] Maintain direct mapping between URLs and React keys for better tracking
 
 ---
 

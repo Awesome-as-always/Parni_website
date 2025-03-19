@@ -16,6 +16,7 @@ import type { Metadata, ResolvingMetadata } from 'next';
 import DynamicChatRenderer from '@/components/DynamicChatRenderer';
 import { formatDate } from '@/lib/utils/dates';
 import { logger } from '@/lib/logger';
+import PostCard from '@/components/PostCard';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -563,7 +564,7 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
           <div className="mb-8">
             <h2 className="text-2xl font-bold mb-4 border-b border-gray-200 dark:border-gray-700 pb-2 text-center">Collections</h2>
             <div className="flex flex-wrap justify-center gap-2">
-              {sortedFolderItems.map(item => {
+              {sortedFolderItems.map((item, index) => {
                 const folderName = item.slug;
                 const folderTitle = item.indexPost?.metadata.title || 
                                    folderName.charAt(0).toUpperCase() + folderName.slice(1).replace(/-/g, ' ');
@@ -586,16 +587,17 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
                   : DEFAULT_IMAGES.collection;
                 
                 return (
-                  <FolderCard 
-                    key={item.fullSlug} 
-                    slug={item.fullSlug} 
-                    title={folderTitle} 
-                    excerpt={folderExcerpt}
-                    postCount={item.posts.length}
-                    imagePath={imagePath}
-                    section={section}
-                    folderSlug={folderPathSegments}
-                  />
+                  <div key={item.fullSlug} className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
+                    <FolderCard 
+                      slug={item.fullSlug} 
+                      title={folderTitle} 
+                      excerpt={folderExcerpt}
+                      postCount={item.posts.length}
+                      imagePath={imagePath}
+                      section={section}
+                      folderSlug={folderPathSegments}
+                    />
+                  </div>
                 );
               })}
             </div>
@@ -608,11 +610,13 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
             <h2 className="text-2xl font-bold mb-4 border-b border-gray-200 dark:border-gray-700 pb-2 text-center">Posts</h2>
             <div className="flex flex-wrap justify-center gap-2">
               {sortedDirectChildPosts.map(childPost => (
-                <PostCard 
-                  key={childPost.slug} 
-                  post={childPost} 
-                  section={section}
-                />
+                <div key={childPost.slug} className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
+                  <PostCard 
+                    post={childPost} 
+                    section={section}
+                    showDate={true}
+                  />
+                </div>
               ))}
             </div>
           </div>
@@ -625,60 +629,6 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
         tags={post.metadata.tags}
         shareBlurbs={post.metadata.shareBlurbs}
       />
-    </div>
-  );
-}
-
-interface PostCardProps {
-  post: Post;
-  section: string;
-}
-
-function PostCard({ post, section }: PostCardProps) {
-  // Get the path segments after the section
-  const slugSegments = post.slug.split('/').slice(1);
-  const imagePath = getImagePath(post.metadata.image, section, slugSegments);
-  
-  // Remove section prefix from slug if it exists to avoid duplication
-  const slug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;
-  
-  return (
-    <div className="w-full sm:w-1/3 md:w-1/4 lg:w-1/5 p-1 flex justify-center" style={{ maxWidth: '280px', minWidth: '240px' }}>
-      <div className="post-card w-full relative group">
-        <Link href={`/${section}/${slug}`} className="block">
-          <div className="post-card-image-container">
-            <SafeImage 
-              src={imagePath}
-              alt={post.metadata.title || 'Post image'}
-              width={300}
-              height={200}
-              className="post-card-image"
-            />
-          </div>
-          <div className="post-card-content">
-            <h3 className="post-card-title">{post.metadata.title}</h3>
-            {post.metadata.date && (
-              <p className="post-card-date">{formatDate(post.metadata.date)}</p>
-            )}
-            {post.metadata.description && (
-              <p className="post-card-description">{post.metadata.description}</p>
-            )}
-          </div>
-        </Link>
-
-        {/* Share button that appears on hover, positioned to extend beyond card */}
-        <div className="absolute top-0 right-0 -mt-6 -mr-6 z-[9999] transition-all duration-300
-          opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100
-          sm:group-hover:translate-y-0 sm:translate-y-[-1rem]"
-        >
-          <SocialShare
-            title={post.metadata.title}
-            description={post.metadata.description}
-            tags={post.metadata.tags}
-            shareBlurbs={post.metadata.shareBlurbs}
-          />
-        </div>
-      </div>
     </div>
   );
 }

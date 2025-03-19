@@ -351,7 +351,7 @@ export default async function SectionPage(context: { params: { section: string }
       <div className="container mx-auto px-4 sm:px-6 py-4 pb-8">
         {/* Combined grid for both collections and posts */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 justify-items-center">
-          {items.map((item) => {
+          {items.map((item, index) => {
             if ('posts' in item) { // This is a folder/collection
               const folderName = item.slug;
               
