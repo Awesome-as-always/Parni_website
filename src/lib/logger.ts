@@ -1,4 +1,4 @@
-const DEBUG = process.env.NODE_ENV === 'development';
+import { env, isDev, isLoggingEnabled } from './env';
 
 /**
  * Logging is disabled by default for a cleaner console experience.
@@ -8,7 +8,6 @@ const DEBUG = process.env.NODE_ENV === 'development';
  * - npm run logs:off (to disable logging)
  * - npm run toggle-logs (to toggle logging on/off)
  */
-const LOGGING_ENABLED = process.env.ENABLE_LOGS === 'true';
 
 /**
  * Simple logger utility for consistent logging
@@ -19,7 +18,7 @@ export const logger = {
    * @param message The message to log
    */
   info: (message: string) => {
-    if (process.env.ENABLE_LOGS === 'true') {
+    if (isLoggingEnabled) {
       console.log(`[INFO] ${message}`);
     }
   },
@@ -29,7 +28,7 @@ export const logger = {
    * @param message The message to log
    */
   debug: (message: string) => {
-    if (process.env.ENABLE_LOGS === 'true') {
+    if (isLoggingEnabled) {
       console.log(`[DEBUG] ${message}`);
     }
   },
@@ -39,7 +38,7 @@ export const logger = {
    * @param message The message to log
    */
   warn: (message: string) => {
-    if (process.env.ENABLE_LOGS === 'true') {
+    if (isLoggingEnabled) {
       console.warn(`[WARN] ${message}`);
     }
   },
@@ -49,7 +48,9 @@ export const logger = {
    * @param message The message to log
    */
   error: (message: string) => {
-    // Always log errors, regardless of ENABLE_LOGS setting
-    console.error(`[ERROR] ${message}`);
+    if (isLoggingEnabled) {
+      // Only log errors if logging is enabled
+      console.error(`[ERROR] ${message}`);
+    }
   }
 }; 

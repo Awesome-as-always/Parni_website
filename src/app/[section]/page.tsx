@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getCachedSectionContent, getCachedSections, Post } from '@/lib/content';
 import { readPagesConfig, sortByPagesConfig } from '@/lib/content/pages-config';
 import path from 'path';
@@ -16,6 +16,8 @@ import SocialShare from '@/components/SocialShare';
 import SearchUI from '@/components/SearchUI';
 import PostCard from '@/components/PostCard';
 import type { Metadata, ResolvingMetadata } from 'next';
+import blogConfig from '@/lib/content/blog-config';
+import { logger } from '@/lib/logger';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -31,10 +33,12 @@ export async function generateStaticParams() {
 
 // Generate metadata for section pages
 export async function generateMetadata(
-  { params }: { params: { section: string } },
+  context: { params: { section: string } },
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  const { section } = params;
+  // Properly resolve the entire params object first
+  const params = await Promise.resolve(context.params);
+  const section = params.section;
   
   // Try to get the section information
   const sections = await getCachedSections();
@@ -49,7 +53,7 @@ export async function generateMetadata(
   
   // Get the section content
   const contentResult = await getCachedSectionContent(section);
-  const { rootPost, childPosts } = contentResult;
+  const rootPost = contentResult.find(post => post.slug === section || post.slug === `${section}/index`);
   
   // Use the appropriate image
   let imagePath = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.section.blog;
@@ -136,17 +140,17 @@ type CombinedItem = FolderItem | Post;
 
 // Helper function to get image path
 function getImagePath(imagePath: string | undefined, section: string, subfolder?: string): string {
-  // console.log(`getImagePath called with imagePath: "${imagePath}", section: "${section}", subfolder: "${subfolder}"`);
+  // logger.debug(`getImagePath called with imagePath: "${imagePath}", section: "${section}", subfolder: "${subfolder}"`);
   
   if (!imagePath) {
-    console.log(`No image path provided for section ${section}, using default`);
+    logger.info(`No image path provided for section ${section}, using default`);
     // Return default image based on section
     return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
   }
   
   // If the image path is absolute (starts with /), use it as is
   if (imagePath.startsWith('/')) {
-    console.log(`Using absolute path: ${imagePath}`);
+    logger.debug(`Using absolute path: ${imagePath}`);
     return imagePath;
   }
   
@@ -163,29 +167,37 @@ function getImagePath(imagePath: string | undefined, section: string, subfolder?
       // Make sure we don't duplicate the section name in the path
       if (folderName === section) {
         const resolvedPath = `/${section}/${imageName}`;
-        // console.log(`Resolved relative path (./) for section: ${resolvedPath}`);
+        // logger.debug(`Resolved relative path (./) for section: ${resolvedPath}`);
         return resolvedPath;
       }
       
       const resolvedPath = `/${section}/${folderName}/${imageName}`;
-      // console.log(`Resolved relative path (./) with subfolder to: ${resolvedPath}`);
+      // logger.debug(`Resolved relative path (./) with subfolder to: ${resolvedPath}`);
       return resolvedPath;
     }
     
     // Otherwise, just make it relative to the section
     const resolvedPath = `/${section}/${imageName}`;
-    // console.log(`Resolved relative path (./) to: ${resolvedPath}`);
+    // logger.debug(`Resolved relative path (./) to: ${resolvedPath}`);
     return resolvedPath;
   }
   
   // Otherwise, assume it's relative to the section
   const resolvedPath = `/${section}/${imagePath}`;
-  console.log(`Resolved standard path to: ${resolvedPath}`);
+  logger.debug(`Resolved standard path to: ${resolvedPath}`);
   return resolvedPath;
 }
 
-export default async function SectionPage({ params }: SectionPageProps) {
-  const { section } = params;
+export default async function SectionPage(context: { params: { section: string } }) {
+  // Properly resolve the entire params object first
+  const params = await Promise.resolve(context.params);
+  const section = params.section;
+  
+  // Use our custom blog page if it's the blog section and enabled
+  if (section === 'blog' && blogConfig.enabled) {
+    // Instead of directly embedding the BlogPage component, use redirect
+    redirect('/blog');
+  }
   
   // Validate section - try both with and without .md extension
   const sections = await getCachedSections();

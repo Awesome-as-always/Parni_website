@@ -15,6 +15,7 @@ import SocialShare from '@/components/SocialShare';
 import type { Metadata, ResolvingMetadata } from 'next';
 import DynamicChatRenderer from '@/components/DynamicChatRenderer';
 import { formatDate } from '@/lib/utils/dates';
+import { logger } from '@/lib/logger';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -56,12 +57,14 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
 }
 
 // Generate metadata for dynamic pages
-// @ts-ignore - Next.js 15 has issues with this type
 export async function generateMetadata(
-  props: { params: { section: string; slug: string[] } },
+  context: { params: { section: string; slug: string[] } },
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  const { section, slug } = props.params;
+  // Properly resolve the entire params object first
+  const params = await Promise.resolve(context.params);
+  const section = params.section;
+  const slug = params.slug;
   
   // Construct the full slug
   const fullSlug = `${section}/${slug.join('/')}`;
@@ -91,56 +94,53 @@ export async function generateMetadata(
   
   if (!post) {
     // Return default metadata if post not found
-    const parentMetadata = await parent;
     return {
       title: 'Page Not Found',
       description: 'The requested content could not be found.',
     };
   }
   
-  // Get the image path
-  const slugSegments = post.slug.split('/').slice(1);
-  const imagePath = post.metadata.image 
-    ? getImagePath(post.metadata.image, section, slugSegments)
-    : DEFAULT_IMAGES.post;
+  // Get the absolute URL for post
+  const metadataBase = new URL('https://www.ianderrington.com');
+  const url = `/${section}/${slug.join('/')}`;
   
-  // Get the absolute URL for images
-  const parentMetadata = await parent;
-  const metadataBase = parentMetadata.metadataBase || new URL('https://www.ianderrington.com');
+  // Format the title and description
+  const title = post.metadata.title || 'Untitled Post';
+  const description = post.metadata.description || post.excerpt || 'No description available';
+  
+  // Get the image path
+  let imagePath = post.metadata.image 
+    ? getImagePath(post.metadata.image, section, slug) 
+    : DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
+  
+  // Ensure image path is absolute
   const absoluteImageUrl = imagePath.startsWith('http') 
     ? imagePath 
     : new URL(imagePath, metadataBase).toString();
   
-  // Extract description from metadata or excerpt
-  const description = post.metadata.description || post.excerpt || 'No description available';
-  
-  // Return the metadata
   return {
-    title: post.metadata.title,
-    description: description,
+    title,
+    description,
     openGraph: {
-      title: post.metadata.title,
-      description: description,
-      url: `/${post.slug}`,
+      title,
+      description,
+      url,
       siteName: 'Ian Derrington',
       images: [
         {
           url: absoluteImageUrl,
           width: 1200,
           height: 630,
-          alt: post.metadata.title,
+          alt: title,
         },
       ],
       locale: 'en_US',
       type: 'article',
-      publishedTime: post.metadata.date,
-      authors: post.metadata.author ? [post.metadata.author] : ['Ian Derrington'],
-      tags: post.metadata.tags || post.metadata.categories,
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.metadata.title,
-      description: description,
+      title,
+      description,
       images: [absoluteImageUrl],
       creator: '@ianderrington',
     },
@@ -178,11 +178,12 @@ export async function generateStaticParams() {
   return params;
 }
 
-// @ts-ignore - Next.js 15 has issues with this type
-export default async function SlugPage(
-  props: { params: { section: string; slug: string[] } }
-) {
-  const { section, slug } = props.params;
+// Main page component
+export default async function PostPage(context: { params: { section: string; slug: string[] }}) {
+  // Properly resolve the entire params object first
+  const params = await Promise.resolve(context.params);
+  const section = params.section;
+  const slug = params.slug;
   
   // Validate section
   const sections = await getCachedSections();
@@ -194,7 +195,7 @@ export default async function SlugPage(
   
   // Handle top-level .md files (like contact.md)
   if (slug.length === 1 && slug[0].endsWith('.md')) {
-    console.log('DEBUG - Handling top-level .md file:', { section, slug });
+    logger.debug(`Handling top-level .md file: ${section}/${slug[0]}`);
     
     // Remove .md extension for the slug
     const cleanSlug = slug[0].replace(/\.md$/, '');
@@ -209,18 +210,14 @@ export default async function SlugPage(
     }
     
     if (post) {
-      console.log('DEBUG - Found post content:', { 
-        hasHtml: !!post.html, 
-        htmlLength: post.html?.length,
-        content: post.content.substring(0, 100)
-      });
+      logger.debug(`Found post content for ${fullSlug}: HTML length ${post.html?.length || 0} bytes`);
       return <PostComponent post={post} />;
     }
   }
   
   // Construct the full slug
   const fullSlug = `${section}/${slug.join('/')}`;
-  console.log('Attempting to find post with slug:', fullSlug);
+  logger.info(`Attempting to find post with slug: ${fullSlug}`);
   
   // Try with original slug
   let post = await getCachedPostBySlug(fullSlug);
@@ -228,14 +225,14 @@ export default async function SlugPage(
   // If not found, try with hyphens converted to underscores
   if (!post) {
     const underscoreSlug = fullSlug.replace(/-/g, '_');
-    console.log('Not found with original slug, trying with underscores:', underscoreSlug);
+    logger.debug(`Not found with original slug, trying with underscores: ${underscoreSlug}`);
     post = await getCachedPostBySlug(underscoreSlug);
   }
   
   // If still not found, try with underscores converted to hyphens
   if (!post) {
     const hyphenSlug = fullSlug.replace(/_/g, '-');
-    console.log('Not found with underscores, trying with hyphens:', hyphenSlug);
+    logger.debug(`Not found with underscores, trying with hyphens: ${hyphenSlug}`);
     post = await getCachedPostBySlug(hyphenSlug);
   }
   
@@ -243,7 +240,7 @@ export default async function SlugPage(
   if (!post && slug[slug.length - 1] === 'index') {
     // If the URL ends with /index, we should look for the parent path
     const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
-    console.log('Trying parent slug for index file:', parentSlug);
+    logger.debug(`Trying parent slug for index file: ${parentSlug}`);
     const parentPost = await getCachedPostBySlug(parentSlug);
     
     if (parentPost) {
@@ -252,10 +249,10 @@ export default async function SlugPage(
   }
   
   if (!post) {
-    console.error(`Post not found for slug: ${fullSlug}`);
-    console.error('Available slugs:');
+    logger.error(`Post not found for slug: ${fullSlug}`);
+    logger.debug('Available slugs:');
     const allPosts = await getCachedChildPosts(section);
-    allPosts.forEach(p => console.log(`- ${p.slug}`));
+    allPosts.forEach(p => logger.debug(`- ${p.slug}`));
     
     // Check if this is a folder without an index.md file
     // Look for posts that have this slug as a parent
@@ -266,7 +263,7 @@ export default async function SlugPage(
     });
     
     if (postsInFolder.length > 0) {
-      console.log(`Found ${postsInFolder.length} posts in folder ${fullSlug}`);
+      logger.info(`Found ${postsInFolder.length} posts in folder ${fullSlug}`);
       
       // Create a synthetic post for this folder
       const syntheticPost: Post = {

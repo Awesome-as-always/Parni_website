@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import MobileBottomNav from './MobileBottomNav';
 import { usePathname } from 'next/navigation';
 import { throttle } from '@/utils/debounce';
+import { clientLogger } from '@/lib/clientLogger';
 
 interface MobileNavWrapperProps {
   children: React.ReactNode;
@@ -18,7 +19,7 @@ const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
   const isBlogPost = pathname?.includes('/blog/') && pathname?.split('/').length > 2;
   
   // Debug log
-  console.log('MobileNavWrapper rendering', { pathname, isBlogPost });
+  clientLogger.debug(`MobileNavWrapper rendering: ${pathname}, isBlogPost: ${isBlogPost}`);
   
   // Handle scroll behavior
   useEffect(() => {
@@ -39,11 +40,11 @@ const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
     };
 
     window.addEventListener('scroll', handleScroll);
-    console.log('Added scroll event listener in MobileNavWrapper');
+    clientLogger.debug('Added scroll event listener in MobileNavWrapper');
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      console.log('Removed scroll event listener in MobileNavWrapper');
+      clientLogger.debug('Removed scroll event listener in MobileNavWrapper');
     };
   }, []); // Empty dependency array is fine since we use state updater
 
@@ -51,14 +52,14 @@ const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
     // Dispatch a custom event that BlogNav can listen for
     const event = new CustomEvent('toggle-chapter-index');
     window.dispatchEvent(event);
-    console.log('Dispatched toggle-chapter-index event');
+    clientLogger.debug('Dispatched toggle-chapter-index event');
   };
 
   const handleShareClick = () => {
     // Dispatch a custom event to toggle the SocialShare component
     const event = new CustomEvent('toggle-social-share');
     window.dispatchEvent(event);
-    console.log('Dispatched toggle-social-share event');
+    clientLogger.debug('Dispatched toggle-social-share event');
   };
 
   return (

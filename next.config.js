@@ -14,6 +14,12 @@ const nextConfig = {
     ],
   },
   
+  // Pass environment variables to the client-side
+  env: {
+    ENABLE_LOGS: process.env.ENABLE_LOGS || 'false',
+    NEXT_PUBLIC_ENABLE_LOGS: process.env.ENABLE_LOGS || 'false',
+  },
+  
   // Add rewrites to serve files from the docs directory
   async rewrites() {
     return [

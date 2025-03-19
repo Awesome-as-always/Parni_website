@@ -2,26 +2,33 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { getContentDirectory } from '@/lib/content/filesystem';
+import { logger } from '@/lib/logger';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { path: string[] } }
+  context: { params: { path: string[] } }
 ) {
+  // Await the entire params object first
+  const params = await Promise.resolve(context.params);
+  
   try {
     // Get the content directory
     const contentDir = getContentDirectory();
     
+    // Access path from the resolved params object
+    const pathSegments = params.path;
+    
     // Construct the file path
-    const filePath = path.join(contentDir, ...params.path);
-    console.log(`API Request - Looking for file: ${filePath}`);
+    const filePath = path.join(contentDir, ...pathSegments);
+    logger.info(`API Request - Looking for file: ${filePath}`);
     
     // Check if file exists
     if (!fs.existsSync(filePath)) {
-      console.error(`API Request - File not found: ${filePath}`);
+      logger.error(`API Request - File not found: ${filePath}`);
       
       // Try to handle case sensitivity issues
-      const dirPath = path.join(contentDir, ...params.path.slice(0, -1));
-      const fileName = params.path[params.path.length - 1];
+      const dirPath = path.join(contentDir, ...pathSegments.slice(0, -1));
+      const fileName = pathSegments[pathSegments.length - 1];
       
       if (fs.existsSync(dirPath)) {
         try {
@@ -29,11 +36,11 @@ export async function GET(
           const matchingFile = files.find(file => file.toLowerCase() === fileName.toLowerCase());
           if (matchingFile) {
             const caseSensitivePath = path.join(dirPath, matchingFile);
-            console.log(`API Request - Found case-insensitive match: ${caseSensitivePath}`);
+            logger.info(`API Request - Found case-insensitive match: ${caseSensitivePath}`);
             return serveFile(caseSensitivePath);
           }
         } catch (e) {
-          console.error('API Request - Error reading directory:', e);
+          logger.error(`API Request - Error reading directory: ${e instanceof Error ? e.message : String(e)}`);
         }
       }
       
@@ -42,7 +49,7 @@ export async function GET(
     
     return serveFile(filePath);
   } catch (error) {
-    console.error('API Request - Error serving file:', error);
+    logger.error(`API Request - Error serving file: ${error instanceof Error ? error.message : String(error)}`);
     return new NextResponse(`Internal Server Error: ${error instanceof Error ? error.message : String(error)}`, { status: 500 });
   }
 }
@@ -91,7 +98,7 @@ function serveFile(filePath: string): NextResponse {
       },
     });
   } catch (error) {
-    console.error('API Request - Error in serveFile:', error);
+    logger.error(`API Request - Error in serveFile: ${error instanceof Error ? error.message : String(error)}`);
     return new NextResponse(`Error serving file: ${error instanceof Error ? error.message : String(error)}`, { status: 500 });
   }
 } 

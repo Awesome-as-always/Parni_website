@@ -60,9 +60,9 @@ Both might generate billions in economic activity, but which creates more actual
 
 ## Markets: Brilliant Tools, Terrible Masters
 
-I'm not anti-market—I'm in awe of how markets efficiently allocate resources. But I've watched how easily they conflate price with value, often with disastrous results.
+I'm not anti-market-person. I'm impressed how markets (can) efficiently allocate resources. But I've watched how easily they conflate price with value, often with disastrous results.
 
-Take Tesla and Twitter. One company focuses on sustainable energy for humanity's future; the other sells attention and controversy. Which represents more potential value for our collective existence? Yet market valuations have, at times, suggested Twitter was worth more.
+Take Tesla and Twitter/X. One company focuses on sustainable energy for humanity's future; the other sells attention and controversy. Which represents more potential value for our collective existence? Yet market valuations have, at times, suggested Twitter/X was worth more.
 
 This isn't to dismiss profit—it's to recognize that markets measure only what can be captured privately in the near term. They're blind to value that's shared widely or realized far in the future. That's not a moral failing of markets; it's simply how they're designed.
 
@@ -76,7 +76,7 @@ Extracting value means capturing existing value without adding to it—or worse,
 
 The tragedy is how often we reward extraction over creation.
 
-## Existence: The Fundamental Currency
+## Existence: The Only Fundamental Currency
 
 When we drill down to first principles, one truth emerges above all: existence precedes everything else. Without existence, there can be no value, no meaning, no experience, no anything.
 

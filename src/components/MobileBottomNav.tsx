@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, Share } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
+import { clientLogger } from '@/lib/clientLogger';
 
 interface MobileBottomNavProps {
   onMenuClick: () => void;
@@ -22,7 +23,7 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   const { theme } = useTheme();
   
   // Debug log
-  console.log('MobileBottomNav rendering', { pathname, isHeaderVisible, isFixed, theme });
+  clientLogger.debug(`MobileBottomNav rendering: ${pathname}, isHeaderVisible: ${isHeaderVisible}, isFixed: ${isFixed}, theme: ${theme}`);
 
   // Determine if we're on a blog post page
   const isBlogPost = pathname?.includes('/blog/') && pathname?.split('/').length > 2;
@@ -35,18 +36,18 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     };
     
     window.addEventListener('header-visibility-change', handleHeaderVisibilityChange);
-    console.log('Added header-visibility-change event listener');
+    clientLogger.debug('Added header-visibility-change event listener');
     
     return () => {
       window.removeEventListener('header-visibility-change', handleHeaderVisibilityChange);
-      console.log('Removed header-visibility-change event listener');
+      clientLogger.debug('Removed header-visibility-change event listener');
     };
   }, []);
 
   // Update from props as well
   useEffect(() => {
     setIsHeaderVisible(propIsHeaderVisible);
-    console.log('Updated isHeaderVisible from props', propIsHeaderVisible);
+    clientLogger.debug(`Updated isHeaderVisible from props: ${propIsHeaderVisible}`);
   }, [propIsHeaderVisible]);
 
   // Handle scroll behavior
@@ -56,35 +57,32 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     } else {
       setIsFixed(true);
     }
-    console.log('Updated isFixed', { isBlogPost, isHeaderVisible, isFixed: !isHeaderVisible });
+    clientLogger.debug(`Updated isFixed: isBlogPost=${isBlogPost}, isHeaderVisible=${isHeaderVisible}, isFixed=${!isHeaderVisible}`);
   }, [isHeaderVisible, isBlogPost]);
 
-  // Add padding to the bottom of the page to prevent content from being hidden behind the nav
+  // Add padding to body when nav is fixed
   useEffect(() => {
-    // Only add padding on mobile devices
     const addPadding = () => {
-      if (window.innerWidth < 768) {
-        document.body.style.paddingBottom = '80px';
-        console.log('Added padding to body');
+      if (isFixed) {
+        document.body.style.paddingBottom = '65px';
+        clientLogger.debug('Added padding to body');
       } else {
         document.body.style.paddingBottom = '0';
-        console.log('Removed padding from body');
+        clientLogger.debug('Removed padding from body');
       }
     };
-    
-    // Initial call
+
     addPadding();
-    
-    // Add event listener for resize
+
+    // Also add padding on window resize to handle orientation changes
     window.addEventListener('resize', addPadding);
-    
-    // Cleanup
+
     return () => {
       document.body.style.paddingBottom = '0';
       window.removeEventListener('resize', addPadding);
-      console.log('Removed padding from body and resize listener');
+      clientLogger.debug('Removed padding from body and resize listener');
     };
-  }, []);
+  }, [isFixed]);
 
   return (
     <div className="md:hidden fixed bottom-6 left-0 right-0 px-6 z-[9999] flex justify-between items-center transition-opacity duration-300 ease-in-out" style={{ opacity: isHeaderVisible ? 1 : 0 }}>
