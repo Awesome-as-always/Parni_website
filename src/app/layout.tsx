@@ -22,6 +22,11 @@ export const metadata: Metadata = {
     template: '%s | Ian Derrington',
   },
   description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
+  },
   openGraph: {
     title: 'Ian Derrington',
     description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
