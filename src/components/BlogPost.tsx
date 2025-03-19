@@ -4,7 +4,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { formatDate } from "@/utils/dateFormatter";
 import { BlogPostProps } from "@/lib/getBlogPosts";
@@ -25,37 +25,51 @@ interface BlogPostComponentProps {
 }
 
 const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] }) => {
-  const [tocOpen, setTocOpen] = React.useState(false);
-  const [isHeaderVisible, setIsHeaderVisible] = React.useState(true);
-  const [lastScrollY, setLastScrollY] = React.useState(0);
+  const [tocOpen, setTocOpen] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const throttledScrollRef = useRef<Function | null>(null);
+  
+  // Initialize throttled scroll handler
+  const initThrottledScroll = useCallback(() => {
+    if (!throttledScrollRef.current) {
+      throttledScrollRef.current = throttle((currentScrollY: number) => {
+        setLastScrollY(prevScrollY => {
+          if (currentScrollY > prevScrollY) {
+            setIsHeaderVisible(false);
+          } else {
+            setIsHeaderVisible(true);
+          }
+          return currentScrollY;
+        });
+      }, 200);
+    }
+  }, []);
   
   // Handle scroll events for header visibility
-  React.useEffect(() => {
-    const handleScroll = throttle(() => {
-      const currentScrollY = window.scrollY;
-      
-      if (currentScrollY > lastScrollY) {
-        setIsHeaderVisible(false);
-      } else {
-        setIsHeaderVisible(true);
+  useEffect(() => {
+    // Initialize the throttled handler
+    initThrottledScroll();
+    
+    const handleScroll = () => {
+      if (throttledScrollRef.current) {
+        throttledScrollRef.current(window.scrollY);
       }
-      
-      setLastScrollY(currentScrollY);
-    }, 100);
+    };
     
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []); // Using state updater functions, so empty dependency array is fine
+  }, [initThrottledScroll]);
   
   // Listen for toggle-chapter-index event from MobileBottomNav
-  React.useEffect(() => {
+  useEffect(() => {
     const handleToggleChapterIndex = () => {
       setTocOpen(prev => !prev); // Use state updater function
     };
     
     window.addEventListener('toggle-chapter-index', handleToggleChapterIndex);
     return () => window.removeEventListener('toggle-chapter-index', handleToggleChapterIndex);
-  }, []); // Remove tocOpen dependency since we're using state updater
+  }, []); // No dependencies because we use a function updater
   
   if (!post) {
     return (
@@ -169,7 +183,9 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
                   className="bg-white dark:bg-gray-800 rounded-lg p-4 md:p-6 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">
-                    {relatedPost.title}
+                    <Link href={`/blog/${relatedPost.slug}`} className="hover:text-blue-600 dark:hover:text-blue-400">
+                      {relatedPost.title}
+                    </Link>
                   </h3>
                   <div className="text-gray-600 dark:text-gray-300 mb-4">
                     {relatedPost.excerpt && <SafeContent html={relatedPost.excerpt} />}

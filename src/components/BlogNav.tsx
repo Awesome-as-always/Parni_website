@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { DocTree, BlogPostProps } from '@/lib/getBlogPosts';
 import { getBlogUrl } from '@/lib/urlUtils';
 import { Menu, X } from 'lucide-react';
+import { throttle } from '@/utils/debounce';
 
 interface BlogNavProps {
   tree: DocTree;
@@ -10,13 +11,35 @@ interface BlogNavProps {
 }
 
 const BlogNav: React.FC<BlogNavProps> = ({ tree, currentSlug }) => {
-  const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
-  const [isMobile, setIsMobile] = React.useState(false);
-  const [scrollPosition, setScrollPosition] = React.useState(0);
-  const [isHeaderVisible, setIsHeaderVisible] = React.useState(true);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [scrollPosition, setScrollPosition] = useState(0);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const throttledScrollRef = useRef<Function | null>(null);
+  
+  // Create a throttled scroll handler using useCallback
+  const createThrottledScrollHandler = useCallback(() => {
+    if (!throttledScrollRef.current) {
+      throttledScrollRef.current = throttle((currentScrollY: number) => {
+        setScrollPosition(prevScrollY => {
+          // Determine if header is visible
+          if (currentScrollY < 10) {
+            setIsHeaderVisible(true);
+          } else if (currentScrollY > prevScrollY) {
+            // Scrolling down
+            setIsHeaderVisible(false);
+          } else {
+            // Scrolling up
+            setIsHeaderVisible(true);
+          }
+          return currentScrollY;
+        });
+      }, 200);
+    }
+  }, []);
   
   // Handle window resize
-  React.useEffect(() => {
+  useEffect(() => {
     const checkIsMobile = () => {
       setIsMobile(window.innerWidth < 768);
     };
@@ -32,7 +55,7 @@ const BlogNav: React.FC<BlogNavProps> = ({ tree, currentSlug }) => {
   }, []);
   
   // Listen for custom event from Header component or MobileBottomNav
-  React.useEffect(() => {
+  useEffect(() => {
     const handleToggleChapterIndex = () => {
       setMobileNavOpen(!mobileNavOpen);
     };
@@ -42,27 +65,20 @@ const BlogNav: React.FC<BlogNavProps> = ({ tree, currentSlug }) => {
     return () => window.removeEventListener('toggle-chapter-index', handleToggleChapterIndex);
   }, [mobileNavOpen]);
   
-  // Handle scroll behavior
-  React.useEffect(() => {
+  // Handle scroll behavior with proper throttling
+  useEffect(() => {
+    // Initialize the throttled handler
+    createThrottledScrollHandler();
+    
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrollPosition(currentScrollY);
-      
-      // Determine if header is visible (similar logic as in Header component)
-      if (currentScrollY < 10) {
-        setIsHeaderVisible(true);
-      } else if (currentScrollY > scrollPosition) {
-        // Scrolling down
-        setIsHeaderVisible(false);
-      } else {
-        // Scrolling up
-        setIsHeaderVisible(true);
+      if (throttledScrollRef.current) {
+        throttledScrollRef.current(window.scrollY);
       }
     };
     
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [scrollPosition]);
+  }, [createThrottledScrollHandler]);
   
   const renderTree = (node: DocTree, depth = 0) => {
     return Object.entries(node).map(([key, value]) => {

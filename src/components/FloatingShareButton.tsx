@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import { FiShare2 } from 'react-icons/fi';
 import { FaTwitter, FaFacebook, FaLinkedin, FaWhatsapp, FaLink } from 'react-icons/fa';
 import { RiTwitterXFill } from 'react-icons/ri';
@@ -31,27 +31,40 @@ function FloatingShareButton({
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
   const [currentUrl, setCurrentUrl] = useState('');
+  const throttledScrollRef = useRef<Function | null>(null);
+  
+  // Initialize the throttled scroll handler once
+  const initThrottledScroll = useCallback(() => {
+    if (!throttledScrollRef.current) {
+      throttledScrollRef.current = throttle((currentScrollY: number) => {
+        setLastScrollY(prevScrollY => {
+          // If scrolling down more than 10px, hide button and close menu
+          if (currentScrollY > prevScrollY + 10) {
+            setIsVisible(false);
+            setIsOpen(false);
+          } 
+          // If scrolling up more than 10px, show button
+          else if (prevScrollY > currentScrollY + 10) {
+            setIsVisible(true);
+          }
+          return currentScrollY;
+        });
+      }, 200);
+    }
+  }, []);
   
   useEffect(() => {
-    // Set current URL and initial scroll position
+    // Set current URL only once when component mounts
     setCurrentUrl(window.location.href);
     
-    const handleScroll = throttle(() => {
-      const currentScrollY = window.scrollY;
-      
-      // If scrolling down more than 10px, hide button and close menu
-      if (currentScrollY > lastScrollY + 10) {
-        setIsVisible(false);
-        setIsOpen(false);
-      } 
-      // If scrolling up more than 10px, show button
-      else if (lastScrollY > currentScrollY + 10) {
-        setIsVisible(true);
+    // Initialize the throttled scroll handler
+    initThrottledScroll();
+    
+    const handleScroll = () => {
+      if (throttledScrollRef.current) {
+        throttledScrollRef.current(window.scrollY);
       }
-      
-      // Always update last scroll position
-      setLastScrollY(currentScrollY);
-    }, 150);
+    };
     
     // Add event listener with passive option for better performance
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -69,13 +82,15 @@ function FloatingShareButton({
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('click', handleClickOutside);
     };
-  }, []); // Empty dependency array since we're using state updater functions
+  }, [initThrottledScroll]); // Only re-run when initThrottledScroll changes (never)
   
-  const toggleMenu = () => {
+  const toggleMenu = (e: React.MouseEvent) => {
+    e.preventDefault(); // Prevent any default navigation
     setIsOpen(!isOpen);
   };
   
-  const handleCopyLink = () => {
+  const handleCopyLink = (e: React.MouseEvent) => {
+    e.preventDefault(); // Prevent any default navigation
     if (navigator.clipboard && currentUrl) {
       navigator.clipboard.writeText(currentUrl);
       toast(`Link copied!`);
@@ -83,41 +98,42 @@ function FloatingShareButton({
     }
   };
   
-  const shareToTwitter = () => {
-    const text = description ? `${title}\n\n${description}` : title;
+  const openShareWindow = (e: React.MouseEvent, url: string) => {
+    e.preventDefault(); // Prevent any default navigation
+    window.open(url, '_blank', 'width=550,height=450');
+    setIsOpen(false);
+  };
+  
+  const shareToTwitter = (e: React.MouseEvent) => {
+    const text = shareBlurbs?.twitter || (description ? `${title}\n\n${description}` : title);
     const url = `https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank');
-    setIsOpen(false);
+    openShareWindow(e, url);
   };
   
-  const shareToFacebook = () => {
+  const shareToFacebook = (e: React.MouseEvent) => {
     const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
-    window.open(url, '_blank');
-    setIsOpen(false);
+    openShareWindow(e, url);
   };
   
-  const shareToLinkedIn = () => {
-    const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}&title=${encodeURIComponent(title)}`;
-    window.open(url, '_blank');
-    setIsOpen(false);
+  const shareToLinkedIn = (e: React.MouseEvent) => {
+    const text = shareBlurbs?.linkedin || title;
+    const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}&title=${encodeURIComponent(text)}`;
+    openShareWindow(e, url);
   };
   
-  const shareToWhatsApp = () => {
+  const shareToWhatsApp = (e: React.MouseEvent) => {
     const url = `https://wa.me/?text=${encodeURIComponent(`${title} ${currentUrl}`)}`;
-    window.open(url, '_blank');
-    setIsOpen(false);
+    openShareWindow(e, url);
   };
   
-  const shareToThreads = () => {
+  const shareToThreads = (e: React.MouseEvent) => {
     const url = `https://www.threads.net/share?url=${encodeURIComponent(currentUrl)}`;
-    window.open(url, '_blank');
-    setIsOpen(false);
+    openShareWindow(e, url);
   };
   
-  const shareToBluesky = () => {
+  const shareToBluesky = (e: React.MouseEvent) => {
     const url = `https://bsky.app/intent/compose?text=${encodeURIComponent(`${title} ${currentUrl}`)}`;
-    window.open(url, '_blank');
-    setIsOpen(false);
+    openShareWindow(e, url);
   };
   
   return (
@@ -125,7 +141,6 @@ function FloatingShareButton({
       ref={buttonRef}
       className={`fixed bottom-4 right-4 transition-all duration-300 ease-in-out z-50
         ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'}`}
-      style={{ position: 'fixed' }} // Redundant with className but ensures fixed positioning
     >
       {/* Share Menu - positioned ABOVE the button */}
       {isOpen && (
