@@ -29,35 +29,70 @@ function FloatingShareButton({
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
   const [currentUrl, setCurrentUrl] = useState('');
-  const prevScrollY = useRef(0);
-  const ticking = useRef(false);
+  const scrollUpObserver = useRef<IntersectionObserver | null>(null);
+  const scrollDownObserver = useRef<IntersectionObserver | null>(null);
+  const topSentinelRef = useRef<HTMLDivElement | null>(null);
+  const bottomSentinelRef = useRef<HTMLDivElement | null>(null);
   
-  // Set the URL only once when the component mounts
+  // Set the URL only once when the component mounts and setup observers
   useEffect(() => {
     setCurrentUrl(window.location.href);
     
-    // Use a single event listener for better performance
-    function handleVisibilityOnScroll() {
-      // Skip if already processing a frame
-      if (ticking.current) return;
+    // Create sentinels
+    const topSentinel = document.createElement('div');
+    topSentinel.style.position = 'fixed';
+    topSentinel.style.top = '0';
+    topSentinel.style.height = '5px';
+    topSentinel.style.width = '100%';
+    topSentinel.style.pointerEvents = 'none';
+    topSentinel.style.opacity = '0';
+    document.body.appendChild(topSentinel);
+    topSentinelRef.current = topSentinel;
+    
+    const bottomSentinel = document.createElement('div');
+    bottomSentinel.style.position = 'fixed';
+    bottomSentinel.style.bottom = '50%';
+    bottomSentinel.style.height = '5px';
+    bottomSentinel.style.width = '100%';
+    bottomSentinel.style.pointerEvents = 'none';
+    bottomSentinel.style.opacity = '0';
+    document.body.appendChild(bottomSentinel);
+    bottomSentinelRef.current = bottomSentinel;
+    
+    // Use IntersectionObserver instead of scroll events to avoid triggering history API
+    const createObservers = () => {
+      // Observer for top sentinel - when visible, show the button
+      scrollUpObserver.current = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+          }
+        },
+        { threshold: 0.1 }
+      );
       
-      // Use requestAnimationFrame for performance
-      ticking.current = true;
-      requestAnimationFrame(() => {
-        const currentScrollY = window.scrollY;
-        
-        // Only update state if the direction changed enough
-        if (currentScrollY > prevScrollY.current + 10) {
-          setIsVisible(false);
-          setIsOpen(false);
-        } else if (prevScrollY.current > currentScrollY + 10) {
-          setIsVisible(true);
-        }
-        
-        prevScrollY.current = currentScrollY;
-        ticking.current = false;
-      });
-    }
+      // Observer for bottom sentinel - when visible, hide the button
+      scrollDownObserver.current = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry.isIntersecting) {
+            setIsVisible(false);
+            setIsOpen(false);
+          }
+        },
+        { threshold: 0.1 }
+      );
+      
+      // Start observing
+      if (topSentinelRef.current && scrollUpObserver.current) {
+        scrollUpObserver.current.observe(topSentinelRef.current);
+      }
+      
+      if (bottomSentinelRef.current && scrollDownObserver.current) {
+        scrollDownObserver.current.observe(bottomSentinelRef.current);
+      }
+    };
     
     // Handle clicks outside to close the menu
     function handleClickOutside(event: MouseEvent) {
@@ -66,14 +101,33 @@ function FloatingShareButton({
       }
     }
     
-    // Add event listeners
-    window.addEventListener('scroll', handleVisibilityOnScroll, { passive: true });
+    // Create observers after DOM has loaded
+    if (document.readyState === 'complete') {
+      createObservers();
+    } else {
+      window.addEventListener('load', createObservers);
+    }
+    
+    // Add click event listener
     document.addEventListener('click', handleClickOutside);
     
     // Clean up
     return () => {
-      window.removeEventListener('scroll', handleVisibilityOnScroll);
+      // Disconnect observers
+      scrollUpObserver.current?.disconnect();
+      scrollDownObserver.current?.disconnect();
+      
+      // Remove sentinels
+      if (topSentinelRef.current) {
+        topSentinelRef.current.remove();
+      }
+      if (bottomSentinelRef.current) {
+        bottomSentinelRef.current.remove();
+      }
+      
+      // Remove event listeners
       document.removeEventListener('click', handleClickOutside);
+      window.removeEventListener('load', createObservers);
     };
   }, []); // Empty dependency array - only run once on mount
   

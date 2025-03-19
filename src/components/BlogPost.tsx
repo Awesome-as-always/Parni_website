@@ -17,7 +17,6 @@ import Image from 'next/image';
 import SafeContent from './SafeContent';
 import TableOfContents from './TableOfContents';
 import { BookOpen, X } from 'lucide-react';
-import { scrollThrottle } from '@/utils/debounce';
 
 interface BlogPostComponentProps {
   post: BlogPostProps;
@@ -27,24 +26,42 @@ interface BlogPostComponentProps {
 const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] }) => {
   const [tocOpen, setTocOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const prevScrollY = useRef(0);
+  const headerVisibilityObserver = useRef<IntersectionObserver | null>(null);
+  const headerSentinelRef = useRef<HTMLDivElement | null>(null);
   
-  // Handle scroll events for header visibility with improved scroll throttling
+  // Use IntersectionObserver instead of scroll events for header visibility
   useEffect(() => {
-    const handleScroll = scrollThrottle(() => {
-      const currentScrollY = window.scrollY;
-      
-      if (currentScrollY > prevScrollY.current) {
-        setIsHeaderVisible(false);
-      } else {
-        setIsHeaderVisible(true);
-      }
-      
-      prevScrollY.current = currentScrollY;
-    });
+    // Create sentinel element for header visibility
+    const headerSentinel = document.createElement('div');
+    headerSentinel.style.position = 'fixed';
+    headerSentinel.style.top = '0';
+    headerSentinel.style.height = '5px';
+    headerSentinel.style.width = '100%';
+    headerSentinel.style.pointerEvents = 'none';
+    headerSentinel.style.opacity = '0';
+    document.body.appendChild(headerSentinel);
+    headerSentinelRef.current = headerSentinel;
     
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    // Create observer for header visibility
+    headerVisibilityObserver.current = new IntersectionObserver(
+      (entries) => {
+        // When top sentinel is visible, show header (scrolling up)
+        // When not visible (scrolled down), hide header
+        setIsHeaderVisible(entries[0].isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+    
+    // Start observing
+    if (headerSentinelRef.current) {
+      headerVisibilityObserver.current.observe(headerSentinelRef.current);
+    }
+    
+    // Cleanup
+    return () => {
+      headerVisibilityObserver.current?.disconnect();
+      headerSentinelRef.current?.remove();
+    };
   }, []);
   
   // Listen for toggle-chapter-index event from MobileBottomNav

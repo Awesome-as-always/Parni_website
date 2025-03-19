@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import MobileBottomNav from './MobileBottomNav';
 import { usePathname } from 'next/navigation';
-import { scrollThrottle } from '@/utils/debounce';
 import { clientLogger } from '@/lib/clientLogger';
 
 interface MobileNavWrapperProps {
@@ -12,8 +11,11 @@ interface MobileNavWrapperProps {
 
 const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const prevScrollY = useRef(0);
   const pathname = usePathname();
+  const upObserverRef = useRef<IntersectionObserver | null>(null);
+  const downObserverRef = useRef<IntersectionObserver | null>(null);
+  const upSentinelRef = useRef<HTMLDivElement | null>(null);
+  const downSentinelRef = useRef<HTMLDivElement | null>(null);
   
   // Only show mobile nav on blog post pages
   const isBlogPost = pathname?.includes('/blog/') && pathname?.split('/').length > 2;
@@ -21,32 +23,79 @@ const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
   // Debug log
   clientLogger.debug(`MobileNavWrapper rendering: ${pathname}, isBlogPost: ${isBlogPost}`);
   
-  // Handle scroll behavior using the new scrollThrottle utility
+  // Use IntersectionObserver instead of scroll events
   useEffect(() => {
-    const handleScroll = scrollThrottle(() => {
-      const currentScrollY = window.scrollY;
-      
-      // If scrolling down more than 10px, hide header
-      if (currentScrollY > prevScrollY.current + 10) {
-        setIsHeaderVisible(false);
-      } 
-      // If scrolling up more than 10px, show header
-      else if (prevScrollY.current > currentScrollY + 10) {
-        setIsHeaderVisible(true);
-      }
-      
-      // Update reference to current scroll position
-      prevScrollY.current = currentScrollY;
-    });
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    clientLogger.debug('Added scroll event listener in MobileNavWrapper');
+    if (!isBlogPost) return; // Only set up observers for blog posts
+    
+    // Create sentinel elements
+    const upSentinel = document.createElement('div');
+    upSentinel.style.position = 'fixed';
+    upSentinel.style.top = '0';
+    upSentinel.style.height = '5px';
+    upSentinel.style.width = '100%';
+    upSentinel.style.pointerEvents = 'none';
+    upSentinel.style.opacity = '0';
+    document.body.appendChild(upSentinel);
+    upSentinelRef.current = upSentinel;
+    
+    const downSentinel = document.createElement('div');
+    downSentinel.style.position = 'fixed';
+    downSentinel.style.bottom = '50%';
+    downSentinel.style.height = '5px';
+    downSentinel.style.width = '100%';
+    downSentinel.style.pointerEvents = 'none';
+    downSentinel.style.opacity = '0';
+    document.body.appendChild(downSentinel);
+    downSentinelRef.current = downSentinel;
+    
+    // Create observers
+    upObserverRef.current = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsHeaderVisible(true);
+          clientLogger.debug('Header made visible by upward sentinel');
+        }
+      },
+      { threshold: 0.1 }
+    );
+    
+    downObserverRef.current = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsHeaderVisible(false);
+          clientLogger.debug('Header hidden by downward sentinel');
+        }
+      },
+      { threshold: 0.1 }
+    );
+    
+    // Start observing
+    if (upSentinelRef.current) {
+      upObserverRef.current.observe(upSentinelRef.current);
+      clientLogger.debug('Started observing up sentinel');
+    }
+    
+    if (downSentinelRef.current) {
+      downObserverRef.current.observe(downSentinelRef.current);
+      clientLogger.debug('Started observing down sentinel');
+    }
     
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      clientLogger.debug('Removed scroll event listener in MobileNavWrapper');
+      // Disconnect observers
+      upObserverRef.current?.disconnect();
+      downObserverRef.current?.disconnect();
+      
+      // Remove sentinel elements
+      if (upSentinelRef.current) {
+        upSentinelRef.current.remove();
+      }
+      if (downSentinelRef.current) {
+        downSentinelRef.current.remove();
+      }
+      
+      clientLogger.debug('Cleaned up observers and sentinels');
     };
-  }, [pathname]); // Re-setup when pathname changes
+  }, [pathname, isBlogPost]); // Re-setup when pathname changes
 
   const handleMenuClick = () => {
     // Dispatch a custom event that BlogNav can listen for
