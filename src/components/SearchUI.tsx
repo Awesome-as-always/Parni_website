@@ -15,10 +15,14 @@ export default function SearchUI({ query, searchResults }: SearchUIProps) {
         Search Results for &quot;{query}&quot;
       </h1>
       {searchResults.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {searchResults.map(post => (
-            <BlogCard key={post.slug} post={post} />
-          ))}
+        <div className="w-full">
+          <h2 className="text-xl font-semibold mb-4">{`Found ${searchResults.length} ${searchResults.length === 1 ? 'post' : 'posts'} for "${query}"`}</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {searchResults.map(post => (
+              <BlogCard key={post.slug} post={post} showDate={false} />
+            ))}
+          </div>
         </div>
       ) : (
         <div className="text-center py-12">

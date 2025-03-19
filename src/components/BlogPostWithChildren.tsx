@@ -67,7 +67,7 @@ const BlogPostWithChildren: React.FC<BlogPostWithChildrenProps> = ({ post, child
           <h2 className="text-2xl font-bold mb-6">Related Articles</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {adaptedChildPosts.map((childPost, index) => (
-              <BlogCard key={`child-${index}`} post={childPost} />
+              <BlogCard key={`child-${index}`} post={childPost} showDate={false} />
             ))}
           </div>
         </section>

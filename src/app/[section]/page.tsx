@@ -14,6 +14,7 @@ import BlogList from '@/components/BlogList';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import SocialShare from '@/components/SocialShare';
 import SearchUI from '@/components/SearchUI';
+import PostCard from '@/components/PostCard';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -258,9 +259,9 @@ export default async function SectionPage({ params }: SectionPageProps) {
         </div>
       </div>
       
-      <div className="container mx-auto px-4 sm:px-6 py-8">
+      <div className="container mx-auto px-4 sm:px-6 py-4 pb-8">
         {/* Combined grid for both collections and posts */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 justify-items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 justify-items-center">
           {items.map((item) => {
             if ('posts' in item) { // This is a folder/collection
               const folderName = item.slug;
@@ -329,42 +330,16 @@ export default async function SectionPage({ params }: SectionPageProps) {
                 subfolder = subfolder.replace(/-/g, '_');
               }
               
-              const imagePath = getImagePath(post.metadata.image, section, subfolder);
               const cleanSlug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;
+              const imagePath = getImagePath(post.metadata.image, section, post.slug.replace(/-/g, '_'));
               
               return (
                 <div key={post.slug} className="card-wrapper">
-                  <div className="post-card w-full relative group">
-                    <Link href={`/${section}/${cleanSlug}`} className="block">
-                      <div className="post-card-image-container">
-                        <SafeImage 
-                          src={imagePath}
-                          alt={post.metadata.title || 'Post image'}
-                          width={300}
-                          height={200}
-                          className="post-card-image"
-                        />
-                      </div>
-                      <div className="post-card-content">
-                        <h3 className="post-card-title">{post.metadata.title}</h3>
-                        {post.metadata.date && (
-                          <p className="post-card-date">{formatDate(post.metadata.date)}</p>
-                        )}
-                        {post.metadata.description && (
-                          <p className="post-card-description">{post.metadata.description}</p>
-                        )}
-                      </div>
-                    </Link>
-                    <div className="card-share-button">
-                      <SocialShare
-                        title={post.metadata.title}
-                        description={post.metadata.description}
-                        tags={post.metadata.tags}
-                        isCircular={true}
-                        isCompact={true}
-                      />
-                    </div>
-                  </div>
+                  <PostCard 
+                    post={post} 
+                    section={section} 
+                    showDate={false}
+                  />
                 </div>
               );
             }

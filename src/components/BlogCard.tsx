@@ -9,9 +9,10 @@ import { BlogPostProps } from '@/lib/getBlogPosts';
 interface BlogCardProps {
   post: BlogPostProps;
   compact?: boolean;
+  showDate?: boolean;
 }
 
-export default function BlogCard({ post, compact = false }: BlogCardProps) {
+export default function BlogCard({ post, compact = false, showDate = true }: BlogCardProps) {
   const [isHovering, setIsHovering] = useState(false);
   
   // Construct URL from post slug
@@ -31,11 +32,11 @@ export default function BlogCard({ post, compact = false }: BlogCardProps) {
               <p className="post-card-description">{post.excerpt}</p>
             )}
             <div className="text-sm mt-auto text-gray-400">
-              {post.date && (
+              {showDate && post.date && (
                 <span className="post-card-date">{formatDate(post.date)}</span>
               )}
               {post.categories && post.categories.length > 0 && (
-                <span className="ml-4 text-xs">
+                <span className={`text-xs ${showDate ? 'ml-4' : ''}`}>
                   {post.categories.join(', ')}
                 </span>
               )}

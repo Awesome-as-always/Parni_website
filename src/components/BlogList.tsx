@@ -496,7 +496,7 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
               
               {/* Always show cards if there are folders or posts to display */}
               {(content.folders.length > 0 || content.posts.length > 0) && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mx-auto max-w-6xl px-4 md:px-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mx-auto max-w-6xl px-4 md:px-6 pt-0">
                   {/* Render folders first, ensuring no duplicates by using a Set for folder names */}
                   {Array.from(new Set(content.folders.map(item => item.folder))).map(folderName => {
                     // Find the first folder item with this name
@@ -510,34 +510,19 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
                     logger.debug(`Rendering folder: ${folderName} (${folderItem.post.slug}) with ${folderItem.post.childPosts?.length || 0} child posts`);
                     
                     return (
-                      <BlogCard key={`folder-${folderItem.post.slug}`} post={folderItem.post} />
+                      <BlogCard key={`folder-${folderItem.post.slug}`} post={folderItem.post} showDate={false} />
                     );
                   })}
                   
-                  {/* Then render posts, ensuring no duplicates by using a Map with slug as key */}
-                  {Array.from(
-                    new Map(content.posts.map(post => [post.slug, post])).values()
-                  ).map(post => {
-                    // Skip posts that are already represented as folders
-                    const postSlugParts = post.slug.split('/');
-                    const postName = postSlugParts[postSlugParts.length - 1];
-                    
-                    // Check if this post is already represented as a folder
-                    const isFolder = content.folders.some(f => 
-                      f.folder === postName || 
-                      f.folder.replace(/_/g, '-') === postName.replace(/_/g, '-')
-                    );
-                    
-                    if (isFolder) {
-                      logger.debug(`Skipping post ${post.slug} as it's already represented as a folder`);
-                      return null;
-                    }
+                  {/* Render regular posts that are direct children of this folder */}
+                  {content.posts.map(post => {
+                    if (!post) return null;
                     
                     // Log the post being rendered
                     logger.debug(`Rendering post: ${post.slug}`);
                     
                     return (
-                      <BlogCard key={`post-${post.slug}`} post={post} />
+                      <BlogCard key={`post-${post.slug}`} post={post} showDate={false} />
                     );
                   })}
                 </div>

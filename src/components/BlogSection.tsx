@@ -12,17 +12,18 @@ const BlogSection: React.FC<{ posts: BlogPostProps[]; section: string }> = ({ po
   return (
     <div className="space-y-8">
       {mainPost && (
-        <div className="mb-12">
-          <BlogCard post={mainPost} />
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold mb-4">{section}</h2>
+          <BlogCard post={mainPost} showDate={false} />
         </div>
       )}
       
       {otherPosts.length > 0 && (
         <div>
-          <h2 className="text-2xl font-bold mb-6">Posts</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h2 className="text-xl font-bold mb-4">Recent posts</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {otherPosts.map(post => (
-              <BlogCard key={post.slug} post={post} />
+              <BlogCard key={post.slug} post={post} showDate={false} />
             ))}
           </div>
         </div>

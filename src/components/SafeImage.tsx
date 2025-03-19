@@ -66,8 +66,8 @@ const getDefaultImage = (src: string): string => {
 export default function SafeImage({ 
   src, 
   alt, 
-  width = 400, 
-  height = 300, 
+  width = 300, 
+  height = 200, 
   className = '',
   priority = false
 }: SafeImageProps) {

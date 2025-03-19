@@ -25,6 +25,7 @@ html, body {
   scroll-behavior: smooth;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
 }
 
 body {
@@ -32,7 +33,6 @@ body {
   flex-direction: column;
   min-height: 100vh;
   position: relative;
-  overflow-y: auto;
   overflow-x: hidden;
 }
 
@@ -75,11 +75,6 @@ body {
   padding-left: 1rem;
   padding-right: 1rem;
   flex: 1;
-}
-
-.container.mx-auto.px-4.sm\:px-6.py-8 {
-  padding-top: 0.5rem;
-  padding-bottom: 1rem;
 }
 
 .prose {
@@ -142,6 +137,11 @@ body {
     grid-template-columns: 1fr;
   }
   
+  /* Increase image size on mobile */
+  .post-card-image-container, .folder-card-image-container {
+    height: 260px; /* Increased from 240px for mobile */
+  }
+  
   /* Make share buttons visible on mobile without hover */
   .card-share-button {
     opacity: 1 !important;
@@ -167,8 +167,9 @@ body {
   }
   
   /* Adjust container padding for mobile */
+  .container.mx-auto.px-4.sm\:px-6.py-4.pb-8,
   .container.mx-auto.px-4.sm\:px-6.py-8 {
-    padding: 1rem 0.5rem;
+    padding: 0.5rem 0.5rem 1rem 0.5rem;
   }
 }
 
@@ -282,34 +283,65 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Custom scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+html:hover {
+  scrollbar-color: rgba(193, 193, 193, 0.5) transparent;
+}
+
+.dark html:hover {
+  scrollbar-color: rgba(75, 85, 99, 0.5) transparent;
+}
+
+/* WebKit browsers (Chrome, Safari) scrollbar styles */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #1f2937;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 5px;
+  background-color: transparent;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #4b5563;
+/* Only show scrollbar on hover/scroll */
+body:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(193, 193, 193, 0.5);
+  transition: background-color 0.3s ease;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
+.dark body:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(75, 85, 99, 0.5);
 }
 
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
+body:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(161, 161, 161, 0.7);
+}
+
+.dark body:hover::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 114, 128, 0.7);
+}
+
+/* Firefox scrollbar styles */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+html:hover {
+  scrollbar-color: rgba(193, 193, 193, 0.5) transparent;
+}
+
+.dark html:hover {
+  scrollbar-color: rgba(75, 85, 99, 0.5) transparent;
 }
 
 /* Center cards in grid when they wrap to odd numbers */
@@ -327,7 +359,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.5rem;
   display: flex;
   justify-content: center;
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
 }
 
 /* Card grid layout */
@@ -403,7 +435,7 @@ h1, h2, h3, h4, h5, h6 {
 .post-card-image-container, .folder-card-image-container {
   position: relative;
   width: 100%;
-  height: 250px;
+  height: 240px;
   overflow: hidden;
   border-top-left-radius: 0.75rem;
   border-top-right-radius: 0.75rem;
