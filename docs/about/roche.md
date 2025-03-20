@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2022-01-01
+date: 2016-06-17
 title: "Roche"
 description: "Working at the intersection of artificial intelligence and healthcare"
 categories:
@@ -17,11 +17,9 @@ shareBlurbs:
   twitter: "Working at Roche on the frontier of AI and healthcare: foundation models for genomics, next-gen DNA sequencing, and AI governance. #AIinHealthcare #Genomics"
 ---
 
-# Roche
 
-## Primary Job: [Roche](https://www.roche.com)
-
-As a tech enthusiast, I am currently working at the intersection of artificial intelligence (AI) and healthcare at Roche. My work spans several key areas:
+Continuing from my research experience in developing powerful new DNA sequencing 
+I worked at the intersection of artificial intelligence (AI) and healthcare at Roche. 
 
 ### Foundation Language Models for Genomics
 

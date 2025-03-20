@@ -1,4 +1,5 @@
 ---
+date: 2012-01-12T21:41:16.169Z
 hide:
   - navigation
 title: Professional Experience
