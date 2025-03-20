@@ -1,0 +1,41 @@
+# Site-wide metadata and configuration
+site:
+  title: Ian Derrington
+  description: Exploring ideas at the intersection of technology, innovation, and human potential
+  url: https://www.ianderrington.com
+  images:
+    og: /images/og-image.jpg
+    twitter: /images/twitter-image.jpg
+    favicon: /favicon.ico
+  social:
+    twitter:
+      card: summary_large_image
+      handle: '@ianderrington'
+    openGraph:
+      type: website
+      locale: en_US
+      siteName: Ian Derrington
+
+# Layout configuration
+layout:
+  fonts:
+    - family: Inter
+      subsets: [latin]
+    - family: Space_Grotesk
+      subsets: [latin]
+      variable: --font-space-grotesk
+  header:
+    navigation:
+      default_order: [about, blog, fiction, musings, projects, contact]
+  footer:
+    copyright: © {year} Ian Derrington. All rights reserved.
+
+# Landing page content
+landing:
+  hero:
+    title: Ian Derrington's World
+    welcome: Welcome to
+    description: Exploring ideas at the intersection of technology, innovation, and human potential. Join me on a journey of discovery and continuous learning.
+    cta:
+      text: Explore My Blog
+      link: /blog 

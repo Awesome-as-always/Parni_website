@@ -3,6 +3,7 @@ import { getCachedAllContent } from '@/lib/content';
 import blogConfig from '@/lib/content/blog-config';
 import { getAllTags } from '@/lib/content/tags';
 import dynamic from 'next/dynamic';
+import { loadConfig } from '@/lib/content/resolver';
 
 // Dynamically import client components with loading state
 const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
@@ -21,32 +22,38 @@ const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
 
-// Export metadata for the blog page
-export const metadata: Metadata = {
-  title: blogConfig.title,
-  description: blogConfig.description,
-  openGraph: {
-    title: blogConfig.title,
-    description: blogConfig.description,
-    type: 'website',
-    siteName: 'Ian Derrington',
-    images: [
-      {
-        url: '/images/default-blog.jpg',
-        width: 1200,
-        height: 630,
-        alt: blogConfig.title,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: blogConfig.title,
-    description: blogConfig.description,
-    images: ['/images/default-blog.jpg'],
-    creator: '@ianderrington',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = await loadConfig();
+  const { site } = config;
+
+  return {
+    title: 'Blog',
+    description: `Latest blog posts by ${site.title}`,
+    openGraph: {
+      title: 'Blog',
+      description: `Latest blog posts by ${site.title}`,
+      url: '/blog',
+      siteName: site.title,
+      images: [
+        {
+          url: '/images/default-blog.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'Blog',
+        },
+      ],
+      type: 'article',
+      locale: site.social.openGraph.locale,
+    },
+    twitter: {
+      card: site.social.twitter.card,
+      title: 'Blog',
+      description: `Latest blog posts by ${site.title}`,
+      images: ['/images/default-blog.jpg'],
+      creator: site.social.twitter.handle,
+    },
+  };
+}
 
 export default async function BlogPage() {
   // Check if the custom blog page is enabled

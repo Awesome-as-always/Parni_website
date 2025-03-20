@@ -17,6 +17,7 @@ import DynamicChatRenderer from '@/components/DynamicChatRenderer';
 import { formatDate } from '@/lib/utils/dates';
 import { logger } from '@/lib/logger';
 import PostCard from '@/components/PostCard';
+import { loadConfig } from '@/lib/content/resolver';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -102,7 +103,9 @@ export async function generateMetadata(
   }
   
   // Get the absolute URL for post
-  const metadataBase = new URL('https://www.ianderrington.com');
+  const config = loadConfig();
+  const { site } = config;
+  const metadataBase = new URL(site.url);
   const url = `/${section}/${slug.join('/')}`;
   
   // Format the title and description
@@ -126,7 +129,7 @@ export async function generateMetadata(
       title,
       description,
       url,
-      siteName: 'Ian Derrington',
+      siteName: site.title,
       images: [
         {
           url: absoluteImageUrl,
@@ -143,7 +146,7 @@ export async function generateMetadata(
       title,
       description,
       images: [absoluteImageUrl],
-      creator: '@ianderrington',
+      creator: site.social.twitter.handle,
     },
   };
 }

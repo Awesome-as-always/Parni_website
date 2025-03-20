@@ -18,6 +18,7 @@ import PostCard from '@/components/PostCard';
 import type { Metadata, ResolvingMetadata } from 'next';
 import blogConfig from '@/lib/content/blog-config';
 import { logger } from '@/lib/logger';
+import { loadConfig } from '@/lib/content/resolver';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -55,6 +56,10 @@ export async function generateMetadata(
   const contentResult = await getCachedSectionContent(section);
   const rootPost = contentResult.find(post => post.slug === section || post.slug === `${section}/index`);
   
+  // Load site configuration
+  const config = loadConfig();
+  const { site } = config;
+  
   // Use the appropriate image
   let imagePath = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.section.blog;
   
@@ -67,7 +72,7 @@ export async function generateMetadata(
   
   // Get the absolute URL for images
   const parentMetadata = await parent;
-  const metadataBase = parentMetadata.metadataBase || new URL('https://www.ianderrington.com');
+  const metadataBase = parentMetadata.metadataBase || new URL(site.url);
   const absoluteImageUrl = imagePath.startsWith('http') 
     ? imagePath 
     : new URL(imagePath, metadataBase).toString();
@@ -78,16 +83,16 @@ export async function generateMetadata(
   // Use root post description or a default
   const description = rootPost?.metadata.description || 
                      rootPost?.excerpt || 
-                     `Explore ${sectionTitle} content by Ian Derrington`;
+                     `Explore ${sectionTitle} content by ${site.title}`;
   
   return {
     title: sectionTitle,
-    description: description,
+    description: `Explore ${sectionTitle} content by ${site.title}`,
     openGraph: {
       title: sectionTitle,
-      description: description,
+      description: `Explore ${sectionTitle} content by ${site.title}`,
       url: `/${section}`,
-      siteName: 'Ian Derrington',
+      siteName: site.title,
       images: [
         {
           url: absoluteImageUrl,
@@ -104,7 +109,7 @@ export async function generateMetadata(
       title: sectionTitle,
       description: description,
       images: [absoluteImageUrl],
-      creator: '@ianderrington',
+      creator: site.social.twitter.handle,
     },
   };
 }

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node src/scripts/renderMermaid.js",
+    "prebuild": "node src/scripts/renderMermaid.js && node src/scripts/loadConfig.js",
     "render-mermaid": "node src/scripts/renderMermaid.js",
     "dev": "next dev",
     "dev:with-mermaid": "npm run render-mermaid && next dev",

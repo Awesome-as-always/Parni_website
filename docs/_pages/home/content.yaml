@@ -1,0 +1,28 @@
+hero:
+  welcome: "Welcome to"
+  title: "Ian Derrington"
+  description: "Exploring ideas at the intersection of technology, innovation, and human potential"
+  cta:
+    text: "Learn More"
+    link: "/about"
+
+features:
+  title: "Discover What I Offer"
+  description: "From cutting-edge research to practical insights, my platform is designed to share knowledge and inspire innovation across multiple domains."
+  items:
+    - icon: "lightbulb"
+      title: "Innovative Research"
+      description: "Exploring breakthrough ideas and concepts at the frontier of technology and science."
+    - icon: "lightbulb"
+      title: "Technical Writing"
+      description: "Clear, concise, and comprehensive documentation of complex technical concepts."
+    - icon: "lightbulb"
+      title: "Creative Projects"
+      description: "Building and sharing innovative solutions to real-world challenges."
+
+cta:
+  title: "Let's Connect"
+  description: "Interested in collaboration, speaking engagements, or just want to share ideas? Reach out today."
+  button:
+    text: "Get in Touch"
+    link: "/contact" 

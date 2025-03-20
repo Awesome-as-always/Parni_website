@@ -76,6 +76,10 @@ const nextConfig = {
         source: '/:section.md',
         destination: '/:section',
       },
+      {
+        source: '/_pages/:path*',
+        destination: '/docs/_pages/:path*'
+      }
     ];
   },
   // Disable TypeScript checking during build

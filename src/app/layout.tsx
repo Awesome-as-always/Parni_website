@@ -2,52 +2,59 @@
 import './globals.css';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import type { Metadata } from 'next';
+import type { NextFontWithVariable } from 'next/dist/compiled/@next/font';
 import Header from '@/components/Header';
 import { getCachedSections } from '@/lib/content';
 import ClientLayout from './client-layout';
 import { getRootPagesConfig } from '@/lib/content/pages-config';
 import AntiScraping from '@/components/AntiScraping';
 import { Toaster } from 'react-hot-toast';
+import { loadConfig } from '@/lib/content/resolver';
 
+// Load site configuration
+const config = loadConfig();
+const { site, layout } = config;
+
+// Initialize fonts at module scope with static configuration
 const inter = Inter({ subsets: ['latin'] });
 const spaceGrotesk = Space_Grotesk({ 
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
-});
+  variable: '--font-space-grotesk'
+}) as NextFontWithVariable;
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.ianderrington.com'),
+  metadataBase: new URL(site.url),
   title: {
-    default: 'Ian Derrington',
-    template: '%s | Ian Derrington',
+    default: site.title,
+    template: `%s | ${site.title}`,
   },
-  description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
+  description: site.description,
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
-    apple: '/favicon.ico',
+    icon: site.images.favicon,
+    shortcut: site.images.favicon,
+    apple: site.images.favicon,
   },
   openGraph: {
-    title: 'Ian Derrington',
-    description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
+    title: site.title,
+    description: site.description,
     url: '/',
-    siteName: 'Ian Derrington',
+    siteName: site.title,
     images: [
       {
-        url: '/images/og-image.jpg',
+        url: site.images.og,
         width: 1200,
         height: 630,
-        alt: 'Ian Derrington',
+        alt: site.title,
       },
     ],
-    locale: 'en_US',
-    type: 'website',
+    locale: site.social.openGraph.locale,
+    type: site.social.openGraph.type,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Ian Derrington',
-    description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
-    images: ['/images/twitter-image.jpg'],
+    card: site.social.twitter.card,
+    title: site.title,
+    description: site.description,
+    images: [site.images.twitter],
   },
 };
 
@@ -65,11 +72,8 @@ export default async function RootLayout({
   // Get the root .pages configuration for ordering sections
   const rootPagesConfig = await getRootPagesConfig();
   
-  // Default order for navigation if no .pages config is found
-  const defaultOrder = ['about', 'blog', 'fiction', 'musings', 'projects', 'contact'];
-  
   // Use the nav array from .pages config if available, otherwise use default order
-  const orderedSectionIds = rootPagesConfig?.nav || defaultOrder;
+  const orderedSectionIds = rootPagesConfig?.nav || layout.header.navigation.default_order;
   
   return (
     <html lang="en" className={`${inter.className} ${spaceGrotesk.variable}`} suppressHydrationWarning>
@@ -83,7 +87,7 @@ export default async function RootLayout({
             </main>
             <footer className="bg-white dark:bg-gray-800 py-6 mt-12">
               <div className="container mx-auto px-4 text-center text-gray-600 dark:text-gray-400">
-                <p>© {new Date().getFullYear()} Ian Derrington. All rights reserved.</p>
+                <p>{layout.footer.copyright.replace('{year}', new Date().getFullYear().toString())}</p>
               </div>
             </footer>
           </div>
