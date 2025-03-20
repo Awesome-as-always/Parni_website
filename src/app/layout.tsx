@@ -81,7 +81,11 @@ export default async function RootLayout({
         <ClientLayout>
           <AntiScraping />
           <div className="flex flex-col min-h-screen">
-            <Header sections={sections} orderedSectionIds={orderedSectionIds} />
+            <Header 
+              sections={sections} 
+              orderedSectionIds={orderedSectionIds}
+              siteTitle={site.title}
+            />
             <main className="flex-grow">
               {children}
             </main>

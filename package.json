@@ -15,7 +15,9 @@
     "logs:on": "echo 'ENABLE_LOGS=true' > .env && npm run dev",
     "clean": "rm -rf .next",
     "dev:clean": "npm run clean && npm run dev",
-    "build:clean": "npm run clean && npm run build"
+    "build:clean": "npm run clean && npm run build",
+    "test:content": "node test/test-content.js",
+    "preview:test": "node src/scripts/previewTestSite.js"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",

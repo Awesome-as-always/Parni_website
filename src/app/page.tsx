@@ -1,5 +1,9 @@
 import { Metadata } from 'next';
-import { resolvePage, loadConfig } from '@/lib/content/resolver';
+import { loadConfig } from '@/lib/content/resolver';
+import dynamic from 'next/dynamic';
+import DefaultHomeLayout from '@/layouts/default/home';
+
+const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
 
 // Generate metadata from config
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,9 +43,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  // Get the page component and content
-  const { component: PageComponent, content } = await resolvePage('home');
-  
-  // Render the page component with content
-  return <PageComponent content={content} />;
+  return <DefaultHomeLayout hero={AnimatedHero} />;
 } 

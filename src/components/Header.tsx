@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
-import { loadConfig } from '@/lib/content/resolver';
 
 interface HeaderProps {
   sections: {
@@ -12,13 +11,12 @@ interface HeaderProps {
     order?: number;
   }[];
   orderedSectionIds?: string[];
+  siteTitle: string;
 }
 
-export default function Header({ sections, orderedSectionIds }: HeaderProps) {
+export default function Header({ sections, orderedSectionIds, siteTitle }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [orderedSections, setOrderedSections] = useState(sections);
-  const config = loadConfig();
-  const { site } = config;
   
   // Order sections based on orderedSectionIds if provided
   useEffect(() => {
@@ -67,7 +65,7 @@ export default function Header({ sections, orderedSectionIds }: HeaderProps) {
           <div className="flex">
             <div className="flex-shrink-0 flex items-center">
               <Link href="/" className="text-xl font-bold text-gray-800 dark:text-white">
-                {site.title}
+                {siteTitle}
               </Link>
             </div>
             

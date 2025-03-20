@@ -1,5 +1,9 @@
 import { cache } from 'react';
 import yaml from 'js-yaml';
+import { readFileSync } from 'fs';
+import { join } from 'path';
+import { ComponentType } from 'react';
+import type { HomePageProps } from '@/layouts/default/home';
 
 // Define proper types for the site configuration
 interface SiteConfig {
@@ -40,7 +44,7 @@ interface SiteConfig {
   };
 }
 
-// Default site configuration with only structural defaults
+// Default site configuration
 const DEFAULT_SITE_CONFIG: SiteConfig = {
   site: {
     title: 'Site Title',
@@ -86,9 +90,10 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
 };
 
 interface ContentConfig {
-  contentDir?: string;  // Default: 'docs'
-  pagesDir?: string;    // Default: '_pages'
-  defaultLayoutDir?: string; // Default: 'src/layouts/default'
+  contentDir: string;  // Root content directory (e.g., 'docs', 'test_docs')
+  pagesDir: string;    // Pages directory within content dir (e.g., '_pages')
+  defaultLayoutDir: string; // Layout directory (e.g., 'src/layouts/default')
+  configFile?: string; // Optional path to config.yaml
 }
 
 const DEFAULT_CONFIG: ContentConfig = {
@@ -99,20 +104,59 @@ const DEFAULT_CONFIG: ContentConfig = {
 
 // Runtime config loaded during build
 let runtimeConfig: SiteConfig | null = null;
+let contentConfig: ContentConfig = DEFAULT_CONFIG;
 
-// Load and parse YAML configuration
+// Initialize content configuration
+export function initializeContent(config: Partial<ContentConfig> = {}) {
+  contentConfig = {
+    ...DEFAULT_CONFIG,
+    ...config
+  };
+  
+  // Reset runtime config to force reload with new paths
+  runtimeConfig = null;
+  return contentConfig;
+}
+
+// Load and parse YAML configuration - only used in server components
 export const loadConfig = cache(() => {
   if (runtimeConfig) {
     return runtimeConfig;
   }
 
   try {
-    // During build time, use the default config
-    if (typeof window === 'undefined' && process.env.NEXT_PHASE === 'phase-production-build') {
-      return DEFAULT_SITE_CONFIG;
+    // During build/server-side, load from file
+    if (typeof window === 'undefined') {
+      const configPath = join(process.cwd(), 'docs', '_pages', 'config.yaml');
+      const configContent = readFileSync(configPath, 'utf8');
+      const loadedConfig = yaml.load(configContent) as Partial<SiteConfig>;
+      
+      runtimeConfig = {
+        site: {
+          ...DEFAULT_SITE_CONFIG.site,
+          ...(loadedConfig?.site || {}),
+          social: {
+            ...DEFAULT_SITE_CONFIG.site.social,
+            ...(loadedConfig?.site?.social || {}),
+            twitter: {
+              ...DEFAULT_SITE_CONFIG.site.social.twitter,
+              ...(loadedConfig?.site?.social?.twitter || {}),
+            },
+            openGraph: {
+              ...DEFAULT_SITE_CONFIG.site.social.openGraph,
+              ...(loadedConfig?.site?.social?.openGraph || {}),
+            }
+          }
+        },
+        layout: {
+          ...DEFAULT_SITE_CONFIG.layout,
+          ...(loadedConfig?.layout || {})
+        }
+      };
+      return runtimeConfig;
     }
 
-    // Try to load from environment variable
+    // In browser, use environment variable
     const configJson = process.env.NEXT_PUBLIC_SITE_CONFIG;
     if (configJson) {
       const loadedConfig = JSON.parse(configJson) as Partial<SiteConfig>;
@@ -141,52 +185,69 @@ export const loadConfig = cache(() => {
       return runtimeConfig;
     }
   } catch (e) {
-    console.warn('Could not parse runtime config, using defaults');
+    console.warn('Could not parse config, using defaults:', e);
   }
 
   return DEFAULT_SITE_CONFIG;
 });
 
-// Load page content from YAML - this will be handled differently
+// Load page content - only used in server components
 export const loadPageContent = cache((pageName: string) => {
   try {
-    // During build time, return null
-    if (typeof window === 'undefined' && process.env.NEXT_PHASE === 'phase-production-build') {
-      return null;
+    if (typeof window === 'undefined') {
+      const contentPath = join(process.cwd(), 'docs', '_pages', pageName, 'content.yaml');
+      const content = readFileSync(contentPath, 'utf8');
+      return yaml.load(content);
     }
 
-    // Try to load from environment variable
+    // In browser, use environment variable
     const contentJson = process.env[`NEXT_PUBLIC_PAGE_${pageName.toUpperCase()}`];
     if (contentJson) {
       return JSON.parse(contentJson);
     }
     return null;
   } catch (e) {
-    console.warn(`Could not load content for ${pageName}`);
+    console.warn(`Could not load content for ${pageName}:`, e);
     return null;
   }
 });
 
+// Map content types to page names
+type PageContent = {
+  home: HomePageProps;
+};
+
 // Map of page names to their layout components
 const PAGE_LAYOUTS = {
-  home: () => import('../../layouts/pages/home')
+  home: () => import('@/layouts/default/home')
 } as const;
 
 type PageName = keyof typeof PAGE_LAYOUTS;
 
+// Helper type to extract the component type from a dynamic import
+type DynamicImport<T> = Promise<{ default: ComponentType<T> }>;
+
+// Map of page names to their layout loaders with proper typing
+const PAGE_LAYOUTS_TYPED: {
+  [K in PageName]: () => DynamicImport<PageContent[K]>;
+} = PAGE_LAYOUTS;
+
 // Resolve page component and its content
-export const resolvePage = cache(async (pageName: PageName, config: ContentConfig = DEFAULT_CONFIG) => {
+const resolvePageImpl = cache(async <T extends PageName>(pageName: T) => {
   try {
     // Load the page content first
-    const content = await loadPageContent(pageName);
+    const content = await loadPageContent(pageName) as PageContent[T];
     
     // Load the layout component
-    const layoutLoader = PAGE_LAYOUTS[pageName];
+    const layoutLoader = PAGE_LAYOUTS_TYPED[pageName];
     if (!layoutLoader) {
       throw new Error(`No layout found for ${pageName}`);
     }
 
     const layout = await layoutLoader();
+    if (!layout.default) {
+      throw new Error(`Layout for ${pageName} does not have a default export`);
+    }
     
     return {
       component: layout.default,
@@ -198,6 +259,8 @@ export const resolvePage = cache(async (pageName: PageName, config: ContentConfi
   }
 });
 
+export const resolvePage = resolvePageImpl;
+
 // Helper to check if a page exists
 export const hasPage = (pageName: string): pageName is PageName => {
   return pageName in PAGE_LAYOUTS;
@@ -206,4 +269,6 @@ export const hasPage = (pageName: string): pageName is PageName => {
 // Helper to get content directory configuration
 export const getContentConfig = (): ContentConfig => {
   return DEFAULT_CONFIG;
-}; 
+};
+
+export type { SiteConfig, ContentConfig, PageName }; 
