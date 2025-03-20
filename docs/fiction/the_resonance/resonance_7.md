@@ -4,7 +4,7 @@ description: "Humanity stands at the precipice between extinction and transcende
 date: 2025-03-15
 authors: [ianderrington, parniderrington, claud3.7-sonnet]
 image: ./images/resonance_7.jpeg
-render_as: multimodal
+render_as: chat
 categories:
   - Fiction
   - AI
