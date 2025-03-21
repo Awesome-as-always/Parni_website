@@ -475,8 +475,8 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
                   <SafeContent html={selectedPost.htmlContent} />
                 </div>
               ) : content.index ? (
-                <div className="prose prose-lg prose-p:text-left prose-headings:text-left max-w-none mb-12 bg-white dark:bg-gray-800 rounded-xl p-4 md:p-8 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-600 dark:prose-p:text-gray-300 dark:prose-invert transition-colors duration-200 relative">
-                  <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display text-left">{content.index.title}</h1>
+                <div className="prose prose-lg max-w-none mb-12 bg-white dark:bg-gray-800 rounded-xl p-4 md:p-8 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-600 dark:prose-p:text-gray-300 dark:prose-invert transition-colors duration-200 relative">
+                  <h1 className="text-3xl md:text-4xl font-bold mb-8 font-display">{content.index.title}</h1>
                   
                   {/* FloatingShareButton */}
                   <div className="absolute top-4 right-4 z-40">
@@ -488,8 +488,8 @@ const BlogList: React.FC<BlogListProps> = ({ posts, rootIndex }) => {
                     />
                   </div>
                   
-                  <div className="[&>*]:text-left">
-                    <SafeContent html={content.index.htmlContent} className="text-left" />
+                  <div>
+                    <SafeContent html={content.index.htmlContent} />
                   </div>
                 </div>
               ) : null}
