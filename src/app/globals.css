@@ -1842,29 +1842,94 @@ article.max-w-3xl,
 .floating-share-button.hidden,
 .floating-share-button > div,
 .floating-share-button button {
-  all: unset;
+  /* Clear old styles */
 }
 
-/* Add new mobile-specific positioning */
+/* New share button styles */
+.share-button-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  pointer-events: none; /* Allow clicks to pass through container */
+}
+
+.share-button-floating {
+  position: relative;
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto; /* Re-enable pointer events on button */
+}
+
+.share-button-floating.hidden {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+/* Share Menu Styles */
+.share-menu {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  right: 0;
+  background: hsl(var(--background));
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+              0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transition: opacity 0.2s ease,
+              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  min-width: 180px;
+}
+
+.share-menu.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Dark mode adjustments */
+.dark .share-menu {
+  background: hsl(var(--background));
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Mobile optimizations */
 @media (max-width: 768px) {
-  .fixed.bottom-8.right-8 {
-    bottom: 5rem !important;
+  .share-button-container {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .share-menu {
+    position: fixed;
+    bottom: 5rem;
+    right: 1rem;
+    left: 1rem;
+    grid-template-columns: repeat(4, 1fr);
+    min-width: 0;
   }
 }
 
-/* Ensure icons are visible */
-.w-4.h-4, .w-5.h-5 {
-  display: inline-block !important;
+/* Ensure proper stacking context */
+#__next {
+  isolation: isolate;
 }
 
-/* Remove any transforms from parent containers */
+/* Remove transforms from containers that might affect stacking */
 .page-transition-container,
 .container,
+main,
 article {
   transform: none !important;
-  perspective: none !important;
-  transform-style: flat !important;
-  will-change: auto !important;
 }
 
 /* Add smooth transitions */

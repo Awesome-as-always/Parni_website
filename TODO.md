@@ -1,5 +1,5 @@
 # Build Issues Fixed
-
+- [ ] Share front matter
 - [x] Fixed logger formatting issues
 - [x] Resolved import path conflicts
 - [x] Fixed missing dependencies in useEffect hooks
@@ -85,6 +85,7 @@ Add to todo: TTS rendering system that puts information in a manner that can be 
 - [ ] Fix admonition rendering (GitHub-style blockquotes)
 
 ## Medium Priority Tasks
+- [ ] Add reading time. 
 - [ ] Chat Integration:
   - [ ] Create bottom-left drawer chat UI
   - [ ] Implement draggable/resizable chat window

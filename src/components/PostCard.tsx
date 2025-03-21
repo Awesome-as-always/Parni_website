@@ -20,7 +20,7 @@ const DEFAULT_IMAGES = {
 };
 
 // Move getImagePath inside the component
-function getImagePath(imagePath: string | undefined, section: string, subfolder?: string): string {
+function getImagePath(imagePath: string | undefined, section: string, post: any, subfolder?: string): string {
   if (!imagePath) {
     // Return default image based on section
     return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
@@ -31,26 +31,18 @@ function getImagePath(imagePath: string | undefined, section: string, subfolder?
     return imagePath;
   }
   
-  // If the image path is relative, make it relative to the current folder
+  // If the image path is relative, make it relative to the post's location
   if (imagePath.startsWith('./')) {
-    // For paths like ./images/image.png, we need to make them relative to the current folder
-    const imageName = imagePath.substring(2); // Remove './'
+    // Get the post's directory path from its slug
+    const slugParts = post.slug.split('/');
+    slugParts.pop(); // Remove the filename
+    const postDir = slugParts.join('/');
     
-    // If we have a subfolder, include it in the path
-    if (subfolder) {
-      // Convert hyphens back to underscores for the file system path
-      const folderName = subfolder.replace(/-/g, '_');
-      
-      // Make sure we don't duplicate the section name in the path
-      if (folderName === section) {
-        return `/${section}/${imageName}`;
-      }
-      
-      return `/${section}/${folderName}/${imageName}`;
-    }
+    // Remove './' from the image path
+    const imageName = imagePath.substring(2);
     
-    // Otherwise, just make it relative to the section
-    return `/${section}/${imageName}`;
+    // Combine the post directory with the image path
+    return `/${postDir}/${imageName}`;
   }
   
   // Otherwise, assume it's relative to the section
@@ -64,7 +56,7 @@ interface PostCardProps {
 }
 
 export default function PostCard({ post, section, showDate = true }: PostCardProps) {
-  const imagePath = getImagePath(post.metadata.image, section);
+  const imagePath = getImagePath(post.metadata.image, section, post);
   
   // Remove section prefix from slug if it exists to avoid duplication
   const slug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;

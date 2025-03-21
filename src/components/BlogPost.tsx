@@ -97,6 +97,19 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
 
   return (
     <div className="flex flex-col md:flex-row flex-1 relative">
+      {/* Move FloatingShareButton here, outside nested contexts */}
+      <ErrorBoundary 
+        fallback={<div>Error loading social share</div>}
+        onError={(error) => console.error('FloatingShareButton error:', error)}
+      >
+        <FloatingShareButton
+          title={post.title}
+          description={post.excerpt || ''}
+          tags={post.tags}
+          shareBlurbs={post.shareBlurbs}
+        />
+      </ErrorBoundary>
+
       {/* Mobile TOC toggle button - only visible on desktop or when not handled by MobileBottomNav */}
       <button 
         onClick={() => setTocOpen(!tocOpen)}
@@ -126,17 +139,6 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
           <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display">
             {post.title}
           </h1>
-          
-          <div className="relative">
-            <ErrorBoundary fallback={<div>Error loading social share</div>}>
-              <FloatingShareButton
-                title={post.title}
-                description={post.excerpt || ''}
-                tags={post.tags}
-                shareBlurbs={post.shareBlurbs}
-              />
-            </ErrorBoundary>
-          </div>
           
           <SafeContent html={post.htmlContent} />
         </div>
