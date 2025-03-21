@@ -301,7 +301,17 @@ export default async function PostPage(context: { params: { section: string; slu
   }
 
   // Otherwise, render the single post view
-  return <PostComponent post={post} />;
+  return (
+    <>
+      <PostOrCollection post={post} />
+      <FloatingShareButton
+        title={post.metadata.title}
+        description={post.metadata.description}
+        tags={post.metadata.tags}
+        shareBlurbs={post.metadata.shareBlurbs}
+      />
+    </>
+  );
 }
 
 interface PostOrCollectionProps {
@@ -346,7 +356,7 @@ function PostComponent({ post }: PostComponentProps) {
   const isTopLevelMd = slugSegments.length === 1 && post.slug.endsWith('.md');
   
   return (
-    <div className="page-transition-container">
+    <>
       <div className="bg-white dark:bg-gray-800 py-8 mb-8 shadow-sm">
         <div className="container mx-auto px-4 max-w-4xl">
           <header className="mb-4">
@@ -412,14 +422,7 @@ function PostComponent({ post }: PostComponentProps) {
           </div>
         </article>
       </div>
-
-      <FloatingShareButton
-        title={post.metadata.title}
-        description={post.metadata.description}
-        tags={post.metadata.tags}
-        shareBlurbs={post.metadata.shareBlurbs}
-      />
-    </div>
+    </>
   );
 }
 
@@ -536,28 +539,18 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
   const sortedFolderItems = sortByPagesConfig(folderItems, pagesConfig);
   
   return (
-    <div className="page-transition-container">
+    <>
       <div className="bg-white dark:bg-gray-800 py-8 mb-8 shadow-sm">
-        <div className="container mx-auto px-4 max-w-4xl text-center">
-          <div className="relative w-full max-w-3xl mx-auto mb-8 rounded-lg overflow-hidden flex justify-center">
-            <SafeImage 
-              src={collectionImagePath} 
-              alt={post.metadata.title}
-              width={1200}
-              height={630}
-              className="featured-image"
-              priority={true}
-            />
-            <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-              <h1 className="text-4xl font-bold text-white">{post.metadata.title}</h1>
-            </div>
-          </div>
-          
-          {post.html && (
-            <div className="prose max-w-none dark:prose-invert mx-auto text-left">
-              <SafeHTML html={post.html} className="text-left" />
-            </div>
-          )}
+        <div className="container mx-auto px-4 max-w-4xl">
+          <header className="mb-4">
+            <h1 className="text-4xl font-bold mb-4 text-center">{post.metadata.title}</h1>
+            
+            {post.html && (
+              <div className="prose max-w-none dark:prose-invert mx-auto text-left">
+                <SafeHTML html={post.html} className="text-left" />
+              </div>
+            )}
+          </header>
         </div>
       </div>
       
@@ -625,14 +618,7 @@ async function CollectionComponent({ post }: CollectionComponentProps) {
           </div>
         )}
       </div>
-
-      <FloatingShareButton
-        title={post.metadata.title}
-        description={post.metadata.description}
-        tags={post.metadata.tags}
-        shareBlurbs={post.metadata.shareBlurbs}
-      />
-    </div>
+    </>
   );
 }
 

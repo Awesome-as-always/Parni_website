@@ -100,16 +100,29 @@
          twitter: "Concise Twitter-optimized blurb with the most compelling point. Include relevant hashtags. #YourHashtag"
        ```
 
-2. **Content Formatting**
+2. **Floating Share Button**
+   - Fixed position in the lower right corner of the screen (not page)
+   - Visible by default on page load
+   - Fades out when scrolling down
+   - Reappears when scrolling up
+   - Shows social sharing icons when clicked
+   - Supported platforms: Twitter, Facebook, LinkedIn, WhatsApp, Threads, Bluesky, and direct link copying
+   - Share button should maintain position across all screen sizes
+   - On mobile, positioned above the navigation bar
+   - Share menu opens upward to avoid being cut off at screen bottom
+   - High z-index to stay above other content
+   - Smooth transitions for visibility changes
+
+3. **Content Formatting**
    - Support for standard Markdown syntax
    - Special handling for code blocks, images, and tables
    - Support for `<!--more-->` tag to create excerpts
 
-3. **Responsive Design**
+4. **Responsive Design**
    - All pages should be fully responsive and work on mobile devices
    - Mobile-specific navigation and layout adjustments
 
-4. **Filtering and Search**
+5. **Filtering and Search**
    - Posts can be filtered by tags, categories, and sections
    - Search functionality allows finding posts by keywords
 

@@ -1828,4 +1828,58 @@ body:has(.fixed.inset-0.bg-black\/50.backdrop-blur-sm) {
     transform: scale(1);
     pointer-events: auto;
   }
+}
+
+/* Article and collection header positioning context */
+article.max-w-3xl,
+.max-w-4xl > .relative {
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Remove the old floating-share-button styles */
+.floating-share-button,
+.floating-share-button.hidden,
+.floating-share-button > div,
+.floating-share-button button {
+  all: unset;
+}
+
+/* Add new mobile-specific positioning */
+@media (max-width: 768px) {
+  .fixed.bottom-8.right-8 {
+    bottom: 5rem !important;
+  }
+}
+
+/* Ensure icons are visible */
+.w-4.h-4, .w-5.h-5 {
+  display: inline-block !important;
+}
+
+/* Remove any transforms from parent containers */
+.page-transition-container,
+.container,
+article {
+  transform: none !important;
+  perspective: none !important;
+  transform-style: flat !important;
+  will-change: auto !important;
+}
+
+/* Add smooth transitions */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Ensure proper positioning context */
+body {
+  position: relative;
+}
+
+/* Ensure proper stacking context */
+#__next {
+  isolation: isolate;
 } 
