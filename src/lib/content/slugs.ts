@@ -26,8 +26,7 @@ export function generateSlug(filePath: string): string {
   slug = slug
     .toLowerCase()
     .replace(/\s+/g, '-')
-    .replace(/_/g, '-')
-    .replace(/[^a-z0-9-/]/g, '')
+    .replace(/[^a-z0-9-_/]/g, '')  // Allow underscores
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '');
   

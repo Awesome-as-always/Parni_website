@@ -6,6 +6,8 @@ import SafeHTML from './SafeHTML';
 import PostCard from './PostCard';
 import SocialShare from './SocialShare';
 import { readPagesConfig, sortByPagesConfig } from '@/lib/content/pages-config';
+import CardGrid from './CardGrid';
+import { getContentDirectory } from '@/lib/content/filesystem';
 
 // Default images for different content types
 const DEFAULT_IMAGES = {
@@ -24,7 +26,7 @@ interface CollectionProps {
   post: Post;
 }
 
-function getImagePath(imagePath: string | undefined, section: string, slug: string): string {
+function getImagePath(imagePath: string | undefined, section: string, fullSlug: string): string {
   if (!imagePath) {
     if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
       return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
@@ -40,16 +42,19 @@ function getImagePath(imagePath: string | undefined, section: string, slug: stri
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-  // Get the directory path from the slug
-  const slugSegments = slug.split('/');
-  const dirPath = slugSegments.slice(0, -1).join('/');
-
-  // If we have a directory path, join it with the image path
-  if (dirPath) {
-    return `/${dirPath}/${cleanImagePath}`;
+  // If the path starts with 'images/', it's relative to the current folder
+  if (cleanImagePath.startsWith('images/')) {
+    // Get the parent directory path from the full slug
+    const parentPath = fullSlug.split('/').slice(0, -1).join('/');
+    // For the root level, we need to handle it differently
+    if (parentPath === section) {
+      return `/${section}/${cleanImagePath}`;
+    }
+    // For nested levels, include the full path
+    return `/${parentPath}/${cleanImagePath}`;
   }
-  
-  // If no directory path, the image is at the section root
+
+  // Otherwise, assume it's relative to the section root
   return `/${section}/${cleanImagePath}`;
 }
 
@@ -62,12 +67,6 @@ export default async function Collection({ post }: CollectionProps) {
   
   // Get the section from the post slug
   const section = post.slug.split('/')[0];
-  const slugSegments = post.slug.split('/').slice(1);
-  
-  // Get the image path for the collection
-  const collectionImagePath = post.metadata.image 
-    ? getImagePath(post.metadata.image, section, post.slug)
-    : DEFAULT_IMAGES.collection;
   
   // Filter out index posts and duplicates
   const nonIndexChildPosts = childPosts.filter(childPost => {
@@ -100,7 +99,8 @@ export default async function Collection({ post }: CollectionProps) {
       const remainingPath = childPostDir.substring(currentPostDir.length + 1);
       
       if (!remainingPath.includes('/')) {
-        const folderSlug = childPostDir;
+        // Use the original slug format from the post instead of the filesystem path
+        const folderSlug = childPost.slug.split('/').slice(0, -1).join('/');
         if (!postsByFolder[folderSlug]) {
           postsByFolder[folderSlug] = [];
         }
@@ -126,7 +126,7 @@ export default async function Collection({ post }: CollectionProps) {
   // Sort and prepare folder items
   const folderItems = Object.keys(postsByFolder).map(slug => ({
     slug: slug.split('/').pop() || '',
-    fullSlug: slug,
+    fullSlug: slug,  // This will now have the original format with hyphens
     posts: postsByFolder[slug],
     indexPost: folderIndexPosts[slug]
   }));
@@ -135,14 +135,8 @@ export default async function Collection({ post }: CollectionProps) {
   
   // Combine all items into one array for unified display
   const allItems = [
-    ...sortedFolderItems.map(item => ({
-      type: 'folder' as const,
-      ...item
-    })),
-    ...sortedDirectChildPosts.map(post => ({
-      type: 'post' as const,
-      post
-    }))
+    ...sortedFolderItems,
+    ...sortedDirectChildPosts
   ];
   
   return (
@@ -164,73 +158,12 @@ export default async function Collection({ post }: CollectionProps) {
       </div>
       
       <div className="container mx-auto px-4 sm:px-6 py-4 pb-8">
-        {/* Combined grid for both collections and posts */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 justify-items-center">
-          {allItems.map((item) => {
-            if (item.type === 'folder') {
-              const folderTitle = item.indexPost?.metadata.title || 
-                item.slug.charAt(0).toUpperCase() + item.slug.slice(1).replace(/-/g, ' ');
-              
-              const folderExcerpt = item.indexPost?.excerpt?.replace(/<[^>]*>/g, '') || 
-                item.indexPost?.metadata.description ||
-                `${item.posts.length} ${item.posts.length === 1 ? 'post' : 'posts'}`;
-              
-              const imagePath = item.indexPost?.metadata.image 
-                ? getImagePath(
-                    item.indexPost.metadata.image, 
-                    section, 
-                    item.fullSlug
-                  )
-                : DEFAULT_IMAGES.collection;
-              
-              return (
-                <div key={item.fullSlug} className="card-wrapper">
-                  <div className="folder-card folder-card-stacked w-full relative group">
-                    <Link href={`/${item.fullSlug}`}>
-                      <div className="folder-card-image-container">
-                        <div className="folder-card-stack-effect"></div>
-                        <SafeImage 
-                          src={imagePath}
-                          alt={folderTitle || 'Collection image'}
-                          width={300}
-                          height={200}
-                          className="folder-card-image"
-                        />
-                      </div>
-                      <div className="folder-card-content">
-                        <h3 className="folder-card-title">{folderTitle}</h3>
-                        <p className="folder-card-description">{folderExcerpt}</p>
-                        <div className="folder-card-action">
-                          <span>Browse collection</span>
-                          <span className="folder-card-arrow">→</span>
-                        </div>
-                      </div>
-                    </Link>
-                    <div className="card-share-button">
-                      <SocialShare
-                        title={folderTitle}
-                        description={folderExcerpt}
-                        tags={item.indexPost?.metadata.tags}
-                        isCircular={true}
-                        isCompact={true}
-                      />
-                    </div>
-                  </div>
-                </div>
-              );
-            } else {
-              return (
-                <div key={item.post.slug} className="card-wrapper">
-                  <PostCard 
-                    post={item.post} 
-                    section={section}
-                    showDate={false}
-                  />
-                </div>
-              );
-            }
-          })}
-        </div>
+        <CardGrid 
+          items={allItems}
+          section={section}
+          getImagePath={getImagePath}
+          defaultImage={DEFAULT_IMAGES.collection}
+        />
       </div>
     </div>
   );
