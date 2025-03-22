@@ -5,6 +5,7 @@ import Link from 'next/link';
 import SafeImage from './SafeImage';
 import { formatDate } from '@/lib/utils/dates';
 import SocialShare from './SocialShare';
+import { Post } from '@/lib/content';
 
 // Default images for different content types
 const DEFAULT_IMAGES = {
@@ -20,33 +21,37 @@ const DEFAULT_IMAGES = {
 };
 
 // Move getImagePath inside the component
-function getImagePath(imagePath: string | undefined, section: string, post: any, subfolder?: string): string {
+function getImagePath(imagePath: string | undefined, section: string, post: Post): string {
   if (!imagePath) {
-    // Return default image based on section
-    return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
+    // For default section images, check if they exist, otherwise fall back to default-post
+    if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
+      const sectionImage = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
+      return sectionImage;
+    }
+    return DEFAULT_IMAGES.post;
   }
-  
-  // If the image path is absolute (starts with /), use it as is
-  if (imagePath.startsWith('/')) {
+
+  // If the image path is already absolute or a URL, return it as is
+  if (imagePath.startsWith('/') || imagePath.startsWith('http')) {
     return imagePath;
   }
-  
-  // If the image path is relative, make it relative to the post's location
-  if (imagePath.startsWith('./')) {
-    // Get the post's directory path from its slug
-    const slugParts = post.slug.split('/');
-    slugParts.pop(); // Remove the filename
-    const postDir = slugParts.join('/');
-    
-    // Remove './' from the image path
-    const imageName = imagePath.substring(2);
-    
-    // Combine the post directory with the image path
-    return `/${postDir}/${imageName}`;
+
+  // Remove any './' prefix from the image path
+  const cleanImagePath = imagePath.replace(/^\.\//, '');
+
+  // If the image path starts with 'images/', assume it's in the public directory
+  if (cleanImagePath.startsWith('images/')) {
+    return `/${cleanImagePath}`;
   }
-  
-  // Otherwise, assume it's relative to the section
-  return `/${section}/${imagePath}`;
+
+  // For content images, construct the path relative to the content file
+  const slugSegments = post.slug.split('/').slice(1);
+  const dirPath = slugSegments
+    .slice(0, -1) // Remove the markdown file name
+    .map((s: string) => s.replace(/-/g, '_'));
+
+  // Build the path relative to the markdown file's location
+  return `/${[section, ...dirPath, cleanImagePath].join('/')}`;
 }
 
 interface PostCardProps {
