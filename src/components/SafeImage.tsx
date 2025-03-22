@@ -10,6 +10,7 @@ interface SafeImageProps {
   height?: number;
   className?: string;
   priority?: boolean;
+  fill?: boolean;
 }
 
 // Default images for different content types
@@ -69,7 +70,8 @@ export default function SafeImage({
   width = 300, 
   height = 200, 
   className = '',
-  priority = false
+  priority = false,
+  fill = false
 }: SafeImageProps) {
   const [error, setError] = useState<boolean>(false);
   const [secondaryError, setSecondaryError] = useState<boolean>(false);
@@ -102,15 +104,15 @@ export default function SafeImage({
       <div 
         className={`image-placeholder ${className}`}
         style={{ 
-          width: width || '100%', 
-          height: height || 'auto',
+          width: fill ? '100%' : width, 
+          height: fill ? '100%' : height,
           background: `linear-gradient(135deg, ${placeholderColor}40 0%, ${placeholderColor}20 100%)`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           borderRadius: 'inherit',
           overflow: 'hidden',
-          position: 'relative'
+          position: fill ? 'absolute' : 'relative'
         }}
       >
         <div style={{
@@ -121,7 +123,7 @@ export default function SafeImage({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: Math.min(width, height) * 0.25,
+          fontSize: fill ? '2rem' : Math.min(width, height) * 0.25,
           color: 'white',
           fontWeight: 'bold',
           boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
@@ -138,13 +140,12 @@ export default function SafeImage({
     const defaultImageSrc = getDefaultImage(src);
     
     return (
-      <div className="safe-image-container">
-        <div className={`image-container ${className}`}>
+      <div className="safe-image-container" style={{ position: fill ? 'relative' : 'static', width: '100%', height: '100%' }}>
+        <div className={`image-container ${className}`} style={{ position: fill ? 'relative' : 'static', width: '100%', height: '100%' }}>
           <Image
             src={defaultImageSrc}
             alt={alt}
-            width={width}
-            height={height}
+            {...(fill ? { fill: true } : { width, height })}
             className={`safe-image loaded`}
             priority={priority}
             onError={() => {
@@ -159,13 +160,12 @@ export default function SafeImage({
   
   // Original image
   return (
-    <div className="safe-image-container">
-      <div className={`image-container ${className}`}>
+    <div className="safe-image-container" style={{ position: fill ? 'relative' : 'static', width: '100%', height: '100%' }}>
+      <div className={`image-container ${className}`} style={{ position: fill ? 'relative' : 'static', width: '100%', height: '100%' }}>
         <Image
           src={src}
           alt={alt}
-          width={width}
-          height={height}
+          {...(fill ? { fill: true } : { width, height })}
           className={`safe-image ${loaded ? 'loaded' : 'not-loaded'}`}
           priority={priority}
           onError={() => {

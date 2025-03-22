@@ -12,21 +12,19 @@ const DEFAULT_IMAGES = {
   post: '/images/default-post.jpg',
   collection: '/images/default-collection.jpg',
   section: {
-    blog: '/images/default-blog.jpg',
-    fiction: '/images/default-fiction.jpg',
+    blog: '/images/default-post.jpg',
+    fiction: '/images/default-post.jpg',
     musings: '/images/default-musings.jpg',
-    projects: '/images/default-projects.jpg',
-    about: '/images/default-about.jpg',
+    projects: '/images/default-post.jpg',
+    about: '/images/default-post.jpg',
   }
 };
 
 // Move getImagePath inside the component
 function getImagePath(imagePath: string | undefined, section: string, post: Post): string {
   if (!imagePath) {
-    // For default section images, check if they exist, otherwise fall back to default-post
     if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
-      const sectionImage = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
-      return sectionImage;
+      return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
     }
     return DEFAULT_IMAGES.post;
   }
@@ -39,19 +37,17 @@ function getImagePath(imagePath: string | undefined, section: string, post: Post
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-  // If the image path starts with 'images/', assume it's in the public directory
-  if (cleanImagePath.startsWith('images/')) {
-    return `/${cleanImagePath}`;
+  // Get the directory path from the slug
+  const slugSegments = post.slug.split('/');
+  const dirPath = slugSegments.slice(0, -1).join('/');
+
+  // If we have a directory path, join it with the image path
+  if (dirPath) {
+    return `/${dirPath}/${cleanImagePath}`;
   }
-
-  // For content images, construct the path relative to the content file
-  const slugSegments = post.slug.split('/').slice(1);
-  const dirPath = slugSegments
-    .slice(0, -1) // Remove the markdown file name
-    .map((s: string) => s.replace(/-/g, '_'));
-
-  // Build the path relative to the markdown file's location
-  return `/${[section, ...dirPath, cleanImagePath].join('/')}`;
+  
+  // If no directory path, the image is at the section root
+  return `/${section}/${cleanImagePath}`;
 }
 
 interface PostCardProps {
@@ -67,38 +63,35 @@ export default function PostCard({ post, section, showDate = true }: PostCardPro
   const slug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;
   
   return (
-    <div className="card-wrapper">
-      <div className="post-card w-full relative group">
-        <Link href={`/${section}/${slug}`} className="block">
-          <div className="post-card-image-container">
-            <SafeImage 
-              src={imagePath}
-              alt={post.metadata.title || 'Post image'}
-              width={300}
-              height={200}
-              className="post-card-image"
-            />
-          </div>
-          <div className="post-card-content">
-            <h3 className="post-card-title">{post.metadata.title}</h3>
-            {showDate && post.metadata.date && (
-              <p className="post-card-date">{formatDate(post.metadata.date)}</p>
-            )}
-            {post.metadata.description && (
-              <p className="post-card-description">{post.metadata.description}</p>
-            )}
-          </div>
-        </Link>
-        
-        <div className="card-share-button absolute top-2 right-2">
-          <SocialShare
-            title={post.metadata.title}
-            description={post.metadata.description}
-            tags={post.metadata.tags}
-            shareBlurbs={post.metadata.shareBlurbs}
-            isCompact={true}
+    <div className="post-card w-full h-full relative group">
+      <Link href={`/${section}/${slug}`} className="block h-full">
+        <div className="post-card-image-container w-full aspect-[3/2] relative overflow-hidden">
+          <SafeImage 
+            src={imagePath}
+            alt={post.metadata.title || 'Post image'}
+            fill={true}
+            className="post-card-image object-cover"
           />
         </div>
+        <div className="post-card-content">
+          <h3 className="post-card-title">{post.metadata.title}</h3>
+          {showDate && post.metadata.date && (
+            <p className="post-card-date">{formatDate(post.metadata.date)}</p>
+          )}
+          {post.metadata.description && (
+            <p className="post-card-description">{post.metadata.description}</p>
+          )}
+        </div>
+      </Link>
+      
+      <div className="card-share-button absolute top-2 right-2">
+        <SocialShare
+          title={post.metadata.title}
+          description={post.metadata.description}
+          tags={post.metadata.tags}
+          shareBlurbs={post.metadata.shareBlurbs}
+          isCompact={true}
+        />
       </div>
     </div>
   );

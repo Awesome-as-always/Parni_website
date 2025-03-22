@@ -18,7 +18,7 @@ import { formatDate } from '@/lib/utils/dates';
 import { logger } from '@/lib/logger';
 import PostCard from '@/components/PostCard';
 import { loadConfig } from '@/lib/content/resolver';
-import SubCollectionPage from '@/components/SubCollectionPage';
+import Collection from '@/components/Collection';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -39,10 +39,8 @@ const DEFAULT_IMAGES = {
 // Helper function to get image path
 function getImagePath(imagePath: string | undefined, section: string, slugSegments: string[]): string {
   if (!imagePath) {
-    // For default section images, check if they exist, otherwise fall back to default-post
     if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
-      const sectionImage = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
-      return sectionImage;
+      return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
     }
     return DEFAULT_IMAGES.post;
   }
@@ -55,18 +53,16 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-  // If the image path starts with 'images/', assume it's in the public directory
-  if (cleanImagePath.startsWith('images/')) {
-    return `/${cleanImagePath}`;
+  // Get the directory path from the slug segments
+  const dirPath = [section, ...slugSegments.slice(0, -1)].join('/');
+
+  // If we have a directory path, join it with the image path
+  if (dirPath) {
+    return `/${dirPath}/${cleanImagePath}`;
   }
-
-  // For content images, construct the path relative to the content file
-  const dirPath = slugSegments
-    .slice(0, -1) // Remove the markdown file name
-    .map(s => s.replace(/-/g, '_'));
-
-  // Build the path relative to the markdown file's location
-  return `/${[section, ...dirPath, cleanImagePath].join('/')}`;
+  
+  // If no directory path, the image is at the section root
+  return `/${section}/${cleanImagePath}`;
 }
 
 // Generate metadata for dynamic pages
@@ -306,20 +302,15 @@ export default async function PostPage(context: { params: { section: string; slu
     notFound();
   }
   
-  // If this is a collection page (has child posts), use the appropriate component
+  // If this is a collection page (has child posts), use Collection component
   if (post.childPosts?.length > 0) {
-    // If this is a deeper collection (not directly under section), use SubCollectionPage
-    if (params.slug.length > 1 || (params.slug.length === 1 && params.slug[0] !== post.slug)) {
-      return <SubCollectionPage post={post} />;
-    }
-    // Otherwise use CollectionComponent for top-level collections
-    return <CollectionComponent post={post} />;
+    return <Collection post={post} />;
   }
 
   // Otherwise, render the single post view
   return (
     <>
-      <PostOrCollection post={post} />
+      <PostComponent post={post} />
       <FloatingShareButton
         title={post.metadata.title}
         description={post.metadata.description}
