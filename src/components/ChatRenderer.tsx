@@ -7,13 +7,21 @@ import { createTypingAnimation } from '@/lib/utils/typingUtils';
 interface ChatRendererProps {
   segments: string[];
   initialSegmentsToShow?: number;
+  isPlaying?: boolean;
+  playbackSpeed?: number;
+  backgroundImage?: string;
+  isExpanded?: boolean;
 }
 
 const ChatRenderer: React.FC<ChatRendererProps> = ({ 
   segments, 
-  initialSegmentsToShow = 1
+  initialSegmentsToShow = 1,
+  isPlaying = false,
+  playbackSpeed = 1,
+  backgroundImage,
+  isExpanded = false
 }) => {
-  const [visibleSegments, setVisibleSegments] = useState(1); // Always start with 1
+  const [visibleSegments, setVisibleSegments] = useState(initialSegmentsToShow);
   const [isTyping, setIsTyping] = useState(false);
   const [typedContent, setTypedContent] = useState<string[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -21,15 +29,31 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
   const typingControlsRef = useRef<{ 
     skip: () => void;
     cancel?: () => void;
+    pause?: () => void;
+    resume?: () => void;
   } | null>(null);
   const skipInProgressRef = useRef(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  
+  const playbackIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const segmentsRef = useRef<string[]>(segments);
+
+  // Update segments ref when segments change
+  useEffect(() => {
+    segmentsRef.current = segments;
+  }, [segments]);
+
+  // Initialize typed content when segments change
+  useEffect(() => {
+    setTypedContent(segments.map((segment, index) => 
+      index < visibleSegments ? segment : ''
+    ));
+  }, [segments, visibleSegments]);
+
   // Memoize startTypingAnimation to prevent unnecessary recreations
   const startTypingAnimation = React.useCallback((segmentIndex: number) => {
-    if (segmentIndex >= segments.length) return;
+    if (segmentIndex >= segmentsRef.current.length) return;
     
-    const currentSegment = segments[segmentIndex];
+    const currentSegment = segmentsRef.current[segmentIndex];
     setIsTyping(true);
     typingControlsRef.current?.cancel?.(); // Cancel any existing animation
     
@@ -45,11 +69,17 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
       () => {
         setIsTyping(false);
         typingControlsRef.current = null;
+        // Ensure the final content is set
+        setTypedContent(prev => {
+          const newTypedContent = [...prev];
+          newTypedContent[segmentIndex] = segmentsRef.current[segmentIndex];
+          return newTypedContent;
+        });
       }
     );
     
     typingControlsRef.current = controls;
-  }, [segments]);
+  }, []);
 
   const completeCurrentSegment = () => {
     if (!isTyping) return false;
@@ -74,14 +104,31 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
     return true;
   };
 
-  // Memoize handleProgression to prevent unnecessary recreations
+  // Handle progression with better state management
   const handleProgression = React.useCallback(() => {
+    if (skipInProgressRef.current) return;
+    skipInProgressRef.current = true;
+
     if (isTyping) {
-      completeCurrentSegment();
-    } else if (visibleSegments < segments.length) {
-      setVisibleSegments(prev => prev + 1);
+      if (completeCurrentSegment()) {
+        setTimeout(() => {
+          skipInProgressRef.current = false;
+        }, 100);
+        return;
+      }
     }
-  }, [isTyping, visibleSegments, segments.length, completeCurrentSegment]);
+
+    if (visibleSegments < segmentsRef.current.length) {
+      setVisibleSegments(prev => {
+        const newValue = prev + 1;
+        return newValue;
+      });
+    }
+
+    setTimeout(() => {
+      skipInProgressRef.current = false;
+    }, 100);
+  }, [isTyping, visibleSegments, completeCurrentSegment]);
 
   // When segments change, reset typed content
   useEffect(() => {
@@ -186,78 +233,112 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
   // Determine if we're at the final segment
   const isLastSegment = visibleSegments === segments.length;
 
+  // Effect for handling auto-playback
+  useEffect(() => {
+    if (playbackIntervalRef.current) {
+      clearInterval(playbackIntervalRef.current);
+    }
+
+    if (isPlaying && visibleSegments < segments.length) {
+      const interval = 3000 / playbackSpeed; // Base interval of 3 seconds, adjusted by speed
+      playbackIntervalRef.current = setInterval(() => {
+        handleProgression();
+      }, interval);
+    }
+
+    return () => {
+      if (playbackIntervalRef.current) {
+        clearInterval(playbackIntervalRef.current);
+      }
+    };
+  }, [isPlaying, playbackSpeed, visibleSegments, segments.length]);
+
+  // Effect for handling typing speed
+  useEffect(() => {
+    if (isTyping) {
+      if (playbackSpeed !== 1) {
+        if (playbackSpeed < 1) {
+          typingControlsRef.current?.pause?.();
+          setTimeout(() => {
+            typingControlsRef.current?.resume?.();
+          }, 100 / playbackSpeed);
+        } else {
+          // For faster speeds, we'll skip to completion
+          typingControlsRef.current?.skip?.();
+        }
+      }
+    }
+  }, [playbackSpeed, isTyping]);
+
+  // Render chat segments with improved visibility handling
   return (
-    <div className="chat-renderer" ref={containerRef}>
-      {segments.slice(0, visibleSegments).map((segment, index) => (
-        <div 
-          key={index} 
-          className={`chat-segment ${index === visibleSegments - 1 && isTyping ? 'is-typing' : ''}`}
-          style={{ 
-            animationDelay: `${index * 0.3}s`,
-          }}
-        >
-          <div className="chat-bubble">
-            <div className="prose max-w-none dark:prose-invert">
-              <SafeHTML html={typedContent[index] || ''} />
-              {index === visibleSegments - 1 && isTyping && (
-                <span className="typing-cursor"></span>
-              )}
-            </div>
-          </div>
-        </div>
-      ))}
-      
-      {visibleSegments < segments.length && (
-        <div className="continue-container">
-          <div 
-            className="reveal-more-button"
-            onClick={handleRevealMore}
-          >
-            <div className="arrow-container">
-              <svg 
-                xmlns="http://www.w3.org/2000/svg" 
-                width="24" 
-                height="24" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="2" 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
-                className="arrow-down"
-              >
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <polyline points="19 12 12 19 5 12"></polyline>
-              </svg>
-            </div>
-            <span>{isTyping ? 'Skip typing' : 'Continue'}</span>
-          </div>
-        </div>
-      )}
-      
-      {isLastSegment && !isTyping && (
-        <div className="typing-box-active">
-          <div className="typing-box-input" contentEditable={true} suppressContentEditableWarning={true}>
-            Type your response here...
-          </div>
-          <button className="typing-box-send">
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              width="20" 
-              height="20" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              strokeWidth="2" 
-              strokeLinecap="round" 
-              strokeLinejoin="round"
+    <div 
+      ref={containerRef}
+      className={`chat-renderer-container ${isExpanded ? 'expanded' : ''}`}
+      style={backgroundImage ? {
+        '--bg-image': `url(${backgroundImage})`,
+      } as React.CSSProperties : undefined}
+    >
+      <div className="chat-renderer">
+        {segments.map((segment, index) => {
+          const isVisible = index < visibleSegments;
+          const content = typedContent[index] || '';
+          const isCurrentlyTyping = isTyping && index === visibleSegments - 1;
+
+          if (!isVisible) return null;
+
+          return (
+            <div 
+              key={`${segment.substring(0, 50)}-${index}`}
+              className={`chat-segment ${isCurrentlyTyping ? 'is-typing' : ''}`}
+              style={{
+                opacity: 1,
+                visibility: 'visible',
+                transform: 'none'
+              }}
             >
-              <line x1="22" y1="2" x2="11" y2="13"></line>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-            </svg>
-          </button>
-        </div>
-      )}
+              <div className="chat-bubble">
+                <div className="prose">
+                  <SafeHTML html={content} />
+                  {isCurrentlyTyping && (
+                    <span className="typing-cursor" />
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        {!isLastSegment && (
+          <div className="continue-container">
+            <button 
+              className="reveal-more-button"
+              onClick={handleRevealMore}
+              style={{
+                opacity: 1,
+                visibility: 'visible'
+              }}
+            >
+              <div className="arrow-container">
+                <svg 
+                  className="arrow-down" 
+                  width="24" 
+                  height="24" 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="2" 
+                  strokeLinecap="round" 
+                  strokeLinejoin="round"
+                >
+                  <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+                </svg>
+              </div>
+              <span>Continue Reading</span>
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
