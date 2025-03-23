@@ -35,7 +35,7 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
             ? getImagePath(
                 item.indexPost.metadata.image, 
                 section,
-                item.fullSlug
+                item.indexPost.slug
               )
             : defaultImage;
           

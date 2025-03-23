@@ -42,16 +42,21 @@ function getImagePath(imagePath: string | undefined, section: string, fullSlug: 
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
+  // Debug log
+  console.log('Image path debug:', {
+    original: imagePath,
+    clean: cleanImagePath,
+    section,
+    fullSlug
+  });
+
   // If the path starts with 'images/', it's relative to the current folder
   if (cleanImagePath.startsWith('images/')) {
-    // Get the parent directory path from the full slug
-    const parentPath = fullSlug.split('/').slice(0, -1).join('/');
-    // For the root level, we need to handle it differently
-    if (parentPath === section) {
-      return `/${section}/${cleanImagePath}`;
-    }
-    // For nested levels, include the full path
-    return `/${parentPath}/${cleanImagePath}`;
+    // For index posts, use the parent directory path
+    const parentPath = fullSlug.replace(/\/index$/, '');
+    const result = `/${parentPath}/${cleanImagePath}`;
+    console.log('Constructed image path:', result);
+    return result;
   }
 
   // Otherwise, assume it's relative to the section root
@@ -99,8 +104,8 @@ export default async function Collection({ post }: CollectionProps) {
       const remainingPath = childPostDir.substring(currentPostDir.length + 1);
       
       if (!remainingPath.includes('/')) {
-        // Use the original slug format from the post instead of the filesystem path
-        const folderSlug = childPost.slug.split('/').slice(0, -1).join('/');
+        // Use the full path from the post's location
+        const folderSlug = childPostDir.split('/').slice(1).join('/');  // Remove 'docs' prefix
         if (!postsByFolder[folderSlug]) {
           postsByFolder[folderSlug] = [];
         }
@@ -124,12 +129,23 @@ export default async function Collection({ post }: CollectionProps) {
   const sortedDirectChildPosts = sortByPagesConfig(directChildPosts, pagesConfig);
   
   // Sort and prepare folder items
-  const folderItems = Object.keys(postsByFolder).map(slug => ({
-    slug: slug.split('/').pop() || '',
-    fullSlug: slug,  // This will now have the original format with hyphens
-    posts: postsByFolder[slug],
-    indexPost: folderIndexPosts[slug]
-  }));
+  const folderItems = Object.keys(postsByFolder).map(slug => {
+    const indexPost = folderIndexPosts[slug];
+    const folderPath = postsByFolder[slug][0]?.path;
+    console.log('Creating folder item:', {
+      slug,
+      indexPostSlug: indexPost?.slug,
+      indexPostPath: indexPost?.path,
+      folderPath,
+      fullSlug: slug  // Use the folder slug for image paths
+    });
+    return {
+      slug: slug.split('/').pop() || '',
+      fullSlug: slug,  // Always use the folder slug for image paths
+      posts: postsByFolder[slug],
+      indexPost: indexPost
+    };
+  });
   
   const sortedFolderItems = sortByPagesConfig(folderItems, pagesConfig);
   
