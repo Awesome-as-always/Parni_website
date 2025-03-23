@@ -2,6 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
+  // Disable development indicator
+  devIndicators: {
+    buildActivity: false,
+  },
   // Enable image optimization for all domains
   images: {
     remotePatterns: [

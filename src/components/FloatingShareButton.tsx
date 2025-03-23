@@ -7,6 +7,7 @@ import { RiTwitterXFill } from 'react-icons/ri';
 import { TbBrandThreads } from 'react-icons/tb';
 import { SiBluesky } from 'react-icons/si';
 import { toast } from 'react-hot-toast';
+import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 
 // Throttle helper
 function throttle<T extends (...args: any[]) => any>(
@@ -40,12 +41,11 @@ function FloatingShareButton({
   tags,
   shareBlurbs,
 }: FloatingShareButtonProps) {
-  const [isVisible, setIsVisible] = useState(true);
+  const { isVisible } = useFloatingVisibility();
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
   const [currentUrl, setCurrentUrl] = useState('');
   const [mounted, setMounted] = useState(false);
-  const lastScrollY = useRef(0);
   
   // Initialize component
   useEffect(() => {
@@ -57,69 +57,6 @@ function FloatingShareButton({
     console.log('FloatingShareButton mounted');
     setMounted(true);
     setCurrentUrl(window.location.href);
-
-    // Find the scrollable container
-    const getScrollContainer = () => {
-      // Check if main content is scrollable
-      const mainContent = document.querySelector('main');
-      if (mainContent && mainContent.scrollHeight > mainContent.clientHeight) {
-        console.log('Using main content as scroll container');
-        return mainContent as HTMLElement;
-      }
-      // Check if body is scrollable
-      if (document.body.scrollHeight > window.innerHeight) {
-        console.log('Using body as scroll container');
-        return document.body as HTMLElement;
-      }
-      // Fallback to window
-      console.log('Using window as scroll container');
-      return window;
-    };
-
-    const scrollContainer = getScrollContainer();
-    const isWindowContainer = scrollContainer === window;
-    lastScrollY.current = isWindowContainer ? window.scrollY : (scrollContainer as HTMLElement).scrollTop;
-
-    const handleScroll = (e: Event) => {
-      // Get current scroll position based on container
-      const currentScroll = isWindowContainer ? window.scrollY : (scrollContainer as HTMLElement).scrollTop;
-      const containerHeight = isWindowContainer ? window.innerHeight : (scrollContainer as HTMLElement).clientHeight;
-      const scrollHeight = isWindowContainer ? document.documentElement.scrollHeight : (scrollContainer as HTMLElement).scrollHeight;
-      
-      const isScrollingDown = currentScroll > lastScrollY.current;
-      const isAtBottom = Math.ceil(containerHeight + currentScroll) >= (scrollHeight - 50);
-      const isAtTop = currentScroll < 100;
-
-      const shouldBeVisible = isAtTop || isAtBottom || !isScrollingDown;
-      
-      setIsVisible(shouldBeVisible);
-      if (isScrollingDown && !isAtBottom) {
-        setIsOpen(false);
-      }
-      
-      lastScrollY.current = currentScroll;
-    };
-
-    // Throttle the scroll handler
-    const throttledScroll = throttle(handleScroll, 100);
-
-    // Add scroll event listener to the appropriate container
-    if (scrollContainer === window) {
-      window.addEventListener('scroll', throttledScroll, { passive: true });
-    } else {
-      scrollContainer.addEventListener('scroll', throttledScroll, { passive: true });
-    }
-
-    // Initial check
-    handleScroll(new Event('scroll'));
-
-    return () => {
-      if (scrollContainer === window) {
-        window.removeEventListener('scroll', throttledScroll);
-      } else {
-        scrollContainer.removeEventListener('scroll', throttledScroll);
-      }
-    };
   }, []);
   
   // Set up click outside listener

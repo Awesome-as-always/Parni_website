@@ -51,7 +51,7 @@ They were safe. The Security had removed that everything that might become a mag
 
 Dr. Amara Chen gestured toward a small console. "They are ready for you. The Resonance has been... anticipating your arrival, Archivist Keene. It understands the importance of your documentation for the Future Archive." She paused for subtle emphasis,  "Your first hand account of the Resonance may determine the future of life." 
 
---- sound ./ascent-braam-magma-brass-d-cinematic-trailer-sound-effect-222269.mp3
+---
 
 In certain response, a soft hum emanated from the sphere, building slowly into harmonics that vibrated through both air and through through bone and tissue—a sensation more than a sound. The tones resonated directly with the bones of the inner ear, creating pitches that seemed to bypass normal hearing entirely.
 
