@@ -27,6 +27,7 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
   const [currentTypingIndex, setCurrentTypingIndex] = useState(-1);
   const [typedContent, setTypedContent] = useState<string>('');
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   // Initialize visible segments
   useEffect(() => {
@@ -36,6 +37,13 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
       setCurrentTypingIndex(initialSegmentsToShow - 1);
     }
   }, [segments, initialSegmentsToShow]);
+
+  // Auto-scroll when content changes
+  useEffect(() => {
+    if (isPlaying && containerRef.current) {
+      containerRef.current.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+  }, [isPlaying, typedContent, visibleSegments]);
 
   // Handle typing animation
   useEffect(() => {
@@ -72,7 +80,13 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
   }, [isPlaying, currentTypingIndex, segments, playbackSpeed, typedContent]);
 
   return (
-    <div className={`chat-segments ${isExpanded ? 'expanded' : ''}`}>
+    <div 
+      className={`chat-segments ${isExpanded ? 'expanded' : ''}`}
+      style={{
+        display: 'flex',
+        flexDirection: 'column'
+      }}
+    >
       {visibleSegments.map((segment, index) => (
         <div
           key={index}
@@ -99,6 +113,7 @@ const ChatRenderer: React.FC<ChatRendererProps> = ({
           <SafeHTML html={index === currentTypingIndex ? typedContent : segment} />
         </div>
       ))}
+      <div ref={containerRef} style={{ height: '1px', width: '100%' }} />
     </div>
   );
 };

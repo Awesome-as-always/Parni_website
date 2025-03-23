@@ -49,6 +49,9 @@ const DynamicChatRenderer = ({
   const lastScrollPosition = useRef(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Reference for tracking scroll position
+  const lastScrollTopRef = useRef(0);
+
   // Remove floating visibility since we have manual control
   const areControlsVisible = true;
 
@@ -183,54 +186,23 @@ const DynamicChatRenderer = ({
 
   // Auto-scroll when new content appears
   useEffect(() => {
-    if (!showAll && containerRef.current) {
-      const container = containerRef.current;
-      
-      // Only auto-scroll if we're already at the bottom
-      const isAtBottom = () => {
-        const { scrollTop, scrollHeight, clientHeight } = container;
-        // Add a small threshold to account for floating point differences
-        return (scrollHeight - (scrollTop + clientHeight)) < 10;
-      };
+    const chatContent = containerRef.current?.querySelector('.chat-content') as HTMLElement | null;
+    if (!chatContent) return;
 
-      // Store initial scroll position when play starts
-      const wasAtBottom = isAtBottom();
-      
-      if (isPlaying) {
-        // Initial scroll if we're at the bottom
-        if (wasAtBottom) {
-          container.scrollTo({
-            top: container.scrollHeight,
-            behavior: 'smooth'
-          });
-        }
+    let lastScrollY = chatContent.scrollTop;
 
-        // Set up scroll event listener to stop playing if user scrolls up
-        const handleScroll = () => {
-          if (!isAtBottom() && isPlaying) {
-            setIsPlaying(false);
-          }
-        };
-
-        container.addEventListener('scroll', handleScroll);
-
-        // Set up interval for continuous scrolling while playing
-        const scrollInterval = setInterval(() => {
-          if (isPlaying && isAtBottom()) {
-            container.scrollTo({
-              top: container.scrollHeight,
-              behavior: 'smooth'
-            });
-          }
-        }, 100);
-
-        return () => {
-          container.removeEventListener('scroll', handleScroll);
-          clearInterval(scrollInterval);
-        };
+    function onScroll(e: Event) {
+      const element = e.target as HTMLElement;
+      // If we scrolled up, stop playing
+      if (element.scrollTop < lastScrollY) {
+        setIsPlaying(false);
       }
+      lastScrollY = element.scrollTop;
     }
-  }, [currentPosition, showAll, isPlaying]);
+
+    chatContent.addEventListener('scroll', onScroll);
+    return () => chatContent.removeEventListener('scroll', onScroll);
+  }, []); // Empty deps since we only need to set this up once
 
   // Prevent Turbopack insertion
   useEffect(() => {
@@ -240,6 +212,20 @@ const DynamicChatRenderer = ({
       overlay.remove();
     }
   }, []);
+
+  // Handle scroll to stop playing
+  useEffect(() => {
+    const chatContent = containerRef.current?.querySelector('.chat-content');
+    if (!chatContent || !isPlaying) return;
+
+    function onScroll() {
+      setIsPlaying(false);
+    }
+
+    // Only add scroll listener if we're playing
+    chatContent.addEventListener('wheel', onScroll, { passive: true });
+    return () => chatContent.removeEventListener('wheel', onScroll);
+  }, [isPlaying]); // Re-run when isPlaying changes
 
   const buttonBaseClass = `rounded-full transition-all duration-200 backdrop-blur-sm ${
     isDark 
@@ -446,7 +432,13 @@ const DynamicChatRenderer = ({
           justifyContent: 'flex-start'
         }}
       >
-        <div className={`chat-content ${isExpanded ? 'expanded' : ''} pb-16 flex-grow`}>
+        <div 
+          className={`chat-content ${isExpanded ? 'expanded' : ''} pb-16 flex-grow`}
+          style={{
+            overflowY: 'auto',
+            maxHeight: '100%'
+          }}
+        >
           <ChatRenderer 
             segments={segments} 
             initialSegmentsToShow={showAll ? segments.length : Math.max(currentPosition + 1, config.initialSegments)}
