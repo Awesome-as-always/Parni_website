@@ -1,0 +1,61 @@
+.chat-controls {
+  position: fixed;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 10000;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dark .chat-controls {
+  background: rgba(31, 41, 55, 0.95);
+}
+
+.playback-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dark .playback-buttons {
+  background: rgba(31, 41, 55, 0.8);
+}
+
+.control-button {
+  @apply p-2 rounded-full transition-colors;
+  @apply text-gray-700 dark:text-gray-300;
+  @apply hover:bg-gray-100 dark:hover:bg-gray-700;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.speed-control {
+  padding: 0.75rem;
+}
+
+.speed-select {
+  @apply bg-transparent;
+  @apply border border-gray-200 dark:border-gray-700;
+  @apply rounded px-2 py-1;
+  @apply text-sm text-gray-600 dark:text-gray-400;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.dark .speed-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+} 

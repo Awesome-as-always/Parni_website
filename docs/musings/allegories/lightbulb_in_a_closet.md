@@ -1,9 +1,6 @@
 ---
-title: A light bulb is on in an empty room
-description: We waste much of our future when our energy is not used to create value.
-bullets:
-  - We waste much of our future when our energy is not used to create value.
-  - Value is what brings our existence into the future.
+title: A light bulb in an empty closet
+description: In the wrong spot, any light we provide will be lost, wasted into nothingness. Will we ensure our light creates illuminaton that lasts? 
 
 image: ./images/lightbulb_in_closet.jpeg
 date: 2025-01-22

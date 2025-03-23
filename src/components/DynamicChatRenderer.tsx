@@ -2,7 +2,19 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import { PlayIcon, PauseIcon, ArrowsPointingOutIcon, ArrowsPointingInIcon, ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/solid';
+import { 
+  PlayIcon, 
+  PauseIcon, 
+  ArrowsPointingOutIcon, 
+  ArrowsPointingInIcon, 
+  ChevronUpIcon, 
+  ChevronDownIcon,
+  BackwardIcon,
+  ForwardIcon,
+  ArrowUturnLeftIcon,
+  ChevronDoubleLeftIcon,
+  ChevronDoubleRightIcon
+} from '@heroicons/react/24/solid';
 
 // Dynamically import the ChatRenderer component with no SSR
 // This is necessary because it uses browser APIs like IntersectionObserver
@@ -24,6 +36,7 @@ const DynamicChatRenderer = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [isControlsMinimized, setIsControlsMinimized] = useState(false);
+  const [currentPosition, setCurrentPosition] = useState(0);
   const lastScrollPosition = useRef(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -69,6 +82,42 @@ const DynamicChatRenderer = ({
     setIsControlsMinimized(!isControlsMinimized);
   }, [isControlsMinimized]);
 
+  const resetPlayback = useCallback(() => {
+    setCurrentPosition(0);
+    setShowAll(false);
+    setIsPlaying(false);
+    if (containerRef.current) {
+      containerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const jumpToStart = useCallback(() => {
+    resetPlayback();
+  }, [resetPlayback]);
+
+  const jumpToEnd = useCallback(() => {
+    setCurrentPosition(segments.length - 1);
+    setShowAll(true);
+    setIsPlaying(false);
+    if (containerRef.current) {
+      containerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [segments.length]);
+
+  const moveForward = useCallback(() => {
+    if (currentPosition < segments.length - 1) {
+      setCurrentPosition(prev => prev + 1);
+      setShowAll(false);
+    }
+  }, [currentPosition, segments.length]);
+
+  const moveBackward = useCallback(() => {
+    if (currentPosition > 0) {
+      setCurrentPosition(prev => prev - 1);
+      setShowAll(false);
+    }
+  }, [currentPosition]);
+
   // Cleanup overflow style on unmount
   useEffect(() => {
     return () => {
@@ -99,10 +148,8 @@ const DynamicChatRenderer = ({
         zIndex: isExpanded ? 9999 : 1,
       }}
     >
-      <div 
-        className={`chat-controls ${isControlsMinimized ? 'minimized' : ''}`}
-      >
-        <div className="flex justify-between items-center p-2">
+      <div className={`chat-controls ${isControlsMinimized ? 'minimized' : ''}`}>
+        <div className="flex justify-end p-2">
           <button
             onClick={toggleControls}
             className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
@@ -114,21 +161,19 @@ const DynamicChatRenderer = ({
               <ChevronUpIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
             )}
           </button>
-          <button
-            onClick={toggleExpand}
-            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            aria-label={isExpanded ? 'Exit full screen' : 'Enter full screen'}
-          >
-            {isExpanded ? (
-              <ArrowsPointingInIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
-            ) : (
-              <ArrowsPointingOutIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
-            )}
-          </button>
         </div>
         
-        <div className={`controls-content p-4 ${isControlsMinimized ? 'hidden' : ''}`}>
-          <div className="flex items-center gap-4">
+        <div className={`controls-content ${isControlsMinimized ? 'hidden' : ''}`}>
+          <div className="playback-buttons">
+            <button
+              onClick={moveBackward}
+              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              aria-label="Previous segment"
+              disabled={currentPosition === 0 || showAll}
+            >
+              <BackwardIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+            </button>
+
             <button
               onClick={togglePlay}
               className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
@@ -141,43 +186,86 @@ const DynamicChatRenderer = ({
                 <PlayIcon className="w-6 h-6 text-gray-700 dark:text-gray-300" />
               )}
             </button>
-            
-            <div className="flex items-center gap-2 flex-1">
-              <span className="text-sm text-gray-600 dark:text-gray-400">Speed:</span>
-              <input
-                type="range"
-                min="0.5"
-                max="2"
-                step="0.1"
-                value={playbackSpeed}
-                onChange={(e) => setPlaybackSpeed(parseFloat(e.target.value))}
-                className="w-32 accent-blue-500 dark:accent-blue-400"
-                disabled={showAll}
-              />
-              <span className="text-sm text-gray-600 dark:text-gray-400">{playbackSpeed}x</span>
-            </div>
 
             <button
-              onClick={handleReadAll}
-              className={`px-4 py-2 rounded-md transition-colors ${
-                showAll 
-                  ? 'bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400 cursor-not-allowed' 
-                  : 'bg-blue-500 text-white hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700'
-              }`}
+              onClick={moveForward}
+              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              aria-label="Next segment"
+              disabled={currentPosition === segments.length - 1 || showAll}
+            >
+              <ForwardIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+            </button>
+
+            {!showAll ? (
+              <button
+                onClick={jumpToEnd}
+                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                aria-label="Show all content"
+              >
+                <ChevronDoubleRightIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+              </button>
+            ) : (
+              <button
+                onClick={resetPlayback}
+                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                aria-label="Return to start"
+              >
+                <ArrowUturnLeftIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-gray-600 dark:text-gray-400">Speed:</span>
+            <select
+              value={playbackSpeed}
+              onChange={(e) => setPlaybackSpeed(parseFloat(e.target.value))}
+              className="bg-transparent border border-gray-200 dark:border-gray-700 rounded px-2 py-1 text-sm text-gray-600 dark:text-gray-400"
               disabled={showAll}
             >
-              {showAll ? 'All Content Shown' : 'Read All'}
-            </button>
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1">1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+            </select>
           </div>
+
+          <button
+            onClick={toggleExpand}
+            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            aria-label={isExpanded ? 'Exit full screen' : 'Enter full screen'}
+          >
+            {isExpanded ? (
+              <ArrowsPointingInIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+            ) : (
+              <ArrowsPointingOutIcon className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+            )}
+          </button>
         </div>
       </div>
 
-      <div 
-        className={`chat-content ${isExpanded ? 'expanded' : ''}`}
-      >
+      <div className="chapter-selector">
+        <input
+          type="range"
+          min="0"
+          max={segments.length - 1}
+          value={currentPosition}
+          onChange={(e) => {
+            const newPosition = parseInt(e.target.value);
+            setCurrentPosition(newPosition);
+            setShowAll(false);
+          }}
+          className="w-full accent-blue-500 dark:accent-blue-400"
+          disabled={showAll}
+        />
+      </div>
+
+      <div className={`chat-content ${isExpanded ? 'expanded' : ''}`}>
         <ChatRenderer 
           segments={segments} 
-          initialSegmentsToShow={showAll ? segments.length : initialSegmentsToShow}
+          initialSegmentsToShow={showAll ? segments.length : Math.max(currentPosition + 1, initialSegmentsToShow)}
           isPlaying={isPlaying}
           playbackSpeed={playbackSpeed}
           backgroundImage={backgroundImage}
