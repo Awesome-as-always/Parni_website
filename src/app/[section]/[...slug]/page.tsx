@@ -350,6 +350,14 @@ function PostComponent({ post }: PostComponentProps) {
             
             {!isTopLevelMd && (
               <div className="text-sm text-gray-500 dark:text-gray-400 mb-4 text-center">
+                <div className="mb-2">
+                  <Link 
+                    href={post.metadata.authorUrl || '/about'} 
+                    className="text-primary-600 dark:text-primary-400 hover:underline"
+                  >
+                    {post.metadata.author || 'Ian Derrington'}
+                  </Link>
+                </div>
                 {post.metadata.date && (
                   <span>{formatDate(post.metadata.date)}</span>
                 )}
@@ -367,6 +375,11 @@ function PostComponent({ post }: PostComponentProps) {
       
       <div className="container mx-auto px-4">
         <article className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+          {/* Hidden attribution that will be preserved when content is copied */}
+          <div className="hidden">
+            Originally written by {post.metadata.author || 'Ian Derrington'} - Find more at https://ianderrington.com
+          </div>
+          
           {/* Featured image - only show for non-top-level .md files */}
           {!isTopLevelMd && !renderAsChat && post.metadata.image && (
             <div className="relative w-full bg-gray-200 dark:bg-gray-700 flex justify-center">
