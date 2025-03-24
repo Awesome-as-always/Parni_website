@@ -10,6 +10,7 @@ import rehypeSlug from 'rehype-slug';
 import { logger } from '../logger';
 import path from 'path';
 import remarkGithubBetaBlockquoteAdmonitions from 'remark-github-beta-blockquote-admonitions';
+import { StoryConfig } from '@/types/story-config';
 
 export interface PostMetadata {
   title: string;
@@ -37,6 +38,7 @@ export interface PostMetadata {
   hide?: string[];
   displayStyle?: string;
   render_as?: 'normal' | 'chat';
+  storyConfig?: Partial<StoryConfig>;
 }
 
 /**
@@ -73,6 +75,7 @@ export function parseFrontmatter(content: string): {
       hide: Array.isArray(data.hide) ? data.hide : [],
       displayStyle: data.displayStyle || 'default',
       render_as: data.render_as === 'chat' ? 'chat' : 'normal',
+      storyConfig: data.storyConfig || {},
     };
     
     return { metadata, content: markdownContent };

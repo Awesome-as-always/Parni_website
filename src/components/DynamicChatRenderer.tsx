@@ -29,31 +29,90 @@ interface DynamicChatRendererProps {
 }
 
 const DynamicChatRenderer = ({ 
-  segments, 
+  segments: rawSegments, 
   initialSegmentsToShow = 1,
   backgroundImage,
   config: userConfig = {}
 }: DynamicChatRendererProps) => {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   
-  // Merge user config with defaults
-  const config = { ...DEFAULT_CONFIG, ...userConfig };
+  // Find the stop marker index
+  const stopIndex = rawSegments.findIndex(segment => segment.includes('---story:stop---'));
   
-  const [isPlaying, setIsPlaying] = useState(config.autoPlay);
+  // Filter out story:stop markers and split segments at the stop point
+  const segments = rawSegments
+    .filter(segment => !segment.includes('---story:stop---'));
+  
+  // Store current position in localStorage to persist across reloads/fullscreen toggles
+  const [currentPosition, setCurrentPosition] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem(`chat-position-${window.location.pathname}`);
+      return saved ? parseInt(saved, 10) : 0;
+    }
+    return 0;
+  });
+
+  // Save position whenever it changes
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(`chat-position-${window.location.pathname}`, currentPosition.toString());
+    }
+  }, [currentPosition]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = mounted && resolvedTheme === 'dark';
+  
+  const config = { 
+    ...DEFAULT_CONFIG,
+    ...userConfig,
+  };
+  
+  const [isPlaying, setIsPlaying] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(config.defaultSpeed);
   const [isExpanded, setIsExpanded] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [isControlsMinimized, setIsControlsMinimized] = useState(false);
-  const [currentPosition, setCurrentPosition] = useState(0);
-  const lastScrollPosition = useRef(0);
+  
+  const lastScrollTop = useRef(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const isScrollingUp = useRef(false);
 
-  // Reference for tracking scroll position
-  const lastScrollTopRef = useRef(0);
+  // Set initial play state after mount
+  useEffect(() => {
+    if (mounted && config.autoPlay) {
+      setIsPlaying(true);
+    }
+  }, [mounted, config.autoPlay]);
 
-  // Remove floating visibility since we have manual control
-  const areControlsVisible = true;
+  // Handle scroll events
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const chatContent = containerRef.current?.querySelector('.chat-content');
+    if (!chatContent) return;
+
+    const handleScroll = (e: Event) => {
+      const wheelEvent = e as WheelEvent;
+      // Only stop on scroll up
+      if (wheelEvent.deltaY < 0) {
+        setIsPlaying(false);
+      }
+    };
+
+    chatContent.addEventListener('wheel', handleScroll);
+    return () => chatContent.removeEventListener('wheel', handleScroll);
+  }, [isPlaying]);
+
+  // Handle auto-stop at story:stop marker
+  useEffect(() => {
+    if (stopIndex !== -1 && currentPosition >= stopIndex && isPlaying) {
+      setIsPlaying(false);
+    }
+  }, [currentPosition, stopIndex, isPlaying]);
 
   const togglePlay = useCallback(() => {
     setIsPlaying(!isPlaying);
@@ -61,13 +120,13 @@ const DynamicChatRenderer = ({
 
   const toggleExpand = useCallback(() => {
     if (!isExpanded) {
-      lastScrollPosition.current = window.scrollY;
+      lastScrollTop.current = window.scrollY;
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
       // Add a small delay to ensure smooth transition
       setTimeout(() => {
-        window.scrollTo(0, lastScrollPosition.current);
+        window.scrollTo(0, lastScrollTop.current);
       }, 50);
     }
     setIsExpanded(!isExpanded);
@@ -98,14 +157,14 @@ const DynamicChatRenderer = ({
   const moveForward = useCallback(() => {
     if (currentPosition < segments.length - 1) {
       setCurrentPosition(prev => prev + 1);
-      setShowAll(false);
+    } else {
+      setIsPlaying(false);
     }
   }, [currentPosition, segments.length]);
 
   const moveBackward = useCallback(() => {
     if (currentPosition > 0) {
       setCurrentPosition(prev => prev - 1);
-      setShowAll(false);
     }
   }, [currentPosition]);
 
@@ -152,24 +211,6 @@ const DynamicChatRenderer = ({
     return () => window.removeEventListener('keydown', handleKeyPress);
   }, [isExpanded, togglePlay, moveBackward, moveForward, jumpToStart, jumpToEnd, toggleExpand]);
 
-  // Save position to localStorage
-  useEffect(() => {
-    if (!showAll) {
-      localStorage.setItem('story-position', currentPosition.toString());
-    }
-  }, [currentPosition, showAll]);
-
-  // Restore position from localStorage on mount
-  useEffect(() => {
-    const savedPosition = localStorage.getItem('story-position');
-    if (savedPosition) {
-      const position = parseInt(savedPosition, 10);
-      if (!isNaN(position) && position >= 0 && position < segments.length) {
-        setCurrentPosition(position);
-      }
-    }
-  }, [segments.length]);
-
   // Cleanup overflow style on unmount
   useEffect(() => {
     return () => {
@@ -179,8 +220,8 @@ const DynamicChatRenderer = ({
 
   // Restore scroll position when exiting expanded mode
   useEffect(() => {
-    if (!isExpanded && lastScrollPosition.current) {
-      window.scrollTo(0, lastScrollPosition.current);
+    if (!isExpanded && lastScrollTop.current) {
+      window.scrollTo(0, lastScrollTop.current);
     }
   }, [isExpanded]);
 
@@ -227,11 +268,18 @@ const DynamicChatRenderer = ({
     return () => chatContent.removeEventListener('wheel', onScroll);
   }, [isPlaying]); // Re-run when isPlaying changes
 
-  const buttonBaseClass = `rounded-full transition-all duration-200 backdrop-blur-sm ${
-    isDark 
-      ? 'hover:bg-gray-700/50 text-gray-300 border-gray-700/50'
-      : 'hover:bg-gray-200/50 text-gray-700 border-gray-300/50'
-  }`;
+  const themeClasses = {
+    bg: isDark ? 'bg-gray-900/95' : 'bg-white/95',
+    border: isDark ? 'border-white/10' : 'border-black/10',
+    text: isDark ? 'text-gray-300' : 'text-gray-700',
+    hover: isDark ? 'hover:bg-gray-700/50' : 'hover:bg-gray-200/50',
+    borderButton: isDark ? 'border-gray-700/50' : 'border-gray-300/50',
+    shadow: isDark 
+      ? '0 -4px 6px -1px rgba(0, 0, 0, 0.2), 0 -2px 4px -1px rgba(0, 0, 0, 0.1)'
+      : '0 -4px 6px -1px rgba(0, 0, 0, 0.1), 0 -2px 4px -1px rgba(0, 0, 0, 0.05)',
+  };
+
+  const buttonBaseClass = `rounded-full transition-all duration-200 backdrop-blur-sm ${themeClasses.hover} ${themeClasses.text} ${themeClasses.borderButton}`;
 
   const tooltipClass = `absolute bottom-full mb-2 px-2 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity ${
     isDark
@@ -239,12 +287,21 @@ const DynamicChatRenderer = ({
       : 'bg-white/95 text-gray-700 border border-gray-200/50'
   }`;
 
+  // Only render themed content after mount
+  if (!mounted) {
+    return (
+      <div className="min-h-[50vh] flex items-center justify-center">
+        <div className="animate-pulse">Loading...</div>
+      </div>
+    );
+  }
+
   return (
     <>
       {/* Fixed Control Toggle Button */}
       <button
         onClick={toggleControls}
-        className={`fixed bottom-6 p-3 ${buttonBaseClass} border group ${isDark ? 'bg-gray-900/95' : 'bg-white/95'}`}
+        className={`fixed bottom-6 p-3 ${buttonBaseClass} border group ${themeClasses.bg}`}
         style={{
           zIndex: 9999,
           left: '50%',
@@ -266,12 +323,10 @@ const DynamicChatRenderer = ({
 
       {/* Control Bar */}
       <div 
-        className={`fixed bottom-0 transition-all duration-200 ease-in-out ${isDark ? 'bg-gray-900/95 border-t border-white/10' : 'bg-white/95 border-t border-black/10'}`}
+        className={`fixed bottom-0 transition-all duration-200 ease-in-out ${themeClasses.bg} border-t ${themeClasses.border}`}
         style={{
           backdropFilter: 'blur(8px)',
-          boxShadow: isDark 
-            ? '0 -4px 6px -1px rgba(0, 0, 0, 0.2), 0 -2px 4px -1px rgba(0, 0, 0, 0.1)'
-            : '0 -4px 6px -1px rgba(0, 0, 0, 0.1), 0 -2px 4px -1px rgba(0, 0, 0, 0.05)',
+          boxShadow: themeClasses.shadow,
           height: '4rem',
           visibility: isControlsMinimized ? 'hidden' : 'visible',
           zIndex: 9998,
@@ -388,17 +443,11 @@ const DynamicChatRenderer = ({
       {/* Progress indicators */}
       {config.progress.showSectionNumbers && (
         <div 
-          className={`fixed top-4 left-4 p-2 px-3 rounded-xl text-sm transition-opacity duration-300 ${
-            isDark 
-              ? 'bg-gray-900/95 text-gray-300 border border-white/10' 
-              : 'bg-white/95 text-gray-700 border border-black/10'
-          }`}
+          className={`fixed top-4 left-4 p-2 px-3 rounded-xl text-sm transition-opacity duration-300 ${themeClasses.bg} ${themeClasses.text} border ${themeClasses.border}`}
           style={{
             backdropFilter: 'blur(8px)',
             zIndex: 9998,
-            boxShadow: isDark 
-              ? '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)'
-              : '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)'
+            boxShadow: themeClasses.shadow
           }}
         >
           {showAll ? 'All' : `${currentPosition + 1}/${segments.length}`}

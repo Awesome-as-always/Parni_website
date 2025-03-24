@@ -5,11 +5,11 @@ export const StoryConfigSchema = z.object({
   defaultSpeed: z.number().min(0.25).max(2).default(1),
   initialSegments: z.number().min(1).default(1),
   theme: z.enum(['dark', 'light', 'system']).default('system'),
-  transitionSpeed: z.number().min(100).max(1000).default(300),
+  transitionSpeed: z.number().min(0).default(300),
   controls: z.object({
-    position: z.enum(['top-right', 'bottom-right']).default('top-right'),
+    position: z.enum(['top-right', 'bottom-right']).default('bottom-right'),
     showOnHover: z.boolean().default(true),
-    mobileTimeout: z.number().min(1000).max(10000).default(3000),
+    mobileTimeout: z.number().min(0).default(3000),
   }).default({}),
   progress: z.object({
     showSectionNumbers: z.boolean().default(true),
@@ -26,7 +26,7 @@ export const DEFAULT_CONFIG: StoryConfig = {
   theme: 'system',
   transitionSpeed: 300,
   controls: {
-    position: 'top-right',
+    position: 'bottom-right',
     showOnHover: true,
     mobileTimeout: 3000,
   },

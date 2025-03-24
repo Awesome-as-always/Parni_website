@@ -409,7 +409,11 @@ function PostComponent({ post }: PostComponentProps) {
                   </div>
                 )}
                 <div className="chat-container">
-                  <DynamicChatRenderer segments={contentSegments} initialSegmentsToShow={1} />
+                  <DynamicChatRenderer 
+                    segments={contentSegments} 
+                    initialSegmentsToShow={1}
+                    config={post.metadata.storyConfig}
+                  />
                 </div>
               </>
             ) : (

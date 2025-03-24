@@ -5,6 +5,12 @@ date: 2025-03-15
 authors: [ianderrington, parniderrington, claud3.7-sonnet]
 image: ./images/resonance_7.jpeg
 render_as: chat
+storyConfig:
+  autoPlay: true
+  defaultSpeed: 1
+  progress:
+    showSectionNumbers: true
+    showPercentage: true
 categories:
   - Fiction
   - AI
@@ -36,6 +42,8 @@ shareBlurbs:
 ⚠️ DANGER: NEURAL TECHNOLOGIES MAY BE DAMAGED OR MALFUNCTION
 
 ---
+
+---story:stop---
 
 The bright yellow and red signs preluded the dangers of the containment chamber. 
 
