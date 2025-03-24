@@ -260,7 +260,7 @@ a.block:before {
 }
 
 /* Base card styles */
-.post-card {
+.post-card, .folder-card {
   @apply bg-white dark:bg-gray-800 overflow-visible relative border border-gray-100 dark:border-gray-700;
   position: relative;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -273,7 +273,12 @@ a.block:before {
   flex-direction: column;
 }
 
-.post-card a.block {
+.post-card:hover, .folder-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.post-card a.block, .folder-card a.block {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -283,7 +288,7 @@ a.block:before {
   position: relative;
 }
 
-.post-card-content {
+.post-card-content, .folder-card-content {
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -293,16 +298,65 @@ a.block:before {
   z-index: inherit;
 }
 
-.post-card .card-share-button {
+.post-card .card-share-button, .folder-card .card-share-button {
   z-index: 3;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.3s ease-in-out;
+}
+
+.post-card:hover .card-share-button, .folder-card:hover .card-share-button {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Enhanced hover effects */
-.post-card:hover, .folder-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: var(--card-hover-shadow);
-  border-color: var(--card-border);
-  z-index: 2;
+.post-card-image, .folder-card-image {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.post-card:hover .post-card-image, .folder-card:hover .folder-card-image {
+  transform: scale(1.05);
+}
+
+.post-card-title, .folder-card-title {
+  transition: color 0.3s ease;
+}
+
+.post-card:hover .post-card-title, .folder-card:hover .folder-card-title {
+  color: var(--primary-color);
+}
+
+.folder-card-arrow {
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.folder-card:hover .folder-card-arrow {
+  transform: translateX(4px);
+}
+
+/* Folder card specific styles */
+.folder-card-stacked .folder-card-stack-effect {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: -4px;
+  bottom: -4px;
+  background: var(--card-stack-color);
+  border-radius: var(--card-radius);
+  z-index: -1;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.folder-card-stacked:hover .folder-card-stack-effect {
+  transform: translate(2px, 2px);
+  opacity: 0.7;
 }
 
 /* Image container styles */
@@ -634,16 +688,6 @@ html:hover {
 
 .folder-card:hover .folder-card-action {
   color: #2563eb;
-}
-
-/* Enhanced folder arrow transition */
-.folder-card-arrow {
-  margin-left: 0.25rem;
-  transition: transform 0.2s ease;
-}
-
-.folder-card:hover .folder-card-arrow {
-  transform: translateX(4px);
 }
 
 /* Social share button positioning */

@@ -17,21 +17,19 @@ shareBlurbs:
   twitter: "Sci-fi writing and AI-art: my creative outlets for exploring possible futures and bringing inspiring aesthetics into our world. #SciFi #AIArt"
 ---
 
-# Other Interests
-
 Beyond my technical and non-profit work, I pursue several creative interests that complement and inform my professional activities.
 
 ## Sci-Fi
 
-Writing is another passion of mine, though I have way more that I wish to write and might never achieve it -- without the help of GenAI. I believe in the power of words to shape our future, and I am committed to creating content that can inspire change.
+I have way more that I wish to write and might never achieve it -- with or without the help of GenAI. Much of what I have thought of has shaped over time and through observations. Themes, archetypes. Those can be better understood with ther correct wrappers. AI helps to give the ideas life.
 
-Science fiction provides a unique canvas for exploring:
+Science fiction provides a idea testbed for exploring:
 
 - Potential futures shaped by emerging technologies
 - Ethical and philosophical questions raised by scientific advancement
 - The human experience in the context of radical technological change
 
-I'm particularly interested in how generative AI might transform the creative writing process, enabling new forms of collaboration between human creativity and machine capabilities.
+I'm particularly interested in how generative AI might transform the our future to survive the heat death of the universe. 
 
 ## AI-art
 

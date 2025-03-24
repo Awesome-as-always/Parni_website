@@ -46,17 +46,9 @@ export default function FolderCard({ item, section, defaultImage }: FolderCardPr
     // Remove any './' prefix from the image path
     const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-    // Get the directory path from the slug
-    const slugSegments = post.slug.split('/');
-    const dirPath = slugSegments.slice(0, -1).join('/');
-
-    // If we have a directory path, join it with the image path
-    if (dirPath) {
-      return `/${dirPath}/${cleanImagePath}`;
-    }
-    
-    // If no directory path, the image is at the section root
-    return `/${section}/${cleanImagePath}`;
+    // For relative paths in a post's directory, use the full slug
+    // This ensures we look in the correct directory for the image
+    return `/${post.slug}/${cleanImagePath}`;
   }
 
   return (
