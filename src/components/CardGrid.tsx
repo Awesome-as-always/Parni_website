@@ -27,9 +27,9 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
           const folderTitle = item.indexPost?.metadata.title || 
             item.slug.charAt(0).toUpperCase() + item.slug.slice(1).replace(/-/g, ' ');
           
+          const postCount = item.posts.length;
           const folderExcerpt = item.indexPost?.excerpt?.replace(/<[^>]*>/g, '') || 
-            item.indexPost?.metadata.description ||
-            `${item.posts.length} ${item.posts.length === 1 ? 'post' : 'posts'}`;
+            item.indexPost?.metadata.description;
           
           const imagePath = item.indexPost?.metadata.image 
             ? getImagePath(
@@ -55,9 +55,11 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
                   </div>
                   <div className="folder-card-content">
                     <h3 className="folder-card-title">{folderTitle}</h3>
-                    <p className="folder-card-description">{folderExcerpt}</p>
+                    {folderExcerpt && (
+                      <p className="folder-card-description">{folderExcerpt}</p>
+                    )}
                     <div className="folder-card-action">
-                      <span>Browse collection</span>
+                      <span>Browse {postCount} {postCount === 1 ? 'post' : 'posts'}</span>
                       <span className="folder-card-arrow">→</span>
                     </div>
                   </div>

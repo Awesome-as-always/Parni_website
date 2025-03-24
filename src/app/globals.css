@@ -1225,4 +1225,140 @@ body {
   .chat-renderer-container.expanded {
     padding: 1rem;
   }
+}
+
+/* Card content layout */
+.post-card-content, .folder-card-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 180px;
+}
+
+/* Title styling */
+.post-card-title, .folder-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  color: #111827;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dark .post-card-title, .dark .folder-card-title {
+  color: #f3f4f6;
+}
+
+/* Post count styling */
+.folder-card-count {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.dark .folder-card-count {
+  color: #9ca3af;
+}
+
+/* Description styling */
+.post-card-description, .folder-card-description {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #4b5563;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.dark .post-card-description, .dark .folder-card-description {
+  color: #9ca3af;
+}
+
+/* Browse collection action */
+.folder-card-action {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #3b82f6;
+  border-top: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.dark .folder-card-action {
+  color: #60a5fa;
+  border-top-color: rgba(96, 165, 250, 0.1);
+}
+
+.folder-card-arrow {
+  margin-left: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.folder-card:hover .folder-card-arrow {
+  transform: translateX(4px);
+}
+
+.folder-card-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 180px;
+  position: relative;
+}
+
+.folder-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  color: #111827;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dark .folder-card-title {
+  color: #f3f4f6;
+}
+
+.folder-card-description {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #4b5563;
+  margin-bottom: 2.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dark .folder-card-description {
+  color: #9ca3af;
+}
+
+.folder-card-count {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.dark .folder-card-count {
+  color: #9ca3af;
 } 
