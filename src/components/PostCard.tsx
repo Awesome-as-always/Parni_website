@@ -84,7 +84,7 @@ export default function PostCard({ post, section, showDate = true }: PostCardPro
         </div>
       </Link>
       
-      <div className="card-share-button absolute top-2 right-2">
+      <div className="card-share-button">
         <SocialShare
           title={post.metadata.title}
           description={post.metadata.description}
