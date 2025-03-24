@@ -8,19 +8,7 @@ import SocialShare from './SocialShare';
 import { readPagesConfig, sortByPagesConfig } from '@/lib/content/pages-config';
 import CardGrid from './CardGrid';
 import { getContentDirectory } from '@/lib/content/filesystem';
-
-// Default images for different content types
-const DEFAULT_IMAGES = {
-  post: '/images/default-post.jpg',
-  collection: '/images/default-collection.jpg',
-  section: {
-    blog: '/images/default-post.jpg',
-    fiction: '/images/default-post.jpg',
-    musings: '/images/default-musings.jpg',
-    projects: '/images/default-post.jpg',
-    about: '/images/default-post.jpg',
-  }
-};
+import { DEFAULT_IMAGES } from '@/lib/constants';
 
 interface CollectionProps {
   post: Post;

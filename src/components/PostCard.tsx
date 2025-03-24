@@ -6,19 +6,7 @@ import SafeImage from './SafeImage';
 import { formatDate } from '@/lib/utils/dates';
 import SocialShare from './SocialShare';
 import { Post } from '@/lib/content';
-
-// Default images for different content types
-const DEFAULT_IMAGES = {
-  post: '/images/default-post.jpg',
-  collection: '/images/default-collection.jpg',
-  section: {
-    blog: '/images/default-post.jpg',
-    fiction: '/images/default-post.jpg',
-    musings: '/images/default-musings.jpg',
-    projects: '/images/default-post.jpg',
-    about: '/images/default-post.jpg',
-  }
-};
+import { DEFAULT_IMAGES } from '@/lib/constants';
 
 // Move getImagePath inside the component
 function getImagePath(imagePath: string | undefined, section: string, post: Post): string {

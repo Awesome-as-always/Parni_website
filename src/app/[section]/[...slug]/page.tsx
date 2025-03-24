@@ -19,22 +19,10 @@ import { logger } from '@/lib/logger';
 import PostCard from '@/components/PostCard';
 import { loadConfig } from '@/lib/content/resolver';
 import Collection from '@/components/Collection';
+import { DEFAULT_IMAGES } from '@/lib/constants';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
-
-// Default images for different content types
-const DEFAULT_IMAGES = {
-  post: '/images/default-post.jpg',
-  collection: '/images/default-collection.jpg',
-  section: {
-    blog: '/images/default-blog.jpg',
-    fiction: '/images/default-fiction.jpg',
-    musings: '/images/default-musings.jpg',
-    projects: '/images/default-projects.jpg',
-    about: '/images/default-about.jpg',
-  }
-};
 
 // Helper function to get image path
 function getImagePath(imagePath: string | undefined, section: string, slugSegments: string[]): string {

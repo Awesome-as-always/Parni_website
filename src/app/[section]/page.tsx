@@ -20,6 +20,7 @@ import blogConfig from '@/lib/content/blog-config';
 import { logger } from '@/lib/logger';
 import { loadConfig } from '@/lib/content/resolver';
 import CardGrid from '@/components/CardGrid';
+import { DEFAULT_IMAGES } from '@/lib/constants';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -120,19 +121,6 @@ interface SectionPageProps {
     section: string;
   };
 }
-
-// Default images for different content types
-const DEFAULT_IMAGES = {
-  post: '/images/default-post.jpg',
-  collection: '/images/default-collection.jpg',
-  section: {
-    blog: '/images/default-blog.jpg',
-    fiction: '/images/default-fiction.jpg',
-    musings: '/images/default-musings.jpg',
-    projects: '/images/default-projects.jpg',
-    about: '/images/default-about.jpg',
-  }
-};
 
 // Add type definitions at the top of the file
 type FolderItem = {
