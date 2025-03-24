@@ -1,0 +1,38 @@
+title: Welcome to Ian Derrington's Space
+description: Exploring ideas at the intersection of technology, innovation, and human potential
+features:
+  - title: Research & Innovation
+    description: Exploring breakthrough ideas and concepts at the frontier of technology and science
+    icon: lightbulb
+  - title: Technical Writing
+    description: Clear, concise explanations of complex technical concepts and emerging technologies
+    icon: pen
+  - title: Projects & Code
+    description: Open-source contributions and practical implementations of innovative ideas
+    icon: code
+  - title: AI & Machine Learning
+    description: Insights into artificial intelligence, machine learning, and their applications
+    icon: brain
+  - title: Consulting
+    description: Expert guidance on technology strategy and implementation
+    icon: users
+  - title: Education
+    description: Resources and tutorials to help others learn and grow
+    icon: book
+cta:
+  title: Let's Connect
+  description: Interested in collaboration, speaking engagements, or just want to share ideas? Reach out today.
+  button:
+    text: Get in Touch
+    link: /contact
+content: |
+  Welcome to my digital garden - a space where ideas grow and evolve. Here, you'll find a collection of thoughts, research, and projects at the intersection of technology and human potential.
+
+  I focus on making complex topics accessible while maintaining their depth and nuance. Whether you're here to learn, collaborate, or explore, I hope you'll find something valuable.
+
+  Feel free to browse through my various sections:
+
+  - **Blog**: In-depth articles on technology, innovation, and research
+  - **Projects**: Hands-on implementations and open-source contributions
+  - **Research**: Academic and practical research findings
+  - **Resources**: Curated learning materials and tools 

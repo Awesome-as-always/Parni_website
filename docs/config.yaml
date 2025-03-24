@@ -1,0 +1,28 @@
+site:
+  title: Ian Derrington
+  description: Exploring ideas at the intersection of technology, innovation, and human potential
+  url: https://ianderrington.com
+  images:
+    og: /images/og-image.jpg
+    twitter: /images/twitter-image.jpg
+    favicon: /favicon.ico
+  social:
+    twitter:
+      card: summary_large_image
+      handle: '@ianderrington'
+    openGraph:
+      type: website
+      locale: en_US
+
+layout:
+  fonts:
+    - family: Inter
+      subsets: [latin]
+    - family: Space_Grotesk
+      subsets: [latin]
+      variable: --font-space-grotesk
+  header:
+    navigation:
+      default_order: [blog, projects, research, about]
+  footer:
+    copyright: © {year} Ian Derrington. All rights reserved. 
