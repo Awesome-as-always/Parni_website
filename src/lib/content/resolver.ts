@@ -127,7 +127,7 @@ export const loadConfig = cache(() => {
   try {
     // During build/server-side, load from file
     if (typeof window === 'undefined') {
-      const configPath = join(process.cwd(), 'docs', '_pages', 'config.yaml');
+      const configPath = join(process.cwd(), 'docs', 'config.yaml');
       const configContent = readFileSync(configPath, 'utf8');
       const loadedConfig = yaml.load(configContent) as Partial<SiteConfig>;
       
@@ -195,7 +195,7 @@ export const loadConfig = cache(() => {
 export const loadPageContent = cache((pageName: string) => {
   try {
     if (typeof window === 'undefined') {
-      const contentPath = join(process.cwd(), 'docs', '_pages', pageName, 'content.yaml');
+      const contentPath = join(process.cwd(), 'docs', pageName, 'content.yaml');
       const content = readFileSync(contentPath, 'utf8');
       return yaml.load(content);
     }

@@ -40,6 +40,20 @@ export interface PostMetadata {
   displayStyle?: string;
   render_as?: 'normal' | 'chat';
   storyConfig?: Partial<StoryConfig>;
+  // Home page specific fields
+  features?: Array<{
+    title: string;
+    description: string;
+    icon: string;
+  }>;
+  cta?: {
+    title: string;
+    description: string;
+    button: {
+      text: string;
+      link: string;
+    };
+  };
 }
 
 /**
@@ -78,6 +92,8 @@ export function parseFrontmatter(content: string): {
       displayStyle: data.displayStyle || 'default',
       render_as: data.render_as === 'chat' ? 'chat' : 'normal',
       storyConfig: data.storyConfig || {},
+      features: Array.isArray(data.features) ? data.features : [],
+      cta: data.cta || {},
     };
     
     return { metadata, content: markdownContent };
