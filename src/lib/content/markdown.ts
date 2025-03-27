@@ -28,6 +28,7 @@ export interface PostMetadata {
     substack?: string;
   };
   author?: string;
+  authors?: string;
   authorUrl?: string;
   authorImage?: string;
   authorBio?: string;
@@ -81,6 +82,7 @@ export function parseFrontmatter(content: string): {
       image: data.image || '',
       shareBlurbs: data.shareBlurbs || {},
       author: data.author || 'Ian Derrington',
+      authors: data.authors || data.author || 'Ian Derrington',
       authorUrl: data.authorUrl || '/about',
       authorImage: data.authorImage || '',
       authorBio: data.authorBio || '',
@@ -211,18 +213,80 @@ export async function generateExcerpt(content: string, maxLength: number = 160, 
   return '';
 }
 
-/**
- * Split HTML content by horizontal rules for chat-like rendering
- * @param html The HTML content to split
- * @returns An array of HTML segments
- */
-export function splitContentByHorizontalRule(html: string): string[] {
-  // Split by <hr> tags (horizontal rules)
-  // This regex matches both <hr> and <hr /> formats
-  const segments = html.split(/<hr\s*\/?>/i);
+interface ChatSegmentMetadata {
+  delay?: number;          // Delay before starting this segment
+  speed?: number;          // Custom speed for this segment
+  pause?: boolean;         // Whether to pause after this segment
+  style?: {               // Visual styling for this segment
+    background?: string;
+    textColor?: string;
+    fadeIn?: boolean;
+  };
+  transition?: {          // Transition effects
+    type: 'fade' | 'slide' | 'type';
+    duration: number;
+  };
+}
+
+export class ChatSegment {
+  content: string;
+  metadata: ChatSegmentMetadata;
+  index: number;
   
-  // Filter out empty segments and trim whitespace
+  constructor(content: string, index: number, metadata: ChatSegmentMetadata = {}) {
+    this.content = content.trim();
+    this.metadata = metadata;
+    this.index = index;
+  }
+
+  // Extract metadata from HTML comments in content
+  static parseMetadata(content: string): ChatSegmentMetadata {
+    const metadataRegex = /<!--\s*@chat\s*({[^}]+})\s*-->/;
+    const match = content.match(metadataRegex);
+    if (match) {
+      try {
+        const metadata = JSON.parse(match[1]);
+        // Remove the metadata comment from content
+        content = content.replace(metadataRegex, '').trim();
+        return metadata;
+      } catch (e) {
+        console.warn('Invalid chat metadata format:', match[1]);
+      }
+    }
+    return {};
+  }
+}
+
+export function splitContentByHorizontalRule(html: string): ChatSegment[] {
+  // Split by <hr> tags, markdown horizontal rules, and control templates (--- {type})
+  const segments = html
+    // First replace all control templates and horizontal rules with <hr> tags
+    .replace(/[\n\s]*---+\s+[^\n]+\n/g, '\n<hr>\n')  // Handle any control template (--- followed by text)
+    .replace(/[\n\s]*---+[\n\s]*/g, '\n<hr>\n')      // Handle regular horizontal rules
+    // Then split by <hr> tags
+    .split(/<hr\s*\/?>/i);
+  
   return segments
-    .map(segment => segment.trim())
-    .filter(segment => segment.length > 0);
-} 
+    .map((content, index) => {
+      const trimmedContent = content.trim();
+      if (trimmedContent.length === 0) return null;
+      
+      // Extract metadata from content if present
+      const metadata = ChatSegment.parseMetadata(trimmedContent);
+      return new ChatSegment(trimmedContent, index, metadata);
+    })
+    .filter((segment): segment is ChatSegment => segment !== null);
+}
+
+// Example usage in markdown:
+/*
+First segment content
+<!-- @chat {"speed": 1.5, "delay": 1000} -->
+
+---
+Second segment with custom speed
+<!-- @chat {"pause": true, "style": {"background": "dark"}} -->
+
+---
+Final segment
+*/ 

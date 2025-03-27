@@ -20,6 +20,7 @@ import PostCard from '@/components/PostCard';
 import { loadConfig } from '@/lib/content/resolver';
 import Collection from '@/components/Collection';
 import { DEFAULT_IMAGES } from '@/lib/constants';
+import HeroImage from '@/components/images/HeroImage';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -335,27 +336,62 @@ function PostComponent({ post }: PostComponentProps) {
   // Check if this post should be rendered as a chat
   const renderAsChat = post.metadata.render_as === 'chat';
   
-  // If rendering as chat, split the content by horizontal rules
-  const contentSegments = renderAsChat ? splitContentByHorizontalRule(post.html) : [];
-  
-  // Check if this is a top-level .md file
-  const isTopLevelMd = slugSegments.length === 1 && post.slug.endsWith('.md');
-  
   return (
-    <>
-      <div className="bg-white dark:bg-gray-800 py-8 mb-8 shadow-sm">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <header className="mb-4">
-            <h1 className="text-4xl font-bold mb-4 text-center">{post.metadata.title}</h1>
-            
-            {!isTopLevelMd && (
-              <div className="text-sm text-gray-500 dark:text-gray-400 mb-4 text-center">
+    <div className="container mx-auto px-4 py-8">
+      <article className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
+        {/* Hidden attribution that will be preserved when content is copied */}
+        <div className="hidden">
+          Originally written by {post.metadata.authors || 'Ian Derrington'} - Find more at https://ian.ceo
+        </div>
+        
+        {renderAsChat ? (
+          <>
+            <div className="p-8">
+              <h1 className="text-4xl font-bold mb-4 text-center">{post.metadata.title}</h1>
+              
+              <div className="text-sm text-gray-500 dark:text-gray-400 mb-8 text-center">
                 <div className="mb-2">
                   <Link 
                     href={post.metadata.authorUrl || '/about'} 
                     className="text-primary-600 dark:text-primary-400 hover:underline"
                   >
-                    {post.metadata.author || 'Ian Derrington'}
+                    {post.metadata.authors || 'Ian Derrington'}
+                  </Link>
+                </div>
+                {post.metadata.date && (
+                  <span>{formatDate(post.metadata.date)}</span>
+                )}
+              </div>
+
+              {post.metadata.image && (
+                <div className="mb-8 -mx-8">
+                  <HeroImage 
+                    src={imagePath} 
+                    alt={post.metadata.title}
+                  />
+                </div>
+              )}
+
+              <div className="chat-container">
+                <DynamicChatRenderer 
+                  content={post.html}
+                  config={post.metadata.storyConfig}
+                />
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="p-8">
+              <h1 className="text-4xl font-bold mb-4 text-center">{post.metadata.title}</h1>
+              
+              <div className="text-sm text-gray-500 dark:text-gray-400 mb-8 text-center">
+                <div className="mb-2">
+                  <Link 
+                    href={post.metadata.authorUrl || '/about'} 
+                    className="text-primary-600 dark:text-primary-400 hover:underline"
+                  >
+                    {post.metadata.authors || 'Ian Derrington'}
                   </Link>
                 </div>
                 {post.metadata.date && (
@@ -368,63 +404,23 @@ function PostComponent({ post }: PostComponentProps) {
                   </span>
                 )}
               </div>
-            )}
-          </header>
-        </div>
-      </div>
-      
-      <div className="container mx-auto px-4">
-        <article className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-          {/* Hidden attribution that will be preserved when content is copied */}
-          <div className="hidden">
-            Originally written by {post.metadata.author || 'Ian Derrington'} - Find more at https://ianderrington.com
-          </div>
-          
-          {/* Featured image - only show for non-top-level .md files */}
-          {!isTopLevelMd && !renderAsChat && post.metadata.image && (
-            <div className="relative w-full bg-gray-200 dark:bg-gray-700 flex justify-center">
-              <SafeImage 
-                src={imagePath} 
-                alt={post.metadata.title}
-                width={1200}
-                height={630}
-                className="featured-image"
-                priority={true}
-              />
-            </div>
-          )}
-          
-          <div className={`p-8 ${renderAsChat ? 'pt-4' : ''}`}>
-            {renderAsChat ? (
-              <>
-                {post.metadata.image && (
-                  <div className="mb-8 flex justify-center">
-                    <SafeImage 
-                      src={imagePath} 
-                      alt={post.metadata.title}
-                      width={800}
-                      height={400}
-                      className="rounded-lg shadow-md"
-                      priority={true}
-                    />
-                  </div>
-                )}
-                <div className="chat-container">
-                  <DynamicChatRenderer 
-                    segments={contentSegments} 
-                    initialSegmentsToShow={1}
-                    config={post.metadata.storyConfig}
+
+              {post.metadata.image && (
+                <div className="mb-8 -mx-8">
+                  <HeroImage 
+                    src={imagePath} 
+                    alt={post.metadata.title}
                   />
                 </div>
-              </>
-            ) : (
+              )}
+
               <div className="prose max-w-none dark:prose-invert text-left">
                 {post.html && <SafeHTML html={post.html} />}
               </div>
-            )}
-          </div>
-        </article>
-      </div>
-    </>
+            </div>
+          </>
+        )}
+      </article>
+    </div>
   );
 } 

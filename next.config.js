@@ -8,6 +8,7 @@ const nextConfig = {
   },
   // Enable image optimization for all domains
   images: {
+    unoptimized: true, // Don't optimize images since we're serving from docs directory
     remotePatterns: [
       {
         protocol: 'http',
@@ -17,12 +18,12 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'www.ianderrington.com',
+        hostname: 'www.ian.ceo',
         pathname: '/**',
       },
       {
         protocol: 'https',
-        hostname: 'ianderrington.com',
+        hostname: 'ian.ceo',
         pathname: '/**',
       },
       {
@@ -31,9 +32,7 @@ const nextConfig = {
         pathname: '/**',
       },
     ],
-    // Don't disable optimization in production as it can lead to issues
-    // Instead, configure domains properly
-    domains: ['localhost', 'ianderrington.com', 'www.ianderrington.com', 'vercel.app'],
+    domains: ['localhost', 'ian.ceo', 'www.ian.ceo', 'vercel.app'],
   },
   
   // Pass environment variables to the client-side

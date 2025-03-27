@@ -52,21 +52,6 @@ Now, Add a phone, some papers, and a coffee mug, a computer, and the number of p
 
 This isn't just perception – it's mathematics. The more different items you have, and the more ways they can be arranged the more likely a random change will result in what we perceive as disorder.
 
-## The Utility of Things 🛠️
-
-We have things for a reason. We use them to help us for some purpose. They can help for a variety of purposes, from the most basic, like physiological needs, to the more complex, like helping us achieve our goals, as you'd see in Maslow's Hierarchy of Needs:
-
-* 🥪 Physiological needs: Food, water, shelter, sleep, wifi, etc...
-* 🏠 Safety needs: Safety, security, stability, etc...
-* ❤️ Love and Belonging needs: Social interaction, relationships, etc...
-* 🌟 Esteem needs: Recognition, respect, etc...
-* 🎯 Self-actualization needs: Personal growth, creativity, etc...
-
-Different things are useful for different purposes. Sometimes the things are useful for multiple purposes. Sometimes, the things are useful for purpose that limited to being almost nothing at all. Something like a bobble head plastic elvis in a car dashboard, may only provid a bit of happiness for those who see it. It might signal interests and personality to others, but its total value may be primarily derived from the owner's experience of buying it in Hawaii. 
-
-In general, though, the more complex something is, the more diverse value it can provide. 
-Take your computer. It can be used for a variety of purposes. You can use it to browse the web, write documents, make art, edit videos, play games, and more. The more complex something is, the more diverse value it can provide. A spoon? Well that's good for stirring soup or maybe playfully patting your loved one on the arm with it. It certainly won't be doing your taxes!
-
 ## The Socky Story: A Tale of Disorder 🧦
 
 We can look at utility and disorder together by looking socks. 
@@ -121,8 +106,7 @@ So, how do we minimize entropy-disorder?
 
 1. Minimize the number of things in general. Simple-sounding, but not always easy given the needs and desires of our lives. 
 2. Minimize the number of different types of things, like buying all the same socks, or the same brand of pens.
-3. Minimize the ways things can be arranged by using organizing systems.
-4. Minimize the complexity of the system by reducing dependencies.
+3. Bundling: put things together so that they are more easily organized. Do not over-pack!
 
 
 ??? idea "🌐 The Global Dilemma: Replace or Repair?"

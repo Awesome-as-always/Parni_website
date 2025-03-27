@@ -40,6 +40,22 @@ I'm fascinated by how the laws of physics might secretly govern of more complex 
 
 What I've come to see is that both realms—the physical and the human—share a fundamental drive: persistence. From the way atoms cling to their electrons, changing state primarily when 'excited' to how we humans fight to preserve our cultures and lives, everything seems to be saying the same thing: "I want to keep existing."
 
+## The Basis of Value 🛠️
+
+We have things for a reason. We use them to help us for some purpose. They can help for a variety of purposes, from the most basic, like physiological needs, to the more complex, like helping us achieve our goals, as you'd see in Maslow's Hierarchy of Needs:
+
+* 🥪 Physiological needs: Food, water, shelter, sleep, wifi, etc...
+* 🏠 Safety needs: Safety, security, stability, etc...
+* ❤️ Love and Belonging needs: Social interaction, relationships, etc...
+* 🌟 Esteem needs: Recognition, respect, etc...
+* 🎯 Self-actualization needs: Personal growth, creativity, etc...
+
+Different things are useful for different purposes. Sometimes the things are useful for multiple purposes. Sometimes, the things are useful for purpose that limited to being almost nothing at all. Something like a bobble head plastic elvis in a car dashboard, may only provid a bit of happiness for those who see it. It might signal interests and personality to others, but its total value may be primarily derived from the owner's experience of buying it in Hawaii. 
+
+In general, though, the more complex something is, the more diverse value it can provide. 
+Take your computer. It can be used for a variety of purposes. You can use it to browse the web, write documents, make art, edit videos, play games, and more. The more complex something is, the more diverse value it can provide. A spoon? Well that's good for stirring soup or maybe playfully patting your loved one on the arm with it. It certainly won't be doing your taxes!
+
+
 ## What Really Makes Something Valuable?
 
 Strip away all the complexity, and what does value actually mean? I'd argue it's simply this: something has value when it helps sustain existence. Not just immediate survival, but the rich, ongoing experiment of life itself.
@@ -58,7 +74,7 @@ Consider two innovations:
 
 Both might generate billions in economic activity, but which creates more actual value? The app provides fleeting entertainment before becoming digital dust. The water system sustains life for generations. Their market values might be identical, but their true values couldn't be more different.
 
-## Markets: Brilliant Tools, Terrible Masters
+## Markets: Useful Tools, Terrible Masters
 
 I'm not anti-market-person. I'm impressed how markets (can) efficiently allocate resources. But I've watched how easily they conflate price with value, often with disastrous results.
 

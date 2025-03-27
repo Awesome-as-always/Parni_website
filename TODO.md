@@ -1,6 +1,7 @@
 Sharing
 
 # Build Issues Fixed
+- [ ] Front page
 - [ ] Share front matter appropriately
 - [ ] Validate link referencing
 - [ ] IMPROVE CONTENT

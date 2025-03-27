@@ -1,23 +1,19 @@
-import { z } from 'zod';
-
-export const StoryConfigSchema = z.object({
-  autoPlay: z.boolean().default(false),
-  defaultSpeed: z.number().min(0.25).max(2).default(1),
-  initialSegments: z.number().min(1).default(1),
-  theme: z.enum(['dark', 'light', 'system']).default('system'),
-  transitionSpeed: z.number().min(0).default(300),
-  controls: z.object({
-    position: z.enum(['top-right', 'bottom-right']).default('bottom-right'),
-    showOnHover: z.boolean().default(true),
-    mobileTimeout: z.number().min(0).default(3000),
-  }).default({}),
-  progress: z.object({
-    showSectionNumbers: z.boolean().default(true),
-    showPercentage: z.boolean().default(true),
-  }).default({}),
-});
-
-export type StoryConfig = z.infer<typeof StoryConfigSchema>;
+export interface StoryConfig {
+  autoPlay: boolean;
+  defaultSpeed: number;
+  initialSegments: number;
+  theme: 'dark' | 'light' | 'system';
+  transitionSpeed: number; // in ms
+  controls: {
+    position: 'top-right' | 'bottom-center';
+    showOnHover: boolean;
+    mobileTimeout: number; // ms before hiding on mobile
+  };
+  progress: {
+    showSectionNumbers: boolean;
+    showPercentage: boolean;
+  };
+}
 
 export const DEFAULT_CONFIG: StoryConfig = {
   autoPlay: false,
@@ -26,12 +22,12 @@ export const DEFAULT_CONFIG: StoryConfig = {
   theme: 'system',
   transitionSpeed: 300,
   controls: {
-    position: 'bottom-right',
+    position: 'bottom-center',
     showOnHover: true,
-    mobileTimeout: 3000,
+    mobileTimeout: 3000
   },
   progress: {
     showSectionNumbers: true,
-    showPercentage: true,
-  },
-}; 
+    showPercentage: true
+  }
+};
