@@ -47,15 +47,18 @@ export async function generateMetadata(
   { params }: SectionPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
+  // Await params before accessing section
+  const resolvedParams = await Promise.resolve(params);
+  
   // Ensure params.section is available and valid
-  if (!params?.section) {
+  if (!resolvedParams?.section) {
     return {
       title: 'Section Not Found',
       description: 'The requested section could not be found.',
     };
   }
 
-  const section = params.section;
+  const section = resolvedParams.section;
   
   // Try to get the section information
   const sections = await getCachedSections();
@@ -178,12 +181,15 @@ function getImagePath(imagePath: string | undefined, section: string, fullSlug: 
 }
 
 export default async function SectionPage({ params }: SectionPageProps) {
+  // Await params before accessing section
+  const resolvedParams = await Promise.resolve(params);
+  
   // Ensure params.section is available and valid
-  if (!params?.section) {
+  if (!resolvedParams?.section) {
     notFound();
   }
   
-  const section = params.section;
+  const section = resolvedParams.section;
   
   // Use our custom blog page if it's the blog section and enabled
   if (section === 'blog' && blogConfig.enabled) {
