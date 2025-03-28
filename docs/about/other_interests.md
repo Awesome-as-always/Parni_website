@@ -33,12 +33,3 @@ I'm particularly interested in how generative AI might transform the our future 
 
 ## AI-art
 
-I enjoy combining AI with art to bring inspiring aesthetics into our world. Though not at the caliber of highly-experienced AI-art engineers, I use the technology to better enable my projects.
-
-My approach to AI-art includes:
-
-- Exploring the creative potential of various AI art generation tools
-- Integrating AI-generated visuals into my projects and communications
-- Investigating the intersection of human and machine creativity
-
-These creative pursuits inform and enhance my technical work, providing fresh perspectives and inspiration for my projects focused on preventing entropy-driven destruction of information. 

@@ -22,7 +22,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
     if (isVisible && !hasAppeared) {
       setHasAppeared(true);
     }
-  }, [isVisible]);
+  }, [isVisible, hasAppeared]);
 
   return (
     <div 

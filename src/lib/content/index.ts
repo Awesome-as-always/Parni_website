@@ -174,26 +174,34 @@ export async function getSections(): Promise<{ id: string; name: string }[]> {
     // Get unique section IDs (first segment of each file path)
     const sectionIds = new Set<string>();
     entries.forEach(entry => {
-      // If it's a top-level .md file, use it as a section
-      if (!entry.includes('/')) {
-        sectionIds.add(entry);
-      } else {
-        // Otherwise use the first directory as the section
-        const sectionId = entry.split('/')[0];
-        if (sectionId) {
-          sectionIds.add(sectionId);
+      // Get the first segment of the path
+      const firstSegment = entry.split('/')[0];
+      
+      // Skip special directories and files
+      if (firstSegment.startsWith('_') || firstSegment.startsWith('.')) {
+        return;
+      }
+      
+      // If it's a markdown file, only include if it's at the root level
+      if (firstSegment.endsWith('.md')) {
+        if (!entry.includes('/')) {
+          sectionIds.add(firstSegment);
         }
+      } else {
+        // For directories, add them as sections
+        sectionIds.add(firstSegment);
       }
     });
     
     // Convert to array of section objects
-    return Array.from(sectionIds).map(id => ({
-      id,
-      // For .md files, use the filename without extension as the name
-      name: id.endsWith('.md') ? 
-        id.slice(0, -3).charAt(0).toUpperCase() + id.slice(0, -3).slice(1) : 
-        id.charAt(0).toUpperCase() + id.slice(1),
-    }));
+    return Array.from(sectionIds)
+      .filter(id => id) // Filter out empty strings
+      .map(id => ({
+        id: id.endsWith('.md') ? id.slice(0, -3) : id, // Remove .md extension if present
+        name: id.endsWith('.md') ? 
+          id.slice(0, -3).split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') : 
+          id.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
+      }));
   } catch (error) {
     logger.error(`Error getting sections: ${error}`);
     return [];

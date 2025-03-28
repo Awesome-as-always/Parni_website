@@ -4,6 +4,12 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
 
+interface Section {
+  id: string;
+  name: string;
+  order?: number;
+}
+
 interface HeaderProps {
   sections: {
     id: string;
@@ -20,8 +26,12 @@ export default function Header({ sections, orderedSectionIds, siteTitle }: Heade
   
   // Order sections based on orderedSectionIds if provided
   useEffect(() => {
+    console.log('Header sections:', sections);
+    console.log('Ordered section IDs:', orderedSectionIds);
+    
     if (orderedSectionIds && orderedSectionIds.length > 0) {
-      const sectionMap = new Map(sections.map(section => [section.id, section]));
+      const initialSections: Section[] = sections;
+      const sectionMap = new Map(initialSections.map(section => [section.id, section]));
       const ordered = [];
       
       // First add sections in the specified order
@@ -33,11 +43,10 @@ export default function Header({ sections, orderedSectionIds, siteTitle }: Heade
         }
       }
       
-      // Then add any remaining sections
-      for (const section of sectionMap.values()) {
-        ordered.push(section);
-      }
+      // Add remaining sections from the map
+      ordered.push(...Array.from(sectionMap.values()));
       
+      console.log('Final ordered sections:', ordered);
       setOrderedSections(ordered);
     } else {
       // If no order specified, sort by order property if available, otherwise keep original order
@@ -54,6 +63,7 @@ export default function Header({ sections, orderedSectionIds, siteTitle }: Heade
         return 0;
       });
       
+      console.log('Sorted sections:', sorted);
       setOrderedSections(sorted);
     }
   }, [sections, orderedSectionIds]);

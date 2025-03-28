@@ -73,23 +73,6 @@ You can see **sock-disorder** in action. Each sock added to your drawer multipli
 To decrease sock-disorder, or entropy-disorder more generally, we can create order / structures / principles. Easy sounding, but as many know, creating and using these takes time and energy and sometimes doesn't always work out. 
 
 
-### Entropy and the Breaking Point: 
-
-#### When Things Fall Apart
-
-Everything has a natural tendency to break down over time. This breakdown happens at levels we can observe. From stars that died or demolished, creating the elements that make everything, to the cells in all life forms. It is the law of physics that entropy always increases unless energy is added to the system. But when do things fall apart, and under what conditions? The answer of course, depends on what system and its environment.
-
-Here are some examples:
-
-- A simple metal spoon might last decades, submerging in hot soup all the time
-- A kitchen gadget like a blender, probably should not be submerged in water, but might work if you accidentally washed it. even if it is, it can break more easily, there are a lot more ways for it to break: can burn out, have plastic-parts snap, or have the blades bent etc. Depending on how often it is used, a well built blender won't last as long as the spoon. 
-- A computer, with billions of transistors and millions of conections, should certainly not be submerged in water (or coffee). That could easily destroy it. Even if we only broke one thing, like the power supply, the computer would still be useless until we fixed it.
-
-In general we can see a pattern though:
-
-- The more parts something has, the more likely one will break
-- The more complex something is, the more likely it is to break
-- The more dependencies something has, the more likely it is to break
 
 ## Minimizing Entropy-Disorder
 

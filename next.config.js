@@ -1,11 +1,11 @@
+const withMDX = require('@next/mdx')();
+const mdxOptions = require('./mdx.config.js');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-  // Disable development indicator
-  devIndicators: {
-    buildActivity: false,
-  },
+  
   // Enable image optimization for all domains
   images: {
     unoptimized: true, // Don't optimize images since we're serving from docs directory
@@ -85,23 +85,45 @@ const nextConfig = {
       }
     ];
   },
+  
   // Disable TypeScript checking during build
   typescript: {
-    // !! WARN !!
-    // Dangerously allow production builds to successfully complete even if
-    // your project has type errors.
-    // !! WARN !!
     ignoreBuildErrors: true,
   },
+  
   eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
     ignoreDuringBuilds: true,
   },
+  
   experimental: {
-    // Disable automatic scroll restoration to prevent excessive history calls
     scrollRestoration: false,
+    mdxRs: true,
+    optimizePackageImports: ['react-icons'],
+  },
+  
+  webpack: (config, { isServer }) => {
+    // Optimize vendor chunks
+    config.optimization = {
+      ...config.optimization,
+      splitChunks: {
+        chunks: 'all',
+        cacheGroups: {
+          vendor: {
+            name: 'vendor',
+            test: /[\\/]node_modules[\\/]/,
+            chunks: 'all',
+            priority: 10
+          }
+        }
+      }
+    };
+    
+    return config;
   },
 };
 
-module.exports = nextConfig; 
+// Export the final configuration with MDX support
+module.exports = withMDX({
+  ...nextConfig,
+  ...mdxOptions
+}); 

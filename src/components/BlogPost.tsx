@@ -98,13 +98,12 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
   return (
     <div className="flex flex-col md:flex-row flex-1 relative">
       {/* Move FloatingShareButton here, outside nested contexts */}
-      <ErrorBoundary 
-        fallback={<div>Error loading social share</div>}
-        onError={(error) => console.error('FloatingShareButton error:', error)}
+      <ErrorBoundary
+        fallback={<div>Something went wrong loading the share button.</div>}
       >
         <FloatingShareButton
           title={post.title}
-          description={post.excerpt || ''}
+          description={post.description}
           tags={post.tags}
           shareBlurbs={post.shareBlurbs}
         />

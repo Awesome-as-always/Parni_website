@@ -49,7 +49,7 @@ export async function readPagesConfig(dirPath: string): Promise<PagesConfig | nu
  * @param config The .pages configuration
  * @returns Sorted array of items
  */
-export function sortByPagesConfig<T extends { slug: string }>(
+export function sortByPagesConfig<T extends { slug: string; id?: string }>(
   items: T[],
   config: PagesConfig | null
 ): T[] {
@@ -61,15 +61,19 @@ export function sortByPagesConfig<T extends { slug: string }>(
   const itemMap = new Map<string, T>();
   const remainingItems: T[] = [];
   
-  // Create a map of items by their slug for easy lookup
+  // Create a map of items by their slug and id for easy lookup
   items.forEach(item => {
-    // Get the last part of the slug (filename or directory name)
-    const parts = item.slug.split('/');
-    const lastPart = parts[parts.length - 1];
+    // Store by slug
+    const slugParts = item.slug.split('/');
+    const lastSlugPart = slugParts[slugParts.length - 1];
+    itemMap.set(lastSlugPart, item);
+    itemMap.set(`${lastSlugPart}.md`, item);
     
-    // Store in map with both versions (with and without .md)
-    itemMap.set(lastPart, item);
-    itemMap.set(`${lastPart}.md`, item);
+    // Store by id if available
+    if (item.id) {
+      itemMap.set(item.id, item);
+      itemMap.set(`${item.id}.md`, item);
+    }
     
     // Also add to remaining items
     remainingItems.push(item);
@@ -89,8 +93,17 @@ export function sortByPagesConfig<T extends { slug: string }>(
         ? navItem.substring(0, navItem.length - 3) 
         : navItem;
       
-      // Try to find the item
-      const item = itemMap.get(navItem) || itemMap.get(cleanNavItem);
+      // Try to find the item by exact match first
+      let item = itemMap.get(navItem) || itemMap.get(cleanNavItem);
+      
+      // If not found, try case-insensitive match
+      if (!item) {
+        const lowerNavItem = cleanNavItem.toLowerCase();
+        item = Array.from(itemMap.values()).find(i => 
+          i.id?.toLowerCase() === lowerNavItem || 
+          i.slug.split('/')[0].toLowerCase() === lowerNavItem
+        );
+      }
       
       if (item) {
         // Add to result and remove from remaining items

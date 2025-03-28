@@ -4,6 +4,16 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { ComponentType } from 'react';
 import type { HomePageProps } from '@/layouts/default/home';
+import { serialize } from 'next-mdx-remote/serialize';
+import { bundleMDX } from 'mdx-bundler';
+import { getContentDirectory } from './filesystem';
+import path from 'path';
+import fs from 'fs/promises';
+import matter from 'gray-matter';
+import remarkGfm from 'remark-gfm';
+import rehypeSlug from 'rehype-slug';
+import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import rehypeHighlight from 'rehype-highlight';
 
 // Define proper types for the site configuration
 interface SiteConfig {
@@ -271,4 +281,65 @@ export const getContentConfig = (): ContentConfig => {
   return DEFAULT_CONFIG;
 };
 
-export type { SiteConfig, ContentConfig, PageName }; 
+export type { SiteConfig, ContentConfig, PageName };
+
+interface MDXOptions {
+  remarkPlugins?: any[];
+  rehypePlugins?: any[];
+}
+
+export async function resolveContent(filePath: string) {
+  const config = loadConfig();
+  const contentDir = getContentDirectory();
+  const fullPath = path.join(contentDir, filePath);
+  
+  try {
+    const fileContent = await fs.readFile(fullPath, 'utf-8');
+    const { data: frontMatter, content } = matter(fileContent);
+    
+    // Check if file is MDX
+    const isMDX = path.extname(filePath) === '.mdx';
+    
+    let html;
+    if (isMDX) {
+      // Process MDX content
+      const { code } = await bundleMDX({
+        source: content,
+        mdxOptions(options: MDXOptions) {
+          options.remarkPlugins = [...(options.remarkPlugins ?? []), remarkGfm];
+          options.rehypePlugins = [
+            ...(options.rehypePlugins ?? []),
+            rehypeSlug,
+            [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+            rehypeHighlight,
+          ];
+          return options;
+        },
+      });
+      html = code;
+    } else {
+      // Process regular markdown
+      const mdxSource = await serialize(content, {
+        mdxOptions: {
+          remarkPlugins: [remarkGfm],
+          rehypePlugins: [
+            rehypeSlug,
+            [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+            rehypeHighlight,
+          ],
+        },
+        parseFrontmatter: true,
+      });
+      html = mdxSource.compiledSource;
+    }
+    
+    return {
+      frontMatter,
+      content,
+      html,
+    };
+  } catch (error) {
+    console.error(`Error resolving content for ${filePath}:`, error);
+    throw error;
+  }
+} 

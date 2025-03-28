@@ -23,6 +23,6 @@ layout:
       variable: --font-space-grotesk
   header:
     navigation:
-      default_order: [blog, projects, research, about]
+      default_order: [about, blog, projects, fiction, musings, contact]
   footer:
     copyright: © {year} Ian Derrington. All rights reserved. 

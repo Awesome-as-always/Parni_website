@@ -11,6 +11,7 @@ import { logger } from '../logger';
 import path from 'path';
 import remarkGithubBetaBlockquoteAdmonitions from 'remark-github-beta-blockquote-admonitions';
 import { StoryConfig } from '@/types/story-config';
+import { visit } from 'unist-util-visit';
 
 export interface PostMetadata {
   title: string;
@@ -111,6 +112,44 @@ export function parseFrontmatter(content: string): {
   }
 }
 
+// Add warning type handling
+const warningTypes = ['default', 'ferromagnetic', 'hazard', 'neural'] as const;
+type WarningType = typeof warningTypes[number];
+
+function isValidWarningType(type: string): type is WarningType {
+  return warningTypes.includes(type as WarningType);
+}
+
+/**
+ * Process blockquotes with warning styles from frontmatter
+ */
+function remarkProcessWarnings() {
+  return (tree: any, file: any) => {
+    visit(tree, 'blockquote', (node: any) => {
+      // Check if there's a paragraph as the first child
+      const firstChild = node.children[0];
+      if (firstChild?.type === 'paragraph' && firstChild.children[0]?.type === 'text') {
+        const text = firstChild.children[0].value;
+        
+        // Check for warning style syntax [!warning-type]
+        const match = text.match(/^\[!(.*?)\]/);
+        if (match) {
+          const type = match[1].toLowerCase();
+          if (isValidWarningType(type)) {
+            // Remove the [!type] prefix from the text
+            firstChild.children[0].value = text.replace(/^\[!.*?\]\s*/, '');
+            
+            // Add warning type to blockquote data
+            node.data = node.data || {};
+            node.data.hProperties = node.data.hProperties || {};
+            node.data.hProperties['data-warning-type'] = type;
+          }
+        }
+      }
+    });
+  };
+}
+
 /**
  * Convert markdown to HTML
  * @param content The markdown content to convert
@@ -122,6 +161,7 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
     const processor = unified()
       .use(remarkParse)
       .use(remarkGfm)
+      .use(remarkProcessWarnings)
       .use(remarkGithubBetaBlockquoteAdmonitions)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
@@ -134,12 +174,14 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
             ...(defaultSchema.attributes?.div || []),
             'class',
             'id',
-            'data-type'
+            'data-type',
+            'data-warning-type'
           ],
           blockquote: [
             ...(defaultSchema.attributes?.blockquote || []),
             'class',
-            'data-type'
+            'data-type',
+            'data-warning-type'
           ],
           p: [
             ...(defaultSchema.attributes?.p || []),

@@ -1,8 +1,16 @@
 {
-  "extends": "next/core-web-vitals",
+  "extends": [
+    "next/core-web-vitals",
+    "plugin:@next/next/recommended"
+  ],
+  "rules": {
+    "@next/next/no-html-link-for-pages": "error",
+    "@next/next/no-sync-scripts": "error",
+    "@next/next/no-css-tags": "error"
+  },
   "overrides": [
     {
-      "files": ["src/app/[section]/[...slug]/page.tsx"],
+      "files": ["./src/app/**/page.tsx"],
       "rules": {
         "@typescript-eslint/no-explicit-any": "off",
         "@typescript-eslint/ban-ts-comment": "off"

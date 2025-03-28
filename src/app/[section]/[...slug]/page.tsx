@@ -54,134 +54,16 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
   return `/${section}/${cleanImagePath}`;
 }
 
-// Generate metadata for dynamic pages
-export async function generateMetadata(
-  context: { params: { section: string; slug: string[] } },
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  // Properly resolve the entire params object first
-  const params = await Promise.resolve(context.params);
-  const section = params.section;
-  const slug = params.slug;
-  
-  // Construct the full slug
-  const fullSlug = `${section}/${slug.join('/')}`;
-  
-  // Try to find the post with different slug variations
-  let post = await getCachedPostBySlug(fullSlug);
-  
-  if (!post) {
-    // Try with hyphens converted to underscores
-    const underscoreSlug = fullSlug.replace(/-/g, '_');
-    post = await getCachedPostBySlug(underscoreSlug);
-  }
-  
-  if (!post) {
-    // Try with underscores converted to hyphens
-    const hyphenSlug = fullSlug.replace(/_/g, '-');
-    post = await getCachedPostBySlug(hyphenSlug);
-  }
-  
-  if (!post) {
-    // Handle special case for index files
-    if (slug[slug.length - 1] === 'index') {
-      const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
-      post = await getCachedPostBySlug(parentSlug);
-    }
-  }
-  
-  if (!post) {
-    // Return default metadata if post not found
-    return {
-      title: 'Page Not Found',
-      description: 'The requested content could not be found.',
-    };
-  }
-  
-  // Get the absolute URL for post
-  const config = loadConfig();
-  const { site } = config;
-  const metadataBase = new URL(site.url);
-  const url = `/${section}/${slug.join('/')}`;
-  
-  // Format the title and description
-  const title = post.metadata.title || 'Untitled Post';
-  const description = post.metadata.description || post.excerpt || 'No description available';
-  
-  // Get the image path
-  let imagePath = post.metadata.image 
-    ? getImagePath(post.metadata.image, section, slug) 
-    : DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
-  
-  // Ensure image path is absolute
-  const absoluteImageUrl = imagePath.startsWith('http') 
-    ? imagePath 
-    : new URL(imagePath, metadataBase).toString();
-  
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      url,
-      siteName: site.title,
-      images: [
-        {
-          url: absoluteImageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-      locale: 'en_US',
-      type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [absoluteImageUrl],
-      creator: site.social.twitter.handle,
-    },
+// Add type definitions at the top of the file
+interface PageProps {
+  params: {
+    section: string;
+    slug: string[];
   };
+  searchParams?: { [key: string]: string | string[] | undefined };
 }
 
-// Generate static params for all posts
-export async function generateStaticParams() {
-  const sections = await getCachedSections();
-  const params = [];
-  
-  for (const section of sections) {
-    // Get all posts in this section
-    const sectionPosts = await getCachedChildPosts(section.id);
-    
-    // Create params for each post
-    for (const post of sectionPosts) {
-      // Skip the section index post
-      if (post.slug === section.id) continue;
-      
-      // Extract the slug parts after the section
-      const slugParts = post.slug.split('/');
-      if (slugParts[0] === section.id && slugParts.length > 1) {
-        // Remove the section part
-        slugParts.shift();
-        
-        params.push({
-          section: section.id,
-          slug: slugParts
-        });
-      }
-    }
-  }
-  
-  return params;
-}
-
-// Main page component
-export default async function PostPage(context: { params: { section: string; slug: string[] }}) {
-  // Properly resolve the entire params object first
-  const params = await Promise.resolve(context.params);
+export default async function PostPage({ params }: PageProps) {
   const section = params.section;
   const slug = params.slug;
   
@@ -310,6 +192,127 @@ export default async function PostPage(context: { params: { section: string; slu
   );
 }
 
+export async function generateMetadata(
+  { params }: PageProps,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const section = params.section;
+  const slug = params.slug;
+  
+  // Construct the full slug
+  const fullSlug = `${section}/${slug.join('/')}`;
+  
+  // Try to find the post with different slug variations
+  let post = await getCachedPostBySlug(fullSlug);
+  
+  if (!post) {
+    // Try with hyphens converted to underscores
+    const underscoreSlug = fullSlug.replace(/-/g, '_');
+    post = await getCachedPostBySlug(underscoreSlug);
+  }
+  
+  if (!post) {
+    // Try with underscores converted to hyphens
+    const hyphenSlug = fullSlug.replace(/_/g, '-');
+    post = await getCachedPostBySlug(hyphenSlug);
+  }
+  
+  if (!post) {
+    // Handle special case for index files
+    if (slug[slug.length - 1] === 'index') {
+      const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
+      post = await getCachedPostBySlug(parentSlug);
+    }
+  }
+  
+  if (!post) {
+    // Return default metadata if post not found
+    return {
+      title: 'Page Not Found',
+      description: 'The requested content could not be found.',
+    };
+  }
+  
+  // Get the absolute URL for post
+  const config = loadConfig();
+  const { site } = config;
+  const metadataBase = new URL(site.url);
+  const url = `/${section}/${slug.join('/')}`;
+  
+  // Format the title and description
+  const title = post.metadata.title || 'Untitled Post';
+  const description = post.metadata.description || post.excerpt || 'No description available';
+  
+  // Get the image path
+  let imagePath = post.metadata.image 
+    ? getImagePath(post.metadata.image, section, slug) 
+    : DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
+  
+  // Ensure image path is absolute
+  const absoluteImageUrl = imagePath.startsWith('http') 
+    ? imagePath 
+    : new URL(imagePath, metadataBase).toString();
+  
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: site.title,
+      images: [
+        {
+          url: absoluteImageUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+      locale: 'en_US',
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [absoluteImageUrl],
+      creator: site.social.twitter.handle,
+    },
+  };
+}
+
+// Generate static params for all posts
+export async function generateStaticParams() {
+  const sections = await getCachedSections();
+  const params = [];
+  
+  for (const section of sections) {
+    // Get all posts in this section
+    const sectionPosts = await getCachedChildPosts(section.id);
+    
+    // Create params for each post
+    for (const post of sectionPosts) {
+      // Skip the section index post
+      if (post.slug === section.id) continue;
+      
+      // Extract the slug parts after the section
+      const slugParts = post.slug.split('/');
+      if (slugParts[0] === section.id && slugParts.length > 1) {
+        // Remove the section part
+        slugParts.shift();
+        
+        params.push({
+          section: section.id,
+          slug: slugParts
+        });
+      }
+    }
+  }
+  
+  return params;
+}
+
 interface PostOrCollectionProps {
   post: Post;
 }
@@ -323,103 +326,61 @@ interface PostComponentProps {
 }
 
 function PostComponent({ post }: PostComponentProps) {
-  // Get the section from the post slug
   const section = post.slug.split('/')[0];
-  // Get the path segments after the section
   const slugSegments = post.slug.split('/').slice(1);
   
-  // Get the image path
   const imagePath = post.metadata.image 
     ? getImagePath(post.metadata.image, section, slugSegments)
     : DEFAULT_IMAGES.post;
   
-  // Check if this post should be rendered as a chat
   const renderAsChat = post.metadata.render_as === 'chat';
   
   return (
     <div className="container mx-auto px-4 py-8">
-      <article className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-        {/* Hidden attribution that will be preserved when content is copied */}
-        <div className="hidden">
-          Originally written by {post.metadata.authors || 'Ian Derrington'} - Find more at https://ian.ceo
+      <article className="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden border border-gray-100 dark:border-gray-800">
+        <div className="p-8">
+          <h1 className="text-4xl font-bold mb-4 text-center text-gray-900 dark:text-gray-50">
+            {post.metadata.title}
+          </h1>
+          
+          <div className="text-sm text-gray-600 dark:text-gray-300 mb-8 text-center">
+            <div className="mb-2">
+              <Link 
+                href={post.metadata.authorUrl || '/about'} 
+                className="text-primary-600 dark:text-primary-400 hover:underline"
+              >
+                {post.metadata.authors || 'Ian Derrington'}
+              </Link>
+            </div>
+            {post.metadata.date && (
+              <span className="text-gray-500 dark:text-gray-400">
+                {formatDate(post.metadata.date)}
+              </span>
+            )}
+          </div>
+
+          {post.metadata.image && (
+            <div className="mb-8 -mx-8">
+              <HeroImage 
+                src={imagePath} 
+                alt={post.metadata.title}
+              />
+            </div>
+          )}
+
+          {renderAsChat ? (
+            <div className="chat-container">
+              <DynamicChatRenderer 
+                content={post.html}
+                config={post.metadata.storyConfig}
+              />
+            </div>
+          ) : (
+            <div className="prose max-w-none dark:prose-invert text-left dark:text-gray-200">
+              {post.html && <SafeHTML html={post.html} />}
+            </div>
+          )}
         </div>
-        
-        {renderAsChat ? (
-          <>
-            <div className="p-8">
-              <h1 className="text-4xl font-bold mb-4 text-center">{post.metadata.title}</h1>
-              
-              <div className="text-sm text-gray-500 dark:text-gray-400 mb-8 text-center">
-                <div className="mb-2">
-                  <Link 
-                    href={post.metadata.authorUrl || '/about'} 
-                    className="text-primary-600 dark:text-primary-400 hover:underline"
-                  >
-                    {post.metadata.authors || 'Ian Derrington'}
-                  </Link>
-                </div>
-                {post.metadata.date && (
-                  <span>{formatDate(post.metadata.date)}</span>
-                )}
-              </div>
-
-              {post.metadata.image && (
-                <div className="mb-8 -mx-8">
-                  <HeroImage 
-                    src={imagePath} 
-                    alt={post.metadata.title}
-                  />
-                </div>
-              )}
-
-              <div className="chat-container">
-                <DynamicChatRenderer 
-                  content={post.html}
-                  config={post.metadata.storyConfig}
-                />
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="p-8">
-              <h1 className="text-4xl font-bold mb-4 text-center">{post.metadata.title}</h1>
-              
-              <div className="text-sm text-gray-500 dark:text-gray-400 mb-8 text-center">
-                <div className="mb-2">
-                  <Link 
-                    href={post.metadata.authorUrl || '/about'} 
-                    className="text-primary-600 dark:text-primary-400 hover:underline"
-                  >
-                    {post.metadata.authors || 'Ian Derrington'}
-                  </Link>
-                </div>
-                {post.metadata.date && (
-                  <span>{formatDate(post.metadata.date)}</span>
-                )}
-                
-                {post.metadata.categories && post.metadata.categories.length > 0 && (
-                  <span className="ml-4">
-                    {post.metadata.categories.join(', ')}
-                  </span>
-                )}
-              </div>
-
-              {post.metadata.image && (
-                <div className="mb-8 -mx-8">
-                  <HeroImage 
-                    src={imagePath} 
-                    alt={post.metadata.title}
-                  />
-                </div>
-              )}
-
-              <div className="prose max-w-none dark:prose-invert text-left">
-                {post.html && <SafeHTML html={post.html} />}
-              </div>
-            </div>
-          </>
-        )}
       </article>
     </div>
   );

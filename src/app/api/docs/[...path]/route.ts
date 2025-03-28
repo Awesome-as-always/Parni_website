@@ -6,16 +6,13 @@ import { logger } from '@/lib/logger';
 
 export async function GET(
   request: NextRequest,
-  context: { params: { path: string[] } }
+  { params }: { params: { path: string[] } }
 ) {
-  // Await the entire params object first
-  const params = await Promise.resolve(context.params);
-  
   try {
     // Get the content directory
     const contentDir = getContentDirectory();
     
-    // Access path from the resolved params object
+    // Access path from params
     const pathSegments = params.path;
     
     // Construct the file path

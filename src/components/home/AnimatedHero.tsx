@@ -20,6 +20,9 @@ const PlasmaField = () => {
   useEffect(() => {
     if (!mountRef.current) return;
 
+    // Store mountRef.current in a variable to avoid cleanup issues
+    const mount = mountRef.current;
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ 
@@ -30,7 +33,7 @@ const PlasmaField = () => {
     
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    mountRef.current.appendChild(renderer.domElement);
+    mount.appendChild(renderer.domElement);
 
     const plasmaMaterial = new THREE.ShaderMaterial({
       uniforms: {
@@ -192,7 +195,7 @@ const PlasmaField = () => {
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
-      mountRef.current?.removeChild(renderer.domElement);
+      mount.removeChild(renderer.domElement);
       renderer.dispose();
     };
   }, []);

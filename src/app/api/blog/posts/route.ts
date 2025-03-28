@@ -118,12 +118,13 @@ export async function GET(request: NextRequest) {
       timestamp: now
     });
     
-    // Clean up old cache entries
-    for (const [key, value] of requestCache.entries()) {
+    // Convert entries to array and then iterate
+    Array.from(requestCache.entries()).forEach(([key, value]) => {
+      const now = Date.now();
       if (now - value.timestamp > CACHE_DURATION) {
         requestCache.delete(key);
       }
-    }
+    });
     
     return NextResponse.json(responseData, {
       headers: {

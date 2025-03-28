@@ -25,6 +25,14 @@ import { DEFAULT_IMAGES } from '@/lib/constants';
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
 
+// Add type definitions at the top of the file
+interface SectionPageProps {
+  params: {
+    section: string;
+  };
+  searchParams?: { [key: string]: string | string[] | undefined };
+}
+
 // Generate static params for all sections
 export async function generateStaticParams() {
   const sections = await getCachedSections();
@@ -36,11 +44,17 @@ export async function generateStaticParams() {
 
 // Generate metadata for section pages
 export async function generateMetadata(
-  context: { params: { section: string } },
+  { params }: SectionPageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  // Properly resolve the entire params object first
-  const params = await Promise.resolve(context.params);
+  // Ensure params.section is available and valid
+  if (!params?.section) {
+    return {
+      title: 'Section Not Found',
+      description: 'The requested section could not be found.',
+    };
+  }
+
   const section = params.section;
   
   // Try to get the section information
@@ -63,7 +77,9 @@ export async function generateMetadata(
   const { site } = config;
   
   // Use the appropriate image
-  let imagePath = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.section.blog;
+  let imagePath: string = rootPost?.metadata?.image?.startsWith('/')
+    ? (rootPost.metadata.image as keyof typeof DEFAULT_IMAGES.section)
+    : DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
   
   // If we have a root post with an image, use that instead
   if (rootPost && rootPost.metadata.image) {
@@ -116,12 +132,6 @@ export async function generateMetadata(
   };
 }
 
-interface SectionPageProps {
-  params: {
-    section: string;
-  };
-}
-
 // Add type definitions at the top of the file
 type FolderItem = {
   slug: string;
@@ -167,14 +177,16 @@ function getImagePath(imagePath: string | undefined, section: string, fullSlug: 
   return `/${contentDir}/${convertedSection}/${cleanImagePath}`;
 }
 
-export default async function SectionPage(context: { params: { section: string } }) {
-  // Properly resolve the entire params object first
-  const params = await Promise.resolve(context.params);
+export default async function SectionPage({ params }: SectionPageProps) {
+  // Ensure params.section is available and valid
+  if (!params?.section) {
+    notFound();
+  }
+  
   const section = params.section;
   
   // Use our custom blog page if it's the blog section and enabled
   if (section === 'blog' && blogConfig.enabled) {
-    // Instead of directly embedding the BlogPage component, use redirect
     redirect('/blog');
   }
   

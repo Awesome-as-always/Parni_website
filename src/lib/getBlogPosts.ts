@@ -71,8 +71,8 @@ function generateSlugVariations(slug: string): string[] {
     slug.replace(/_/g, '-'),  // Replace underscores with hyphens
   ];
   
-  // Remove duplicates
-  return [...new Set(variations)];
+  // Remove duplicates using Array.from
+  return Array.from(new Set(variations));
 }
 
 export async function getBlogPosts(section: string = 'blog') {

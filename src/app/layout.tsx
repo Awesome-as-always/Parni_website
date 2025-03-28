@@ -5,15 +5,11 @@ import type { Metadata } from 'next';
 import type { NextFontWithVariable } from 'next/dist/compiled/@next/font';
 import Header from '@/components/Header';
 import { getCachedSections } from '@/lib/content';
-import ClientLayout from './client-layout';
 import { getRootPagesConfig } from '@/lib/content/pages-config';
-import AntiScraping from '@/components/AntiScraping';
 import { Toaster } from 'react-hot-toast';
 import { loadConfig } from '@/lib/content/resolver';
-
-// Load site configuration
-const config = loadConfig();
-const { site, layout } = config;
+import { Providers } from './providers';
+import MDXProvider from '@/components/MDXProvider';
 
 // Initialize fonts at module scope with static configuration
 const inter = Inter({ subsets: ['latin'] });
@@ -21,6 +17,10 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk'
 }) as NextFontWithVariable;
+
+// Load config at module scope for metadata
+const config = loadConfig();
+const { site } = config;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -73,29 +73,30 @@ export default async function RootLayout({
   const rootPagesConfig = await getRootPagesConfig();
   
   // Use the nav array from .pages config if available, otherwise use default order
-  const orderedSectionIds = rootPagesConfig?.nav || layout.header.navigation.default_order;
-  
+  const orderedSectionIds = rootPagesConfig?.nav || config.layout.header.navigation.default_order;
+
   return (
     <html lang="en" className={`${inter.className} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <body className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
-        <ClientLayout>
-          <AntiScraping />
-          <div className="flex flex-col min-h-screen">
-            <Header 
-              sections={sections} 
-              orderedSectionIds={orderedSectionIds}
-              siteTitle={site.title}
-            />
-            <main className="flex-grow">
-              {children}
-            </main>
-            <footer className="bg-white dark:bg-gray-800 py-6 mt-12">
-              <div className="container mx-auto px-4 text-center text-gray-600 dark:text-gray-400">
-                <p>{layout.footer.copyright.replace('{year}', new Date().getFullYear().toString())}</p>
-              </div>
-            </footer>
-          </div>
-        </ClientLayout>
+        <Providers>
+          <MDXProvider>
+            <div className="flex flex-col min-h-screen">
+              <Header 
+                sections={sections} 
+                orderedSectionIds={orderedSectionIds}
+                siteTitle={site.title}
+              />
+              <main className="flex-grow">
+                {children}
+              </main>
+              <footer className="bg-white dark:bg-gray-800 py-6 mt-12">
+                <div className="container mx-auto px-4 text-center text-gray-600 dark:text-gray-400">
+                  <p>{config.layout.footer.copyright.replace('{year}', new Date().getFullYear().toString())}</p>
+                </div>
+              </footer>
+            </div>
+          </MDXProvider>
+        </Providers>
         <Toaster position="bottom-center" />
       </body>
     </html>

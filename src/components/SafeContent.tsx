@@ -3,6 +3,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import dynamic from 'next/dynamic';
+import Warning from './Warning';
 
 // Dynamically import MermaidDiagram with SSR disabled
 const MermaidDiagram = dynamic(() => import('./MermaidDiagram'), { 
@@ -21,8 +22,9 @@ const SafeContent: React.FC<SafeContentProps> = ({ html, className }) => {
   React.useEffect(() => {
     if (!contentRef.current) return;
 
+    // Handle Mermaid diagrams
     const mermaidElements = contentRef.current.querySelectorAll('[data-mermaid]');
-    const roots: Array<{ root: ReactDOM.Root; container: HTMLElement }> = [];
+    const mermaidRoots: Array<{ root: ReactDOM.Root; container: HTMLElement }> = [];
 
     mermaidElements.forEach((element) => {
       const chart = decodeURIComponent(element.getAttribute('data-mermaid') || '');
@@ -33,11 +35,33 @@ const SafeContent: React.FC<SafeContentProps> = ({ html, className }) => {
 
       const root = ReactDOM.createRoot(container);
       root.render(<MermaidDiagram chart={chart} />);
-      roots.push({ root, container });
+      mermaidRoots.push({ root, container });
+    });
+
+    // Handle warning blockquotes
+    const warningElements = contentRef.current.querySelectorAll('blockquote[data-warning-type]');
+    const warningRoots: Array<{ root: ReactDOM.Root; container: HTMLElement }> = [];
+
+    warningElements.forEach((element) => {
+      const type = element.getAttribute('data-warning-type');
+      const content = element.innerHTML;
+      if (!type) return;
+
+      const container = document.createElement('div');
+      element.replaceWith(container);
+
+      const root = ReactDOM.createRoot(container);
+      root.render(
+        <Warning type={type as 'default' | 'ferromagnetic' | 'hazard' | 'neural'}>
+          <div dangerouslySetInnerHTML={{ __html: content }} />
+        </Warning>
+      );
+      warningRoots.push({ root, container });
     });
 
     return () => {
-      roots.forEach(({ root }) => root.unmount());
+      mermaidRoots.forEach(({ root }) => root.unmount());
+      warningRoots.forEach(({ root }) => root.unmount());
     };
   }, [html]);
 
