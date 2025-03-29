@@ -71,7 +71,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const sections = await getCachedSections();
-  const rootPages = await getRootPagesConfig();
+  const rootPagesConfig = await getRootPagesConfig();
+  
+  // Use the nav array from .pages config if available, otherwise use default order
+  const orderedSectionIds = rootPagesConfig?.nav || config.layout.header.navigation.default_order;
 
   return (
     <html lang="en" className={`${inter.className} ${spaceGrotesk.variable}`} suppressHydrationWarning>
@@ -100,7 +103,7 @@ export default async function RootLayout({
       <body className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <Providers>
           <MDXProvider>
-            <HeaderContainer sections={sections} />
+            <HeaderContainer sections={sections} orderedSectionIds={orderedSectionIds} />
             {children}
           </MDXProvider>
         </Providers>
