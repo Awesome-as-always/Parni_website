@@ -4,7 +4,7 @@ import { Inter, Space_Grotesk } from 'next/font/google';
 import type { Metadata } from 'next';
 import type { NextFontWithVariable } from 'next/dist/compiled/@next/font';
 import Script from 'next/script';
-import Header from '@/components/Header';
+import HeaderContainer from '@/components/HeaderContainer';
 import { getCachedSections } from '@/lib/content';
 import { getRootPagesConfig } from '@/lib/content/pages-config';
 import { Toaster } from 'react-hot-toast';
@@ -70,14 +70,8 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Fetch all available sections
   const sections = await getCachedSections();
-  
-  // Get the root .pages configuration for ordering sections
-  const rootPagesConfig = await getRootPagesConfig();
-  
-  // Use the nav array from .pages config if available, otherwise use default order
-  const orderedSectionIds = rootPagesConfig?.nav || config.layout.header.navigation.default_order;
+  const rootPages = await getRootPagesConfig();
 
   return (
     <html lang="en" className={`${inter.className} ${spaceGrotesk.variable}`} suppressHydrationWarning>
@@ -106,21 +100,8 @@ export default async function RootLayout({
       <body className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <Providers>
           <MDXProvider>
-            <div className="flex flex-col min-h-screen">
-              <Header 
-                sections={sections} 
-                orderedSectionIds={orderedSectionIds}
-                siteTitle={site.title}
-              />
-              <main className="flex-grow">
-                {children}
-              </main>
-              <footer className="bg-white dark:bg-gray-800 py-6 mt-12">
-                <div className="container mx-auto px-4 text-center text-gray-600 dark:text-gray-400">
-                  <p>{config.layout.footer.copyright.replace('{year}', new Date().getFullYear().toString())}</p>
-                </div>
-              </footer>
-            </div>
+            <HeaderContainer sections={sections} />
+            {children}
           </MDXProvider>
         </Providers>
         <Toaster position="bottom-center" />

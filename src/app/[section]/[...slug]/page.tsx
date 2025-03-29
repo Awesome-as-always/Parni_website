@@ -21,6 +21,7 @@ import { loadConfig } from '@/lib/content/resolver';
 import Collection from '@/components/Collection';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import HeroImage from '@/components/images/HeroImage';
+import TableOfContents from '@/components/TableOfContents';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour

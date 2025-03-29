@@ -1,140 +1,104 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import ThemeToggle from './ThemeToggle';
+import React from 'react';
 
 interface Section {
   id: string;
-  name: string;
-  order?: number;
+  title: string;
 }
 
 interface HeaderProps {
-  sections: {
-    id: string;
-    name: string;
-    order?: number;
-  }[];
-  orderedSectionIds?: string[];
-  siteTitle: string;
+  sections: Section[];
 }
 
-export default function Header({ sections, orderedSectionIds, siteTitle }: HeaderProps) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [orderedSections, setOrderedSections] = useState(sections);
-  
-  // Order sections based on orderedSectionIds if provided
-  useEffect(() => {
-    console.log('Header sections:', sections);
-    console.log('Ordered section IDs:', orderedSectionIds);
-    
-    if (orderedSectionIds && orderedSectionIds.length > 0) {
-      const initialSections: Section[] = sections;
-      const sectionMap = new Map(initialSections.map(section => [section.id, section]));
-      const ordered = [];
-      
-      // First add sections in the specified order
-      for (const id of orderedSectionIds) {
-        const section = sectionMap.get(id);
-        if (section) {
-          ordered.push(section);
-          sectionMap.delete(id);
-        }
-      }
-      
-      // Add remaining sections from the map
-      ordered.push(...Array.from(sectionMap.values()));
-      
-      console.log('Final ordered sections:', ordered);
-      setOrderedSections(ordered);
-    } else {
-      // If no order specified, sort by order property if available, otherwise keep original order
-      const sorted = [...sections].sort((a, b) => {
-        if (a.order !== undefined && b.order !== undefined) {
-          return a.order - b.order;
-        }
-        if (a.order !== undefined) {
-          return -1;
-        }
-        if (b.order !== undefined) {
-          return 1;
-        }
-        return 0;
-      });
-      
-      console.log('Sorted sections:', sorted);
-      setOrderedSections(sorted);
-    }
-  }, [sections, orderedSectionIds]);
-  
+const Header: React.FC<HeaderProps> = ({ sections }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-sm">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex-shrink-0">
-            <Link href="/" className="text-2xl font-bold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-              {siteTitle}
+    <header className="bg-white dark:bg-gray-900 shadow-sm transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+          {/* Logo */}
+          <div className="flex justify-start lg:w-0 lg:flex-1">
+            <Link href="/" className="text-2xl font-bold text-gray-900 dark:text-white hover:text-gray-600 dark:hover:text-gray-300">
+              Ian Derrington
             </Link>
           </div>
-          
-          {/* Desktop Navigation */}
+
+          {/* Mobile menu button */}
+          <div className="-mr-2 -my-2 md:hidden">
+            <button
+              type="button"
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              <span className="sr-only">Open menu</span>
+              {/* Menu icon */}
+              <svg
+                className={`${isOpen ? 'hidden' : 'block'} h-6 w-6`}
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              {/* Close icon */}
+              <svg
+                className={`${isOpen ? 'block' : 'hidden'} h-6 w-6`}
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Desktop menu */}
           <div className="hidden md:flex items-center space-x-8">
             <nav className="flex space-x-6">
-              {orderedSections.map(section => (
+              {sections.map((section) => (
                 <Link
                   key={section.id}
-                  href={`/${section.id.replace(/\.md$/, '')}`}
-                  className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  href={`/${section.id}`}
+                  className="text-base font-medium text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
                 >
-                  {section.name.replace(/\.md$/, '')}
+                  {section.title}
                 </Link>
               ))}
             </nav>
             <ThemeToggle />
           </div>
-          
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center space-x-4">
-            <ThemeToggle />
-            <button
-              className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? (
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="3" y1="12" x2="21" y2="12"></line>
-                  <line x1="3" y1="6" x2="21" y2="6"></line>
-                  <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-              )}
-            </button>
-          </div>
         </div>
-        
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
+
+        {/* Mobile menu */}
+        <div className={`${isOpen ? 'block' : 'hidden'} md:hidden`}>
           <nav className="md:hidden mt-4 pb-4">
             <div className="flex flex-col space-y-4">
-              {orderedSections.map(section => (
+              {sections.map((section) => (
                 <Link
                   key={section.id}
-                  href={`/${section.id.replace(/\.md$/, '')}`}
-                  className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                  onClick={() => setIsMenuOpen(false)}
+                  href={`/${section.id}`}
+                  className="text-base font-medium text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                  onClick={() => setIsOpen(false)}
                 >
-                  {section.name.replace(/\.md$/, '')}
+                  {section.title}
                 </Link>
               ))}
+              <div className="pt-4">
+                <ThemeToggle />
+              </div>
             </div>
           </nav>
-        )}
-      </nav>
+        </div>
+      </div>
     </header>
   );
-} 
+};
+
+export default Header; 

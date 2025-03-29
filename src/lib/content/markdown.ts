@@ -156,57 +156,39 @@ function remarkProcessWarnings() {
  * @param filePath Optional file path to determine if special handling is needed
  * @returns The HTML content
  */
-export async function markdownToHtml(content: string, filePath?: string): Promise<string> {
+export async function markdownToHtml(content: string): Promise<string> {
   try {
-    const processor = unified()
+    const result = await unified()
       .use(remarkParse)
       .use(remarkGfm)
-      .use(remarkProcessWarnings)
-      .use(remarkGithubBetaBlockquoteAdmonitions)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
       .use(rehypeSlug)
       .use(rehypeSanitize, {
         ...defaultSchema,
-        tagNames: [
-          ...(defaultSchema.tagNames || []),
-          'script'
-        ],
         attributes: {
           ...defaultSchema.attributes,
+          code: [
+            ...(defaultSchema.attributes?.code || []),
+            ['className']
+          ],
           div: [
             ...(defaultSchema.attributes?.div || []),
-            'class',
-            'id',
-            'data-type',
-            'data-warning-type'
+            ['className']
           ],
-          script: [
-            'src',
-            'type',
-            'charset',
-            'async',
-            'defer'
-          ],
-          blockquote: [
-            ...(defaultSchema.attributes?.blockquote || []),
-            'class',
-            'data-type',
-            'data-warning-type'
-          ],
-          p: [
-            ...(defaultSchema.attributes?.p || []),
-            'class'
+          span: [
+            ...(defaultSchema.attributes?.span || []),
+            ['className']
           ]
         }
       })
-      .use(rehypeStringify);
-    
-    const result = await processor.process(content);
-    return result.toString();
+      .use(rehypeStringify)
+      .process(content);
+
+    const html = result.toString();
+    return html;
   } catch (error) {
-    logger.error(`Error converting markdown to HTML: ${error}`);
-    return `<p>Error converting markdown to HTML: ${error}</p>`;
+    return `<div class="error">Error converting markdown to HTML</div>`;
   }
 }
 
@@ -255,7 +237,7 @@ export async function generateExcerpt(content: string, maxLength: number = 160, 
   // Convert the excerpt markdown to HTML
   if (excerptMarkdown) {
     try {
-      return await markdownToHtml(excerptMarkdown, filePath);
+      return await markdownToHtml(excerptMarkdown);
     } catch (error) {
       logger.error(`Error converting excerpt to HTML: ${error}`);
       return excerptMarkdown; // Fallback to the markdown if conversion fails

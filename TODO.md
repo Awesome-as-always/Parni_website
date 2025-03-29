@@ -638,3 +638,24 @@ To use the new blog system:
 - Keep analytics code modular for easy updates
 - Follow privacy-first approach with IP anonymization
 - Use TypeScript for better type safety in analytics events
+
+# Development Rules
+
+## Node.js Version Management
+- ALWAYS use Node.js version >=20.0.0 for development and deployment
+- Add .nvmrc file to project root to enforce Node version
+- Run `nvm use` before starting development
+- Add pre-commit hook to verify Node version
+
+## Client/Server Component Rules
+- NEVER import Node.js built-in modules (fs, path, etc.) in client components
+- Mark all components that use server-only features with 'use server' directive
+- Keep data fetching and filesystem operations in server components or API routes
+- Pass necessary data to client components through props
+- Use appropriate data fetching methods (getStaticProps, getServerSideProps) for page-level data
+
+## Component Architecture
+- Client components should be pure UI components
+- Server components should handle data fetching and processing
+- Use proper boundaries between client and server components
+- Document component dependencies clearly

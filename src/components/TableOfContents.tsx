@@ -85,20 +85,20 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
   // Extract headings from content
   React.useEffect(() => {
     if (!content) return;
-    
+
     try {
       const doc = new DOMParser().parseFromString(content, 'text/html');
       const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
       
-      const extractedHeadings = Array.from(headingElements).map(heading => ({
+      const newHeadings = Array.from(headingElements).map((heading) => ({
         id: heading.id,
         text: heading.textContent || '',
         level: parseInt(heading.tagName[1])
       }));
-
-      setHeadings(extractedHeadings);
+      
+      setHeadings(newHeadings);
     } catch (error) {
-      console.error('Error parsing content for TOC:', error);
+      setHeadings([]);
     }
   }, [content]);
 

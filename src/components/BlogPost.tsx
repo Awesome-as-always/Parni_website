@@ -97,7 +97,7 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
 
   return (
     <div className="flex flex-col md:flex-row flex-1 relative">
-      {/* Move FloatingShareButton here, outside nested contexts */}
+      {/* Share button */}
       <ErrorBoundary
         fallback={<div>Something went wrong loading the share button.</div>}
       >
@@ -109,19 +109,19 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
         />
       </ErrorBoundary>
 
-      {/* Mobile TOC toggle button - only visible on desktop or when not handled by MobileBottomNav */}
+      {/* TOC toggle button - fixed position */}
       <button 
         onClick={() => setTocOpen(!tocOpen)}
         className={`
-          hidden md:block fixed z-30 p-3 rounded-full bg-blue-600 text-white shadow-lg
-          transition-all duration-300
-          ${isHeaderVisible ? 'top-20 right-6' : 'top-6 right-6'}
+          hidden md:block fixed z-50 p-3 rounded-full bg-blue-600 text-white shadow-lg
+          right-6 top-6 hover:bg-blue-700 transition-colors duration-200
         `}
         aria-label="Toggle table of contents"
       >
         <BookOpen size={20} />
       </button>
-      
+
+      {/* Main content */}
       <div className="flex-1 p-4 md:p-8 
         bg-gray-50 dark:bg-gray-900 
         transition-colors duration-200"
@@ -141,42 +141,8 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
           
           <SafeContent html={post.htmlContent} />
         </div>
-        
-        {/* Table of Contents Sidebar */}
-        <div 
-          className={`
-            fixed top-0 right-0 h-full w-64 md:w-80 bg-white dark:bg-gray-800 shadow-lg z-50
-            transform transition-transform duration-300 ease-in-out
-            ${tocOpen ? 'translate-x-0' : 'translate-x-full'}
-            overflow-y-auto
-          `}
-        >
-          <div className="p-4 sticky top-0 bg-white dark:bg-gray-800 z-10 flex items-center justify-between border-b border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Table of Contents</h3>
-            <button 
-              onClick={() => setTocOpen(false)}
-              className="p-2 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-              aria-label="Close table of contents"
-            >
-              <X size={20} />
-            </button>
-          </div>
-          <div className="p-4">
-            <TableOfContents 
-              content={post.htmlContent} 
-              onLinkClick={() => setTocOpen(false)}
-            />
-          </div>
-        </div>
-        
-        {/* Overlay for mobile TOC */}
-        {tocOpen && (
-          <div 
-            className="fixed inset-0 bg-black/50 z-40"
-            onClick={() => setTocOpen(false)}
-          />
-        )}
-        
+
+        {/* Related posts */}
         {relatedPosts.length > 0 && (
           <div className="mt-8">
             <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Related Posts</h2>
@@ -200,6 +166,31 @@ const BlogPost: React.FC<BlogPostComponentProps> = ({ post, relatedPosts = [] })
           </div>
         )}
       </div>
+
+      {/* Table of Contents Sidebar */}
+      <div 
+        className={`
+          fixed top-0 right-0 h-full w-64 md:w-80 bg-white dark:bg-gray-800 shadow-lg z-40
+          transform transition-transform duration-300 ease-in-out
+          ${tocOpen ? 'translate-x-0' : 'translate-x-full'}
+          overflow-y-auto pt-16
+        `}
+      >
+        <div className="p-4">
+          <TableOfContents 
+            content={post.htmlContent} 
+            onLinkClick={() => setTocOpen(false)}
+          />
+        </div>
+      </div>
+
+      {/* Overlay for mobile TOC */}
+      {tocOpen && (
+        <div 
+          className="fixed inset-0 bg-black/50 z-30"
+          onClick={() => setTocOpen(false)}
+        />
+      )}
     </div>
   );
 };
