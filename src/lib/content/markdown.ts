@@ -168,6 +168,10 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
       .use(rehypeSlug)
       .use(rehypeSanitize, {
         ...defaultSchema,
+        tagNames: [
+          ...(defaultSchema.tagNames || []),
+          'script'
+        ],
         attributes: {
           ...defaultSchema.attributes,
           div: [
@@ -176,6 +180,13 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
             'id',
             'data-type',
             'data-warning-type'
+          ],
+          script: [
+            'src',
+            'type',
+            'charset',
+            'async',
+            'defer'
           ],
           blockquote: [
             ...(defaultSchema.attributes?.blockquote || []),

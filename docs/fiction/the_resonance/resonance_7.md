@@ -233,6 +233,4 @@ And now you, too, become part of this narrative, Archivist Keene. Your recording
 
 the Future Archive you represent stands at the intersection of multiple possible futures, and our past. Choose wisely which elements of my account you emphasize, for your choices will determine our future.
 
-Is there more you wish to know?
-
-"Why are you called Mutual Destruction?"
+What else would you ask of me?
