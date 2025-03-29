@@ -5,23 +5,14 @@ import { readPagesConfig, sortByPagesConfig } from '@/lib/content/pages-config';
 import path from 'path';
 import { getContentDirectory } from '@/lib/content/filesystem';
 import { markdownToHtml, splitContentByHorizontalRule } from '@/lib/content/markdown';
-import SafeHTML from '@/components/SafeHTML';
-import Image from 'next/image';
-import Link from 'next/link';
-import SafeImage from '@/components/SafeImage';
-import ImageDebug from '@/components/ImageDebug';
-import FloatingShareButton from '@/components/FloatingShareButton';
-import SocialShare from '@/components/SocialShare';
 import type { Metadata, ResolvingMetadata } from 'next';
-import DynamicChatRenderer from '@/components/DynamicChatRenderer';
 import { formatDate } from '@/lib/utils/dates';
 import { logger } from '@/lib/logger';
-import PostCard from '@/components/PostCard';
 import { loadConfig } from '@/lib/content/resolver';
 import Collection from '@/components/Collection';
 import { DEFAULT_IMAGES } from '@/lib/constants';
-import HeroImage from '@/components/images/HeroImage';
-import TableOfContents from '@/components/TableOfContents';
+import PostComponent from '@/components/PostComponent';
+import FloatingShareButton from '@/components/FloatingShareButton';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -339,69 +330,4 @@ interface PostOrCollectionProps {
 
 async function PostOrCollection({ post }: PostOrCollectionProps) {
   return <Collection post={post} />;
-}
-
-interface PostComponentProps {
-  post: Post;
-}
-
-function PostComponent({ post }: PostComponentProps) {
-  const section = post.slug.split('/')[0];
-  const slugSegments = post.slug.split('/').slice(1);
-  
-  const imagePath = post.metadata.image 
-    ? getImagePath(post.metadata.image, section, slugSegments)
-    : DEFAULT_IMAGES.post;
-  
-  const renderAsChat = post.metadata.render_as === 'chat';
-  
-  return (
-    <div className="container mx-auto px-4 py-8">
-      <article className="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden border border-gray-100 dark:border-gray-800">
-        <div className="p-8">
-          <h1 className="text-4xl font-bold mb-4 text-center text-gray-900 dark:text-gray-50">
-            {post.metadata.title}
-          </h1>
-          
-          <div className="text-sm text-gray-600 dark:text-gray-300 mb-8 text-center">
-            <div className="mb-2">
-              <Link 
-                href={post.metadata.authorUrl || '/about'} 
-                className="text-primary-600 dark:text-primary-400 hover:underline"
-              >
-                {post.metadata.authors || 'Ian Derrington'}
-              </Link>
-            </div>
-            {post.metadata.date && (
-              <span className="text-gray-500 dark:text-gray-400">
-                {formatDate(post.metadata.date)}
-              </span>
-            )}
-          </div>
-
-          {post.metadata.image && (
-            <div className="mb-8 -mx-8">
-              <HeroImage 
-                src={imagePath} 
-                alt={post.metadata.title}
-              />
-            </div>
-          )}
-
-          {renderAsChat ? (
-            <div className="chat-container">
-              <DynamicChatRenderer 
-                content={post.html}
-                config={post.metadata.storyConfig}
-              />
-            </div>
-          ) : (
-            <div className="prose max-w-none dark:prose-invert text-left dark:text-gray-200">
-              {post.html && <SafeHTML html={post.html} />}
-            </div>
-          )}
-        </div>
-      </article>
-    </div>
-  );
 } 

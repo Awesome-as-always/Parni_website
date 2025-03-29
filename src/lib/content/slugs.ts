@@ -72,10 +72,21 @@ export function getParentSlug(slug: string): string | null {
     return null;
   }
   
-  // Get the parent slug by removing the last segment
+  // Handle index files specially
+  if (slug.endsWith('/index')) {
+    // For index files, go up two levels since /index is one level
+    const segments = slug.split('/');
+    segments.pop(); // Remove 'index'
+    if (segments.length > 1) {
+      segments.pop(); // Remove parent directory
+      return segments.join('/');
+    }
+    return null;
+  }
+  
+  // For non-index files, just remove the last segment
   const segments = slug.split('/');
   segments.pop();
-  
   return segments.join('/');
 }
 

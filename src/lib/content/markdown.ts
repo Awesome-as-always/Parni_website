@@ -156,7 +156,7 @@ function remarkProcessWarnings() {
  * @param filePath Optional file path to determine if special handling is needed
  * @returns The HTML content
  */
-export async function markdownToHtml(content: string): Promise<string> {
+export async function markdownToHtml(content: string, filePath?: string): Promise<string> {
   try {
     const result = await unified()
       .use(remarkParse)
@@ -166,19 +166,38 @@ export async function markdownToHtml(content: string): Promise<string> {
       .use(rehypeSlug)
       .use(rehypeSanitize, {
         ...defaultSchema,
+        tagNames: [
+          ...(defaultSchema.tagNames || []),
+          'script'
+        ],
         attributes: {
           ...defaultSchema.attributes,
-          code: [
-            ...(defaultSchema.attributes?.code || []),
-            ['className']
-          ],
           div: [
             ...(defaultSchema.attributes?.div || []),
+            'className',
+            'data-type',
+            'data-warning-type',
+            'id'
+          ],
+          blockquote: [
+            ...(defaultSchema.attributes?.blockquote || []),
+            'class',
+            'data-type'
+          ],
+          code: [
+            ...(defaultSchema.attributes?.code || []),
             ['className']
           ],
           span: [
             ...(defaultSchema.attributes?.span || []),
             ['className']
+          ],
+          script: [
+            'src',
+            'type',
+            'charset',
+            'async',
+            'defer'
           ]
         }
       })

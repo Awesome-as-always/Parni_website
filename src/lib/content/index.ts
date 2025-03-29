@@ -87,10 +87,19 @@ export function buildPostRelationships(posts: Post[]): Post[] {
   
   // Build parent-child relationships
   posts.forEach(post => {
-    if (post.parentSlug) {
-      const parentPost = postMap.get(post.parentSlug);
+    // Get all potential parent slugs by walking up the path
+    const slugParts = post.slug.split('/');
+    for (let i = slugParts.length - 1; i > 0; i--) {
+      const potentialParentSlug = slugParts.slice(0, i).join('/');
+      const parentPost = postMap.get(potentialParentSlug);
+      
       if (parentPost) {
-        parentPost.childSlugs.push(post.slug);
+        // Found the immediate parent
+        post.parentSlug = parentPost.slug;
+        if (!parentPost.childSlugs.includes(post.slug)) {
+          parentPost.childSlugs.push(post.slug);
+        }
+        break;
       }
     }
   });

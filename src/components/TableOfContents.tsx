@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { Link as LinkIcon, List, X } from 'lucide-react';
 
@@ -16,16 +16,15 @@ interface TableOfContentsProps {
 }
 
 const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick }) => {
-  const [isExpanded, setIsExpanded] = React.useState(true);
-  const [headings, setHeadings] = React.useState<TOCHeading[]>([]);
-  const [activeId, setActiveId] = React.useState<string>('');
-  const [isMobile, setIsMobile] = React.useState(false);
-  const [scrollPosition, setScrollPosition] = React.useState(0);
-  const [isHeaderVisible, setIsHeaderVisible] = React.useState(true);
+  const [isExpanded, setIsExpanded] = useState(true);
+  const [headings, setHeadings] = useState<TOCHeading[]>([]);
+  const [activeId, setActiveId] = useState<string>('');
+  const [isMobile, setIsMobile] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const { theme } = useTheme();
 
   // Check if mobile
-  React.useEffect(() => {
+  useEffect(() => {
     const checkIsMobile = () => {
       setIsMobile(window.innerWidth < 768);
     };
@@ -40,8 +39,8 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
     return () => window.removeEventListener('resize', checkIsMobile);
   }, []);
 
-  // Handler scroll behavior with IntersectionObserver instead of scroll events
-  React.useEffect(() => {
+  // Handle scroll behavior with IntersectionObserver
+  useEffect(() => {
     const headerSentinel = document.createElement('div');
     headerSentinel.style.position = 'fixed';
     headerSentinel.style.top = '0';
@@ -53,14 +52,10 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
     
     const observer = new IntersectionObserver(
       (entries) => {
-        // When top sentinel is visible, show header (scrolling up or at top)
-        // When not visible (scrolled down), check if we're scrolling up or down
         const entry = entries[0];
         if (entry.isIntersecting) {
-          // At top of page or scrolling up
           setIsHeaderVisible(true);
         } else {
-          // Only hide header if we're not at the top of page
           if (window.scrollY > 10) {
             setIsHeaderVisible(false);
           }
@@ -69,21 +64,16 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
       { threshold: [0, 0.5, 1] }
     );
     
-    if (headerSentinel) {
-      observer.observe(headerSentinel);
-    }
+    observer.observe(headerSentinel);
     
     return () => {
-      if (headerSentinel) {
-        observer.unobserve(headerSentinel);
-        headerSentinel.remove();
-      }
       observer.disconnect();
+      headerSentinel.remove();
     };
   }, []);
 
   // Extract headings from content
-  React.useEffect(() => {
+  useEffect(() => {
     if (!content) return;
 
     try {
@@ -103,7 +93,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
   }, [content]);
 
   // Handle scroll spy
-  React.useEffect(() => {
+  useEffect(() => {
     if (headings.length === 0) return;
     
     const observer = new IntersectionObserver(
@@ -129,7 +119,6 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
   const handleCopyLink = async (id: string) => {
     const url = `${window.location.href.split('#')[0]}#${id}`;
     await navigator.clipboard.writeText(url);
-    // Could add toast notification here
   };
 
   const scrollToHeading = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -137,9 +126,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
-      // Update URL without triggering a scroll
       window.history.pushState({}, '', `#${id}`);
-      // Call onLinkClick if provided
       if (onLinkClick) onLinkClick();
     }
   };
@@ -149,7 +136,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
     if (isMobile) {
       return isHeaderVisible ? '4rem' : '0';
     } else {
-      return '4rem'; // Desktop always has a consistent position
+      return '4rem';
     }
   };
 

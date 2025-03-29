@@ -77,38 +77,57 @@ export default async function Collection({ post }: CollectionProps) {
     const currentPostPathStr = post.path.join('/');
     const childPostPathStr = childPost.path.join('/');
     
-    const currentPostDir = currentPostPathStr.endsWith('/index') 
-      ? currentPostPathStr.substring(0, currentPostPathStr.length - 6)
+    // Get the current directory path, handling both index and non-index posts
+    const currentPostDir = currentPostPathStr.endsWith('index') 
+      ? currentPostPathStr.substring(0, currentPostPathStr.length - 5)  // Remove 'index'
       : currentPostPathStr;
     
+    // Get the child post's directory
     const childPostDir = childPostPathStr.substring(0, childPostPathStr.lastIndexOf('/'));
     
+    // If this is a direct child of the current directory
     if (childPostDir === currentPostDir) {
       directChildPosts.push(childPost);
       return;
     }
     
+    // Handle nested directories
     if (childPostDir.startsWith(currentPostDir + '/')) {
+      // Get the next level directory after the current directory
       const remainingPath = childPostDir.substring(currentPostDir.length + 1);
+      const nextLevelDir = remainingPath.split('/')[0];
       
-      if (!remainingPath.includes('/')) {
-        // Use the full path from the post's location
-        const folderSlug = childPostDir.split('/').slice(1).join('/');  // Remove 'docs' prefix
-        if (!postsByFolder[folderSlug]) {
-          postsByFolder[folderSlug] = [];
-        }
-        postsByFolder[folderSlug].push(childPost);
+      // Create the folder slug (relative to section)
+      const folderSlug = `${section}/${nextLevelDir}`;
+      
+      if (!postsByFolder[folderSlug]) {
+        postsByFolder[folderSlug] = [];
       }
+      
+      postsByFolder[folderSlug].push(childPost);
     }
   });
   
   // Find index posts for each folder
   const folderIndexPosts: Record<string, Post> = {};
-  childPosts.filter(childPost => childPost.isIndex && childPost.slug !== post.slug).forEach(indexPost => {
+  childPosts.filter(childPost => {
+    // Only consider index posts
+    if (!childPost.isIndex) return false;
+    // Don't include the current post
+    if (childPost.slug === post.slug) return false;
+    
+    // Check if this index post is for a direct subfolder
+    const currentPostDir = post.path.join('/');
+    const indexPostDir = childPost.path.slice(0, -1).join('/'); // Remove 'index' from path
+    
+    // The index post should be in a direct subfolder
+    const isDirectSubfolder = indexPostDir.startsWith(currentPostDir + '/') && 
+                             !indexPostDir.substring(currentPostDir.length + 1).includes('/');
+    
+    return isDirectSubfolder;
+  }).forEach(indexPost => {
     const parentFolder = indexPost.slug.replace('/index', '');
-    if (postsByFolder[parentFolder]) {
-      folderIndexPosts[parentFolder] = indexPost;
-    }
+    folderIndexPosts[parentFolder] = indexPost;
   });
   
   // Sort content based on .pages config
@@ -117,31 +136,17 @@ export default async function Collection({ post }: CollectionProps) {
   const sortedDirectChildPosts = sortByPagesConfig(directChildPosts, pagesConfig);
   
   // Sort and prepare folder items
-  const folderItems = Object.keys(postsByFolder).map(slug => {
-    const indexPost = folderIndexPosts[slug];
-    const folderPath = postsByFolder[slug][0]?.path;
-    console.log('Creating folder item:', {
-      slug,
-      indexPostSlug: indexPost?.slug,
-      indexPostPath: indexPost?.path,
-      folderPath,
-      fullSlug: slug  // Use the folder slug for image paths
-    });
-    return {
-      slug: slug.split('/').pop() || '',
-      fullSlug: slug,  // Always use the folder slug for image paths
-      posts: postsByFolder[slug],
-      indexPost: indexPost
-    };
-  });
+  const folderItems = Object.keys(postsByFolder).map(slug => ({
+    slug: slug.split('/').pop() || '',
+    fullSlug: slug,
+    posts: postsByFolder[slug],
+    indexPost: folderIndexPosts[slug]
+  }));
   
   const sortedFolderItems = sortByPagesConfig(folderItems, pagesConfig);
   
-  // Combine all items into one array for unified display
-  const allItems = [
-    ...sortedFolderItems,
-    ...sortedDirectChildPosts
-  ];
+  // Combine all items
+  const allItems = [...sortedFolderItems, ...sortedDirectChildPosts];
   
   return (
     <div className="page-transition-container w-full">
