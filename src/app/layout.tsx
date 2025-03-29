@@ -3,6 +3,7 @@ import './globals.css';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import type { Metadata } from 'next';
 import type { NextFontWithVariable } from 'next/dist/compiled/@next/font';
+import Script from 'next/script';
 import Header from '@/components/Header';
 import { getCachedSections } from '@/lib/content';
 import { getRootPagesConfig } from '@/lib/content/pages-config';
@@ -21,6 +22,9 @@ const spaceGrotesk = Space_Grotesk({
 // Load config at module scope for metadata
 const config = loadConfig();
 const { site } = config;
+
+// Google Analytics Measurement ID
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_KEY;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -77,6 +81,28 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${inter.className} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Google Analytics */}
+        <Script
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        />
+        <Script
+          id="google-analytics"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_MEASUREMENT_ID}', {
+                page_path: window.location.pathname,
+                anonymize_ip: true
+              });
+            `,
+          }}
+        />
+      </head>
       <body className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <Providers>
           <MDXProvider>

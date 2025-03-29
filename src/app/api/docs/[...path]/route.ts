@@ -12,8 +12,14 @@ export async function GET(
     // Get the content directory
     const contentDir = getContentDirectory();
     
-    // Access path from params
-    const pathSegments = params.path;
+    // Await and validate params
+    const resolvedParams = await Promise.resolve(params);
+    if (!resolvedParams?.path) {
+      return new NextResponse('Path parameter is required', { status: 400 });
+    }
+    
+    // Access path from resolved params
+    const pathSegments = resolvedParams.path;
     
     // Construct the file path
     const filePath = path.join(contentDir, ...pathSegments);

@@ -64,8 +64,16 @@ interface PageProps {
 }
 
 export default async function PostPage({ params }: PageProps) {
-  const section = params.section;
-  const slug = params.slug;
+  // Await params before accessing section and slug
+  const resolvedParams = await Promise.resolve(params);
+  
+  // Ensure params.section and params.slug are available and valid
+  if (!resolvedParams?.section || !resolvedParams?.slug) {
+    notFound();
+  }
+  
+  const section = resolvedParams.section;
+  const slug = resolvedParams.slug;
   
   // Validate section
   const sections = await getCachedSections();
@@ -196,8 +204,19 @@ export async function generateMetadata(
   { params }: PageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  const section = params.section;
-  const slug = params.slug;
+  // Await params before accessing section and slug
+  const resolvedParams = await Promise.resolve(params);
+  
+  // Ensure params.section and params.slug are available and valid
+  if (!resolvedParams?.section || !resolvedParams?.slug) {
+    return {
+      title: 'Page Not Found',
+      description: 'The requested content could not be found.',
+    };
+  }
+  
+  const section = resolvedParams.section;
+  const slug = resolvedParams.slug;
   
   // Construct the full slug
   const fullSlug = `${section}/${slug.join('/')}`;

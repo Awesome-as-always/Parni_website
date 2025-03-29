@@ -41,11 +41,241 @@ And turn the axle to go!
 ## Itsy Bitsy Spider
 
 The itsy bitsy spider climbed up the water spout. 
+
 Out came the rain and washed the spider out. 
+
 Out came the sun and dried up all the rain. 
+
 So the itsy bitsy spider stopped to think again.
 
+<p>
+
 Up went the spider, safe and warm and dry. 
+
 Because he found a way up to get him to the top,
-He had solved a problem by thinking he could win 
+
+He had solved a problem by thinking he could win
+
 and the itsy bitsy spider had a great big grin.
+
+## I'm a Little Teapot 
+
+### Cell Biology
+
+I'm a little cell now, small and round,
+
+Inside my membrane, cytoplasm bound.
+
+Mitochondria make my energy flow,
+
+Helping me to live and to grow and grow.
+
+
+## Pat-a-Cake
+
+### (Enzymes & Biochemistry)
+
+Catalyze, catalyze, enzyme man,
+Speed reactions fast as you can,
+Cut it and fold it, shape it and see,
+Proteins and sugars made easily!
+
+## Three Blind Mice 
+
+### DNA
+
+DNA, DNA,
+
+See how it coils, see how it coils!
+
+It’s got a shape like a twisted stair,
+
+Genetic code stored safely there,
+
+Copied precisely with utmost care,
+
+DNA, DNA.
+
+## Little Miss Muffet (Cellular Respiration)
+
+Little mitochondria deep inside the cell,
+
+Turning sugar into ATP quite well,
+
+Glucose goes in, energy comes out,
+
+Keeping all the cells running about!
+
+
+## Mary Had a Little Lamb 
+
+### Evolution & Genes (v1)
+
+Creatures have genetic code,
+
+Genetic code, genetic code.
+
+Creatures have genetic code,
+
+That passes down the line.
+
+Genes mutate as time goes by,
+
+Some survive, some say goodbye.
+
+Helpful traits will spread each day,
+
+That is nature’s clever way.
+
+
+
+### Evolution & Genes (v2)
+
+Species adapt through many years,
+
+Many years, many years.
+
+Species adapt through many years,
+
+To environmental change.
+
+Natural selection works each day,
+
+Favorable traits will find their way.
+
+Species adapt through many years,
+
+That's how life evolves today!
+
+
+## Humpty Dumpty 
+
+### Resilience and Persistence
+
+Humpty Dumpty sat on a wall,
+
+Humpty Dumpty had a big fall.
+
+He didn’t cry, he didn’t complain,
+
+He got back up and tried it again!
+
+
+## London Bridge 
+
+### Bridge Engineering
+
+Build a bridge with beams and truss, beams and truss, beams and truss,
+Build a bridge with beams and truss, strong and steady!
+Triangles make bridges strong, bridges strong, bridges strong,
+Triangles make bridges strong, safe and ready!
+
+## Jack and Jill 
+
+### Gravity Lesson
+
+Jack and Jill went up the hill
+
+To see how gravity acts.
+
+They dropped a ball; it had to fall,
+
+Pulled down by gravity’s facts.
+
+## Little Miss Muffet 
+
+### Healthy Eating
+
+Little Miss Muffet sat on a tuffet,
+
+Eating her veggies and whey.
+
+Along came a spider, who sat down beside her
+
+And said, “Veggies make strong kids they ay!”
+
+
+
+
+
+## Jack Be Nimble 
+
+### Exercise and Movement
+
+Jack be nimble, Jack be quick,
+
+Daily exercise does the trick!
+
+Running, jumping, climbing trees,
+
+Keeps his heart and mind at ease.
+
+
+## Little Bo Peep 
+
+### Sleep and Health
+
+Little Bo Peep must get her sleep,
+
+So off to bed she goes now.
+
+When rested she’ll rise, with bright clear eyes,
+
+Sleep helps us stay healthy, and how!
+
+
+## Rock-a-bye Baby
+
+### Immune System
+
+Rock-a-bye baby, sleeping at night,
+
+Rest helps your body get ready to fight.
+
+Viruses, germs, your immune cells defend,
+
+Keeping you healthy until morning again.
+
+
+## Rain Rain Go Away 
+
+### Water Cycle
+
+Rain, rain falls today,
+From clouds that formed along the way.
+Water rises, vapor light,
+Condenses, falls, a wondrous sight!
+
+
+## Yankee Doodle 
+
+### Scientific Method
+
+Question first, then research too,
+
+Hypothesize what might be true.
+
+Test and analyze with care,
+
+Share what you discover there!
+
+Yankee Doodle, keep in mind,
+
+Science helps all humankind.
+
+Question, test, and learn with glee,
+
+That's how knowledge comes to be!
+
+
+## Little Boy Blue 
+
+### Cleaning Up
+
+Little Boy Blue, put germs away,
+
+Wash hands with soap throughout the day.
+
+After bathroom, before you eat,
+
+Twenty seconds makes them neat!
