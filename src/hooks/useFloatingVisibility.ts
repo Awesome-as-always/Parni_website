@@ -1,11 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { throttle } from '@/utils/throttle';
 
+type VisibilityBehavior = 'fade' | 'slide';
+
 interface UseFloatingVisibilityOptions {
   mobileTimeout?: number;
   scrollThreshold?: number;
   bottomOffset?: number;
   footerBuffer?: number;
+  behavior?: VisibilityBehavior;
 }
 
 interface ScrollContainer {
@@ -20,6 +23,7 @@ export function useFloatingVisibility({
   scrollThreshold = 100,
   bottomOffset = 50,
   footerBuffer = 150, // Buffer space before footer
+  behavior = 'fade',
 }: UseFloatingVisibilityOptions = {}) {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
@@ -91,8 +95,8 @@ export function useFloatingVisibility({
       setIsVisible(shouldBeVisible);
       lastScrollY.current = currentScroll;
 
-      // Auto-hide on mobile after timeout
-      if (window.matchMedia('(max-width: 768px)').matches) {
+      // Auto-hide on mobile after timeout, but only if mobileTimeout > 0
+      if (window.matchMedia('(max-width: 768px)').matches && mobileTimeout > 0) {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
         timeoutRef.current = setTimeout(() => {
           setIsVisible(false);
@@ -128,5 +132,6 @@ export function useFloatingVisibility({
   return {
     isVisible,
     setIsVisible,
+    behavior,
   };
 } 

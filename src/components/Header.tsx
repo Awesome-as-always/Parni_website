@@ -1,9 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
 import React from 'react';
+import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
+import { throttle } from 'lodash';
 
 interface Section {
   id: string;
@@ -16,9 +18,19 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ sections }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { isVisible, behavior } = useFloatingVisibility({ 
+    scrollThreshold: 100,
+    mobileTimeout: 0, // Disable auto-hide on mobile
+    behavior: 'slide'
+  });
 
   return (
-    <header className="bg-white dark:bg-gray-900 shadow-sm transition-colors duration-200">
+    <header className={`
+      bg-white/90 dark:bg-gray-900/90 shadow-sm backdrop-blur-sm
+      transition-transform duration-300 ease-in-out fixed w-full top-0 z-50
+      ${behavior === 'slide' ? (isVisible ? 'translate-y-0' : '-translate-y-full') : 
+        (isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none')}
+    `}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4 md:justify-start md:space-x-10">
           {/* Logo */}
