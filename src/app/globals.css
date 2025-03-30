@@ -14,6 +14,7 @@
     --card-hover-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.2);
     --card-glow: rgba(59, 130, 246, 0.4);
     --card-border: rgba(59, 130, 246, 0.6);
+    --header-height: 4rem; /* 64px */
   }
 
   .dark {
@@ -56,6 +57,7 @@ body {
 
 /* Enhanced page transitions */
 .page-transition-container {
+  padding-top: calc(var(--header-height) + 1rem); /* Adjusted to include some breathing room */
   opacity: 0;
   transform: translateY(10px);
   animation: fadeInUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
@@ -84,6 +86,7 @@ body {
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
+  padding-top: 0; /* Remove duplicate padding */
   flex: 1;
 }
 

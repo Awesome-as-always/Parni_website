@@ -296,10 +296,10 @@ export default async function SectionPage({ params }: SectionPageProps) {
   return (
     <div className="page-transition-container w-full">
       {/* Enhanced header section with title and index content */}
-      <div className="bg-white dark:bg-gray-800 py-8 mb-6 shadow-sm border-b border-gray-100 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 py-6 mb-4 shadow-sm border-b border-gray-100 dark:border-gray-700">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="mx-auto max-w-2xl">
-            <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">{sectionInfo.name}</h1>
+            <h1 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">{sectionInfo.name}</h1>
             
             {/* Only render the index content if it exists */}
             {indexPost && indexPost.html && (
@@ -311,7 +311,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
         </div>
       </div>
       
-      <div className="container mx-auto px-4 sm:px-6 py-4 pb-8">
+      <div className="container mx-auto px-4 sm:px-6 py-4">
         <CardGrid 
           items={allItems}
           section={section}

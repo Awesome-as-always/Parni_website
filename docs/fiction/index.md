@@ -10,4 +10,3 @@ shareBlurbs:
   twitter: "Explore thought-provoking fiction at the intersection of science, philosophy, and speculative futures. Stories that challenge your perception of reality while entertaining with compelling narratives. #SpeculativeFiction #SciFi"
 ---
 
-Welcome to the Fiction section of the blog.
