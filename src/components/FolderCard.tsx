@@ -5,7 +5,9 @@ import Link from 'next/link';
 import SafeImage from './SafeImage';
 import SocialShare from './SocialShare';
 import { Post } from '@/lib/content';
-import { DEFAULT_IMAGES } from '@/lib/constants';
+
+const { DEFAULT_IMAGES } = require('@/lib/constants');
+const { getImagePath: resolveImagePath } = require('@/lib/utils/image-paths');
 
 interface FolderCardProps {
   item: {
@@ -27,29 +29,8 @@ export default function FolderCard({ item, section, defaultImage }: FolderCardPr
     item.indexPost?.metadata.description;
   
   const imagePath = item.indexPost?.metadata.image 
-    ? getImagePath(item.indexPost.metadata.image, section, item.indexPost)
+    ? resolveImagePath(item.indexPost.metadata.image, section, item.fullSlug)
     : defaultImage;
-
-  function getImagePath(imagePath: string | undefined, section: string, post: Post): string {
-    if (!imagePath) {
-      if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
-        return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
-      }
-      return DEFAULT_IMAGES.post;
-    }
-
-    // If the image path is already absolute or a URL, return it as is
-    if (imagePath.startsWith('/') || imagePath.startsWith('http')) {
-      return imagePath;
-    }
-
-    // Remove any './' prefix from the image path
-    const cleanImagePath = imagePath.replace(/^\.\//, '');
-
-    // For relative paths in a post's directory, use the full slug
-    // This ensures we look in the correct directory for the image
-    return `/${post.slug}/${cleanImagePath}`;
-  }
 
   return (
     <div className="folder-card folder-card-stacked w-full h-full relative group">

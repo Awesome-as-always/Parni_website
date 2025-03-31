@@ -51,7 +51,7 @@ export default function PostComponent({ post }: PostComponentProps) {
   const [tocOpen, setTocOpen] = useState(false);
   const { isVisible, behavior } = useFloatingVisibility({ 
     scrollThreshold: 100,
-    mobileTimeout: 0, // Disable auto-hide on mobile
+    mobileTimeout: 0,
     behavior: 'fade'
   });
 
@@ -65,12 +65,12 @@ export default function PostComponent({ post }: PostComponentProps) {
   const renderAsChat = post.metadata.render_as === 'chat';
   
   return (
-    <>
+    <div className="post-content-wrapper">
       {/* Floating TOC Button */}
       <button 
         onClick={() => setTocOpen(!tocOpen)}
         className={`
-          fixed top-20 left-4 z-[60] p-2.5 rounded-full 
+          fixed top-[var(--header-offset)] left-4 z-[60] p-2.5 rounded-full 
           bg-white/90 dark:bg-gray-800/90 shadow-lg
           hover:bg-gray-100 dark:hover:bg-gray-700
           backdrop-blur-sm transition-all duration-300
@@ -93,13 +93,13 @@ export default function PostComponent({ post }: PostComponentProps) {
       {/* TOC Sidebar */}
       <div 
         className={`
-          fixed left-0 top-0 bottom-0 w-[85%] max-w-[320px] 
+          fixed left-0 top-[var(--header-height)] bottom-0 w-[85%] max-w-[320px] 
           bg-white dark:bg-gray-800 shadow-lg z-[70]
           transform transition-transform duration-300 ease-in-out overflow-hidden
           ${tocOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
-        <div className="flex flex-col h-full pt-16">
+        <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-2">
               <BookOpen size={18} className="text-gray-600 dark:text-gray-300" />
@@ -125,16 +125,15 @@ export default function PostComponent({ post }: PostComponentProps) {
       </div>
 
       {/* Page Content */}
-      <div className="container mx-auto px-4 pt-16 pb-8 relative">
-        <div className="flex flex-row gap-8 items-start">
-          {/* Main Content */}
-          <article className="flex-1 max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-lg overflow-hidden lg:shadow-lg lg:border lg:border-gray-100 dark:lg:border-gray-800">
-            <div className="p-4 sm:p-8">
-              <h1 className="text-3xl sm:text-4xl font-bold mb-4 text-center text-gray-900 dark:text-gray-50">
+      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+        <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden lg:shadow-lg lg:border lg:border-gray-100 dark:lg:border-gray-800">
+          <div className="p-4 sm:p-8">
+            <header className="mb-8 text-center">
+              <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
                 {post.metadata.title}
               </h1>
               
-              <div className="text-sm text-gray-600 dark:text-gray-300 mb-6 sm:mb-8 text-center">
+              <div className="text-sm text-gray-600 dark:text-gray-300">
                 <div className="mb-2">
                   <Link 
                     href={post.metadata.authorUrl || '/about'} 
@@ -149,33 +148,33 @@ export default function PostComponent({ post }: PostComponentProps) {
                   </span>
                 )}
               </div>
+            </header>
 
-              {post.metadata.image && (
-                <div className="mb-6 sm:mb-8 -mx-4 sm:-mx-8">
-                  <HeroImage 
-                    src={imagePath} 
-                    alt={post.metadata.title}
-                    className="w-full"
+            {post.metadata.image && (
+              <div className="mb-8 -mx-4 sm:-mx-8">
+                <HeroImage 
+                  src={imagePath} 
+                  alt={post.metadata.title}
+                  className="w-full"
+                />
+              </div>
+            )}
+
+            <div className="prose prose-lg max-w-none dark:prose-invert text-left dark:text-gray-200">
+              {renderAsChat ? (
+                <div className="chat-container">
+                  <DynamicChatRenderer 
+                    content={post.html}
+                    config={post.metadata.storyConfig}
                   />
                 </div>
+              ) : (
+                <SafeHTML html={post.html} />
               )}
-
-              <div className="prose prose-sm sm:prose max-w-none dark:prose-invert text-left dark:text-gray-200">
-                {renderAsChat ? (
-                  <div className="chat-container">
-                    <DynamicChatRenderer 
-                      content={post.html}
-                      config={post.metadata.storyConfig}
-                    />
-                  </div>
-                ) : (
-                  <SafeHTML html={post.html} />
-                )}
-              </div>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </div>
-    </>
+    </div>
   );
 } 

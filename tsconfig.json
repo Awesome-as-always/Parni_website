@@ -31,7 +31,8 @@
         "./docs/*"
       ]
     },
-    "typeRoots": ["./node_modules/@types", "./types"]
+    "typeRoots": ["./node_modules/@types", "./types"],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "next-env.d.ts",
@@ -39,7 +40,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "src/components/ScrollAwareShare_tsx"
-  ],
+, "src/components/BlogLayout_tsx", "src/components/BlogNav_tsx", "src/components/BlogPost_tsx", "src/components/BlogSection_tsx"  ],
   "exclude": [
     "node_modules",
     "archive",

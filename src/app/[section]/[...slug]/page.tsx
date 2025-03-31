@@ -165,6 +165,7 @@ export default async function PostPage({ params }: PageProps) {
         parentSlug: `${section}`,
         sectionId: section,
         sectionName: section,
+        displayStyle: 'collection'
       };
       
       return <Collection post={syntheticPost} />;
@@ -174,10 +175,15 @@ export default async function PostPage({ params }: PageProps) {
   }
   
   // If this is a collection page (has child posts), use Collection component
-  if (post.childPosts?.length > 0) {
+  if (post.childPosts?.length > 0 || post.isIndex) {
     return <Collection post={post} />;
   }
-
+  
+  // Only filter draft posts for individual posts, not collections
+  if (!post.isIndex && post.metadata.draft) {
+    notFound();
+  }
+  
   // Otherwise, render the single post view
   return (
     <>

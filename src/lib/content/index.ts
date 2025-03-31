@@ -18,6 +18,7 @@ export interface Post {
   parentSlug?: string;
   sectionId?: string;
   sectionName?: string;
+  displayStyle: string;
 }
 
 /**
@@ -41,20 +42,30 @@ export async function processMarkdownFile(filePath: string): Promise<Post | null
     // Generate slug from file path
     const slug = generateSlug(filePath);
     
-    // Determine if this is an index file
-    const isIndex = filePath.endsWith('index.md') || slug.endsWith('/index') || slug === 'index';
+    // Determine if this is an index file (more comprehensive check)
+    const isIndex = filePath.endsWith('index.md') || filePath.endsWith('index.mdx') || 
+                   slug.endsWith('/index') || slug === 'index';
     
-    // Get the path segments
+    // Get the path segments (more robust handling)
     const pathSegments = slug.split('/').filter(Boolean);
+    const normalizedPath = pathSegments.join('/');
     
-    // Get the parent slug
-    const parentSlug = getParentSlug(slug);
+    // Get the parent slug (enhanced for nested collections)
+    let parentSlug: string | undefined;
+    if (isIndex) {
+      // For index files, parent is one level up
+      parentSlug = pathSegments.slice(0, -2).join('/') || undefined;
+    } else {
+      // For regular files, parent is the current directory
+      parentSlug = pathSegments.slice(0, -1).join('/') || undefined;
+    }
     
-    // Get the section ID
-    const sectionId = getSectionFromSlug(slug);
+    // Get the section ID (first path segment)
+    const sectionId = pathSegments[0] || '';
     
-    return {
-      slug,
+    // Create the post object with enhanced collection support
+    const post: Post = {
+      slug: isIndex ? normalizedPath.replace(/\/index$/, '') : normalizedPath,
       path: pathSegments,
       content: markdownContent,
       html,
@@ -63,10 +74,13 @@ export async function processMarkdownFile(filePath: string): Promise<Post | null
       isIndex,
       childPosts: [],
       childSlugs: [],
-      parentSlug: parentSlug || undefined,
+      parentSlug,
       sectionId,
       sectionName: sectionId,
+      displayStyle: isIndex ? 'collection' : 'standard'
     };
+    
+    return post;
   } catch (error) {
     logger.error(`Error processing markdown file ${filePath}: ${error}`);
     return null;

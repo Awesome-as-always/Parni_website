@@ -14,7 +14,8 @@
     --card-hover-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.2);
     --card-glow: rgba(59, 130, 246, 0.4);
     --card-border: rgba(59, 130, 246, 0.6);
-    --header-height: 4rem; /* 64px */
+    --header-height: 4rem;
+    --header-offset: calc(var(--header-height) + 1rem);
   }
 
   .dark {
@@ -57,7 +58,7 @@ body {
 
 /* Enhanced page transitions */
 .page-transition-container {
-  padding-top: calc(var(--header-height) + 1rem); /* Adjusted to include some breathing room */
+  padding-top: var(--header-offset);
   opacity: 0;
   transform: translateY(10px);
   animation: fadeInUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
@@ -76,6 +77,13 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Content spacing for post pages */
+.post-content-wrapper {
+  padding-top: var(--header-offset);
+  min-height: calc(100vh - var(--header-offset));
+  width: 100%;
 }
 
 /* Fixed container sizing to prevent layout shifts */
@@ -1077,10 +1085,11 @@ article.max-w-3xl,
 /* New share button styles */
 .share-button-container {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 9999;
-  pointer-events: none; /* Allow clicks to pass through container */
+  bottom: auto;
+  top: calc(var(--header-height) + 2rem);
+  right: max(calc((100% - 65ch) / 2 - 4rem), 2rem); /* Aligns with content width */
+  z-index: 50;
+  pointer-events: none;
 }
 
 .share-button-floating {
@@ -1089,62 +1098,54 @@ article.max-w-3xl,
   opacity: 1;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
               opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: auto; /* Re-enable pointer events on button */
-}
-
-.share-button-floating.hidden {
-  transform: translateY(100%);
-  opacity: 0;
-}
-
-/* Share Menu Styles */
-.share-menu {
-  position: absolute;
-  bottom: calc(100% + 0.5rem);
-  right: 0;
-  background: hsl(var(--background));
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 0.75rem;
-  padding: 0.75rem;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-              0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  opacity: 0;
-  transform: translateY(10px) scale(0.95);
-  transition: opacity 0.2s ease,
-              transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-  min-width: 180px;
-}
-
-.share-menu.open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
   pointer-events: auto;
+  background-color: white !important;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
 }
 
-/* Dark mode adjustments */
-.dark .share-menu {
-  background: hsl(var(--background));
+.dark .share-button-floating {
+  background-color: rgb(31, 41, 55) !important;
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Mobile optimizations */
+/* TOC button positioning */
+.toc-button {
+  position: fixed;
+  top: calc(var(--header-height) + 2rem);
+  left: max(calc((100% - 65ch) / 2 - 4rem), 2rem); /* Aligns with content width */
+  z-index: 50;
+  background-color: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.dark .toc-button {
+  background-color: rgb(31, 41, 55);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.toc-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile adjustments */
 @media (max-width: 768px) {
   .share-button-container {
     bottom: 1.5rem;
     right: 1.5rem;
+    top: auto;
   }
-
-  .share-menu {
-    position: fixed;
-    bottom: 5rem;
-    right: 1rem;
-    left: 1rem;
-    grid-template-columns: repeat(4, 1fr);
-    min-width: 0;
+  
+  .toc-button {
+    top: auto;
+    bottom: 1.5rem;
+    left: 1.5rem;
   }
 }
 

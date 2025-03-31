@@ -1,5 +1,4 @@
-const withMDX = require('@next/mdx')();
-const mdxOptions = require('./mdx.config.js');
+const withMDX = require('@next/mdx')(require('./mdx.config.js'));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -122,8 +121,5 @@ const nextConfig = {
   },
 };
 
-// Export the final configuration with MDX support
-module.exports = withMDX({
-  ...nextConfig,
-  ...mdxOptions
-}); 
+// Export the final configuration
+module.exports = withMDX(nextConfig); 
