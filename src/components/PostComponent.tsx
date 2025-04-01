@@ -74,8 +74,9 @@ export default function PostComponent({ post }: PostComponentProps) {
           bg-white/90 dark:bg-gray-800/90 shadow-lg
           hover:bg-gray-100 dark:hover:bg-gray-700
           backdrop-blur-sm transition-all duration-300
-          ${behavior === 'slide' ? (isVisible ? 'translate-y-0' : '-translate-y-full') : 
-            (isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none')}
+          ${behavior === 'slide' 
+            ? (isVisible ? 'translate-y-0' : '-translate-y-full') 
+            : (isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none')}
         `}
         aria-label="Toggle table of contents"
       >

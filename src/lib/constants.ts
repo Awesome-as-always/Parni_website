@@ -8,7 +8,7 @@ const DEFAULT_PROJECTS_IMAGE = '/images/default-projects.jpg';
 const DEFAULT_ABOUT_IMAGE = '/images/default-about.jpg';
 
 // All sections with their default images
-const SECTION_IMAGES = {
+export const SECTION_IMAGES = {
   blog: DEFAULT_BLOG_IMAGE,
   fiction: DEFAULT_FICTION_IMAGE,
   musings: DEFAULT_MUSINGS_IMAGE,
@@ -16,10 +16,11 @@ const SECTION_IMAGES = {
   about: DEFAULT_ABOUT_IMAGE,
 } as const;
 
-const IMAGES = {
+export const DEFAULT_IMAGES = {
   post: DEFAULT_POST_IMAGE,
   collection: DEFAULT_COLLECTION_IMAGE,
   section: SECTION_IMAGES
 } as const;
 
-module.exports = { DEFAULT_IMAGES: IMAGES, SECTION_IMAGES }; 
+// Type for sections to ensure type safety
+export type ContentSection = keyof typeof SECTION_IMAGES; 

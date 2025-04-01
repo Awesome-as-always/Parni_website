@@ -63,8 +63,8 @@ const blogConfig: BlogConfig = {
   enableSearch: true,
   title: 'Blog',
   description: 'Thoughts, ideas, and explorations across many domains.',
-  includeSections: ['musings', 'fiction', 'projects'],
-  excludeSections: ['about']
+  includeSections: [],
+  excludeSections: []
 };
 
 export default blogConfig; 

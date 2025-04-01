@@ -6,9 +6,7 @@ import SafeImage from './SafeImage';
 import { formatDate } from '@/lib/utils/dates';
 import SocialShare from './SocialShare';
 import { Post } from '@/lib/content';
-
-const { DEFAULT_IMAGES } = require('@/lib/constants');
-const { getImagePath: resolveImagePath } = require('@/lib/utils/image-paths');
+import { DEFAULT_IMAGES } from '@/lib/constants';
 
 // Move getImagePath inside the component
 function getImagePath(imagePath: string | undefined, section: string, post: Post): string {
@@ -47,7 +45,7 @@ interface PostCardProps {
 }
 
 export default function PostCard({ post, section, showDate = true }: PostCardProps) {
-  const imagePath = resolveImagePath(post.metadata.image, section, post.slug);
+  const imagePath = getImagePath(post.metadata.image, section, post);
   
   // Remove section prefix from slug if it exists to avoid duplication
   const slug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;

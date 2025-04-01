@@ -20,8 +20,9 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { isVisible, behavior } = useFloatingVisibility({ 
     scrollThreshold: 100,
-    mobileTimeout: 0, // Disable auto-hide on mobile
-    behavior: 'slide'
+    mobileTimeout: 0,
+    behavior: 'slide',
+    footerBuffer: 0 // Don't hide for footer since header should always be accessible
   });
 
   return (

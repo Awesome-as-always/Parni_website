@@ -41,7 +41,11 @@ function FloatingShareButton({
   tags,
   shareBlurbs,
 }: FloatingShareButtonProps) {
-  const { isVisible } = useFloatingVisibility();
+  const { isVisible, behavior } = useFloatingVisibility({
+    scrollThreshold: 100,
+    mobileTimeout: 0,
+    behavior: 'slide'
+  });
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
   const [currentUrl, setCurrentUrl] = useState('');
@@ -137,7 +141,10 @@ function FloatingShareButton({
       className={`
         fixed bottom-8 right-8 z-[9999] flex flex-col items-end
         transition-all duration-300 ease-in-out
-        ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}
+        ${behavior === 'slide' 
+          ? (isVisible ? 'translate-y-0' : 'translate-y-full')
+          : (isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none')
+        }
         group
       `}
       style={{

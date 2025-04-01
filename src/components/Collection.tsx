@@ -11,7 +11,6 @@ import { DEFAULT_IMAGES } from '@/lib/constants';
 import { filterDrafts } from '@/lib/content/filters';
 import { formatDate } from '@/lib/utils/dates';
 import { Post } from '@/lib/content';
-import { getImagePath } from '@/lib/utils/image-paths';
 
 interface CollectionProps {
   post: Post;
@@ -25,17 +24,27 @@ interface FolderItem {
   path: string;
 }
 
-export { getImagePath };  // Re-export for backward compatibility
+function getImagePath(imagePath: string | undefined, section: string, fullSlug: string): string {
+  if (!imagePath) {
+    if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
+      return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
+    }
+    return DEFAULT_IMAGES.collection;
+  }
+
+  // If the image path is already absolute or a URL, return it as is
+  if (imagePath.startsWith('/') || imagePath.startsWith('http')) {
+    return imagePath;
+  }
+
+  // Just prepend a slash to make it root-relative
+  return `/${imagePath}`;
+}
 
 export default async function Collection({ post }: CollectionProps) {
   const { childPosts } = post;
   
   if (!childPosts) {
-    return null;
-  }
-
-  // Don't show draft collections
-  if (post.metadata.draft) {
     return null;
   }
   
@@ -48,8 +57,6 @@ export default async function Collection({ post }: CollectionProps) {
     if (childPost.slug === post.slug) return false;
     // Don't show exact duplicates (same slug)
     if (childPosts.findIndex(p => p.slug === childPost.slug) !== childPosts.indexOf(childPost)) return false;
-    // Don't show draft posts
-    if (childPost.metadata.draft) return false;
     return true;
   });
   
@@ -103,12 +110,9 @@ export default async function Collection({ post }: CollectionProps) {
     // Get all non-index posts
     const regularPosts = posts.filter(p => !p.isIndex);
     
-    // Get just the folder name from the full path
-    const folderName = slug.split('/').pop() || '';
-    
     return {
-      slug: folderName,
-      fullSlug: slug,  // Use the full path without duplicating the folder name
+      slug: slug.split('/').pop() || '',
+      fullSlug: slug,
       posts: regularPosts,
       indexPost,
       path: slug
@@ -117,20 +121,9 @@ export default async function Collection({ post }: CollectionProps) {
   
   const sortedFolderItems = sortByPagesConfig(folderItems, pagesConfig);
   
-  // Combine all items, filtering out folders that only contain drafts
-  const allItems = [...sortedFolderItems, ...sortedDirectChildPosts].filter(item => {
-    if ('posts' in item) {
-      // For folders, check if they have any non-draft posts
-      return item.posts.some(post => !post.metadata.draft);
-    }
-    return true;
-  });
-
-  // Don't render anything if there's no content to show
-  if (!post.html && allItems.length === 0) {
-    return null;
-  }
-
+  // Combine all items
+  const allItems = [...sortedFolderItems, ...sortedDirectChildPosts];
+  
   return (
     <div className="page-transition-container w-full">
       {/* Index content styled like a post */}
@@ -159,16 +152,14 @@ export default async function Collection({ post }: CollectionProps) {
       )}
       
       {/* Card Grid */}
-      {allItems.length > 0 && (
-        <div className="container mx-auto px-4 sm:px-6 py-4">
-          <CardGrid 
-            items={allItems}
-            section={post.sectionId || ''}
-            getImagePath={getImagePath}
-            defaultImage={DEFAULT_IMAGES.collection}
-          />
-        </div>
-      )}
+      <div className="container mx-auto px-4 sm:px-6 py-4">
+        <CardGrid 
+          items={childPosts}
+          section={post.sectionId || ''}
+          getImagePath={getImagePath}
+          defaultImage={DEFAULT_IMAGES.collection}
+        />
+      </div>
     </div>
   );
 } 
