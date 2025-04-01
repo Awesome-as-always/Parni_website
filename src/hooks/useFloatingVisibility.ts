@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { throttle } from '@/utils/throttle';
+import { scrollThrottle } from '@/utils/debounce';
 
 type VisibilityBehavior = 'fade' | 'slide';
 
@@ -80,7 +80,7 @@ export function useFloatingVisibility({
       return footerTop <= (controlsBottom + footerBuffer);
     };
 
-    const handleScroll = () => {
+    const handleScroll = scrollThrottle(() => {
       const currentScroll = container.getScrollTop();
       const containerHeight = container.getClientHeight();
       const scrollHeight = container.getScrollHeight();
@@ -102,17 +102,15 @@ export function useFloatingVisibility({
           setIsVisible(false);
         }, mobileTimeout);
       }
-    };
-
-    const throttledScroll = throttle(handleScroll, 100);
+    });
 
     const element = container.element;
     if (element === window) {
-      window.addEventListener('scroll', throttledScroll, { passive: true });
+      window.addEventListener('scroll', handleScroll, { passive: true });
       // Also listen for resize to handle footer overlap on window resize
-      window.addEventListener('resize', throttledScroll, { passive: true });
+      window.addEventListener('resize', handleScroll, { passive: true });
     } else {
-      element.addEventListener('scroll', throttledScroll, { passive: true });
+      element.addEventListener('scroll', handleScroll, { passive: true });
     }
 
     // Initial check
@@ -121,10 +119,10 @@ export function useFloatingVisibility({
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       if (element === window) {
-        window.removeEventListener('scroll', throttledScroll);
-        window.removeEventListener('resize', throttledScroll);
+        window.removeEventListener('scroll', handleScroll);
+        window.removeEventListener('resize', handleScroll);
       } else {
-        element.removeEventListener('scroll', throttledScroll);
+        element.removeEventListener('scroll', handleScroll);
       }
     };
   }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer]);
