@@ -1,7 +1,7 @@
 ---
 title: "Value and Potential Value: The first principles of existance"
 date: 2023-11-15
-author: "Ian Derrington + Claude"
+author: "Ian Derrington"
 tags: ["philosophy", "physics", "economics", "value theory"]
 image: ./images/wisdom_value.jpeg
 shareBlurbs:

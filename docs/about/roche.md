@@ -3,6 +3,7 @@ draft: false
 date: 2016-06-17
 title: "Roche"
 description: "Working at the intersection of artificial intelligence and healthcare"
+image: ./images/roche.jpeg
 categories:
   - Healthcare
   - AI

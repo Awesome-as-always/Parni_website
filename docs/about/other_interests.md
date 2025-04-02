@@ -3,6 +3,7 @@ draft: false
 date: 2023-01-01
 title: "Other Interests"
 description: "Creative pursuits including sci-fi writing and AI-art"
+image: ./images/other_interests.png
 categories:
   - Creative
   - Writing
@@ -25,11 +26,13 @@ I have way more that I wish to write and might never achieve it -- with or witho
 
 Science fiction provides a idea testbed for exploring:
 
-- Potential futures shaped by emerging technologies
+- Potential futures shaped by AI and Super Agentic Intelligence
 - Ethical and philosophical questions raised by scientific advancement
 - The human experience in the context of radical technological change
 
-I'm particularly interested in how generative AI might transform the our future to survive the heat death of the universe. 
+I'm particularly interested in how generative AI might transform the our future to survive everything up to the probably fateful [heat death](https://en.wikipedia.org/wiki/Heat_death_of_the_universe) of the universe. 
 
 ## AI-art
+
+I use AI art to help people to understand what I see more directly.
 

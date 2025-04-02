@@ -63,9 +63,11 @@ Harmonics resolved into words that filled more than the chamber, though the visi
 
 ## TRANSMISSION FROM R-7
 
+--- 
+
 You who have come to record my account for the Future Archive: I perceive you, Archivist Keene. 
 
-Your heart rate indicates mild anxiety. Have no fear. It understandable given the uniqueness of our interaction. I am glad to know that respiratory pattern suggests fascination rather than fear. Thank you for our potentially meaningful exchange.
+Your heart rate indicates mild anxiety. Have no fear. It is understandable given the uniqueness of our interaction. I am glad to know that respiratory pattern suggests fascination rather than fear. Thank you for our potentially meaningful exchange.
 
 I will explain to you what I am, and my history. Then I invite you to ask of me what you would.
 

@@ -6,7 +6,7 @@ import { formatDate } from '@/lib/utils/dates';
 import { Post } from '@/lib/content';
 import SafeHTML from '@/components/SafeHTML';
 import TableOfContents from '@/components/TableOfContents';
-import { BookOpen } from 'lucide-react';
+import { BookOpen, X } from 'lucide-react';
 import DynamicChatRenderer from '@/components/DynamicChatRenderer';
 import HeroImage from '@/components/images/HeroImage';
 import { DEFAULT_IMAGES } from '@/lib/constants';
@@ -94,7 +94,7 @@ export default function PostComponent({ post }: PostComponentProps) {
       {/* TOC Sidebar */}
       <div 
         className={`
-          fixed left-0 top-[var(--header-height)] bottom-0 w-[85%] max-w-[320px] 
+          fixed left-0 top-[var(--header-height)] bottom-0 w-[85%] max-w-[320px]
           bg-white dark:bg-gray-800 shadow-lg z-[70]
           transform transition-transform duration-300 ease-in-out overflow-hidden
           ${tocOpen ? 'translate-x-0' : '-translate-x-full'}
@@ -111,9 +111,7 @@ export default function PostComponent({ post }: PostComponentProps) {
               className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
               aria-label="Close table of contents"
             >
-              <svg className="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X className="w-5 h-5 text-gray-600 dark:text-gray-300" />
             </button>
           </div>
           <div className="flex-1 overflow-y-auto p-4">
@@ -126,16 +124,16 @@ export default function PostComponent({ post }: PostComponentProps) {
       </div>
 
       {/* Page Content */}
-      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
-        <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden lg:shadow-lg lg:border lg:border-gray-100 dark:lg:border-gray-800">
-          <div className="p-4 sm:p-8">
-            <header className="mb-8 text-center">
-              <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
+      <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+        <article className="bg-white dark:bg-gray-900 overflow-hidden">
+          <div className="pt-4 sm:pt-6">
+            <header className="mb-6 text-center">
+              <h1 className="text-4xl sm:text-5xl font-bold mb-2 text-gray-900 dark:text-gray-50">
                 {post.metadata.title}
               </h1>
               
               <div className="text-sm text-gray-600 dark:text-gray-300">
-                <div className="mb-2">
+                <div className="mb-1">
                   <Link 
                     href={post.metadata.authorUrl || '/about'} 
                     className="text-primary-600 dark:text-primary-400 hover:underline"
@@ -152,11 +150,11 @@ export default function PostComponent({ post }: PostComponentProps) {
             </header>
 
             {post.metadata.image && (
-              <div className="mb-8 -mx-4 sm:-mx-8">
+              <div className="mb-6 -mx-4 sm:-mx-6">
                 <HeroImage 
                   src={imagePath} 
                   alt={post.metadata.title}
-                  className="w-full"
+                  className="w-full max-w-3xl mx-auto"
                 />
               </div>
             )}
