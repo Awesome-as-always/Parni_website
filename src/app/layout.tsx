@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import type { NextFontWithVariable } from 'next/dist/compiled/@next/font';
 import Script from 'next/script';
 import HeaderContainer from '@/components/HeaderContainer';
+import Footer from '@/components/Footer';
 import { getCachedSections } from '@/lib/content';
 import { getRootPagesConfig } from '@/lib/content/pages-config';
 import { Toaster } from 'react-hot-toast';
@@ -100,11 +101,14 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
+      <body className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 flex flex-col min-h-screen" suppressHydrationWarning>
         <Providers>
           <MDXProvider>
             <HeaderContainer sections={sections} orderedSectionIds={orderedSectionIds} />
-            {children}
+            <main className="flex-grow">
+              {children}
+            </main>
+            <Footer />
           </MDXProvider>
         </Providers>
         <Toaster position="bottom-center" />

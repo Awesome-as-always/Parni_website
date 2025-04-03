@@ -35,10 +35,10 @@ When they're in a laser
 
 ### Combustion Vehicles
 
-Combusion cycles have four stages
+Combustion cycles have four stages
 four stages,
 four stages.
-Combusion cycles have four stages,
+Combustion cycles have four stages,
 Four stages.
 
 The first stage is to intake air
@@ -210,11 +210,8 @@ safe and ready!
 ### Gravity Lesson
 
 Jack and Jill went up the hill
-
 To see how gravity acts.
-
 They dropped a ball; it had to fall,
-
 Pulled down by gravity’s facts.
 
 ## Little Miss Muffet 
@@ -222,11 +219,8 @@ Pulled down by gravity’s facts.
 ### Healthy Eating
 
 Little Miss Muffet sat on a tuffet,
-
 Eating her veggies and whey.
-
 Along came a spider, who sat down beside her
-
 And said, “Veggies make strong kids they ay!”
 
 
@@ -238,12 +232,9 @@ And said, “Veggies make strong kids they ay!”
 ### Exercise and Movement
 
 Jack be nimble, Jack be quick,
-
 Daily exercise does the trick!
-
 Running, jumping, climbing trees,
-
-Keeps his heart and mind at ease.
+Keeps the heart and mind at ease.
 
 
 ## Little Bo Peep 
@@ -251,11 +242,8 @@ Keeps his heart and mind at ease.
 ### Sleep and Health
 
 Little Bo Peep must get her sleep,
-
 So off to bed she goes now.
-
 When rested she’ll rise, with bright clear eyes,
-
 Sleep helps us stay healthy, and how!
 
 
@@ -263,8 +251,8 @@ Sleep helps us stay healthy, and how!
 
 ### Immune System
 
-Rock-a-bye baby, sleeping at night,
-
+Rock-a-bye baby, 
+sleeping at night,
 Rest helps your body get ready to fight.
 
 Viruses, germs, your immune cells defend,
@@ -287,19 +275,15 @@ Condenses, falls, a wondrous sight!
 ### Scientific Method
 
 Question first, then research too,
-
 Hypothesize what might be true.
 
 Test and analyze with care,
-
 Share what you discover there!
 
 Yankee Doodle, keep in mind,
-
 Science helps all humankind.
 
 Question, test, and learn with glee,
-
 That's how knowledge comes to be!
 
 
@@ -308,9 +292,6 @@ That's how knowledge comes to be!
 ### Cleaning Up
 
 Little Boy Blue, put germs away,
-
 Wash hands with soap throughout the day.
-
 After bathroom, before you eat,
-
 Twenty seconds makes them neat!
