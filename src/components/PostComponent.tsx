@@ -1,18 +1,17 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils/dates';
 import { Post } from '@/lib/content';
 import SafeHTML from '@/components/SafeHTML';
 import TableOfContents from '@/components/TableOfContents';
-import { BookOpen, X } from 'lucide-react';
 import DynamicChatRenderer from '@/components/DynamicChatRenderer';
 import HeroImage from '@/components/images/HeroImage';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
-import Header from '@/components/Header';
-import { throttle } from 'lodash';
+import { Navigation } from '@/components/Navigation';
+import styles from '@/components/Navigation.module.css';
 
 interface PostComponentProps {
   post: Post;
@@ -49,7 +48,7 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
 
 export default function PostComponent({ post }: PostComponentProps) {
   const [tocOpen, setTocOpen] = useState(false);
-  const { isVisible, behavior } = useFloatingVisibility({ 
+  const { isVisible } = useFloatingVisibility({ 
     scrollThreshold: 100,
     mobileTimeout: 0,
     behavior: 'fade'
@@ -65,66 +64,29 @@ export default function PostComponent({ post }: PostComponentProps) {
   const renderAsChat = post.metadata.render_as === 'chat';
   
   return (
-    <div className="post-content-wrapper">
-      {/* Floating TOC Button */}
-      <button 
-        onClick={() => setTocOpen(!tocOpen)}
-        className={`
-          fixed top-[var(--header-offset)] left-4 z-[60] p-2.5 rounded-full 
-          bg-white/90 dark:bg-gray-800/90 shadow-lg
-          hover:bg-gray-100 dark:hover:bg-gray-700
-          backdrop-blur-sm transition-all duration-300
-          ${behavior === 'slide' 
-            ? (isVisible ? 'translate-y-0' : '-translate-y-full') 
-            : (isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none')}
-        `}
-        aria-label="Toggle table of contents"
-      >
-        <BookOpen size={20} className="text-gray-700 dark:text-gray-200" />
-      </button>
-
-      {/* TOC Overlay */}
-      {tocOpen && (
-        <div 
-          className="fixed inset-0 z-[55] bg-black/40 backdrop-blur-sm"
-          onClick={() => setTocOpen(false)}
-        />
-      )}
-
-      {/* TOC Sidebar */}
-      <div 
-        className={`
-          fixed left-0 top-[var(--header-height)] bottom-0 w-[85%] max-w-[320px]
-          bg-white dark:bg-gray-800 shadow-lg z-[70]
-          transform transition-transform duration-300 ease-in-out overflow-hidden
-          ${tocOpen ? 'translate-x-0' : '-translate-x-full'}
-        `}
-      >
-        <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-            <div className="flex items-center gap-2">
-              <BookOpen size={18} className="text-gray-600 dark:text-gray-300" />
-              <span className="font-semibold text-gray-900 dark:text-gray-100">Contents</span>
-            </div>
-            <button 
-              onClick={() => setTocOpen(false)}
-              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
-              aria-label="Close table of contents"
-            >
-              <X className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-            </button>
-          </div>
-          <div className="flex-1 overflow-y-auto p-4">
-            <TableOfContents 
-              content={post.html} 
-              onLinkClick={() => setTocOpen(false)}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Page Content */}
+    <div className="post-content-wrapper relative">
       <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
+        {/* Navigation Component for TOC */}
+        <div className={`transition-opacity duration-200 ${tocOpen || isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+          <Navigation
+            type="toc"
+            isOpen={tocOpen}
+            onToggle={() => setTocOpen(!tocOpen)}
+          >
+            <div className="flex flex-col h-full">
+              <div className={styles['nav-panel-header']}>
+                <span className="font-semibold text-gray-900 dark:text-gray-100">Contents</span>
+              </div>
+              <div className={styles['nav-panel-content']}>
+                <TableOfContents 
+                  content={post.html} 
+                  onLinkClick={undefined}
+                />
+              </div>
+            </div>
+          </Navigation>
+        </div>
+
         <article className="bg-white dark:bg-gray-900 overflow-hidden">
           <div className="pt-4 sm:pt-6">
             <header className="mb-6 text-center">

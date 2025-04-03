@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
-import { Link as LinkIcon, List, X } from 'lucide-react';
+import { Link as LinkIcon } from 'lucide-react';
 
 interface TOCHeading {
   id: string;
@@ -16,61 +16,9 @@ interface TableOfContentsProps {
 }
 
 const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick }) => {
-  const [isExpanded, setIsExpanded] = useState(true);
   const [headings, setHeadings] = useState<TOCHeading[]>([]);
   const [activeId, setActiveId] = useState<string>('');
-  const [isMobile, setIsMobile] = useState(false);
-  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const { theme } = useTheme();
-
-  // Check if mobile
-  useEffect(() => {
-    const checkIsMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    // Initial check
-    checkIsMobile();
-    
-    // Add event listener
-    window.addEventListener('resize', checkIsMobile);
-    
-    // Cleanup
-    return () => window.removeEventListener('resize', checkIsMobile);
-  }, []);
-
-  // Handle scroll behavior with IntersectionObserver
-  useEffect(() => {
-    const headerSentinel = document.createElement('div');
-    headerSentinel.style.position = 'fixed';
-    headerSentinel.style.top = '0';
-    headerSentinel.style.height = '10px';
-    headerSentinel.style.width = '100%';
-    headerSentinel.style.pointerEvents = 'none';
-    headerSentinel.style.opacity = '0';
-    document.body.appendChild(headerSentinel);
-    
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry.isIntersecting) {
-          setIsHeaderVisible(true);
-        } else {
-          if (window.scrollY > 10) {
-            setIsHeaderVisible(false);
-          }
-        }
-      },
-      { threshold: [0, 0.5, 1] }
-    );
-    
-    observer.observe(headerSentinel);
-    
-    return () => {
-      observer.disconnect();
-      headerSentinel.remove();
-    };
-  }, []);
 
   // Extract headings from content
   useEffect(() => {
@@ -131,102 +79,47 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
     }
   };
 
-  // Get top position based on header visibility
-  const getTopPosition = () => {
-    if (isMobile) {
-      return isHeaderVisible ? '4rem' : '0';
-    } else {
-      return '4rem';
-    }
-  };
-
   // If no headings, don't render
   if (headings.length === 0) {
     return null;
   }
 
   return (
-    <div 
-      className={`
-        w-72 shrink-0 sticky overflow-y-auto
-        border-l border-gray-200 dark:border-gray-700
-        bg-white/50 dark:bg-gray-800/90
-        transition-all duration-200 ease-in-out
-        ${isExpanded ? 'pl-8 pr-4' : 'w-16 px-4'}
-        ${isMobile ? 'max-h-[70vh]' : 'max-h-[calc(100vh-4rem)]'}
-      `}
-      style={{ top: getTopPosition() }}
-    >
-      <div className="flex justify-between items-center mb-6 pt-4">
-        <h3 className={`font-medium text-gray-700 dark:text-gray-300 ${isExpanded ? 'block' : 'hidden'}`}>
-          Contents
-        </h3>
-        <div className="flex gap-2">
-          {isMobile && (
-            <button
-              onClick={onLinkClick}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400"
-              title="Close table of contents"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          )}
-          <button
-            onClick={() => setIsExpanded(!isExpanded)}
-            className={`p-2 rounded-lg
+    <nav className="space-y-2">
+      {headings.map(heading => (
+        <div
+          key={heading.id}
+          className="flex items-center group"
+          style={{ marginLeft: `${(heading.level - 1) * 0.75}rem` }}
+        >
+          <a
+            href={`#${heading.id}`}
+            onClick={(e) => scrollToHeading(e, heading.id)}
+            className={`
+              py-1.5 text-sm flex-grow
+              ${activeId === heading.id 
+                ? 'text-blue-600 dark:text-blue-400 font-medium' 
+                : 'text-gray-700 dark:text-gray-300'
+              }
+              hover:text-blue-800 dark:hover:text-blue-300
               transition-colors duration-200
-              ${isExpanded 
-                ? 'bg-blue-100 dark:bg-blue-500/20 text-blue-900 dark:text-blue-300' 
-                : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400'
-              }`}
-            title={isExpanded ? 'Collapse table of contents' : 'Expand table of contents'}
+            `}
           >
-            <List className="w-5 h-5" />
+            {heading.text}
+          </a>
+          <button
+            onClick={() => handleCopyLink(heading.id)}
+            className="opacity-0 group-hover:opacity-100 transition-all duration-200 p-1"
+            title="Copy link to section"
+          >
+            <LinkIcon size={14} className="text-gray-400 hover:text-gray-600 
+              dark:text-gray-500 dark:hover:text-gray-300
+              transition-colors duration-200" 
+            />
           </button>
         </div>
-      </div>
-
-      <nav className={`
-        space-y-2
-        transition-opacity duration-200
-        ${isExpanded ? 'opacity-100' : 'opacity-0 invisible'}
-        pb-8
-      `}>
-        {headings.map(heading => (
-          <div
-            key={heading.id}
-            className="flex items-center group"
-            style={{ marginLeft: `${(heading.level - 1) * 0.75}rem` }}
-          >
-            <a
-              href={`#${heading.id}`}
-              onClick={(e) => scrollToHeading(e, heading.id)}
-              className={`
-                py-1.5 text-sm flex-grow
-                ${activeId === heading.id 
-                  ? 'text-blue-600 dark:text-blue-400 font-medium' 
-                  : 'text-gray-700 dark:text-gray-300'
-                }
-                hover:text-blue-800 dark:hover:text-blue-300
-                transition-colors duration-200
-              `}
-            >
-              {heading.text}
-            </a>
-            <button
-              onClick={() => handleCopyLink(heading.id)}
-              className="opacity-0 group-hover:opacity-100 transition-all duration-200 p-1"
-              title="Copy link to section"
-            >
-              <LinkIcon size={14} className="text-gray-400 hover:text-gray-600 
-                dark:text-gray-500 dark:hover:text-gray-300
-                transition-colors duration-200" 
-              />
-            </button>
-          </div>
-        ))}
-      </nav>
-    </div>
+      ))}
+    </nav>
   );
 };
 

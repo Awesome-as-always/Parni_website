@@ -1,0 +1,132 @@
+.navigation-container {
+  position: fixed;
+  left: calc(50% - 48rem); /* Position on left side of content */
+  top: calc(var(--header-height) + 1rem);
+  z-index: 100;
+  width: 20rem; /* Set fixed width for container */
+}
+
+/* Default state - just the button */
+.nav-button {
+  position: absolute;
+  right: 1rem;
+  top: 0.75rem; /* Align with header height */
+  background-color: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  z-index: 121;
+}
+
+:global(.dark) .nav-button {
+  background-color: rgb(31, 41, 55);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Panel styling */
+.nav-panel {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%; /* Full width of container */
+  overflow: hidden;
+  z-index: 101; /* Below the button */
+}
+
+/* When active, show panel and modify button */
+.nav-button.active {
+  position: absolute; /* Keep absolute positioning */
+  right: 1rem; /* Keep right alignment */
+  top: 0.75rem; /* Align with header */
+  border-radius: 50%;
+  box-shadow: none;
+  background: transparent;
+  border: none;
+  transform: none;
+  z-index: 122;
+}
+
+.nav-button.active:hover {
+  transform: none;
+  box-shadow: none;
+  color: #1f2937;
+}
+
+.nav-button.active + .nav-panel {
+  display: block;
+  z-index: 120;
+}
+
+:global(.dark) .nav-panel {
+  background: rgb(31, 41, 55);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-panel-header {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  padding-right: 4rem; /* Make space for the button */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: white;
+  font-weight: 500;
+}
+
+:global(.dark) .nav-panel-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background-color: rgb(31, 41, 55);
+}
+
+.nav-panel-content {
+  overflow-y: auto;
+  max-height: calc(100vh - var(--header-height) - 5rem);
+  padding: 1rem;
+}
+
+@media (max-width: 1280px) {
+  .navigation-container {
+    left: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navigation-container {
+    position: fixed;
+    left: auto;
+    right: 1rem;
+    bottom: 1rem;
+    top: auto;
+    width: auto;
+  }
+  
+  .nav-panel {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 5rem;
+    width: auto;
+    margin: 0 1rem;
+  }
+
+  .nav-panel-content {
+    max-height: calc(100vh - 10rem);
+  }
+} 

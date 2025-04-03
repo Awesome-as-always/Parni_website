@@ -1,15 +1,9 @@
-const remarkGfm = require('remark-gfm');
-const rehypeHighlight = require('rehype-highlight');
-const rehypeSlug = require('rehype-slug');
-const rehypeAutolinkHeadings = require('rehype-autolink-headings');
-
-/** @type {import('mdx/types').MDXOptions} */
 const options = {
-  remarkPlugins: [remarkGfm],
+  remarkPlugins: [() => import('remark-gfm').then(mod => mod.default)],
   rehypePlugins: [
-    rehypeSlug,
-    [rehypeAutolinkHeadings, { behavior: 'wrap' }],
-    rehypeHighlight,
+    () => import('rehype-slug').then(mod => mod.default),
+    [() => import('rehype-autolink-headings').then(mod => mod.default), { behavior: 'wrap' }],
+    () => import('rehype-highlight').then(mod => mod.default),
   ],
   format: 'mdx',
 };
