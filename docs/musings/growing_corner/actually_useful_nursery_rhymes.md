@@ -10,14 +10,16 @@ description: "A collection of nursery Rhymes that are _actually useful_ becaue t
 ## Twinkle Twinkle Little Star
 
 Twinkle twinkle little star, 
-now I know just what you are, 
-Up above us fusing gas
-Making light and losing mass, 
+now I know just what you are.
+Up above us fusing gas,
+making lights and losing mass.
 Twinkle twinkle little star, 
 Now I know just what you are
 
 ## 'Wheels on the bus' but better
 
+
+### ATomic physics 
 Protons and neutrons are tighty bound
 tightly bound
 tightly bound
@@ -28,46 +30,94 @@ Electrons in their orbit go up and down
 up and down
 up and down
 Electrons in their orbit go up and down 
-Around the atomic nucleus 
+When they're in a laser
 
----
+
+### Combustion Vehicles
+
+Combusion cycles have four stages
+four stages,
+four stages.
+Combusion cycles have four stages,
+Four stages.
+
+The first stage is to intake air
+intake air
+intake air.
+The first stage is to intake air
+And then compression
+
+The second stage is compression
+Compression
+Compression,
+The second stage is compression,
+And then combustion
+
+The third stage is combustion
+combustion
+combustion
+The third stage is combustion, 
+and finally exhaust. 
+
+
+Combustion is and explosive force,
+an explosive force,
+an explosive force.
+Combustion is an explosive force
+That moves the piston.
 
 The pistons in the car go up and down,
-Up and down, up and down.
+up and down, 
+up and down.
 The pistons in the car go up and down,
-And turn the axle to go!
+And turn the crank shaft!
 
+The crank shaft turns the fly wheel,
+The flywheel,
+The flywheel.
+The crank shaft turns the fly wheel
+And transfers to the the transmission.
 
-## Itsy Bitsy Spider
+The transmision allow speed to change
+Speed to change,
+Speed to change.
+The transmision allows the speed to change,
+so driving is efficient.
+
+The drive train transmits poewer to the wheels,
+To the wheels,
+to the wheels.
+The drive train transmits power 
+to the wheels.
+
+Combustion car engines work like that,
+work like that,
+work like that.
+combustion car engines work like that
+To move vehicles
+
+## Itsy Bitsy Spider (v1)
 
 The itsy bitsy spider climbed up the water spout. 
-
-Out came the rain and washed the spider out. 
-
-Out came the sun and dried up all the rain. 
-
+Out came the rain and washed the spider out,
+Out came the sun and dried up all the rain,
 So the itsy bitsy spider stopped to think again.
 
-<p>
-
 Up went the spider, safe and warm and dry. 
-
 Because he found a way up to get him to the top,
-
 He had solved a problem by thinking he could win
-
 and the itsy bitsy spider had a great big grin.
+
+
+
 
 ## I'm a Little Teapot 
 
 ### Cell Biology
 
 I'm a little cell now, small and round,
-
 Inside my membrane, cytoplasm bound.
-
 Mitochondria make my energy flow,
-
 Helping me to live and to grow and grow.
 
 
@@ -85,25 +135,17 @@ Proteins and sugars made easily!
 ### DNA
 
 DNA, DNA,
-
 See how it coils, see how it coils!
-
 It’s got a shape like a twisted stair,
-
 Genetic code stored safely there,
-
 Copied precisely with utmost care,
-
 DNA, DNA.
 
 ## Little Miss Muffet (Cellular Respiration)
 
 Little mitochondria deep inside the cell,
-
 Turning sugar into ATP quite well,
-
 Glucose goes in, energy comes out,
-
 Keeping all the cells running about!
 
 
@@ -112,19 +154,13 @@ Keeping all the cells running about!
 ### Evolution & Genes (v1)
 
 Creatures have genetic code,
-
 Genetic code, genetic code.
-
 Creatures have genetic code,
-
 That passes down the line.
 
 Genes mutate as time goes by,
-
 Some survive, some say goodbye.
-
 Helpful traits will spread each day,
-
 That is nature’s clever way.
 
 
@@ -132,19 +168,13 @@ That is nature’s clever way.
 ### Evolution & Genes (v2)
 
 Species adapt through many years,
-
 Many years, many years.
-
 Species adapt through many years,
-
 To environmental change.
 
 Natural selection works each day,
-
 Favorable traits will find their way.
-
 Species adapt through many years,
-
 That's how life evolves today!
 
 
@@ -153,22 +183,27 @@ That's how life evolves today!
 ### Resilience and Persistence
 
 Humpty Dumpty sat on a wall,
-
 Humpty Dumpty had a big fall.
-
 He didn’t cry, he didn’t complain,
+He found out why, and tried it again!
 
-He got back up and tried it again!
 
+## London Bridges
 
-## London Bridge 
+### Engineering
 
-### Bridge Engineering
+Build a bridge with beams and truss,
+beams and truss,
+beams and truss,
 
-Build a bridge with beams and truss, beams and truss, beams and truss,
-Build a bridge with beams and truss, strong and steady!
-Triangles make bridges strong, bridges strong, bridges strong,
-Triangles make bridges strong, safe and ready!
+Build a bridge with beams and truss, 
+strong and steady!
+
+Triangles make bridges strong, 
+bridges strong, bridges strong,
+
+Triangles make bridges strong, 
+safe and ready!
 
 ## Jack and Jill 
 

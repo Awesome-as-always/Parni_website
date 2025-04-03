@@ -1766,4 +1766,18 @@ body {
     margin: 0 1rem;
     max-height: calc(100vh - 8rem);
   }
+}
+
+/* Poetry formatting */
+.prose p {
+  white-space: pre-wrap;
+}
+
+.prose p + p {
+  margin-top: 1.5em;
+}
+
+/* Ensure proper spacing between stanzas in poetry */
+.prose p:empty {
+  height: 1.5em;
 } 
