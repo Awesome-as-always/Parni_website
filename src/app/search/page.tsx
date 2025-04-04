@@ -5,8 +5,9 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { BlogContext } from '@/app/providers';
 import Link from 'next/link';
 import { Post } from '@/lib/content';
+import { Suspense } from 'react';
 
-export default function SearchPage() {
+function SearchContent() {
   const { posts } = React.useContext(BlogContext);
   const params = useSearchParams();
   const router = useRouter();
@@ -127,5 +128,13 @@ export default function SearchPage() {
         <div className="text-center py-8">No results found</div>
       ) : null}
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div className="container mx-auto px-4 py-8">Loading...</div>}>
+      <SearchContent />
+    </Suspense>
   );
 } 

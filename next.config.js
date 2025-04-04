@@ -125,5 +125,10 @@ const nextConfig = {
 // Export the final configuration with MDX support
 module.exports = withMDX({
   ...nextConfig,
-  ...mdxOptions
+  experimental: {
+    ...nextConfig.experimental,
+    mdxRs: {
+      ...mdxOptions
+    }
+  }
 }); 
