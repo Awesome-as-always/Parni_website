@@ -1,0 +1,14 @@
+Global style guide for all generated images:
+
+- NO TEXT OR LABELS unless explicitly requested in the image description
+- High quality, professional illustration style
+- Clear focal points with good composition
+- Consistent lighting and shading
+- Rich, vibrant colors that work well together
+- Clean edges and well-defined shapes
+- Appropriate level of detail without being cluttered
+- Modern, contemporary aesthetic
+- Balanced negative space
+- Professional finish with subtle textures where appropriate
+- Avoid generic stock image looks
+- Create unique and memorable visuals 

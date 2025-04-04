@@ -1,27 +1,31 @@
 ---
-title: "Three Blind Mice Variations"
-date: "2025-03-12"
-description: "Scientific adaptations of Three Blind Mice teaching DNA structure and genetics"
+title: Three Blind Mice Variations
+date: '2025-03-12'
+description: Scientific adaptations of Three Blind Mice teaching DNA structure and genetics
 draft: false
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Biology"
+  - Education
+  - Science
+  - Children's Learning
+  - Biology
 tags:
-  - "education"
-  - "nursery-rhymes"
-  - "science"
-  - "learning"
-  - "children"
-  - "stem"
-  - "biology"
-  - "dna"
-  - "genetics"
+  - education
+  - nursery-rhymes
+  - science
+  - learning
+  - children
+  - stem
+  - biology
+  - dna
+  - genetics
 bullets:
-  - "Teaching DNA structure through familiar nursery rhymes"
-  - "Making genetic concepts accessible to children"
-  - "Using repetitive verse to reinforce scientific concepts"
+  - Teaching DNA structure through familiar nursery rhymes
+  - Making genetic concepts accessible to children
+  - Using repetitive verse to reinforce scientific concepts
+coverImage:
+  url: ./images/three_blind_mice-1.png
+  alt: A mesmerizing DNA double helix dancing like a ribbon in space, its base pairs glowing like colorful musical notes on a spiral staircase, while three tiny molecular machines scurry along its length reading the genetic code
+  caption: Generated illustration
 ---
 
 # Three Blind Mice Variations

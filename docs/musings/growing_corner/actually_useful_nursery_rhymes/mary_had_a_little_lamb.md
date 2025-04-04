@@ -1,13 +1,35 @@
 ---
+title: Mary Had a Little Lamb Variations
+date: '2025-03-12'
+description: |
+  Scientific adaptations of Mary Had a Little Lamb teaching evolution and
+  genetic inheritance
 draft: false
-date: 2025-03-12T21:41:16.176Z
-title: "Mary Had a Little Lamb Variations"
-description: "Scientific adaptations of Mary Had a Little Lamb teaching various concepts"
-categories: ["education", "children", "science", "biology"]
-tags: ["education", "nursery-rhymes", "science", "learning", "children", "stem", "biology", "evolution", "genetics"]
+categories:
+  - Education
+  - Science
+  - Children's Learning
+  - Biology
+tags:
+  - education
+  - nursery-rhymes
+  - science
+  - learning
+  - children
+  - stem
+  - biology
+  - evolution
+  - genetics
+bullets:
+  - Teaching evolution and genetic inheritance through familiar nursery rhymes
+  - Making natural selection concepts accessible to children
+  - Using repetitive verse to explain complex biological processes
+coverImage:
+  url: ./images/mary_had_a_little_lamb-1.png
+  alt: A simple illustration of a lamb with its genetic code visible as a glowing pattern within its outline, showing how DNA instructions create and maintain its distinctive features
+  caption: Generated illustration
 ---
 
-# Mary Had a Little Lamb Variations
 
 ## Evolution & Genes Version 1
 

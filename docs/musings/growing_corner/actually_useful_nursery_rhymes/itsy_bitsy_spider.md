@@ -1,8 +1,14 @@
 ---
 draft: false
 date: 2025-03-12T21:41:16.176Z
-title: "Itsy Bitsy Spider - Problem Solving Series"
-description: "An educational version of Itsy Bitsy Spider teaching about problem-solving, persistence, and critical thinking."
+title: Itsy Bitsy Spider - Problem Solving Series
+description: |
+  An educational version of Itsy Bitsy Spider teaching about problem-solving,
+  persistence, and critical thinking.
+coverImage:
+  url: ./images/itsy_bitsy_spider-3.png
+  alt: A determined spider using problem-solving tools and scientific methods to overcome obstacles, with thought bubbles showing its step-by-step planning process
+  caption: Generated illustration
 ---
 
 ## Itsy Bitsy Spider (v1)

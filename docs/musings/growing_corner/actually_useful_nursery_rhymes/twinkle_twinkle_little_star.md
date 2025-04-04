@@ -1,8 +1,14 @@
 ---
 draft: false
 date: 2025-03-12T21:41:16.176Z
-title: "Twinkle Twinkle Little Star - Astronomy Series"
-description: "Educational versions of Twinkle Twinkle Little Star teaching about stars, the moon, and the sun."
+title: Twinkle Twinkle Little Star - Astronomy Series
+description: |
+  Educational versions of Twinkle Twinkle Little Star teaching about stars, the
+  moon, and the sun.
+coverImage:
+  url: ./images/twinkle_twinkle_little_star-3.png
+  alt: A close-up view of a single twinkling star, with its core glowing brightly and visible streams of fusing gas creating a beautiful, warm light, showing how nuclear fusion powers a star's brilliance
+  caption: Generated illustration
 ---
 
 ## Twinkle Twinkle Little Star

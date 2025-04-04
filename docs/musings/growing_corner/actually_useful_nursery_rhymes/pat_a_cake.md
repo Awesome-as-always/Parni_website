@@ -1,29 +1,32 @@
 ---
-title: "Pat-a-Cake Variations"
-date: "2025-03-12"
-description: "Scientific adaptations of Pat-a-Cake teaching biochemistry and enzyme function"
+title: Pat-a-Cake Variations
+date: '2025-03-12'
+description: Scientific adaptations of Pat-a-Cake teaching biochemistry and enzyme function
 draft: false
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Biochemistry"
+  - Education
+  - Science
+  - Children's Learning
+  - Biochemistry
 tags:
-  - "education"
-  - "nursery-rhymes"
-  - "science"
-  - "learning"
-  - "children"
-  - "stem"
-  - "biochemistry"
-  - "enzymes"
+  - education
+  - nursery-rhymes
+  - science
+  - learning
+  - children
+  - stem
+  - biochemistry
+  - enzymes
 bullets:
-  - "Teaching biochemistry through familiar nursery rhymes"
-  - "Making enzyme concepts accessible to children"
-  - "Using familiar baking metaphors to explain chemical reactions"
+  - Teaching biochemistry through familiar nursery rhymes
+  - Making enzyme concepts accessible to children
+  - Using familiar baking metaphors to explain chemical reactions
+coverImage:
+  url: ./images/pat_a_cake-3.png
+  alt: A whimsical enzyme-baker in a molecular kitchen, wearing a protein-fold apron, its active site glowing like a magical cookie cutter as it perfectly shapes a substrate molecule into its product, surrounded by sparkles of catalytic energy
+  caption: Generated illustration
 ---
 
-# Pat-a-Cake Variations
 
 ## Enzymes & Biochemistry Version
 
