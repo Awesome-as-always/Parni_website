@@ -1,8 +1,8 @@
 ---
 draft: true
-date: 2024-10-22
-title: "Timescales of Intelligence and how life is not certainly doomed -- yet"
-description: "The timescales of intelligence are changing. We need to change with them."
+date: 2024-10-22T00:00:00.000Z
+title: Timescales of Intelligence and how life is not certainly doomed -- yet
+description: The timescales of intelligence are changing. We need to change with them.
 categories:
   - AI
   - People
@@ -16,29 +16,59 @@ bullets:
   - Intelligence can operates at different timescales.
   - Bacteria are intelligent.
 shareBlurbs:
-  facebook: "Did you know bacteria are intelligent? So is DNA! I've been exploring how intelligence operates across vastly different timescales - from the rapid adaptations of bacteria to the long-term planning of human organizations and potentially immortal AI systems.
-  
-  This broader perspective on intelligence helps us understand how different life forms and systems evolve and adapt to survive. It's not just about human-like thinking!"
-  
-  linkedin: "I've been exploring the concept of intelligence across different timescales, challenging our human-centric view of what it means to be 'intelligent.'
-  
-  When we define intelligence as the ability to remember, learn, adapt, and respond to changing environments, we discover that it manifests in surprising places - from bacteria and DNA to organizations and potentially immortal AI systems.
-  
-  Consider bacteria: they display remarkable adaptability through rapid reproduction, biofilm formation, and quorum sensing - allowing them to communicate and coordinate group behavior. DNA itself contains sophisticated error-correcting mechanisms and evolves beneficial traits over countless generations in ways that resemble problem-solving.
-  
-  These different forms of intelligence operate on vastly different timescales:
-  - Viruses and bacteria adapt over hours or days
-  - Humans adapt over years or decades
-  - Organizations can evolve over centuries
-  - AI systems might potentially operate over indefinite timescales
-  
-  What's particularly fascinating is that the only intelligence that ultimately matters is survival intelligence - the ability to persist and reproduce successfully. This explains why 'fitness beats truth' in evolutionary terms, and why distributed intelligence (like our use of tools and technology) has been so advantageous.
-  
-  As we develop increasingly sophisticated AI systems, understanding these different timescales of intelligence becomes crucial. How might superintelligent systems operate on timescales beyond human comprehension? What implications might this have for our shared future?
-  
-  I'd be interested in your thoughts on how intelligence manifests in your field or industry. Do you see examples of distributed intelligence or adaptation at different timescales? #Intelligence #Evolution #AIFuture"
-  
-  twitter: "Intelligence isn't just human-like thinking. From bacteria to DNA to organizations to AI, intelligence operates across vastly different timescales - each with unique methods of adaptation and survival. The only intelligence that ultimately matters? The kind that ensures survival. #Evolution #AI"
+  facebook: >-
+    Did you know bacteria are intelligent? So is DNA! I've been exploring how
+    intelligence operates across vastly different timescales - from the rapid
+    adaptations of bacteria to the long-term planning of human organizations and
+    potentially immortal AI systems.
+
+    This broader perspective on intelligence helps us understand how different
+    life forms and systems evolve and adapt to survive. It's not just about
+    human-like thinking!
+  linkedin: >-
+    I've been exploring the concept of intelligence across different timescales,
+    challenging our human-centric view of what it means to be 'intelligent.'
+
+    When we define intelligence as the ability to remember, learn, adapt, and
+    respond to changing environments, we discover that it manifests in
+    surprising places - from bacteria and DNA to organizations and potentially
+    immortal AI systems.
+
+    Consider bacteria: they display remarkable adaptability through rapid
+    reproduction, biofilm formation, and quorum sensing - allowing them to
+    communicate and coordinate group behavior. DNA itself contains sophisticated
+    error-correcting mechanisms and evolves beneficial traits over countless
+    generations in ways that resemble problem-solving.
+
+    These different forms of intelligence operate on vastly different
+    timescales: - Viruses and bacteria adapt over hours or days - Humans adapt
+    over years or decades - Organizations can evolve over centuries - AI systems
+    might potentially operate over indefinite timescales
+
+    What's particularly fascinating is that the only intelligence that
+    ultimately matters is survival intelligence - the ability to persist and
+    reproduce successfully. This explains why 'fitness beats truth' in
+    evolutionary terms, and why distributed intelligence (like our use of tools
+    and technology) has been so advantageous.
+
+    As we develop increasingly sophisticated AI systems, understanding these
+    different timescales of intelligence becomes crucial. How might
+    superintelligent systems operate on timescales beyond human comprehension?
+    What implications might this have for our shared future?
+
+    I'd be interested in your thoughts on how intelligence manifests in your
+    field or industry. Do you see examples of distributed intelligence or
+    adaptation at different timescales? #Intelligence #Evolution #AIFuture
+  twitter: >-
+    Intelligence isn't just human-like thinking. From bacteria to DNA to
+    organizations to AI, intelligence operates across vastly different
+    timescales - each with unique methods of adaptation and survival. The only
+    intelligence that ultimately matters? The kind that ensures survival.
+    #Evolution #AI
+coverImage:
+  url: ./images/timescales_of_intelligence.png
+  alt: Illustration for timescales_of_intelligence
+  caption: Generated illustration
 ---
 
 # Intelligence at Different Timescales

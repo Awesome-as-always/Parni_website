@@ -1,46 +1,79 @@
 ---
-title: "A Light Bulb in an Empty Closet: When Creations Never See The Light"
-description: "What happens when our ideas, solutions, and creations never reach others? Exploring the hidden cost of keeping our light under a bushel in today's world."
-date: 2025-01-22
+title: 'A Light Bulb in an Empty Closet: When Creations Never See The Light'
+description: >-
+  What happens when our ideas, solutions, and creations never reach others?
+  Exploring the hidden cost of keeping our light under a bushel in today's
+  world.
+date: 2025-01-22T00:00:00.000Z
 draft: false
-categories: ["Creation", "Value", "Knowledge Sharing", "Digital Waste", "Creativity"]
-author: "Ian Derrington"
-coverImage: "./images/lightbulb_in_closet.jpeg"
+categories:
+  - Creation
+  - Value
+  - Knowledge Sharing
+  - Digital Waste
+  - Creativity
+author: Ian Derrington
+coverImage:
+  url: ./images/lightbulb_in_a_closet.jpeg
+  alt: Illustration for lightbulb_in_a_closet
+  caption: Generated illustration
 bullets:
-  - "The hidden cost of creation without sharing"
-  - "Digital hoarding and the modern wasteland of unused ideas"
-  - "Breaking barriers to knowledge sharing and value creation"
+  - The hidden cost of creation without sharing
+  - Digital hoarding and the modern wasteland of unused ideas
+  - Breaking barriers to knowledge sharing and value creation
 shareBlurbs:
-  facebook: "There is a light bulb on in an empty room. It shines brilliantly. Illuminating nothing. Are you that lightbulb? Are your interactions with AI that lightbulb?
-  
-  I've been thinking about how much of our energy and potential is wasted when it's not directed toward creating value. Like that light bulb, we often burn brightly but do nothing of consequence.
-  
-  How do we change that?
-  "
-  linkedin: "I've been reflecting on a simple yet powerful metaphor: a light bulb burning in an empty room.
-  
-  There is a light bulb on in an empty room.
-  It shines brilliantly. 
-  Illuminating nothing.
-  Photons dance and jump off the walls.
-  The room heats up,
-  Energy expended without purpose.
-  Then it burns out.
-  Its potential forever lost.
-  
-  This image captures something profound about how we often use our energy, attention, and potential. Every time we engage in activities that don't create lasting value, we're like that light bulb - expending energy that heats the room but illuminates nothing beyond it.
-  
-  In a world of limited resources and time, value creation is ultimately about bringing our existence further into the future. From the basic needs that ensure our individual survival to the higher pursuits that give meaning to our collective journey, true value extends our impact beyond our immediate circumstances.
-  
-  I believe we face a critical choice in how we direct our energy:
-  - Into activities that merely consume resources without creating enduring value
-  - Or into efforts that convert potential value into realized value that benefits ourselves and others
-  
-  How conscious are you of where your energy is directed? Do you find yourself sometimes being that brilliant light bulb in an empty room? What practices help you ensure your efforts create meaningful value? #ValueCreation #Productivity #PurposefulLiving"
-  twitter: "There is a light bulb on in an empty room. It shines brilliantly. Illuminating nothing. Then it burns out. Its potential forever lost.
-  
-  How much of our energy do we waste on things that create no lasting value? #Potential #ValueCreation"
-tags: ["knowledge-sharing", "creativity", "productivity", "value-creation", "digital-waste", "collaboration"]
+  facebook: >-
+    There is a light bulb on in an empty room. It shines brilliantly.
+    Illuminating nothing. Are you that lightbulb? Are your interactions with AI
+    that lightbulb?
+
+    I've been thinking about how much of our energy and potential is wasted when
+    it's not directed toward creating value. Like that light bulb, we often burn
+    brightly but do nothing of consequence.
+
+    How do we change that? 
+  linkedin: >-
+    I've been reflecting on a simple yet powerful metaphor: a light bulb burning
+    in an empty room.
+
+    There is a light bulb on in an empty room. It shines brilliantly. 
+    Illuminating nothing. Photons dance and jump off the walls. The room heats
+    up, Energy expended without purpose. Then it burns out. Its potential
+    forever lost.
+
+    This image captures something profound about how we often use our energy,
+    attention, and potential. Every time we engage in activities that don't
+    create lasting value, we're like that light bulb - expending energy that
+    heats the room but illuminates nothing beyond it.
+
+    In a world of limited resources and time, value creation is ultimately about
+    bringing our existence further into the future. From the basic needs that
+    ensure our individual survival to the higher pursuits that give meaning to
+    our collective journey, true value extends our impact beyond our immediate
+    circumstances.
+
+    I believe we face a critical choice in how we direct our energy: - Into
+    activities that merely consume resources without creating enduring value -
+    Or into efforts that convert potential value into realized value that
+    benefits ourselves and others
+
+    How conscious are you of where your energy is directed? Do you find yourself
+    sometimes being that brilliant light bulb in an empty room? What practices
+    help you ensure your efforts create meaningful value? #ValueCreation
+    #Productivity #PurposefulLiving
+  twitter: >-
+    There is a light bulb on in an empty room. It shines brilliantly.
+    Illuminating nothing. Then it burns out. Its potential forever lost.
+
+    How much of our energy do we waste on things that create no lasting value?
+    #Potential #ValueCreation
+tags:
+  - knowledge-sharing
+  - creativity
+  - productivity
+  - value-creation
+  - digital-waste
+  - collaboration
 ---
 
 # A Light Bulb in an Empty Closet

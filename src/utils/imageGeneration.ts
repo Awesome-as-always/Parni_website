@@ -257,72 +257,62 @@ class GeminiImageGenerator {
     return tasks;
   }
 
-  async processMarkdownFiles(directory: string, options: ImageGenerationOptions = {}): Promise<void> {
-    const mergedOptions = { ...this.defaultOptions, ...options };
-    const { dryRun } = mergedOptions;
-
+  async processMarkdownFiles(target: string, options: ImageGenerationOptions = {}): Promise<void> {
     const tasks: ImageGenerationTask[] = [];
-    
-    // Recursively find all markdown files
-    const findMarkdownFiles = (dir: string): string[] => {
-      const files: string[] = [];
-      const entries = fs.readdirSync(dir, { withFileTypes: true });
-      
-      for (const entry of entries) {
-        const fullPath = path.join(dir, entry.name);
-        if (entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'node_modules') {
-          files.push(...findMarkdownFiles(fullPath));
-        } else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) {
-          files.push(fullPath);
-        }
+    const files: string[] = [];
+
+    // Check if target is a file or directory
+    const stats = fs.statSync(target);
+    if (stats.isFile()) {
+      if (target.endsWith('.md')) {
+        files.push(target);
       }
-      
-      return files;
-    };
+    } else if (stats.isDirectory()) {
+      // Use existing directory scanning logic
+      const findMarkdownFiles = (dir: string): string[] => {
+        const entries = fs.readdirSync(dir);
+        return entries.reduce((acc: string[], entry: string) => {
+          const fullPath = path.join(dir, entry);
+          const stat = fs.statSync(fullPath);
+          if (stat.isDirectory()) {
+            return [...acc, ...findMarkdownFiles(fullPath)];
+          } else if (entry.endsWith('.md')) {
+            return [...acc, fullPath];
+          }
+          return acc;
+        }, []);
+      };
+      files.push(...findMarkdownFiles(target));
+    } else {
+      throw new Error(`Invalid target: ${target} is neither a file nor a directory`);
+    }
 
-    const files = findMarkdownFiles(directory);
-    
-    console.log(`\nFound ${files.length} markdown files to process:`);
+    console.log(`\nFound ${files.length} markdown file${files.length === 1 ? '' : 's'} to process:\n`);
 
+    // Process each file
     for (const file of files) {
       const content = fs.readFileSync(file, 'utf-8');
       const fileTasks = this.findImageTasks(content, file);
-      
-      // Set output directory to images/ in the same directory as the markdown file
-      const fileDir = path.dirname(file);
-      const localImagesDir = path.join(fileDir, 'images');
-      const localOptions = { 
-        ...mergedOptions, 
-        outputDir: localImagesDir,
-        outputFilename: path.basename(file, path.extname(file))
-      };
-      
-      tasks.push(...fileTasks.map(task => ({
-        ...task,
-        outputDir: localImagesDir
-      })));
-      
-      console.log(`\nFile: ${file}`);
-      if (fileTasks.length === 0) {
-        console.log('  No image tasks found');
-      } else {
-        console.log(`  Found ${fileTasks.length} image task(s):`);
-        fileTasks.forEach(task => {
-          console.log(`\n  Line ${task.line}: "${task.description}"`);
-          console.log(`  Would save to: ${localImagesDir}`);
-          console.log('  Context:');
-          console.log('  ' + task.context.replace(/\n/g, '\n  '));
-        });
+      tasks.push(...fileTasks);
+
+      if (fileTasks.length > 0) {
+        console.log(`File: ${file}`);
+        console.log(`  Found ${fileTasks.length} image task(s):\n`);
+        for (const task of fileTasks) {
+          console.log(`  Line ${task.line}: "${task.description}"`);
+          console.log(`  Would save to: ${task.outputDir}`);
+          console.log(`  Context:\n  ${task.context}\n`);
+        }
       }
     }
 
     console.log(`\nSummary:`);
     console.log(`Total files to process: ${files.length}`);
     console.log(`Total images to generate: ${tasks.length}`);
-    console.log(`Would generate ${mergedOptions.numImages} variations per image`);
-    console.log(`Total images that would be generated: ${tasks.length * mergedOptions.numImages!}`);
+    console.log(`Would generate ${options.numImages} variations per image`);
+    console.log(`Total images that would be generated: ${tasks.length * options.numImages!}`);
     
-    if (dryRun) {
+    if (options.dryRun) {
       return;
     }
 
@@ -354,7 +344,7 @@ class GeminiImageGenerator {
       
       try {
         await this.generateImage(task.description, {
-          ...mergedOptions,
+          ...options,
           outputDir: task.outputDir,
           outputFilename: path.basename(task.filePath, path.extname(task.filePath))
         });

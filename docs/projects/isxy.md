@@ -1,8 +1,8 @@
 ---
 draft: false
-date: 2021-01-01
-title: "IsXY!?"
-description: "A scalable solution to help people evaluate and share online content"
+date: 2021-01-01T00:00:00.000Z
+title: IsXY!?
+description: A scalable solution to help people evaluate and share online content
 image: ./images/isxy.png
 categories:
   - Non-Profit
@@ -13,9 +13,21 @@ bullets:
   - Built with React/Node.js web application
   - Designed to span social media and web-advertising solutions
 shareBlurbs:
-  facebook: "IsXY!? is my project to help people better evaluate and share online content. It's a scalable solution designed to improve our information ecosystem."
-  linkedin: "I created IsXY!? as a scalable solution to help people evaluate and share online content. Built with React/Node.js, it aims to improve information quality across social media and web platforms."
-  twitter: "IsXY!?: A scalable solution for evaluating and sharing quality online content. #InformationQuality #OnlineContent"
+  facebook: >-
+    IsXY!? is my project to help people better evaluate and share online
+    content. It's a scalable solution designed to improve our information
+    ecosystem.
+  linkedin: >-
+    I created IsXY!? as a scalable solution to help people evaluate and share
+    online content. Built with React/Node.js, it aims to improve information
+    quality across social media and web platforms.
+  twitter: >-
+    IsXY!?: A scalable solution for evaluating and sharing quality online
+    content. #InformationQuality #OnlineContent
+coverImage:
+  url: ./images/isxy.png
+  alt: Illustration for isxy
+  caption: Generated illustration
 ---
 
 # IsXY!?

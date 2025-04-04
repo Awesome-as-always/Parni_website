@@ -1,38 +1,72 @@
 ---
 draft: false
-date: 2025-01-28
-title: "Market Effects Due to Deportation"
-description: "Market effects due to deportation"
-categories: ["Markets", "Economics", "Deportation"]
-author: "Ian Derrington"
-coverImage: "./images/market_effects.jpg"
+date: 2025-01-28T00:00:00.000Z
+title: Market Effects Due to Deportation
+description: Market effects due to deportation
+categories:
+  - Markets
+  - Economics
+  - Deportation
+author: Ian Derrington
+coverImage:
+  url: ./images/market_effects_due_to_deportation.png
+  alt: Illustration for market_effects_due_to_deportation
+  caption: Generated illustration
 bullets:
-  - "Analysis of economic ripple effects from mass deportation"
-  - "Impact on labor markets and consumer spending"
-  - "Sector-by-sector breakdown of potential market shifts"
+  - Analysis of economic ripple effects from mass deportation
+  - Impact on labor markets and consumer spending
+  - Sector-by-sector breakdown of potential market shifts
 shareBlurbs:
-  facebook: "What happens to markets when a country implements mass deportation? I've been analyzing the potential economic ripple effects - from labor shortages to reduced consumer spending - and how different sectors might be impacted in the short term.
-  
-  This isn't a political statement but a first-principles analysis of market dynamics when millions of workers and consumers are suddenly removed from an economy."
-  
-  linkedin: "Market Effects Due to Deportation: A First-Principles Analysis
-  
-  I've been examining the potential market effects of mass deportation from a first-principles, cause-and-effect perspective. This analysis focuses on the 0-12 month horizon and maps how the removal of millions of people from an economy might impact various sectors.
-  
-  The effects branch into two main categories:
-  
-  1. Fewer workers: Leading to labor shortages, wage pressures, production constraints, and potential automation acceleration
-  
-  2. Fewer spenders: Resulting in reduced consumer spending, housing market shifts, and changes in remittance patterns
-  
-  These primary effects cascade through the economy, creating both challenges and opportunities across different sectors. Some industries may face significant disruption while others might see increased demand.
-  
-  This analysis isn't intended as a political statement but rather as a framework for understanding complex market dynamics during demographic shifts. As investors, business leaders, and policymakers consider potential policy changes, understanding these market mechanisms becomes increasingly important.
-  
-  What other economic effects might emerge from large-scale demographic changes that aren't captured in traditional models? #MarketAnalysis #EconomicImpacts #DemographicShifts"
-  
-  twitter: "What happens to markets during mass deportation? I've mapped the economic ripple effects - from labor shortages to reduced consumer spending - and how different sectors might respond. A first-principles analysis of complex market dynamics. #Economics #MarketAnalysis"
-tags: ["economics", "market-analysis", "labor-markets", "consumer-spending", "demographic-shifts", "automation"]
+  facebook: >-
+    What happens to markets when a country implements mass deportation? I've
+    been analyzing the potential economic ripple effects - from labor shortages
+    to reduced consumer spending - and how different sectors might be impacted
+    in the short term.
+
+    This isn't a political statement but a first-principles analysis of market
+    dynamics when millions of workers and consumers are suddenly removed from an
+    economy.
+  linkedin: >-
+    Market Effects Due to Deportation: A First-Principles Analysis
+
+    I've been examining the potential market effects of mass deportation from a
+    first-principles, cause-and-effect perspective. This analysis focuses on the
+    0-12 month horizon and maps how the removal of millions of people from an
+    economy might impact various sectors.
+
+    The effects branch into two main categories:
+
+    1. Fewer workers: Leading to labor shortages, wage pressures, production
+    constraints, and potential automation acceleration
+
+    2. Fewer spenders: Resulting in reduced consumer spending, housing market
+    shifts, and changes in remittance patterns
+
+    These primary effects cascade through the economy, creating both challenges
+    and opportunities across different sectors. Some industries may face
+    significant disruption while others might see increased demand.
+
+    This analysis isn't intended as a political statement but rather as a
+    framework for understanding complex market dynamics during demographic
+    shifts. As investors, business leaders, and policymakers consider potential
+    policy changes, understanding these market mechanisms becomes increasingly
+    important.
+
+    What other economic effects might emerge from large-scale demographic
+    changes that aren't captured in traditional models? #MarketAnalysis
+    #EconomicImpacts #DemographicShifts
+  twitter: >-
+    What happens to markets during mass deportation? I've mapped the economic
+    ripple effects - from labor shortages to reduced consumer spending - and how
+    different sectors might respond. A first-principles analysis of complex
+    market dynamics. #Economics #MarketAnalysis
+tags:
+  - economics
+  - market-analysis
+  - labor-markets
+  - consumer-spending
+  - demographic-shifts
+  - automation
 ---
 
 Mass deportation is a very complex issue with many different factors at play. This post is not an attempt to provide a comprehensive analysis of the potential market effects of mass deportation, but rather a starting point for understanding the potential market effects of mass deportation.

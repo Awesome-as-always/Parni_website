@@ -43,10 +43,11 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
   // Get the directory path from the slug segments
   const dirPath = [section, ...slugSegments.slice(0, -1)].join('/');
 
-  // If we have a directory path and the image path includes 'images/', 
-  // assume it's relative to the markdown file's directory
+  // If we have a directory path and the image path includes 'images/',
   if (dirPath && cleanImagePath.includes('images/')) {
-    return `/${dirPath}/${cleanImagePath}`;
+    // Extract the filename and ensure we have the full path from the root
+    const filename = cleanImagePath.split('images/').pop() || '';
+    return `/${dirPath}/images/${filename}`;
   }
 
   // If the path starts with the section name, don't add it again

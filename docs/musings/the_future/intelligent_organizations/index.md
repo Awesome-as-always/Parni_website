@@ -3,7 +3,10 @@ draft: false
 date: 2025-02-03
 title: "Intelligent Organizations"
 description: "The Next Evolution of Organizations"
-image: ./images/intelligent_organization.jpeg
+coverImage:
+  url: ./images/intelligent_organization.jpeg
+  alt: A dynamic multi-scale network where emerald growth patterns interweave with electric blue intelligence nodes, showing the evolution of organizational structures through transparent layers of increasing complexity
+  caption: Generated illustration
 categories:
   - Business
   - Technology

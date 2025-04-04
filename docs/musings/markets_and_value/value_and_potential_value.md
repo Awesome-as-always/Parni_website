@@ -1,41 +1,85 @@
 ---
-title: "Value and Potential Value: The first principles of existance"
-date: 2023-11-15
-description: "Exploring the fundamental connection between physics and human values through the lens of persistence and existence."
-categories: ["Philosophy", "Physics", "Economics", "Value Theory"]
-author: "Ian Derrington"
-coverImage: "./images/wisdom_value.jpeg"
+title: 'Value and Potential Value: The first principles of existance'
+date: 2023-11-15T00:00:00.000Z
+description: >-
+  Exploring the fundamental connection between physics and human values through
+  the lens of persistence and existence.
+categories:
+  - Philosophy
+  - Physics
+  - Economics
+  - Value Theory
+author: Ian Derrington
+coverImage:
+  url: ./images/value_and_potential_value.png
+  alt: Illustration for value_and_potential_value
+  caption: Generated illustration
 bullets:
-  - "Connection between physical laws and human value systems"
-  - "Duration and sustainability in value creation"
-  - "Markets as tools vs true value generation"
+  - Connection between physical laws and human value systems
+  - Duration and sustainability in value creation
+  - Markets as tools vs true value generation
 shareBlurbs:
-  facebook: "What if the laws of physics and our daily lives aren't so different after all? I've been exploring how both share a fundamental drive: persistence.
-  
-  Strip away all the complexity, and what does value actually mean? I'd argue it's simply this: something has value when it helps sustain existence. Not just immediate survival, but the rich, ongoing experiment of life itself."
-  
-  linkedin: "I've been exploring the fundamental principles that connect physics and human values, and I've come to believe they share a common foundation: the drive for persistence.
-  
-  When we examine what truly creates value - not just price or profit, but actual worth - we find that it's ultimately about sustaining existence. Something has value when it helps maintain or enhance the ongoing experiment of life itself.
-  
-  This perspective reveals several important insights:
-  
-  1. Duration matters tremendously. Things that benefit us for longer periods create more value than fleeting pleasures or temporary solutions. A viral app might generate billions in economic activity, but a water purification technique that serves generations creates far more actual value.
-  
-  2. Markets are brilliant tools but terrible masters. They efficiently allocate resources but often conflate price with value, measuring only what can be captured privately in the near term while remaining blind to value that's shared widely or realized in the distant future.
-  
-  3. The distinction between creating value and extracting it is crucial. Creating value means leaving the world with more potential for sustained existence than you found it. Extracting value means capturing existing value without adding to it—or worse, reducing the total.
-  
-  4. Existence precedes everything else. Without existence, there can be no value, no meaning, no experience. This suggests that preserving and expanding the sphere of conscious existence is the bedrock upon which all other values must be built.
-  
-  The ultimate challenge for individuals, organizations, and civilizations is simple but profound: create more value than you consume. This isn't just a moral sentiment—it's the mathematical requirement for sustainable existence.
-  
-  What gives me hope is that once we view the world through this lens, many seemingly intractable problems become more solvable. Not easy, but at least clear in principle.
-  
-  How do you think about value creation versus extraction in your work? #ValueTheory #Sustainability #FirstPrinciples"
-  
-  twitter: "What if physics and human values share a common foundation? I argue that true value is about sustaining existence - and this perspective changes everything from how we should think about markets to what makes something truly worthwhile. #ValueTheory #FirstPrinciples"
-tags: ["philosophy", "physics", "economics", "value-theory", "sustainability", "existence"]
+  facebook: >-
+    What if the laws of physics and our daily lives aren't so different after
+    all? I've been exploring how both share a fundamental drive: persistence.
+
+    Strip away all the complexity, and what does value actually mean? I'd argue
+    it's simply this: something has value when it helps sustain existence. Not
+    just immediate survival, but the rich, ongoing experiment of life itself.
+  linkedin: >-
+    I've been exploring the fundamental principles that connect physics and
+    human values, and I've come to believe they share a common foundation: the
+    drive for persistence.
+
+    When we examine what truly creates value - not just price or profit, but
+    actual worth - we find that it's ultimately about sustaining existence.
+    Something has value when it helps maintain or enhance the ongoing experiment
+    of life itself.
+
+    This perspective reveals several important insights:
+
+    1. Duration matters tremendously. Things that benefit us for longer periods
+    create more value than fleeting pleasures or temporary solutions. A viral
+    app might generate billions in economic activity, but a water purification
+    technique that serves generations creates far more actual value.
+
+    2. Markets are brilliant tools but terrible masters. They efficiently
+    allocate resources but often conflate price with value, measuring only what
+    can be captured privately in the near term while remaining blind to value
+    that's shared widely or realized in the distant future.
+
+    3. The distinction between creating value and extracting it is crucial.
+    Creating value means leaving the world with more potential for sustained
+    existence than you found it. Extracting value means capturing existing value
+    without adding to it—or worse, reducing the total.
+
+    4. Existence precedes everything else. Without existence, there can be no
+    value, no meaning, no experience. This suggests that preserving and
+    expanding the sphere of conscious existence is the bedrock upon which all
+    other values must be built.
+
+    The ultimate challenge for individuals, organizations, and civilizations is
+    simple but profound: create more value than you consume. This isn't just a
+    moral sentiment—it's the mathematical requirement for sustainable existence.
+
+    What gives me hope is that once we view the world through this lens, many
+    seemingly intractable problems become more solvable. Not easy, but at least
+    clear in principle.
+
+    How do you think about value creation versus extraction in your work?
+    #ValueTheory #Sustainability #FirstPrinciples
+  twitter: >-
+    What if physics and human values share a common foundation? I argue that
+    true value is about sustaining existence - and this perspective changes
+    everything from how we should think about markets to what makes something
+    truly worthwhile. #ValueTheory #FirstPrinciples
+tags:
+  - philosophy
+  - physics
+  - economics
+  - value-theory
+  - sustainability
+  - existence
 ---
 
 # Value and Potential Value: First Principles of Existence

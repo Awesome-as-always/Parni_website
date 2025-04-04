@@ -1,8 +1,10 @@
 ---
 draft: false
-date: 2020-01-01
-title: "The Honest Majority"
-description: "An initiative encouraging thoughtful and effective honesty beyond zero-sum outcomes"
+date: 2020-01-01T00:00:00.000Z
+title: The Honest Majority
+description: >-
+  An initiative encouraging thoughtful and effective honesty beyond zero-sum
+  outcomes
 image: ./images/thm.png
 categories:
   - Non-Profit
@@ -13,9 +15,21 @@ bullets:
   - Focuses on intentional use of thoughtful and effective honesty
   - Uses storytelling to share important considerations about truth
 shareBlurbs:
-  facebook: "The Honest Majority is an initiative I helped establish to encourage thoughtful and effective honesty in our communications. It uses storytelling to explore how truth can transform our interactions."
-  linkedin: "I helped establish The Honest Majority, an initiative that encourages us to shift our perceptions beyond zero-sum outcomes through the intentional use of thoughtful and effective honesty."
-  twitter: "The Honest Majority: Using storytelling to promote thoughtful and effective honesty in our communications. #HonestMajority #TruthMatters"
+  facebook: >-
+    The Honest Majority is an initiative I helped establish to encourage
+    thoughtful and effective honesty in our communications. It uses storytelling
+    to explore how truth can transform our interactions.
+  linkedin: >-
+    I helped establish The Honest Majority, an initiative that encourages us to
+    shift our perceptions beyond zero-sum outcomes through the intentional use
+    of thoughtful and effective honesty.
+  twitter: >-
+    The Honest Majority: Using storytelling to promote thoughtful and effective
+    honesty in our communications. #HonestMajority #TruthMatters
+coverImage:
+  url: ./images/the_honest_majority.png
+  alt: Illustration for the_honest_majority
+  caption: Generated illustration
 ---
 
 # The Honest Majority

@@ -1,11 +1,17 @@
 ---
-title: Daily Entropy 
-date: 2024-11-10
-authors: [ianderrington]
-description: Entropy is a fundamental force that drives everything towards increasing disorder. Only energy keeps it in check. Thats why you're always trying to keep your room clean.
+title: Daily Entropy
+date: 2024-11-10T00:00:00.000Z
+authors:
+  - ianderrington
+description: >-
+  Entropy is a fundamental force that drives everything towards increasing
+  disorder. Only energy keeps it in check. Thats why you're always trying to
+  keep your room clean.
 image: ./images/office_entropy.jpeg
 bullets:
-  - Entropy is a fundamental force that drives systems towards increasing disorder
+  - >-
+    Entropy is a fundamental force that drives systems towards increasing
+    disorder
   - Simple systems become complex as more elements are added
   - Maintaining order requires conscious effort and energy
   - Understanding entropy helps explain everyday organizational challenges
@@ -14,24 +20,44 @@ categories:
   - Science
   - Future
 shareBlurbs:
-  facebook: "Why is it so easy for your desk to look messy? Things moved around and increasingly out of place? Well, that is due to entropy!
-  
-  Entropy affects our everyday lives. Why you lose or mismatch socks if you don't prepare them properly? Why are a lot of electronics cheaper to produce new, than to repair. It turns out there's important reasons behind why maintaining order feels like an uphill battle. That is because it is."
-  
-  linkedin: "I've been exploring the concept of entropy as it applies to our everyday organizational challenges and systems design. This fundamental force of physics has profound implications for how we structure our work and lives.
-  
-  Entropy explains why maintaining order requires constant energy input - whether it's organizing your desk, managing a complex project, or maintaining software systems. As complexity increases, the number of possible disordered states grows exponentially, making maintenance increasingly difficult.
-  
-  I've found that understanding entropy helps develop better strategies for managing complexity:
-  
-  1. Simplicity is sustainable - fewer components mean fewer potential failure points
-  2. Similar components are easier to manage than diverse ones
-  3. Every new element adds complexity exponentially
-  4. Perfect organization everywhere is impossible - we must prioritize where to spend our organizational energy
-  
-  How do you manage complexity in your systems? Have you found effective strategies for minimizing entropy in your professional environment? #SystemsThinking #Complexity #OrganizationalDesign"
-  
-  twitter: "Why your desk always looks like a tornado hit it: the science of entropy in everyday life. Turns out physics explains why keeping things organized feels like fighting an uphill battle! #Entropy #Organization #SystemsThinking"
+  facebook: >-
+    Why is it so easy for your desk to look messy? Things moved around and
+    increasingly out of place? Well, that is due to entropy!
+
+    Entropy affects our everyday lives. Why you lose or mismatch socks if you
+    don't prepare them properly? Why are a lot of electronics cheaper to produce
+    new, than to repair. It turns out there's important reasons behind why
+    maintaining order feels like an uphill battle. That is because it is.
+  linkedin: >-
+    I've been exploring the concept of entropy as it applies to our everyday
+    organizational challenges and systems design. This fundamental force of
+    physics has profound implications for how we structure our work and lives.
+
+    Entropy explains why maintaining order requires constant energy input -
+    whether it's organizing your desk, managing a complex project, or
+    maintaining software systems. As complexity increases, the number of
+    possible disordered states grows exponentially, making maintenance
+    increasingly difficult.
+
+    I've found that understanding entropy helps develop better strategies for
+    managing complexity:
+
+    1. Simplicity is sustainable - fewer components mean fewer potential failure
+    points 2. Similar components are easier to manage than diverse ones 3. Every
+    new element adds complexity exponentially 4. Perfect organization everywhere
+    is impossible - we must prioritize where to spend our organizational energy
+
+    How do you manage complexity in your systems? Have you found effective
+    strategies for minimizing entropy in your professional environment?
+    #SystemsThinking #Complexity #OrganizationalDesign
+  twitter: >-
+    Why your desk always looks like a tornado hit it: the science of entropy in
+    everyday life. Turns out physics explains why keeping things organized feels
+    like fighting an uphill battle! #Entropy #Organization #SystemsThinking
+coverImage:
+  url: ./images/daily_entropy.png
+  alt: Illustration for daily_entropy
+  caption: Generated illustration
 ---
 
 *Why Your Desk Always Looks Like a Tornado Hit It*

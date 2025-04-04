@@ -1,20 +1,44 @@
 ---
 draft: false
-date: 2025-02-02
-title: "Extremists Are Always Wrong"
-description: "Why that statement sounds paradoxical and how to resolve it"
-categories: ["Critical Thinking"]
-author: "Ian Derrington"
-coverImage: "./images/default-musings.jpg"
+date: 2025-02-02T00:00:00.000Z
+title: Extremists Are Always Wrong
+description: Why that statement sounds paradoxical and how to resolve it
+categories:
+  - Critical Thinking
+author: Ian Derrington
+coverImage:
+  url: ./images/extremists_are_always_wrong.png
+  alt: Illustration for extremists_are_always_wrong
+  caption: Generated illustration
 bullets:
-  - "Paradox and resolution of extremist thinking"
-  - "Difference between definitions and measurements"
-  - "Why dogmatic thinking fails in a complex world"
+  - Paradox and resolution of extremist thinking
+  - Difference between definitions and measurements
+  - Why dogmatic thinking fails in a complex world
 shareBlurbs:
-  facebook: "Is saying 'extremists are always wrong' itself an extreme statement? Explore this fascinating paradox and discover why extremism fails in a complex world that demands nuance, evidence, and adaptability. Learn how dogmatic thinking leads us astray and why embracing complexity leads to better outcomes."
-  linkedin: "The statement 'extremists are always wrong' might sound paradoxical, but it reveals a profound truth about critical thinking. In this article, I explore how extremist positions reject nuance, ignore contradictory evidence, and fail to adapt to our complex reality. Discover why dogmatic thinking is fundamentally flawed and how embracing complexity and continuous learning leads to more accurate understanding of our world. #CriticalThinking #Epistemology #DecisionMaking"
-  twitter: "Is saying 'extremists are always wrong' itself extreme? Explore this paradox and discover why extremism fails in our complex world that demands nuance, evidence, and adaptability. #CriticalThinking #Paradox"
-tags: ["critical-thinking", "paradox", "epistemology", "logic", "philosophy", "evidence-based-thinking"]
+  facebook: >-
+    Is saying 'extremists are always wrong' itself an extreme statement? Explore
+    this fascinating paradox and discover why extremism fails in a complex world
+    that demands nuance, evidence, and adaptability. Learn how dogmatic thinking
+    leads us astray and why embracing complexity leads to better outcomes.
+  linkedin: >-
+    The statement 'extremists are always wrong' might sound paradoxical, but it
+    reveals a profound truth about critical thinking. In this article, I explore
+    how extremist positions reject nuance, ignore contradictory evidence, and
+    fail to adapt to our complex reality. Discover why dogmatic thinking is
+    fundamentally flawed and how embracing complexity and continuous learning
+    leads to more accurate understanding of our world. #CriticalThinking
+    #Epistemology #DecisionMaking
+  twitter: >-
+    Is saying 'extremists are always wrong' itself extreme? Explore this paradox
+    and discover why extremism fails in our complex world that demands nuance,
+    evidence, and adaptability. #CriticalThinking #Paradox
+tags:
+  - critical-thinking
+  - paradox
+  - epistemology
+  - logic
+  - philosophy
+  - evidence-based-thinking
 ---
 
 Is the title a little bit extreme? Yes, it is. But it's also true. Extremists are always wrong. But we'll have to figure out why the statement itself is _not_ wrong.

@@ -1,8 +1,8 @@
 ---
 draft: true
-date: 2025-02-03
-title: "Organizations as Code"
-description: "The Next Evolution to Enable AI-Native Companies"
+date: 2025-02-03T00:00:00.000Z
+title: Organizations as Code
+description: The Next Evolution to Enable AI-Native Companies
 categories:
   - Business
   - Technology
@@ -10,30 +10,58 @@ categories:
   - Super AI
 bullets:
   - We have 'infrastructure as code'. What's next?
-  - Treating all organizational processes as enabled and managed by version-controlled code
-  - Beyond AI-Native companies, 'Organizations as Code' enable AI systems to understand and help evolve company operations at foundational levels. 
+  - >-
+    Treating all organizational processes as enabled and managed by
+    version-controlled code
+  - >-
+    Beyond AI-Native companies, 'Organizations as Code' enable AI systems to
+    understand and help evolve company operations at foundational levels.
 shareBlurbs:
-  facebook: "We have 'infrastructure as code' - what's next? I've been exploring the concept of 'Organizations as Code' - treating all organizational processes as enabled and managed by version-controlled code. This approach could enable truly AI-native companies where AI systems understand and help evolve operations at foundational levels."
-  
-  linkedin: "Organizations as Code: The Next Evolution of Business Operations
-  
-  In the world of technology, some of the biggest leaps forward happen when an existing paradigm is applied to a new domain. Infrastructure as Code (IaC) revolutionized how we manage computing resources. What's next? Organizations as Code (OaC).
-  
-  I've been exploring this concept: treating all organizational processes, policies, and structures as enabled and managed by version-controlled code. This isn't just about digitization or automation - it's about creating a new paradigm where:
-  
-  - Organizational processes are defined in machine-readable formats
-  - Changes to company operations follow software development practices (PRs, reviews, testing)
-  - AI systems can understand, reason about, and help evolve company operations
-  - Organizational knowledge is preserved and accessible in structured formats
-  - Companies can adapt and evolve with unprecedented speed and precision
-  
-  This approach enables truly foundationally-AI companies - organizations where artificial intelligence isn't just a tool but an integral part of how the organization functions and evolves.
-  
-  The companies that master this transition will likely have significant advantages in adaptability, institutional knowledge retention, and operational efficiency.
-  
-  What aspects of your organization could benefit from being treated as code? #OrganizationsAsCode #FutureOfWork #AIBusinessTransformation"
-  
-  twitter: "We have 'infrastructure as code' - what's next? 'Organizations as Code' - treating all organizational processes as version-controlled code that AI can understand, optimize, and help evolve. The future of business operations is programmable. #OrganizationsAsCode"
+  facebook: >-
+    We have 'infrastructure as code' - what's next? I've been exploring the
+    concept of 'Organizations as Code' - treating all organizational processes
+    as enabled and managed by version-controlled code. This approach could
+    enable truly AI-native companies where AI systems understand and help evolve
+    operations at foundational levels.
+  linkedin: >-
+    Organizations as Code: The Next Evolution of Business Operations
+
+    In the world of technology, some of the biggest leaps forward happen when an
+    existing paradigm is applied to a new domain. Infrastructure as Code (IaC)
+    revolutionized how we manage computing resources. What's next? Organizations
+    as Code (OaC).
+
+    I've been exploring this concept: treating all organizational processes,
+    policies, and structures as enabled and managed by version-controlled code.
+    This isn't just about digitization or automation - it's about creating a new
+    paradigm where:
+
+    - Organizational processes are defined in machine-readable formats - Changes
+    to company operations follow software development practices (PRs, reviews,
+    testing) - AI systems can understand, reason about, and help evolve company
+    operations - Organizational knowledge is preserved and accessible in
+    structured formats - Companies can adapt and evolve with unprecedented speed
+    and precision
+
+    This approach enables truly foundationally-AI companies - organizations
+    where artificial intelligence isn't just a tool but an integral part of how
+    the organization functions and evolves.
+
+    The companies that master this transition will likely have significant
+    advantages in adaptability, institutional knowledge retention, and
+    operational efficiency.
+
+    What aspects of your organization could benefit from being treated as code?
+    #OrganizationsAsCode #FutureOfWork #AIBusinessTransformation
+  twitter: >-
+    We have 'infrastructure as code' - what's next? 'Organizations as Code' -
+    treating all organizational processes as version-controlled code that AI can
+    understand, optimize, and help evolve. The future of business operations is
+    programmable. #OrganizationsAsCode
+coverImage:
+  url: ./images/organizations_as_code.png
+  alt: A structured matrix of electric blue code patterns transforming into emerald organizational frameworks, with white data streams flowing through transparent layers showing the evolution from code to living system
+  caption: Generated illustration
 ---
 
 # Organizations as Code: Creating [Foundationally-AI](./foundationally_ai_company.md) Companies

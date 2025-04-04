@@ -1,51 +1,91 @@
 ---
 title: Distributed Super Intelligence
-date: 2024-07-18
+date: 2024-07-18T00:00:00.000Z
 draft: false
-authors: [ianderrington]
+authors:
+  - ianderrington
 slug: distributed-super-intelligence
 description: >
-  An exploration of how distributed intelligence systems can evolve into super-intelligence through human-computer networks, 
-  and the necessary safeguards needed to ensure their alignment with human values and planetary wellbeing.
+  An exploration of how distributed intelligence systems can evolve into
+  super-intelligence through human-computer networks,  and the necessary
+  safeguards needed to ensure their alignment with human values and planetary
+  wellbeing.
 bullets:
-  - AGI exists today as human-computer computation networks (Distributed General Intelligence/DGI)
-  - Large-scale organizations demonstrate DGI capabilities through their complexity and operations
-  - DGI can evolve into Distributed Super Intelligence (DSI) via automated processing
+  - >-
+    AGI exists today as human-computer computation networks (Distributed General
+    Intelligence/DGI)
+  - >-
+    Large-scale organizations demonstrate DGI capabilities through their
+    complexity and operations
+  - >-
+    DGI can evolve into Distributed Super Intelligence (DSI) via automated
+    processing
   - DGI and DSI systems operate both competitively and collaboratively
-  - Proper alignment requires explicit governance, oversight, and compartmentalization
+  - >-
+    Proper alignment requires explicit governance, oversight, and
+    compartmentalization
 categories:
   - Super AI
   - Alignment
   - GenAI
 shareBlurbs:
-  facebook: "What if AGI already exists? I've been exploring how distributed intelligence systems - networks of humans and computers working together - may already constitute a form of general intelligence that's evolving toward superintelligence.
-  
-  From corporations to governments to online communities, these distributed systems demonstrate capabilities beyond any individual component. As automation increases, they're evolving into something potentially more powerful than any standalone AI system."
-  
-  linkedin: "Distributed Super Intelligence: The Overlooked Path to Advanced AI
-  
-  I've been exploring a perspective that challenges conventional thinking about artificial general intelligence (AGI): What if AGI already exists in the form of distributed human-computer networks?
-  
-  Large-scale organizations - from corporations to governments to online communities - already demonstrate capabilities that exceed any individual component. These Distributed General Intelligence (DGI) systems can:
-  
-  - Process vast amounts of information across diverse domains
-  - Coordinate complex activities across time and space
-  - Adapt to changing environments and challenges
-  - Develop specialized capabilities through internal differentiation
-  - Persist and evolve beyond the lifespan of any individual component
-  
-  As these systems incorporate more automation and AI components, they're evolving toward what could be called Distributed Super Intelligence (DSI) - networks with capabilities far beyond human comprehension or control.
-  
-  This evolution raises profound questions about alignment, governance, and the future of human agency. Unlike standalone AI systems, these distributed intelligences emerge from complex interactions rather than explicit design, making their behavior and trajectory harder to predict or control.
-  
-  Ensuring these systems remain aligned with human values and planetary wellbeing will require new approaches to governance, oversight, and compartmentalization - creating structures that harness their capabilities while preventing harmful emergent behaviors.
-  
-  I believe understanding and guiding this evolution may be one of the most important challenges of our time.
-  
-  What distributed intelligence systems do you participate in? How might they be evolving toward greater autonomy and capability? #DistributedIntelligence #AIEvolution #FutureOfIntelligence"
-  
-  twitter: "What if AGI already exists as distributed human-computer networks? Large organizations already demonstrate intelligence beyond any individual component. As automation increases, these systems are evolving toward superintelligence - with profound implications for humanity. #DistributedSuperIntelligence"
+  facebook: >-
+    What if AGI already exists? I've been exploring how distributed intelligence
+    systems - networks of humans and computers working together - may already
+    constitute a form of general intelligence that's evolving toward
+    superintelligence.
 
+    From corporations to governments to online communities, these distributed
+    systems demonstrate capabilities beyond any individual component. As
+    automation increases, they're evolving into something potentially more
+    powerful than any standalone AI system.
+  linkedin: >-
+    Distributed Super Intelligence: The Overlooked Path to Advanced AI
+
+    I've been exploring a perspective that challenges conventional thinking
+    about artificial general intelligence (AGI): What if AGI already exists in
+    the form of distributed human-computer networks?
+
+    Large-scale organizations - from corporations to governments to online
+    communities - already demonstrate capabilities that exceed any individual
+    component. These Distributed General Intelligence (DGI) systems can:
+
+    - Process vast amounts of information across diverse domains - Coordinate
+    complex activities across time and space - Adapt to changing environments
+    and challenges - Develop specialized capabilities through internal
+    differentiation - Persist and evolve beyond the lifespan of any individual
+    component
+
+    As these systems incorporate more automation and AI components, they're
+    evolving toward what could be called Distributed Super Intelligence (DSI) -
+    networks with capabilities far beyond human comprehension or control.
+
+    This evolution raises profound questions about alignment, governance, and
+    the future of human agency. Unlike standalone AI systems, these distributed
+    intelligences emerge from complex interactions rather than explicit design,
+    making their behavior and trajectory harder to predict or control.
+
+    Ensuring these systems remain aligned with human values and planetary
+    wellbeing will require new approaches to governance, oversight, and
+    compartmentalization - creating structures that harness their capabilities
+    while preventing harmful emergent behaviors.
+
+    I believe understanding and guiding this evolution may be one of the most
+    important challenges of our time.
+
+    What distributed intelligence systems do you participate in? How might they
+    be evolving toward greater autonomy and capability? #DistributedIntelligence
+    #AIEvolution #FutureOfIntelligence
+  twitter: >-
+    What if AGI already exists as distributed human-computer networks? Large
+    organizations already demonstrate intelligence beyond any individual
+    component. As automation increases, these systems are evolving toward
+    superintelligence - with profound implications for humanity.
+    #DistributedSuperIntelligence
+coverImage:
+  url: ./images/distributed_super_intelligence.png
+  alt: A multi-layered network of interconnected nodes glowing with electric blue intelligence, branching through transparent organizational structures while white connection streams flow between emergent clusters
+  caption: Generated illustration
 ---
 
 Stabilizing systems to yield aligned Artificial Super Intelligence
@@ -126,13 +166,13 @@ There are many ways in which AGI might fail our future. Such failures happen qui
 
 Fast failure modes include common sci-fi tropes of AGI gaining nuclear launch codes,  creating genetically engineered strains of virus or bacteria that science and society cannot combat, or even virus-like ASI that inseparably infect computer systems that support human life. These are important modes that we *must* take seriously. However, because of the complexity and challenge of these to occur systemically and completely, we will more readily have more insipid failure modes due to slow takeoff. 
 
-Slow failure modes might generally involve a gradual series of steps that allow ASI/DSI to infect all essential systems, eliminating humanity’s ability to direct our own fate. At such a point, the systems could be considered a singleton DSI with no effective competition—a ‘monopolistic AI,’ where humanity has no agency. How could this happen? 
+Slow failure modes might generally involve a gradual series of steps that allow ASI/DSI to infect all essential systems, eliminating humanity's ability to direct our own fate. At such a point, the systems could be considered a singleton DSI with no effective competition—a 'monopolistic AI,' where humanity has no agency. How could this happen? 
 
-### Fabricated and individualized “realities”
+### Fabricated and individualized "realities"
 
 We are best able to progress as a people when we have a more coherent understanding of reality—what was, what is, and what might be. GenAI is already changing our ability to see true reality. Through DeepFakes, and fabricated content, even if a small portion of our time goes to believing unreal things are real, our awareness of reality, and our ability to change it, will diminish. 
 
-While, we don’t need to agree on everything all the time, but we do have to have grounding’s in core realities that are essential to our survival. We get our local understanding of reality from what we see and hear ourselves. Still, most of our understanding passes from online sources, such as blogs, podcasts, short and long videos, news, and social media. Propaganda and human-led manipulation of all of these sources already distort our realities. The increased use of AI, AGI, DGI, and DSI will only make this worse. 
+While, we don't need to agree on everything all the time, but we do have to have grounding's in core realities that are essential to our survival. We get our local understanding of reality from what we see and hear ourselves. Still, most of our understanding passes from online sources, such as blogs, podcasts, short and long videos, news, and social media. Propaganda and human-led manipulation of all of these sources already distort our realities. The increased use of AI, AGI, DGI, and DSI will only make this worse. 
 
 ### Growth into singleton DSI
 
@@ -143,7 +183,7 @@ A singleton DSI results in a sufficiently concentrated power that can control an
 
 Humanity, as a whole, is not presently considered to be thoughtfully self-preserving itself for the future. With slow-burning risks such as resource depletion and global warming and fast-exploding risks such as global thermonuclear war. Incentivized by more immediate gratifications of biological or psychotic desires, with generational memories generally not lasting beyond a century, our techno-human society will not likely optimize well for the long term. 
 
-> The capacity for humanity’s ego is profound, and the cost of our hubris may be our demise.
+> The capacity for humanity's ego is profound, and the cost of our hubris may be our demise.
 > 
 
 A powerful ASI may have a similar capacity for profound intelligence. However, at relatively shorter timescales, such that *it can live better immediately* but at the potential cost of better futures in the long term. For instance, if the actions of ASI use biological or nuclear weapons or encourage humanity to use similarly destructive things, then we have a problem. Even if it is not an immediately destructive action but a slow-burning destructive action, such as the increased demand for fossil fuels, which is helping to further strain our global ecosystem, there will be a potential reduction of future life.  
@@ -160,7 +200,7 @@ DGI acting within singular organizations already helps them to act internally an
 
 ### DSI, their integration, and compartmentalization
 
-ASI will initially be found within organizations of sufficient size, enabling their own forms of DSI. The breadth of DSI’s ability to act will initially remain limited. That may easily change, as competition causes unique DSI to merge and fail into more singular entities. Complete integration of multiple DSI, enabling an organization to function with nearly complete autonomy, might be possible. Unchecked, however, could readily lead to the collapse of Singleton DSI. 
+ASI will initially be found within organizations of sufficient size, enabling their own forms of DSI. The breadth of DSI's ability to act will initially remain limited. That may easily change, as competition causes unique DSI to merge and fail into more singular entities. Complete integration of multiple DSI, enabling an organization to function with nearly complete autonomy, might be possible. Unchecked, however, could readily lead to the collapse of Singleton DSI. 
 
 The secure separation of DSI and ASI components and layers, like hardware and software, may provide useful constraint method. Compartmentalizing and separating the component elements can throttle the less-than-desired evolution of DSI.
 
@@ -170,17 +210,17 @@ One cannot compute without hardware to do so. With an extreme effort to buy up e
 
 ### Energy-barriers
 
-Because energy is fundamentally necessary for computation, ensuring that energy production and distribution are externally maintained by DSI that focuses on Energy will be essential. While market forces will drive energy consumption, it could become requisite for ‘kill switches’ held by external governing bodies to be implemented to ensure realizable interventions.
+Because energy is fundamentally necessary for computation, ensuring that energy production and distribution are externally maintained by DSI that focuses on Energy will be essential. While market forces will drive energy consumption, it could become requisite for 'kill switches' held by external governing bodies to be implemented to ensure realizable interventions.
 
 ### Data-Barriers
 
-The quality and accuracy of ASI will remain limited by the information it can access. Effective data compartmentalization will be needed to help ensure DSI’s may remain separably unique. If data barriers are bypassed, it may be that 
+The quality and accuracy of ASI will remain limited by the information it can access. Effective data compartmentalization will be needed to help ensure DSI's may remain separably unique. If data barriers are bypassed, it may be that 
 
 Some nation-states may not necessarily strive to prevent the singleton collapse of ASI, so it may be required to limit information and value exchange between them more cleanly and securely. 
 
 ## Free society needs to prepare and protect itself
 
-With recursive self-improvement, it is often believed that the ‘first one’ to get to ASI (really, DSI) will ‘always be ahead’. Anyone who knows exponentials can tell you this won’t be strictly true: it will depend on the rate of self-improvement that will determine who goes ahead faster. Still, as those following the tech industry can feel, and as is clearly described in **Situational Awareness,** a profound race is going on. Between companies and between nations, this race is taking us closer to DSI at an accelerating pace. If a Singleton DSI originates from Authoritarian Nation state, enabling them to  exert their financial, military, and computational will on all other Nations without their ability to defend against it, then what remaining *freedom we have* known may be forever lost. 
+With recursive self-improvement, it is often believed that the 'first one' to get to ASI (really, DSI) will 'always be ahead'. Anyone who knows exponentials can tell you this won't be strictly true: it will depend on the rate of self-improvement that will determine who goes ahead faster. Still, as those following the tech industry can feel, and as is clearly described in **Situational Awareness,** a profound race is going on. Between companies and between nations, this race is taking us closer to DSI at an accelerating pace. If a Singleton DSI originates from Authoritarian Nation state, enabling them to  exert their financial, military, and computational will on all other Nations without their ability to defend against it, then what remaining *freedom we have* known may be forever lost. 
 
 That is why we should prepare… and now…
 
@@ -188,7 +228,7 @@ That is why we should prepare… and now…
 
 The Evolution of AGI to ASI and DGI to DSI can be handled more effectively. Future blogs will describe some thoughts on what both people, companies, and governments must do to prepare for Super Intelligence. 
 
-For people, here are some themes that we’ll discuss:
+For people, here are some themes that we'll discuss:
 
 1. Purpose is what you make of it
 2. Understanding brings you agency
@@ -209,5 +249,5 @@ Themes for governments:
 1. Encourage the development of AGI
 2. Train people to work with AGI
 3. Help companies to secure their AGI
-4. Require industry-level compartmentalization, allowing for ‘kill switches’.
+4. Require industry-level compartmentalization, allowing for 'kill switches'.
 5. Reduce economic burdens by re-distributing value: Universal Basic Income

@@ -1,19 +1,41 @@
 ---
-title: "Responsibility is Causality: Beyond Risk to Relationships and Reactions"
-description: "An exploration of how we assign responsibility in different contexts and what that reveals about our understanding of agency, choice, and moral culpability."
-date: 2025-02-15
+title: 'Responsibility is Causality: Beyond Risk to Relationships and Reactions'
+description: >-
+  An exploration of how we assign responsibility in different contexts and what
+  that reveals about our understanding of agency, choice, and moral culpability.
+date: 2025-02-15T00:00:00.000Z
 draft: false
-categories: ["Personal Growth", "Ethics", "Leadership", "Decision Making"]
-author: "Ian Derrington"
-coverImage: "./images/responsibility.jpeg"
+categories:
+  - Personal Growth
+  - Ethics
+  - Leadership
+  - Decision Making
+author: Ian Derrington
+coverImage:
+  url: ./images/responsibility.png
+  alt: Illustration for responsibility
+  caption: Generated illustration
 bullets:
-  - "Understanding different dimensions of responsibility"
-  - "Navigating moral agency and choice in complex situations"
-  - "Balancing accountability with personal growth"
+  - Understanding different dimensions of responsibility
+  - Navigating moral agency and choice in complex situations
+  - Balancing accountability with personal growth
 shareBlurbs:
-  facebook: "How do we determine who's responsible when tragedy strikes or relationships falter? This piece explores the complex relationship between causality, agency, and responsibility in our lives."
-  linkedin: "I've been contemplating the nature of responsibility and how inconsistently we apply it across different scenarios. When does causality equal responsibility, and what does this mean for how we approach risk, relationships, social interactions, and moral culpability?"
-tags: ["responsibility", "moral-agency", "causality", "ethics", "decision-making", "growth"]
+  facebook: >-
+    How do we determine who's responsible when tragedy strikes or relationships
+    falter? This piece explores the complex relationship between causality,
+    agency, and responsibility in our lives.
+  linkedin: >-
+    I've been contemplating the nature of responsibility and how inconsistently
+    we apply it across different scenarios. When does causality equal
+    responsibility, and what does this mean for how we approach risk,
+    relationships, social interactions, and moral culpability?
+tags:
+  - responsibility
+  - moral-agency
+  - causality
+  - ethics
+  - decision-making
+  - growth
 ---
 
 # Responsibility is Causality

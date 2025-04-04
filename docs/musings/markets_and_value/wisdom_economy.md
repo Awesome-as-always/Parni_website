@@ -1,38 +1,78 @@
 ---
-title: "The Wisdom Economy"
-date: 2022-02-03
-description: "Exploring a new economic paradigm where value is measured by contribution to society's long-term survival and flourishing, enabled by AI and simulation technologies."
+title: The Wisdom Economy
+date: 2022-02-03T00:00:00.000Z
+description: >-
+  Exploring a new economic paradigm where value is measured by contribution to
+  society's long-term survival and flourishing, enabled by AI and simulation
+  technologies.
 draft: false
-categories: ["Business", "Technology", "AI", "Super AI", "Economics", "Future"]
-author: "Ian Derrington"
-coverImage: "./images/wisdom_economy.jpg"
+categories:
+  - Business
+  - Technology
+  - AI
+  - Super AI
+  - Economics
+  - Future
+author: Ian Derrington
+coverImage:
+  url: ./images/wisdom_economy.png
+  alt: Illustration for wisdom_economy
+  caption: Generated illustration
 bullets:
   - Wisdom, the application of knowledge, is essential to survival.
   - Wisdom is the most valuable resource in the world.
   - The Wisdom Economy is a new economic system that values wisdom above wealth.
 shareBlurbs:
-  facebook: "What would happen if people were paid based on how much their profession actually benefited society? I've been exploring the concept of a 'Wisdom Economy' - where wisdom, not just wealth, becomes our most valued resource.
-  
-  This thought experiment challenges our current economic structures and asks: what if we truly valued what matters most for our collective survival?"
-  
-  linkedin: "The Wisdom Economy: Reimagining Value in Society
-  
-  I've been exploring a provocative thought experiment: What would happen if people were paid based on how much their profession actually benefited society?
-  
-  This question leads to the concept of a 'Wisdom Economy' - an economic system that values wisdom above wealth. In this framework:
-  
-  - Wisdom, defined as the effective application of knowledge, becomes our most precious resource
-  - Economic incentives align with activities that genuinely benefit collective wellbeing
-  - Our metrics of success shift from wealth accumulation to wisdom generation
-  
-  This isn't just a utopian fantasy - it's a serious consideration of how we might restructure our economic incentives to address the complex challenges facing humanity. As AI and automation continue to transform our economy, we have an opportunity to reconsider what we truly value and how we reward contribution.
-  
-  The transition to a wisdom-based economy would require profound shifts in our institutions, metrics, and cultural values. But the potential benefits - from more sustainable resource use to better alignment between individual success and collective wellbeing - could be transformative.
-  
-  What professions do you think would be valued differently in a wisdom economy? How might your own work be evaluated through this lens? #WisdomEconomy #EconomicTransformation #FutureOfWork"
-  
-  twitter: "What if people were paid based on how much their profession actually benefited society? Exploring the concept of a 'Wisdom Economy' - where what we truly value aligns with what ensures our collective survival and flourishing. #WisdomEconomy #EconomicReform"
-tags: ["economics", "wisdom", "artificial-intelligence", "future-of-work", "social-value", "simulation", "cryptocurrency", "blockchain"]
+  facebook: >-
+    What would happen if people were paid based on how much their profession
+    actually benefited society? I've been exploring the concept of a 'Wisdom
+    Economy' - where wisdom, not just wealth, becomes our most valued resource.
+
+    This thought experiment challenges our current economic structures and asks:
+    what if we truly valued what matters most for our collective survival?
+  linkedin: >-
+    The Wisdom Economy: Reimagining Value in Society
+
+    I've been exploring a provocative thought experiment: What would happen if
+    people were paid based on how much their profession actually benefited
+    society?
+
+    This question leads to the concept of a 'Wisdom Economy' - an economic
+    system that values wisdom above wealth. In this framework:
+
+    - Wisdom, defined as the effective application of knowledge, becomes our
+    most precious resource - Economic incentives align with activities that
+    genuinely benefit collective wellbeing - Our metrics of success shift from
+    wealth accumulation to wisdom generation
+
+    This isn't just a utopian fantasy - it's a serious consideration of how we
+    might restructure our economic incentives to address the complex challenges
+    facing humanity. As AI and automation continue to transform our economy, we
+    have an opportunity to reconsider what we truly value and how we reward
+    contribution.
+
+    The transition to a wisdom-based economy would require profound shifts in
+    our institutions, metrics, and cultural values. But the potential benefits -
+    from more sustainable resource use to better alignment between individual
+    success and collective wellbeing - could be transformative.
+
+    What professions do you think would be valued differently in a wisdom
+    economy? How might your own work be evaluated through this lens?
+    #WisdomEconomy #EconomicTransformation #FutureOfWork
+  twitter: >-
+    What if people were paid based on how much their profession actually
+    benefited society? Exploring the concept of a 'Wisdom Economy' - where what
+    we truly value aligns with what ensures our collective survival and
+    flourishing. #WisdomEconomy #EconomicReform
+tags:
+  - economics
+  - wisdom
+  - artificial-intelligence
+  - future-of-work
+  - social-value
+  - simulation
+  - cryptocurrency
+  - blockchain
 ---
 
 Here is a thought experiment. Undoubtedly already suggested by many smart people. What would happen if the amount every person was paid, was actually reflected in the amount that their profession benefitted society?

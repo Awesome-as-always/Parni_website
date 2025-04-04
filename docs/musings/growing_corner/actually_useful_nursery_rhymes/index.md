@@ -2,7 +2,6 @@
 draft: false
 date: 2025-03-12T21:41:16.176Z
 title: Actually Useful Nursery Rhymes
-image: ../images/allegory.jpeg
 description: |
   A collection of nursery rhymes that are _actually useful_ because they teach
   real concepts while maintaining the familiar rhythm and structure of classic

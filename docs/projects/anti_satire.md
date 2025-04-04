@@ -1,8 +1,8 @@
 ---
 draft: false
-date: 2024-10-01
-title: "AntiSatire.org"
-description: "A tongue-in-cheek project addressing the challenges of excessive satire online"
+date: 2024-10-01T00:00:00.000Z
+title: AntiSatire.org
+description: A tongue-in-cheek project addressing the challenges of excessive satire online
 image: ./images/social_share_v1.png
 categories:
   - Non-Profit
@@ -13,9 +13,20 @@ bullets:
   - Self-satirizing while making a serious point about online content
   - Created in response to the proliferation of useless content online
 shareBlurbs:
-  facebook: "AntiSatire.org is my tongue-in-cheek project addressing the challenges of too much satire online. It's self-satirizing while making a serious point!"
-  linkedin: "I created AntiSatire.org to address the proliferation of useless satirical content online. It's a bit self-satirizing while making a serious point about information quality."
-  twitter: "AntiSatire.org: Fighting satire with satire to make a point about online content quality. #AntiSatire #OnlineContent"
+  facebook: >-
+    AntiSatire.org is my tongue-in-cheek project addressing the challenges of
+    too much satire online. It's self-satirizing while making a serious point!
+  linkedin: >-
+    I created AntiSatire.org to address the proliferation of useless satirical
+    content online. It's a bit self-satirizing while making a serious point
+    about information quality.
+  twitter: >-
+    AntiSatire.org: Fighting satire with satire to make a point about online
+    content quality. #AntiSatire #OnlineContent
+coverImage:
+  url: ./images/anti_satire.png
+  alt: Illustration for anti_satire
+  caption: Generated illustration
 ---
 
 # AntiSatire.org

@@ -58,15 +58,18 @@ function getImagePath(coverImage: CoverImage | string | null | undefined, fallba
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-  // Get the parent directory path (excluding the current file name)
+  // Get the parent directory path from the full slug
   const slugParts = fullSlug.split('/');
-  const parentDir = slugParts.slice(0, -1).join('/');
+  // For index files, we want the parent directory
+  const isIndex = slugParts[slugParts.length - 1] === 'index';
+  const parentDir = isIndex ? slugParts.slice(0, -1).join('/') : slugParts.join('/');
 
   // For images in the images/ directory, look in the parent directory
   if (cleanImagePath.includes('images/')) {
     // Extract the filename from the path, removing any duplicate images/ references
     const filename = cleanImagePath.split('images/').pop() || '';
-    return `/${parentDir}/images/${filename}`;
+    // Use the full parent directory path
+    return parentDir ? `/${parentDir}/images/${filename}` : `/images/${filename}`;
   }
 
   // If the path starts with the section name, don't add it again

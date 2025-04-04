@@ -1,8 +1,11 @@
 ---
 title: Entropy, Durability, and Complexity
-date: 2024-11-12
-authors: [ianderrington]
-description: Exploring the relationship between complexity, durability, and entropy - why complex systems are more fragile and require more energy to maintain.
+date: 2024-11-12T00:00:00.000Z
+authors:
+  - ianderrington
+description: >-
+  Exploring the relationship between complexity, durability, and entropy - why
+  complex systems are more fragile and require more energy to maintain.
 image: ./images/broken_complex_system.jpeg
 bullets:
   - Complex systems have more potential failure points than simple ones
@@ -14,17 +17,34 @@ categories:
   - Science
   - Systems Thinking
 shareBlurbs:
-  facebook: "Why do complex things break more easily than simple ones? It's not just bad luck - it's physics! Explore how entropy affects durability and why your smartphone is more fragile than a hammer."
-  
-  linkedin: "I've been exploring the fascinating relationship between complexity, durability, and entropy. This fundamental principle explains why our most sophisticated technologies often require the most maintenance.
-  
-  As systems become more complex, they develop more potential failure points and require exponentially more energy to maintain. This has profound implications for how we design everything from consumer products to organizational systems.
-  
-  Understanding these relationships can help us create more sustainable technologies and organizations by finding the optimal balance between functionality and simplicity.
-  
-  How do you approach this balance in your work? #SystemsThinking #Sustainability #EntropyInAction"
-  
-  twitter: "The more complex something is, the more ways it can break - it's not just Murphy's Law, it's physics! Exploring the relationship between entropy, durability, and complexity. #SystemsThinking #Entropy"
+  facebook: >-
+    Why do complex things break more easily than simple ones? It's not just bad
+    luck - it's physics! Explore how entropy affects durability and why your
+    smartphone is more fragile than a hammer.
+  linkedin: >-
+    I've been exploring the fascinating relationship between complexity,
+    durability, and entropy. This fundamental principle explains why our most
+    sophisticated technologies often require the most maintenance.
+
+    As systems become more complex, they develop more potential failure points
+    and require exponentially more energy to maintain. This has profound
+    implications for how we design everything from consumer products to
+    organizational systems.
+
+    Understanding these relationships can help us create more sustainable
+    technologies and organizations by finding the optimal balance between
+    functionality and simplicity.
+
+    How do you approach this balance in your work? #SystemsThinking
+    #Sustainability #EntropyInAction
+  twitter: >-
+    The more complex something is, the more ways it can break - it's not just
+    Murphy's Law, it's physics! Exploring the relationship between entropy,
+    durability, and complexity. #SystemsThinking #Entropy
+coverImage:
+  url: ./images/entropy_durability_and_complexity.png
+  alt: Illustration for entropy_durability_and_complexity
+  caption: Generated illustration
 ---
 
 *Why Complex Things Break More Easily Than Simple Ones*

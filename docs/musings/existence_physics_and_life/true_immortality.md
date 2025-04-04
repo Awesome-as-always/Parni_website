@@ -1,8 +1,8 @@
 ---
 draft: true
-date: 2025-02-08
-title: "True Immortality"
-description: "True Immortality: The Eternal Battle Against the Inevitable."
+date: 2025-02-08T00:00:00.000Z
+title: True Immortality
+description: 'True Immortality: The Eternal Battle Against the Inevitable.'
 categories:
   - Religion
   - Philosophy
@@ -11,25 +11,53 @@ categories:
 bullets:
   - True immortality is the eternal battle against the inevitable.
 shareBlurbs:
-  facebook: "We are all warriors in an eternal battle against the inevitable - the relentless march of entropy that threatens to consume everything.
-  
-  I wrote this poetic reflection on what true immortality might mean. It's not about living forever as individuals, but about our collective struggle against the forces that would reduce everything to nothing."
-  
-  linkedin: "I've been contemplating the concept of 'true immortality' - not as the endless continuation of individual consciousness, but as humanity's collective struggle against entropy and meaninglessness.
-  
-  In this poetic reflection, I explore how we are all warriors in an eternal battle against the seemingly inevitable. Our shared existential struggle keeps us balanced between 'that which is' and 'that which is not.'
-  
-  As we evolve, we come to better understand the battles we're fighting. They extend beyond our individual survival to encompass everything that has positively enabled our existence. Working together, we've pushed back against entropy, but this relentless force continues to grow stronger in the shadows.
-  
-  To truly win against the inevitable, we must first recognize our role as warriors in this cosmic struggle. We must understand that our ephemeral existence gives us the chance to participate in this war, and that the ripples of our actions extend far beyond our individual lifespans.
-  
-  This perspective transforms how we might view our purpose: not merely to survive as individuals, but to contribute to humanity's collective resistance against entropy's infinite desire to consume everything.
-  
-  I believe this framing offers a profound way to find meaning in our finite existence. By fighting against the inevitable, our lives gain eternal significance through their contribution to this ongoing battle.
-  
-  What battles are you fighting that transcend your individual existence? How do you find meaning in contributing to something that will outlast you? #Philosophy #Immortality #ExistentialPurpose"
-  
-  twitter: "We are all warriors in the eternal battle against entropy. True immortality isn't about living forever as individuals - it's about our collective struggle against the forces that would reduce everything to nothing. Only by fighting the inevitable can we achieve eternal meaning. #Philosophy"
+  facebook: >-
+    We are all warriors in an eternal battle against the inevitable - the
+    relentless march of entropy that threatens to consume everything.
+
+    I wrote this poetic reflection on what true immortality might mean. It's not
+    about living forever as individuals, but about our collective struggle
+    against the forces that would reduce everything to nothing.
+  linkedin: >-
+    I've been contemplating the concept of 'true immortality' - not as the
+    endless continuation of individual consciousness, but as humanity's
+    collective struggle against entropy and meaninglessness.
+
+    In this poetic reflection, I explore how we are all warriors in an eternal
+    battle against the seemingly inevitable. Our shared existential struggle
+    keeps us balanced between 'that which is' and 'that which is not.'
+
+    As we evolve, we come to better understand the battles we're fighting. They
+    extend beyond our individual survival to encompass everything that has
+    positively enabled our existence. Working together, we've pushed back
+    against entropy, but this relentless force continues to grow stronger in the
+    shadows.
+
+    To truly win against the inevitable, we must first recognize our role as
+    warriors in this cosmic struggle. We must understand that our ephemeral
+    existence gives us the chance to participate in this war, and that the
+    ripples of our actions extend far beyond our individual lifespans.
+
+    This perspective transforms how we might view our purpose: not merely to
+    survive as individuals, but to contribute to humanity's collective
+    resistance against entropy's infinite desire to consume everything.
+
+    I believe this framing offers a profound way to find meaning in our finite
+    existence. By fighting against the inevitable, our lives gain eternal
+    significance through their contribution to this ongoing battle.
+
+    What battles are you fighting that transcend your individual existence? How
+    do you find meaning in contributing to something that will outlast you?
+    #Philosophy #Immortality #ExistentialPurpose
+  twitter: >-
+    We are all warriors in the eternal battle against entropy. True immortality
+    isn't about living forever as individuals - it's about our collective
+    struggle against the forces that would reduce everything to nothing. Only by
+    fighting the inevitable can we achieve eternal meaning. #Philosophy
+coverImage:
+  url: ./images/true_immortality.png
+  alt: Illustration for true_immortality
+  caption: Generated illustration
 ---
 
 # The Warriors' Call

@@ -47,7 +47,9 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
           // Get the image path for the post
           const coverImage = item.metadata?.coverImage ?? undefined;
           const fallbackImage = item.metadata?.image ?? defaultImage;
-          const imagePath = getImagePath(coverImage, fallbackImage, section, item.slug);
+          // Construct full path using the post's path array if available
+          const fullPath = item.path ? item.path.join('/') : item.slug;
+          const imagePath = getImagePath(coverImage, fallbackImage, section, fullPath);
           
           return (
             <div key={item.slug} className="card-wrapper">

@@ -1,8 +1,10 @@
 ---
 draft: true
-date: 2024-06-12
-title: "Information Pollution"
-description: "An exploration of how recursive AI training can lead to model collapse, explained through the lens of thermodynamics and information physics."
+date: 2024-06-12T00:00:00.000Z
+title: Information Pollution
+description: >-
+  An exploration of how recursive AI training can lead to model collapse,
+  explained through the lens of thermodynamics and information physics.
 categories:
   - AI
   - Recursive
@@ -10,15 +12,35 @@ categories:
   - Entropy
   - Information
 bullets:
-  - Recursive AI training without new data can lead to model collapse, similar to entropy in closed systems
-  - Information acts as 'energy' that maintains model complexity and prevents degradation
-  - Models need continuous input of accurate, external data to maintain sanity and prevent collapse
-  - The parallel between thermodynamic principles and AI model behavior helps explain degradation patterns
-
+  - >-
+    Recursive AI training without new data can lead to model collapse, similar
+    to entropy in closed systems
+  - >-
+    Information acts as 'energy' that maintains model complexity and prevents
+    degradation
+  - >-
+    Models need continuous input of accurate, external data to maintain sanity
+    and prevent collapse
+  - >-
+    The parallel between thermodynamic principles and AI model behavior helps
+    explain degradation patterns
 shareBlurbs:
-  facebook: "Why do AI models go crazy when trained on their own outputs? I have been exploring how recursive AI training can lead to model collapse, using principles from thermodynamics as an analogy."
-  linkedin: "I have been exploring the phenomenon of model collapse in recursively trained AI systems through the lens of thermodynamics and information physics."
-  twitter: "Why do AI models go crazy when trained on their own outputs? It is like entropy in physics - without fresh information energy, models degrade into incoherence."
+  facebook: >-
+    Why do AI models go crazy when trained on their own outputs? I have been
+    exploring how recursive AI training can lead to model collapse, using
+    principles from thermodynamics as an analogy.
+  linkedin: >-
+    I have been exploring the phenomenon of model collapse in recursively
+    trained AI systems through the lens of thermodynamics and information
+    physics.
+  twitter: >-
+    Why do AI models go crazy when trained on their own outputs? It is like
+    entropy in physics - without fresh information energy, models degrade into
+    incoherence.
+coverImage:
+  url: ./images/information_pollution_and_recursive_training.png
+  alt: Illustration for information_pollution_and_recursive_training
+  caption: Generated illustration
 ---
 
 AI models that are trained [recursively](https://www.managen.ai/Understanding/architectures/training/recursive.html) can experience what is known as **model collapse** leads to [model collapse](https://www.nature.com/articles/s41586-024-07566-y). But why does this happen? 🤔

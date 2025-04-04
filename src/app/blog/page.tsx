@@ -118,7 +118,7 @@ export default async function BlogPage() {
     const hasMoreInitial = initialPosts.length < sortedPosts.length;
 
     return (
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto px-4 py-12 mt-16 sm:mt-20">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4">{blogConfig.title}</h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>

@@ -1,50 +1,70 @@
 ---
-title: "Professional Experience"
+title: Professional Experience
 date: 2012-01-12T21:41:16.169Z
-description: "At Roche, I've been pushing the boundaries of technology by creating innovative processes and algorithms with AI. This has enabled us to develop a disruptive next-generation Sequencing Technology."
+description: >-
+  At Roche, I've been pushing the boundaries of technology by creating
+  innovative processes and algorithms with AI. This has enabled us to develop a
+  disruptive next-generation Sequencing Technology.
 draft: false
-
 categories:
-  - "Experience"
-  - "Career"
-  - "Professional"
-
+  - Experience
+  - Career
+  - Professional
 author:
-  name: "Ian Derrington"
-  title: "Principal Data Scientist"
-  image: "/images/authors/i_logo.png"
-
+  name: Ian Derrington
+  title: Principal Data Scientist
+  image: /images/authors/i_logo.png
 coverImage:
-  url: null
-  alt: null
-  caption: null
-
+  url: ./images/experience.png
+  alt: Illustration for experience
+  caption: Generated illustration
 bullets:
-  - "Leading AI/ML initiatives across multiple Roche divisions"
-  - "Pioneering GenAI adoption and governance strategies"
-  - "Driving interdisciplinary biotech innovation and development"
-
+  - Leading AI/ML initiatives across multiple Roche divisions
+  - Pioneering GenAI adoption and governance strategies
+  - Driving interdisciplinary biotech innovation and development
 shareBlurbs:
-  facebook: "Check out my professional journey as a Principal Data Scientist at Roche, where I've been leading AI/ML initiatives, pioneering GenAI adoption, and driving biotech innovation. From developing next-generation DNA sequencing technology to creating responsible AI governance strategies, my work spans the exciting intersection of artificial intelligence and healthcare."
-  linkedin: "As a Principal Data Scientist with experience spanning industry leadership at Roche and Illumina, academic research, and entrepreneurial ventures, I've focused on developing innovative algorithms and processes that bridge cutting-edge technology with practical applications in biotechnology. My current work includes leading AI/ML initiatives across multiple Roche divisions, pioneering GenAI adoption and governance strategies, and coordinating interdisciplinary teams to achieve key product milestones for next-generation sequencing technologies. I'm passionate about responsible AI implementation that drives meaningful innovation in healthcare and life sciences. #DataScience #AIinHealthcare #Biotechnology #GenAI #ResponsibleAI"
-  twitter: "Leading AI/ML initiatives and GenAI adoption at Roche while driving interdisciplinary biotech innovation. Creating responsible AI governance and next-gen sequencing technologies at the intersection of #AI and #Healthcare."
-
+  facebook: >-
+    Check out my professional journey as a Principal Data Scientist at Roche,
+    where I've been leading AI/ML initiatives, pioneering GenAI adoption, and
+    driving biotech innovation. From developing next-generation DNA sequencing
+    technology to creating responsible AI governance strategies, my work spans
+    the exciting intersection of artificial intelligence and healthcare.
+  linkedin: >-
+    As a Principal Data Scientist with experience spanning industry leadership
+    at Roche and Illumina, academic research, and entrepreneurial ventures, I've
+    focused on developing innovative algorithms and processes that bridge
+    cutting-edge technology with practical applications in biotechnology. My
+    current work includes leading AI/ML initiatives across multiple Roche
+    divisions, pioneering GenAI adoption and governance strategies, and
+    coordinating interdisciplinary teams to achieve key product milestones for
+    next-generation sequencing technologies. I'm passionate about responsible AI
+    implementation that drives meaningful innovation in healthcare and life
+    sciences. #DataScience #AIinHealthcare #Biotechnology #GenAI #ResponsibleAI
+  twitter: >-
+    Leading AI/ML initiatives and GenAI adoption at Roche while driving
+    interdisciplinary biotech innovation. Creating responsible AI governance and
+    next-gen sequencing technologies at the intersection of #AI and #Healthcare.
 tags:
-  - "AI/ML"
-  - "Biotechnology"
-  - "Leadership"
-  - "Innovation"
-  - "Healthcare"
-  - "Data Science"
-
+  - AI/ML
+  - Biotechnology
+  - Leadership
+  - Innovation
+  - Healthcare
+  - Data Science
 hide:
   - navigation
-
 show_bullets: true
 key_points:
-  - "Leading colleagues from multiple divisions to help find and create optimal operations, procedures, and tools to enable responsible and efficient use of AI."
-  - "Leading our division's efforts to effectively and safely use Generative AI and related technologies."
-  - "Coordinating across multiple interdisciplinary teams to achieve key product milestones for interdisciplinary systems."
+  - >-
+    Leading colleagues from multiple divisions to help find and create optimal
+    operations, procedures, and tools to enable responsible and efficient use of
+    AI.
+  - >-
+    Leading our division's efforts to effectively and safely use Generative AI
+    and related technologies.
+  - >-
+    Coordinating across multiple interdisciplinary teams to achieve key product
+    milestones for interdisciplinary systems.
 ---
 
 ## Professional Summary
