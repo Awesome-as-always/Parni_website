@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 
 interface SafeImageProps {
-  src: string;
+  src?: string | null;  // Make src optional and allow null
   alt: string;
   width?: number;
   height?: number;
@@ -14,7 +14,12 @@ interface SafeImageProps {
 }
 
 // Default images for different content types
-const getDefaultImage = (src: string): string => {
+const getDefaultImage = (src?: string | null): string => {
+  // If no src provided or empty string, return default post image
+  if (!src) {
+    return '/images/default-post.jpg';
+  }
+  
   // If the src already includes 'default-', we're already using a default image
   if (src.includes('/images/default-')) {
     return src;
@@ -35,20 +40,24 @@ const getDefaultImage = (src: string): string => {
         return '/images/default-projects.jpg';
       case 'about':
         return '/images/default-about.jpg';
+      case 'docs':
+        // For docs, check the next part of the path
+        if (pathParts.length > 1) {
+          switch (pathParts[1]) {
+            case 'blog':
+              return '/images/default-blog.jpg';
+            case 'fiction':
+              return '/images/default-fiction.jpg';
+            case 'musings':
+              return '/images/default-musings.jpg';
+            case 'projects':
+              return '/images/default-projects.jpg';
+            case 'about':
+              return '/images/default-about.jpg';
+          }
+        }
+        break;
     }
-  }
-  
-  // If we couldn't determine from path, try pattern matching
-  if (src.includes('/blog/')) {
-    return '/images/default-blog.jpg';
-  } else if (src.includes('/fiction/')) {
-    return '/images/default-fiction.jpg';
-  } else if (src.includes('/musings/')) {
-    return '/images/default-musings.jpg';
-  } else if (src.includes('/projects/')) {
-    return '/images/default-projects.jpg';
-  } else if (src.includes('/about/')) {
-    return '/images/default-about.jpg';
   }
   
   // For folder/index type paths, use collection default
@@ -77,12 +86,20 @@ export default function SafeImage({
   const [secondaryError, setSecondaryError] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(false);
   
+  // If no src provided or empty string, use default image directly
+  const initialSrc = !src || src.trim() === '' ? getDefaultImage(null) : src;
+  
   // Pick a placeholder color based on the image URL to make it consistent
-  const getPlaceholderColor = (url: string) => {
+  const getPlaceholderColor = (url?: string | null) => {
     const colors = [
       '#3b82f6', '#a855f7', '#ec4899', '#ef4444', '#f97316', 
       '#eab308', '#84cc16', '#22c55e', '#14b8a6', '#0ea5e9'
     ];
+    
+    // If no URL provided, return a default color
+    if (!url || url.trim() === '') {
+      return colors[0];
+    }
     
     // Use a hash function to get a consistent color for the same image path
     let hash = 0;
@@ -93,10 +110,10 @@ export default function SafeImage({
     return colors[hash];
   };
   
-  const placeholderColor = getPlaceholderColor(src);
+  const placeholderColor = getPlaceholderColor(initialSrc);
   
   // If both original and default images failed, show the final placeholder
-  if (secondaryError || (error && src.includes('/images/default-'))) {
+  if (secondaryError || (error && initialSrc.includes('/images/default-'))) {
     // Create a more sophisticated placeholder with letter and gradient background
     const firstLetter = alt.charAt(0).toUpperCase();
     
@@ -137,7 +154,7 @@ export default function SafeImage({
   
   // If there's an error with the original image, use a default image
   if (error) {
-    const defaultImageSrc = getDefaultImage(src);
+    const defaultImageSrc = getDefaultImage(initialSrc);
     
     return (
       <div className="safe-image-container" style={{ position: fill ? 'relative' : 'static', width: '100%', height: '100%' }}>
@@ -163,7 +180,7 @@ export default function SafeImage({
     <div className="safe-image-container" style={{ position: fill ? 'relative' : 'static', width: '100%', height: '100%' }}>
       <div className={`image-container ${className}`} style={{ position: fill ? 'relative' : 'static', width: '100%', height: '100%' }}>
         <Image
-          src={src}
+          src={initialSrc}
           alt={alt}
           {...(fill ? { fill: true } : { width, height })}
           className={`safe-image ${loaded ? 'loaded' : 'not-loaded'}`}

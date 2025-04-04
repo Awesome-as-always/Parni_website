@@ -1,3 +1,30 @@
+# Critical Issues
+
+## Search System Issues
+- [ ] Fix broken search-results page at `/search`
+- [ ] Improve search indexing to include all content
+- [ ] Fix search result quality and relevance
+- [ ] Ensure search works across all sections
+- [ ] Add proper search result highlighting
+- [ ] Fix mobile search experience
+
+## Image Handling Issues
+- [ ] Fix SafeImage component error in blog page:
+  ```
+  Error: Cannot read properties of undefined (reading 'length')
+  Location: src/components/SafeImage.tsx (89:29) @ getPlaceholderColor
+  ```
+  - Note: Image paths from frontmatter work in other components but fail here
+  - Need to add null checks and fallbacks for undefined image URLs
+  - Investigate why image paths are undefined in blog page context
+
+## Content Indexing
+- [ ] Ensure all content is properly indexed for search
+- [ ] Add proper content type handling in search index
+- [ ] Implement proper section-aware search
+- [ ] Add search result scoring and ranking
+- [ ] Fix content filtering in API routes
+
 Sharing
 
 # Build Issues Fixed

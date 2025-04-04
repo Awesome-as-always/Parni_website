@@ -14,10 +14,17 @@ import { Providers } from './providers';
 import MDXProvider from '@/components/MDXProvider';
 
 // Initialize fonts at module scope with static configuration
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({ 
+  subsets: ['latin'],
+  display: 'swap',  // Add display swap
+  preload: false    // Disable preloading
+});
+
 const spaceGrotesk = Space_Grotesk({ 
   subsets: ['latin'],
-  variable: '--font-space-grotesk'
+  variable: '--font-space-grotesk',
+  display: 'swap',  // Add display swap
+  preload: false    // Disable preloading
 }) as NextFontWithVariable;
 
 // Load config at module scope for metadata

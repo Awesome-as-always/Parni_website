@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import ThemeToggle from './ThemeToggle';
 import React from 'react';
+import SearchBar from './SearchBar';
+import { BlogContext } from '@/app/providers';
 
 interface Section {
   id: string;
@@ -16,6 +18,7 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ sections }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { posts } = React.useContext(BlogContext);
 
   return (
     <header className="fixed w-full top-0 z-[9999] bg-white/90 dark:bg-gray-900/90 shadow-sm backdrop-blur-sm">
@@ -61,6 +64,7 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
 
           {/* Desktop menu */}
           <div className="hidden md:flex items-center space-x-8">
+            <SearchBar posts={posts || []} />
             <nav className="flex space-x-6">
               {sections.map((section) => (
                 <Link
@@ -80,6 +84,9 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
         <div className={`${isOpen ? 'block' : 'hidden'} md:hidden`}>
           <nav className="md:hidden mt-4 pb-4">
             <div className="flex flex-col space-y-4">
+              <div className="pb-2">
+                <SearchBar posts={posts || []} />
+              </div>
               {sections.map((section) => (
                 <Link
                   key={section.id}

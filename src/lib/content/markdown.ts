@@ -83,17 +83,23 @@ export function parseFrontmatter(content: string): {
     
     // Handle coverImage conversion
     let coverImage = data.coverImage;
-    if (coverImage && typeof coverImage === 'object' && !coverImage.url) {
-      // If coverImage is an object but doesn't match our expected format,
-      // try to convert it to our format
-      if (coverImage.path) {
+    if (coverImage && typeof coverImage === 'object') {
+      if (coverImage.url) {
+        // New format - keep as is
+        coverImage = {
+          url: coverImage.url,
+          alt: coverImage.alt || '',
+          caption: coverImage.caption || ''
+        };
+      } else if (coverImage.path) {
+        // Legacy format - convert path to url
         coverImage = {
           url: coverImage.path,
           alt: coverImage.alt || '',
           caption: coverImage.caption || ''
         };
       } else {
-        // If we can't convert it, treat it as a string
+        // If we can't determine the format, try to extract a string
         coverImage = Object.values(coverImage)[0] || '';
       }
     }

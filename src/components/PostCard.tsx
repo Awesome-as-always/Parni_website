@@ -18,10 +18,11 @@ interface PostCardProps {
   post: Post;
   section: string;
   showDate?: boolean;
-  imagePath: string;
+  imagePath: string | null;
+  priority?: boolean;
 }
 
-export default function PostCard({ post, section, showDate = true, imagePath }: PostCardProps) {
+export default function PostCard({ post, section, showDate = true, imagePath, priority = false }: PostCardProps) {
   const title = post.metadata.title;
   const excerpt = post.excerpt?.replace(/<[^>]*>/g, '') || post.metadata.description;
   const date = post.metadata.date;
@@ -40,6 +41,7 @@ export default function PostCard({ post, section, showDate = true, imagePath }: 
             width={300}
             height={200}
             className="post-card-image"
+            priority={priority}
           />
         </div>
         <div className="post-card-content">

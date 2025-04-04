@@ -1,19 +1,52 @@
 import React from 'react';
-import { BlogPostProps } from '@/lib/getBlogPosts';
+import { Post } from '@/lib/content';
 import Link from 'next/link';
 import { getBlogUrl } from '@/lib/urlUtils';
 import { Search, X } from 'lucide-react';
 
 interface SearchBarProps {
-  posts: BlogPostProps[];
+  posts: Post[];
+  className?: string;
 }
 
-const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
+const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
-  const [searchQuery, setSearchQuery] = React.useState('');
+  const [searchTerm, setSearchTerm] = React.useState('');
   const [isMobileSearchOpen, setIsMobileSearchOpen] = React.useState(false);
   const searchRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
+
+  // Handle keyboard shortcut
+  React.useEffect(() => {
+    const handleKeyPress = (event: KeyboardEvent) => {
+      // Only trigger if not in an input/textarea
+      if (
+        event.key === '/' && 
+        !['INPUT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName)
+      ) {
+        event.preventDefault();
+        if (window.innerWidth >= 768) {
+          setIsExpanded(true);
+          inputRef.current?.focus();
+        } else {
+          setIsMobileSearchOpen(true);
+        }
+      }
+      // Close on escape
+      if (event.key === 'Escape') {
+        if (window.innerWidth >= 768) {
+          setIsExpanded(false);
+          setSearchTerm('');
+        } else {
+          setIsMobileSearchOpen(false);
+          setSearchTerm('');
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyPress);
+    return () => document.removeEventListener('keydown', handleKeyPress);
+  }, []);
 
   // Handle clicks outside search to collapse it
   React.useEffect(() => {
@@ -38,21 +71,21 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
 
   // Search results with a limit
   const searchResults = React.useMemo(() => {
-    if (!searchQuery.trim()) return [];
-    const query = searchQuery.toLowerCase();
+    if (!searchTerm.trim()) return [];
+    const query = searchTerm.toLowerCase();
     return posts
       .filter(post => 
-        post.title.toLowerCase().includes(query) ||
+        post.metadata.title.toLowerCase().includes(query) ||
         post.excerpt?.toLowerCase().includes(query)
       )
       .slice(0, 5); // Limit to 5 results
-  }, [posts, searchQuery]);
+  }, [posts, searchTerm]);
 
   // Mobile search button
   const mobileSearchButton = (
     <button
       onClick={() => setIsMobileSearchOpen(true)}
-      className="md:hidden p-2 rounded-full bg-gray-100 dark:bg-gray-800"
+      className="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
       aria-label="Search"
     >
       <Search className="h-5 w-5 text-gray-600 dark:text-gray-300" />
@@ -68,8 +101,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
             <input
               ref={inputRef}
               type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search..."
               className="w-full px-4 py-3 pl-10 rounded-lg
                 bg-gray-800
@@ -80,11 +113,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
                 transition-all duration-200"
             />
             <Search className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
+            <kbd className="absolute right-3 top-3 px-2 py-1 text-xs font-mono bg-gray-700 text-gray-300 rounded">
+              esc to close
+            </kbd>
           </div>
           <button
             onClick={() => {
               setIsMobileSearchOpen(false);
-              setSearchQuery('');
+              setSearchTerm('');
             }}
             className="ml-2 p-3 text-gray-300"
           >
@@ -99,16 +135,16 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
               {searchResults.map(post => (
                 <Link
                   key={post.slug}
-                  href={getBlogUrl(post)}
+                  href={`/${post.sectionId}/${post.slug}`}
                   className="block px-4 py-3 hover:bg-blue-500/10 
                     border-b border-gray-700/50 last:border-0
                     text-gray-100 hover:text-blue-300"
                   onClick={() => {
                     setIsMobileSearchOpen(false);
-                    setSearchQuery('');
+                    setSearchTerm('');
                   }}
                 >
-                  <h4 className="font-medium">{post.title}</h4>
+                  <h4 className="font-medium">{post.metadata.title}</h4>
                   {post.excerpt && (
                     <p className="text-sm text-gray-400 line-clamp-2 mt-1">
                       {post.excerpt.replace(/<[^>]*>/g, '')}
@@ -117,7 +153,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
                 </Link>
               ))}
               <Link
-                href={`/blog/search?q=${encodeURIComponent(searchQuery)}`}
+                href={`/blog/search?q=${encodeURIComponent(searchTerm)}`}
                 className="block px-4 py-3 text-sm text-blue-300 
                   hover:bg-blue-500/10 font-medium text-center"
                 onClick={() => setIsMobileSearchOpen(false)}
@@ -126,7 +162,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
               </Link>
             </div>
           ) : (
-            searchQuery ? (
+            searchTerm ? (
               <div className="px-4 py-8 text-gray-400 text-center">
                 No results found
               </div>
@@ -143,81 +179,72 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts }) => {
 
   // Desktop search
   return (
-    <div className="relative" ref={searchRef}>
-      {/* Mobile search button */}
-      <div className="md:hidden">
-        {mobileSearchButton}
-      </div>
-
-      {/* Desktop search input */}
-      <div className="hidden md:flex items-center">
-        <div className={`
-          relative transition-all duration-200
-          ${isExpanded ? 'w-64' : 'w-40'}
-        `}>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onFocus={() => setIsExpanded(true)}
-            placeholder="Search..."
-            className="w-full px-4 py-2 pl-10 rounded-lg
-              bg-gray-50 dark:bg-gray-800/50
-              border border-gray-200 dark:border-gray-700
-              text-gray-900 dark:text-gray-100
-              placeholder-gray-500 dark:placeholder-gray-400
-              focus:outline-none focus:ring-2 focus:ring-blue-500
-              transition-all duration-200"
-          />
-          <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
-        </div>
-      </div>
-
-      {/* Desktop dropdown results */}
-      {isExpanded && searchQuery && (
-        <div className="absolute top-full right-0 mt-2 w-96
-          bg-white dark:bg-gray-800 
-          shadow-lg dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)]
-          border border-gray-200 dark:border-gray-700
-          rounded-lg overflow-hidden
-          z-50"
+    <div className={`relative group ${className}`}>
+      <div className={`flex items-center transition-all duration-200 ease-in-out ${isExpanded ? 'w-64' : 'w-10'}`}>
+        <input
+          ref={inputRef}
+          type="text"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          onFocus={() => setIsExpanded(true)}
+          placeholder="Search..."
+          className={`w-full pl-10 pr-4 py-2 text-sm rounded-full border transition-all duration-200 ease-in-out
+            ${isExpanded ? 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600' : 'bg-transparent border-transparent'}
+            focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-gray-200`}
+        />
+        <button
+          onClick={() => {
+            if (!isExpanded) {
+              setIsExpanded(true);
+              inputRef.current?.focus();
+            } else if (searchTerm) {
+              window.location.href = `/search?q=${encodeURIComponent(searchTerm)}`;
+            }
+          }}
+          className="absolute left-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
         >
-          {searchResults.length > 0 ? (
-            <>
-              {searchResults.map(post => (
-                <Link
-                  key={post.slug}
-                  href={getBlogUrl(post)}
-                  className="block px-4 py-3 hover:bg-blue-500/10 
-                    border-b border-gray-700/50 last:border-0
-                    text-gray-100 hover:text-blue-300"
-                  onClick={() => {
-                    setIsExpanded(false);
-                    setSearchQuery('');
-                  }}
-                >
-                  <h4 className="font-medium">{post.title}</h4>
-                  {post.excerpt && (
-                    <p className="text-sm text-gray-400 line-clamp-1 mt-1">
-                      {post.excerpt.replace(/<[^>]*>/g, '')}
-                    </p>
-                  )}
-                </Link>
-              ))}
-              <Link
-                href={`/blog/search?q=${encodeURIComponent(searchQuery)}`}
-                className="block px-4 py-2 text-sm text-blue-300 
-                  hover:bg-blue-500/10 font-medium text-center"
-                onClick={() => setIsExpanded(false)}
-              >
-                See all results →
-              </Link>
-            </>
-          ) : (
-            <div className="px-4 py-3 text-gray-400 text-center">
-              No results found
-            </div>
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </div>
+
+      {isExpanded && searchResults.length > 0 && (
+        <div className="absolute z-50 w-full mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 max-h-96 overflow-y-auto">
+          {searchResults.slice(0, 5).map((post) => (
+            <Link
+              key={post.slug}
+              href={`/${post.slug}`}
+              className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+              onClick={() => {
+                setSearchTerm('');
+                setIsExpanded(false);
+              }}
+            >
+              <div className="font-medium">{post.metadata.title}</div>
+              {post.metadata.description && (
+                <div className="text-sm text-gray-500 dark:text-gray-400">{post.metadata.description}</div>
+              )}
+            </Link>
+          ))}
+          {searchResults.length > 5 && (
+            <Link
+              href={`/search?q=${encodeURIComponent(searchTerm)}`}
+              className="block px-4 py-2 text-sm text-blue-500 hover:bg-gray-100 dark:hover:bg-gray-700 text-center"
+              onClick={() => {
+                setSearchTerm('');
+                setIsExpanded(false);
+              }}
+            >
+              View all {searchResults.length} results
+            </Link>
           )}
+        </div>
+      )}
+
+      {isExpanded && (
+        <div className="absolute right-3 top-2.5 text-xs text-gray-400">
+          Press &apos;/&apos; to search
         </div>
       )}
     </div>

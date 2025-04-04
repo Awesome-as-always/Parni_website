@@ -71,12 +71,39 @@ export async function GET(request: NextRequest) {
       });
     }
     
-    // Filter out index posts and empty posts
+    // Filter out empty posts but keep index posts for better search coverage
     filteredPosts = filteredPosts.filter(post => 
-      !post.isIndex && 
       post.html && 
       post.html.length > 0
     );
+
+    // If search query is provided, filter posts by search term
+    const searchQuery = searchParams.get('search')?.toLowerCase();
+    if (searchQuery) {
+      const queryTerms = searchQuery.split(/\s+/);
+      filteredPosts = filteredPosts.filter(post => {
+        const searchableContent = [
+          post.metadata.title,
+          post.metadata.description,
+          post.content,
+          post.excerpt,
+          ...(post.metadata.tags || []),
+          post.slug.replace(/-/g, ' ')
+        ].map(item => (item || '').toLowerCase());
+
+        // All terms must match somewhere in the content
+        return queryTerms.every(term => 
+          searchableContent.some(content => content.includes(term))
+        );
+      });
+
+      // Sort results by relevance
+      filteredPosts = filteredPosts.sort((a, b) => {
+        const scoreA = getSearchScore(a, queryTerms);
+        const scoreB = getSearchScore(b, queryTerms);
+        return scoreB - scoreA;
+      });
+    }
     
     // Filter by tags if provided
     if (allTags.length > 0) {
@@ -138,4 +165,31 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+function getSearchScore(post: Post, queryTerms: string[]): number {
+  let score = 0;
+  const title = post.metadata.title.toLowerCase();
+  const description = (post.metadata.description || '').toLowerCase();
+  const tags = post.metadata.tags?.map(t => t.toLowerCase()) || [];
+
+  for (const term of queryTerms) {
+    // Title matches are most important
+    if (title.includes(term)) score += 10;
+    // Description and tag matches are next
+    if (description.includes(term)) score += 5;
+    if (tags.some(tag => tag.includes(term))) score += 5;
+    // Content matches are least important
+    if (post.content.toLowerCase().includes(term)) score += 1;
+  }
+
+  // Boost score for exact matches
+  if (queryTerms.length > 1) {
+    const fullQuery = queryTerms.join(' ');
+    if (title.includes(fullQuery)) score += 15;
+    if (description.includes(fullQuery)) score += 10;
+    if (post.content.toLowerCase().includes(fullQuery)) score += 5;
+  }
+
+  return score;
 } 

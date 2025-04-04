@@ -255,15 +255,46 @@ export default function BlogGrid({
       {/* Posts grid */}
       {filteredPosts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredPosts.map(post => (
-            <div key={post.slug} className="w-full">
-              <PostCard
-                post={post}
-                section={post.slug.split('/')[0]}
-                showDate={true}
-              />
-            </div>
-          ))}
+          {filteredPosts.map((post, index) => {
+            const imagePath = (() => {
+              const coverImage = post.metadata.coverImage;
+              if (!coverImage) return null;
+              
+              // Handle object format from frontmatter
+              if (typeof coverImage === 'object' && 'url' in coverImage && coverImage.url) {
+                // Use the URL as-is if it's absolute (starts with http/https)
+                if (coverImage.url.startsWith('http')) {
+                  return coverImage.url;
+                }
+                // Otherwise ensure it starts with / for public directory
+                return coverImage.url.startsWith('/') ? coverImage.url : `/${coverImage.url}`;
+              }
+              
+              // Handle string format
+              if (typeof coverImage === 'string' && coverImage.trim()) {
+                // Use the URL as-is if it's absolute (starts with http/https)
+                if (coverImage.startsWith('http')) {
+                  return coverImage;
+                }
+                // Otherwise ensure it starts with / for public directory
+                return coverImage.startsWith('/') ? coverImage : `/${coverImage}`;
+              }
+              
+              return null;
+            })();
+
+            return (
+              <div key={post.slug} className="w-full">
+                <PostCard
+                  post={post}
+                  section={post.slug.split('/')[0]}
+                  showDate={true}
+                  imagePath={imagePath}
+                  priority={index === 0}
+                />
+              </div>
+            );
+          })}
         </div>
       ) : (
         <div className="text-center py-12 text-gray-500 dark:text-gray-400">
