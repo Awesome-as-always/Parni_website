@@ -33,7 +33,11 @@ export interface PostMetadata {
   authorUrl?: string;
   authorImage?: string;
   authorBio?: string;
-  coverImage?: string;
+  coverImage?: {
+    url: string;
+    alt?: string;
+    caption?: string;
+  } | string;
   readingTime?: string;
   bullets?: string[];
   key_points?: string[];
@@ -70,6 +74,23 @@ export function parseFrontmatter(content: string): {
   try {
     const { data, content: markdownContent } = matter(content);
     
+    // Handle coverImage conversion
+    let coverImage = data.coverImage;
+    if (coverImage && typeof coverImage === 'object' && !coverImage.url) {
+      // If coverImage is an object but doesn't match our expected format,
+      // try to convert it to our format
+      if (coverImage.path) {
+        coverImage = {
+          url: coverImage.path,
+          alt: coverImage.alt || '',
+          caption: coverImage.caption || ''
+        };
+      } else {
+        // If we can't convert it, treat it as a string
+        coverImage = Object.values(coverImage)[0] || '';
+      }
+    }
+    
     // Ensure required fields have default values
     const metadata: PostMetadata = {
       title: data.title || 'Untitled',
@@ -87,7 +108,7 @@ export function parseFrontmatter(content: string): {
       authorUrl: data.authorUrl || '/about',
       authorImage: data.authorImage || '',
       authorBio: data.authorBio || '',
-      coverImage: data.coverImage || '',
+      coverImage: coverImage || '',
       bullets: Array.isArray(data.bullets) ? data.bullets : [],
       key_points: Array.isArray(data.key_points) ? data.key_points : [],
       show_bullets: data.show_bullets || false,

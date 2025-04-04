@@ -17,6 +17,13 @@ import FloatingShareButton from '@/components/FloatingShareButton';
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
 
+// Add interface for coverImage
+interface CoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
+
 // Helper function to get image path
 function getImagePath(imagePath: string | undefined, section: string, slugSegments: string[]): string {
   if (!imagePath) {
@@ -53,6 +60,37 @@ interface PageProps {
     slug: string[];
   };
   searchParams?: { [key: string]: string | string[] | undefined };
+}
+
+// Helper function to get post from params
+async function getPostFromParams(params: { section: string; slug: string[] }) {
+  const { section, slug } = params;
+  const fullSlug = `${section}/${slug.join('/')}`;
+  
+  // Try to find the post with different slug variations
+  let post = await getCachedPostBySlug(fullSlug);
+  
+  if (!post) {
+    // Try with hyphens converted to underscores
+    const underscoreSlug = fullSlug.replace(/-/g, '_');
+    post = await getCachedPostBySlug(underscoreSlug);
+  }
+  
+  if (!post) {
+    // Try with underscores converted to hyphens
+    const hyphenSlug = fullSlug.replace(/_/g, '-');
+    post = await getCachedPostBySlug(hyphenSlug);
+  }
+  
+  if (!post) {
+    // Handle special case for index files
+    if (slug[slug.length - 1] === 'index') {
+      const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
+      post = await getCachedPostBySlug(parentSlug);
+    }
+  }
+  
+  return post;
 }
 
 export default async function PostPage({ params }: PageProps) {
@@ -202,80 +240,53 @@ export async function generateMetadata(
   { params }: PageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  // Await params before accessing section and slug
-  const resolvedParams = await Promise.resolve(params);
+  // Get the post content
+  const { section, slug } = params;
+  const post = await getPostFromParams(params);
   
-  // Ensure params.section and params.slug are available and valid
-  if (!resolvedParams?.section || !resolvedParams?.slug) {
+  if (!post) {
     return {
-      title: 'Page Not Found',
-      description: 'The requested content could not be found.',
+      title: 'Not Found',
+      description: 'The page you are looking for does not exist.',
     };
   }
-  
-  const section = resolvedParams.section;
-  const slug = resolvedParams.slug;
-  
-  // Construct the full slug
-  const fullSlug = `${section}/${slug.join('/')}`;
-  
-  // Try to find the post with different slug variations
-  let post = await getCachedPostBySlug(fullSlug);
-  
-  if (!post) {
-    // Try with hyphens converted to underscores
-    const underscoreSlug = fullSlug.replace(/-/g, '_');
-    post = await getCachedPostBySlug(underscoreSlug);
-  }
-  
-  if (!post) {
-    // Try with underscores converted to hyphens
-    const hyphenSlug = fullSlug.replace(/_/g, '-');
-    post = await getCachedPostBySlug(hyphenSlug);
-  }
-  
-  if (!post) {
-    // Handle special case for index files
-    if (slug[slug.length - 1] === 'index') {
-      const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
-      post = await getCachedPostBySlug(parentSlug);
-    }
-  }
-  
-  if (!post) {
-    // Return default metadata if post not found
-    return {
-      title: 'Page Not Found',
-      description: 'The requested content could not be found.',
-    };
-  }
-  
-  // Get the absolute URL for post
+
+  // Load site configuration
   const config = loadConfig();
   const { site } = config;
-  const metadataBase = new URL(site.url);
-  const url = `/${section}/${slug.join('/')}`;
   
-  // Format the title and description
-  const title = post.metadata.title || 'Untitled Post';
-  const description = post.metadata.description || post.excerpt || 'No description available';
+  // Get the metadata base URL
+  const parentMetadata = await parent;
+  const metadataBase = parentMetadata.metadataBase || new URL(site.url);
   
-  // Get the image path
-  let imagePath = post.metadata.image 
-    ? getImagePath(post.metadata.image, section, slug) 
-    : DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
+  // Get the post URL
+  const url = `/${section}/${Array.isArray(slug) ? slug.join('/') : slug}`;
+  
+  // Get title and description
+  const title = post.metadata.title;
+  const description = post.metadata.description || post.excerpt || '';
+  
+  // Get the image path - check coverImage first, then fall back to image
+  const coverImage = typeof post.metadata.coverImage === 'string' 
+    ? { url: post.metadata.coverImage } 
+    : (post.metadata.coverImage as CoverImage | undefined);
+    
+  let imagePath = coverImage?.url || post.metadata.image || DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
   
   // Ensure image path is absolute
   const absoluteImageUrl = imagePath.startsWith('http') 
     ? imagePath 
-    : new URL(imagePath, metadataBase).toString();
+    : new URL(imagePath.startsWith('/') ? imagePath : `/${section}/${imagePath}`, metadataBase).toString();
+
+  // Get share blurbs
+  const shareBlurbs = post.metadata.shareBlurbs || {};
   
   return {
     title,
     description,
     openGraph: {
       title,
-      description,
+      description: shareBlurbs.facebook || description,
       url,
       siteName: site.title,
       images: [
@@ -283,7 +294,7 @@ export async function generateMetadata(
           url: absoluteImageUrl,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: coverImage?.alt || title,
         },
       ],
       locale: 'en_US',
@@ -292,7 +303,7 @@ export async function generateMetadata(
     twitter: {
       card: 'summary_large_image',
       title,
-      description,
+      description: shareBlurbs.twitter || description,
       images: [absoluteImageUrl],
       creator: site.social.twitter.handle,
     },

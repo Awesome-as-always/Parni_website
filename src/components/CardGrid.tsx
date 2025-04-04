@@ -10,10 +10,16 @@ interface FolderItem {
   indexPost?: Post;
 }
 
+interface CoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
+
 interface CardGridProps {
   items: (FolderItem | Post)[];
   section: string;
-  getImagePath: (imagePath: string | undefined, section: string, fullSlug: string) => string;
+  getImagePath: (coverImage: CoverImage | string | undefined, fallbackImage: string | undefined, section: string, fullSlug: string) => string;
   defaultImage: string;
 }
 
@@ -28,6 +34,7 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
                 item={item}
                 section={section}
                 defaultImage={defaultImage}
+                getImagePath={getImagePath}
               />
             </div>
           );

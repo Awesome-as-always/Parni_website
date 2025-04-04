@@ -24,11 +24,26 @@ interface FolderItem {
   path: string;
 }
 
-function getImagePath(imagePath: string | undefined, section: string, fullSlug: string): string {
-  if (!imagePath) {
+interface CoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
+
+function getImagePath(coverImage: CoverImage | string | undefined, fallbackImage: string | undefined, section: string, fullSlug: string): string {
+  // Handle coverImage object or string
+  const imageUrl = typeof coverImage === 'string' ? coverImage : coverImage?.url;
+  
+  if (!imageUrl && !fallbackImage) {
     if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
       return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
     }
+    return DEFAULT_IMAGES.collection;
+  }
+
+  const imagePath = imageUrl || fallbackImage;
+  
+  if (!imagePath) {
     return DEFAULT_IMAGES.collection;
   }
 
@@ -37,8 +52,12 @@ function getImagePath(imagePath: string | undefined, section: string, fullSlug: 
     return imagePath;
   }
 
-  // Just prepend a slash to make it root-relative
-  return `/${imagePath}`;
+  // Remove any './' prefix from the image path
+  const cleanImagePath = imagePath.replace(/^\.\//, '');
+
+  // For relative paths in a post's directory, use the full slug
+  // This ensures we look in the correct directory for the image
+  return `/${fullSlug}/${cleanImagePath}`;
 }
 
 export default async function Collection({ post }: CollectionProps) {
@@ -156,7 +175,7 @@ export default async function Collection({ post }: CollectionProps) {
         <CardGrid 
           items={childPosts}
           section={post.sectionId || ''}
-          getImagePath={getImagePath}
+          getImagePath={(coverImage, fallbackImage, section, fullSlug) => getImagePath(coverImage, fallbackImage, section, fullSlug)}
           defaultImage={DEFAULT_IMAGES.collection}
         />
       </div>
