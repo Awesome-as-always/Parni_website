@@ -3,7 +3,6 @@ draft: false
 date: 2024-10-01T00:00:00.000Z
 title: AntiSatire.org
 description: A tongue-in-cheek project addressing the challenges of excessive satire online
-image: ./images/social_share_v1.png
 categories:
   - Non-Profit
   - Information
@@ -24,7 +23,7 @@ shareBlurbs:
     AntiSatire.org: Fighting satire with satire to make a point about online
     content quality. #AntiSatire #OnlineContent
 coverImage:
-  url: ./images/anti_satire.png
+  url: ./images/antisatire_logo.jpg
   alt: Illustration for anti_satire
   caption: Generated illustration
 ---

@@ -3,7 +3,6 @@ draft: false
 date: 2021-01-01T00:00:00.000Z
 title: IsXY!?
 description: A scalable solution to help people evaluate and share online content
-image: ./images/isxy.png
 categories:
   - Non-Profit
   - Information

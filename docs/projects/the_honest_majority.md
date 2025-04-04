@@ -5,7 +5,6 @@ title: The Honest Majority
 description: >-
   An initiative encouraging thoughtful and effective honesty beyond zero-sum
   outcomes
-image: ./images/thm.png
 categories:
   - Non-Profit
   - Information
@@ -27,7 +26,7 @@ shareBlurbs:
     The Honest Majority: Using storytelling to promote thoughtful and effective
     honesty in our communications. #HonestMajority #TruthMatters
 coverImage:
-  url: ./images/the_honest_majority.png
+  url: ./images/thm.png
   alt: Illustration for the_honest_majority
   caption: Generated illustration
 ---

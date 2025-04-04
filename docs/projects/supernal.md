@@ -43,7 +43,7 @@ shareBlurbs:
     to your unique approach. Amplify your capabilities while maintaining
     creative control. #AI #CreativeTech #Productivity
 coverImage:
-  url: ./images/supernal.png
+  url: ./images/SAI_logo.png
   alt: Illustration for supernal
   caption: Generated illustration
 ---

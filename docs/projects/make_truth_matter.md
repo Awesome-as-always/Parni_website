@@ -3,7 +3,6 @@ draft: false
 date: 2019-12-20T00:00:00.000Z
 title: Make Truth Matter
 description: Promoting thoughtful interaction with information and critical thinking
-image: ./images/MTM_logo.jpeg
 categories:
   - Non-Profit
   - Information
@@ -24,7 +23,8 @@ shareBlurbs:
     Make Truth Matter: fighting misinformation through critical thinking and
     better communication. #TruthMatters #CriticalThinking
 coverImage:
-  url: ./images/make_truth_matter.png
+  url: ./images/MTM_logo.jpeg
+
   alt: Illustration for make_truth_matter
   caption: Generated illustration
 ---
