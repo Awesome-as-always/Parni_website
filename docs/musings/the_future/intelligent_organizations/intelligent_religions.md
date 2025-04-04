@@ -48,7 +48,7 @@ shareBlurbs:
     spiritual institutions may incorporate AI in ways we're only beginning to
     imagine. #IntelligentReligions #FutureOfSpirituality
 coverImage:
-  url: ./images/intelligent_religions.png
+  url: ./images/intelligent_religions-2.png
   alt: A harmonious blend of geometric and organic patterns where purple consciousness nodes form sacred geometries, connected by white streams of wisdom flowing through transparent layers of spiritual and technological integration
   caption: Generated illustration
 ---

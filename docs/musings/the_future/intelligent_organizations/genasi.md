@@ -63,7 +63,7 @@ shareBlurbs:
     distributed competing entities? The future of civilization may depend on how
     we navigate this transition. #GENASI #SuperintelligentAI
 coverImage:
-  url: ./images/genasi.png
+  url: ./images/genasi-3.png
   alt: A vast network of electric blue superintelligent nodes forming a central control system, with white energy streams extending through multiple transparent layers of reality, suggesting complete system integration
   caption: Generated illustration
 ---

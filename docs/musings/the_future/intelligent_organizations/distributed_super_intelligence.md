@@ -83,7 +83,7 @@ shareBlurbs:
     superintelligence - with profound implications for humanity.
     #DistributedSuperIntelligence
 coverImage:
-  url: ./images/distributed_super_intelligence.png
+  url: ./images/distributed_super_intelligence-2.png
   alt: A multi-layered network of interconnected nodes glowing with electric blue intelligence, branching through transparent organizational structures while white connection streams flow between emergent clusters
   caption: Generated illustration
 ---

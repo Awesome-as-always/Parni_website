@@ -59,7 +59,7 @@ shareBlurbs:
     understand, optimize, and help evolve. The future of business operations is
     programmable. #OrganizationsAsCode
 coverImage:
-  url: ./images/organizations_as_code.png
+  url: ./images/organizations_as_code-2.png
   alt: A structured matrix of electric blue code patterns transforming into emerald organizational frameworks, with white data streams flowing through transparent layers showing the evolution from code to living system
   caption: Generated illustration
 ---

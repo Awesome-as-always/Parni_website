@@ -1,6 +1,5 @@
 ---
 title: Existence, Physics, and Life
-image: ./images/existence_physics_life.jpeg
 shareBlurbs:
   facebook: >-
     How does physics connect to our everyday existence? I've been exploring the
@@ -41,7 +40,8 @@ shareBlurbs:
     of physics, philosophy, and life in this collection of essays. #Physics
     #Philosophy #Existence
 coverImage:
-  url: ./images/index.png
+  url: ./images/existence_physics_life.jpeg
+
   alt: Illustration for index
   caption: Generated illustration
 ---

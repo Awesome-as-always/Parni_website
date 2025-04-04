@@ -8,9 +8,9 @@ categories:
 author:
   name: Ian Derrington
   title: Gen AI Engineer & Developer
-  image: /images/authors/i_logo.png
+  image:
 coverImage:
-  url: ./images/index.png
+  url:  /images/authors/i_logo.png
   alt: Illustration for index
   caption: Generated illustration
 bullets:

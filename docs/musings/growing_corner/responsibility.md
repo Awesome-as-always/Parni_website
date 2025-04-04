@@ -12,7 +12,7 @@ categories:
   - Decision Making
 author: Ian Derrington
 coverImage:
-  url: ./images/responsibility.png
+  url: null 
   alt: Illustration for responsibility
   caption: Generated illustration
 bullets:

@@ -74,7 +74,7 @@ shareBlurbs:
     forms of adaptive, self-aware institutional structures.
     #ConsciousOrganizations
 coverImage:
-  url: ./images/building_a_conscious_organization.png
+  url: ./images/building_a_conscious_organization-3.png
   alt: A layered network structure with purple consciousness nodes pulsing with awareness, connected by white streams of information flow, while geometric patterns morph into organic forms suggesting organizational self-understanding
   caption: Generated illustration
 ---

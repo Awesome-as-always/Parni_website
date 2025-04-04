@@ -58,17 +58,22 @@ function getImagePath(coverImage: CoverImage | string | null | undefined, fallba
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-  // Get the parent directory path from the full slug
+  // Get the parent directory path (excluding the current file name)
   const slugParts = fullSlug.split('/');
-  // For index files, we want the parent directory
-  const isIndex = slugParts[slugParts.length - 1] === 'index';
-  const parentDir = isIndex ? slugParts.slice(0, -1).join('/') : slugParts.join('/');
+  const parentDir = slugParts.slice(0, -1).join('/');
+
+  // Special case for nursery rhymes - they all share the same images folder
+  if (fullSlug.includes('growing_corner/actually_useful_nursery_rhymes') && cleanImagePath.includes('images/')) {
+    const filename = cleanImagePath.split('images/').pop() || '';
+    // Use the parent directory that contains the images folder
+    return `/docs/musings/growing_corner/actually_useful_nursery_rhymes/images/${filename}`;
+  }
 
   // For images in the images/ directory, look in the parent directory
   if (cleanImagePath.includes('images/')) {
     // Extract the filename from the path, removing any duplicate images/ references
     const filename = cleanImagePath.split('images/').pop() || '';
-    // Use the full parent directory path
+    // Ensure we have the full path from the root
     return parentDir ? `/${parentDir}/images/${filename}` : `/images/${filename}`;
   }
 

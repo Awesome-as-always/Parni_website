@@ -57,7 +57,7 @@ shareBlurbs:
     blurs, creating hybrid entities that are part human, part code - each
     handling what it does best. #CodeIntegratedCompanies
 coverImage:
-  url: ./images/code_integrated_companies.png
+  url: ./images/code_integrated_companies-3.png
   alt: A seamless blend of electric blue code structures and emerald organizational patterns, with transparent layers showing data flows connecting geometric business units through neural-like networks
   caption: Generated illustration
 ---

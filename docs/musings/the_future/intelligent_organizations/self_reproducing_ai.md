@@ -65,7 +65,7 @@ shareBlurbs:
     a capability with profound implications for the future of technology and
     human oversight. #AIReproduction #FutureTech
 coverImage:
-  url: ./images/self_reproducing_ai.png
+  url: ./images/self_reproducing_ai-2.png
   alt: A recursive pattern of electric blue AI systems self-replicating through transparent layers, with emerald growth patterns emerging from each copy while white energy streams connect the expanding network
   caption: Generated illustration
 ---
