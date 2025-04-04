@@ -3,7 +3,6 @@ draft: false
 date: 2025-02-22T00:00:00.000Z
 title: The Future
 description: AI is important
-image: ./images/future.jpeg
 categories:
   - AI
 shareBlurbs:
@@ -44,7 +43,7 @@ shareBlurbs:
     together our past and future. It will take our greatest intelligence to
     guide it toward an enduring future. #AI #FutureTech
 coverImage:
-  url: ./images/index.png
+  url: ./images/future.jpeg
   alt: Illustration for index
   caption: Generated illustration
 ---

@@ -54,7 +54,7 @@ shareBlurbs:
     manipulation. We need to understand this risk to protect human freedom in
     the age of intelligent systems. #AIEthics #DigitalFreedom
 coverImage:
-  url: ./images/intelligent_authoritarianism.png
+  url: ./images/intelligent_authoritarianism-3.png
   alt: A dark crystalline control structure with electric blue surveillance nodes extending through multiple transparent layers, while white data streams flow inward to a central monitoring system
   caption: Generated illustration
 ---

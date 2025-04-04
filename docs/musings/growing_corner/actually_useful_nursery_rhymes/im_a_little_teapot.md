@@ -1,5 +1,5 @@
 ---
-title: I'm a Little Teapot Variations
+title: I'm a Little Teapot
 date: '2025-03-12'
 description: |
   Scientific adaptations of I'm a Little Teapot teaching various concepts about

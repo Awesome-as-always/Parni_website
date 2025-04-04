@@ -1,5 +1,5 @@
 ---
-title: Pat-a-Cake Variations
+title: Pat-a-Cake
 date: '2025-03-12'
 description: Scientific adaptations of Pat-a-Cake teaching biochemistry and enzyme function
 draft: false

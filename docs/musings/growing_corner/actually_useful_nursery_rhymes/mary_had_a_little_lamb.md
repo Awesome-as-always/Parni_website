@@ -1,5 +1,5 @@
 ---
-title: Mary Had a Little Lamb Variations
+title: Mary Had a Little Lamb 
 date: '2025-03-12'
 description: |
   Scientific adaptations of Mary Had a Little Lamb teaching evolution and

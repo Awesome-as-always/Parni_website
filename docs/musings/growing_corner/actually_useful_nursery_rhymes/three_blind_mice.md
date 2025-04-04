@@ -1,5 +1,5 @@
 ---
-title: Three Blind Mice Variations
+title: Three Blind Mice
 date: '2025-03-12'
 description: Scientific adaptations of Three Blind Mice teaching DNA structure and genetics
 draft: false

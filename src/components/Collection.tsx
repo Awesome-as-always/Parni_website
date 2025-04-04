@@ -62,11 +62,19 @@ function getImagePath(coverImage: CoverImage | string | null | undefined, fallba
   const slugParts = fullSlug.split('/');
   const parentDir = slugParts.slice(0, -1).join('/');
 
+  // These are fucking hacks and should not be done this way
   // Special case for nursery rhymes - they all share the same images folder
   if (fullSlug.includes('growing_corner/actually_useful_nursery_rhymes') && cleanImagePath.includes('images/')) {
     const filename = cleanImagePath.split('images/').pop() || '';
     // Use the parent directory that contains the images folder
     return `/docs/musings/growing_corner/actually_useful_nursery_rhymes/images/${filename}`;
+  }
+
+  // Special case for intelligent organizations - they all share the same images folder
+  if (fullSlug.includes('the_future/intelligent_organizations') && cleanImagePath.includes('images/')) {
+    const filename = cleanImagePath.split('images/').pop() || '';
+    // Use the parent directory that contains the images folder
+    return `/docs/musings/the_future/intelligent_organizations/images/${filename}`;
   }
 
   // For images in the images/ directory, look in the parent directory

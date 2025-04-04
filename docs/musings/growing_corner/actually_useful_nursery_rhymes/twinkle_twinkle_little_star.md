@@ -1,7 +1,7 @@
 ---
 draft: false
 date: 2025-03-12T21:41:16.176Z
-title: Twinkle Twinkle Little Star - Astronomy Series
+title: Twinkle Twinkle Little Star 
 description: |
   Educational versions of Twinkle Twinkle Little Star teaching about stars, the
   moon, and the sun.

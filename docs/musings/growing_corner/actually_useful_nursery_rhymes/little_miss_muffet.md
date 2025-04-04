@@ -1,5 +1,5 @@
 ---
-title: Little Miss Muffet Variations
+title: Little Miss Muffet 
 date: '2025-03-12'
 description: |
   Scientific adaptations of Little Miss Muffet teaching cellular respiration and

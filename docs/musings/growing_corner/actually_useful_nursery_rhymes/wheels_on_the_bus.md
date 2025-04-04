@@ -1,7 +1,7 @@
 ---
 draft: false
 date: 2025-03-12T21:41:16.176Z
-title: Wheels on the Bus - Atomic Physics
+title: Wheels on the Bus 
 description: |
   An educational version of Wheels on the Bus teaching about atomic structure
   and laser physics.

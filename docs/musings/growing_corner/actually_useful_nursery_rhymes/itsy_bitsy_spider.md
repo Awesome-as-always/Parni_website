@@ -1,7 +1,7 @@
 ---
 draft: false
 date: 2025-03-12T21:41:16.176Z
-title: Itsy Bitsy Spider - Problem Solving Series
+title: Itsy Bitsy Spider 
 description: |
   An educational version of Itsy Bitsy Spider teaching about problem-solving,
   persistence, and critical thinking.
