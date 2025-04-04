@@ -13,6 +13,7 @@ import Collection from '@/components/Collection';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import PostComponent from '@/components/PostComponent';
 import FloatingShareButton from '@/components/FloatingShareButton';
+import { resolveImagePath } from '@/lib/utils/paths';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -157,31 +158,51 @@ async function findPost(params: { section: string; slug: string[] }) {
 }
 
 export default async function PostPage({ params }: PageProps) {
-  // Await params before accessing
-  const resolvedParams = await Promise.resolve(params);
-  const { section } = resolvedParams;
+  const { section, slug } = params;
+  const fullSlug = slug ? `${section}/${slug.join('/')}` : section;
   
-  // Get the post content
-  const post = await findPost(resolvedParams);
-  
+  const post = await findPost(params);
   if (!post) {
     notFound();
   }
 
-  // Validate section
-  const sections = await getCachedSections();
-  const sectionInfo = sections.find(s => s.id === section);
-  
-  if (!sectionInfo) {
-    notFound();
+  // Get child posts for collections
+  const childPosts = post.isIndex ? await getCachedChildPosts(post.slug) : [];
+
+  // Sort child posts by date if available, otherwise by title
+  const sortedChildPosts = childPosts.sort((a, b) => {
+    if (a.metadata.date && b.metadata.date) {
+      return new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime();
+    }
+    return (a.metadata.title || '').localeCompare(b.metadata.title || '');
+  });
+
+  // If this is a collection/index page, render the collection view
+  if (post.isIndex || post.displayStyle === 'collection') {
+    return (
+      <div className="collection-page">
+        <Collection
+          post={post}
+          items={sortedChildPosts}
+          section={section}
+          defaultImage={DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]}
+        />
+      </div>
+    );
   }
 
-  // Render the appropriate component based on post type
-  if (post.isIndex) {
-    return <Collection post={post} />;
-  }
-  
-  return <PostComponent post={post} />;
+  // Otherwise, render the post
+  return (
+    <div className="post-page">
+      <PostComponent post={post} section={section} />
+      <FloatingShareButton
+        title={post.metadata.title}
+        description={post.metadata.description}
+        tags={post.metadata.tags}
+        shareBlurbs={post.metadata.shareBlurbs}
+      />
+    </div>
+  );
 }
 
 export async function generateMetadata(

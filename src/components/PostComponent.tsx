@@ -12,46 +12,14 @@ import { DEFAULT_IMAGES } from '@/lib/constants';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 import { Navigation } from '@/components/Navigation';
 import styles from '@/components/Navigation.module.css';
+import { resolveImagePath } from '@/lib/utils/paths';
 
 interface PostComponentProps {
   post: Post;
+  section: string;
 }
 
-// Helper function to get image path (moved from page.tsx)
-function getImagePath(imagePath: string | undefined, section: string, slugSegments: string[]): string {
-  if (!imagePath) {
-    if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
-      return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
-    }
-    return DEFAULT_IMAGES.post;
-  }
-
-  // If the image path is already absolute or a URL, return it as is
-  if (imagePath.startsWith('/') || imagePath.startsWith('http')) {
-    return imagePath;
-  }
-
-  // Remove any './' prefix from the image path
-  const cleanImagePath = imagePath.replace(/^\.\//, '');
-
-  // Get the directory path from the slug segments
-  const dirPath = [section, ...slugSegments.slice(0, -1)].join('/');
-
-  // If we have a directory path, join it with the image path
-  if (dirPath) {
-    // For images in the same directory as the markdown file
-    if (cleanImagePath.startsWith('images/')) {
-      return `/${dirPath}/${cleanImagePath}`;
-    }
-    // For images relative to the docs directory
-    return `/${cleanImagePath}`;
-  }
-  
-  // If no directory path, the image is at the section root
-  return `/${section}/${cleanImagePath}`;
-}
-
-export default function PostComponent({ post }: PostComponentProps) {
+export default function PostComponent({ post, section }: PostComponentProps) {
   const [tocOpen, setTocOpen] = useState(false);
   const { isVisible } = useFloatingVisibility({ 
     scrollThreshold: 100,
@@ -59,18 +27,16 @@ export default function PostComponent({ post }: PostComponentProps) {
     behavior: 'fade'
   });
 
-  const section = post.slug.split('/')[0];
-  const slugSegments = post.slug.split('/').slice(1);
+  const { title, description, date, coverImage, image } = post.metadata;
   
-  // Handle both image and coverImage
-  const imagePath = post.metadata.coverImage 
-    ? (typeof post.metadata.coverImage === 'object' 
-        ? getImagePath(post.metadata.coverImage.url, section, slugSegments)
-        : getImagePath(post.metadata.coverImage, section, slugSegments))
-    : (post.metadata.image 
-        ? getImagePath(post.metadata.image, section, slugSegments)
-        : DEFAULT_IMAGES.post);
+  // Use the centralized image path resolver
+  const finalImagePath = resolveImagePath(coverImage || image, post, section);
   
+  // Get alt text from coverImage if it's an object, otherwise use title
+  const imageAlt = typeof coverImage === 'object' && coverImage?.alt 
+    ? coverImage.alt 
+    : title;
+
   const renderAsChat = post.metadata.render_as === 'chat';
   
   return (
@@ -101,7 +67,7 @@ export default function PostComponent({ post }: PostComponentProps) {
           <div className="pt-4 sm:pt-6">
             <header className="mb-6 text-center">
               <h1 className="text-4xl sm:text-5xl font-bold mb-2 text-gray-900 dark:text-gray-50">
-                {post.metadata.title}
+                {title}
               </h1>
               
               <div className="text-sm text-gray-600 dark:text-gray-300">
@@ -117,21 +83,19 @@ export default function PostComponent({ post }: PostComponentProps) {
                           : post.metadata.authors || 'Ian Derrington')}
                   </Link>
                 </div>
-                {post.metadata.date && (
+                {date && (
                   <span className="text-gray-500 dark:text-gray-400">
-                    {formatDate(post.metadata.date)}
+                    {formatDate(date)}
                   </span>
                 )}
               </div>
             </header>
 
-            {(post.metadata.coverImage || post.metadata.image) && (
+            {finalImagePath && (
               <div className="mb-6 -mx-4 sm:-mx-6">
                 <HeroImage 
-                  src={imagePath} 
-                  alt={typeof post.metadata.coverImage === 'object' 
-                    ? post.metadata.coverImage.alt || post.metadata.title
-                    : post.metadata.title}
+                  src={finalImagePath} 
+                  alt={imageAlt || 'Post image'}
                   className="w-full max-w-3xl mx-auto"
                 />
               </div>
