@@ -10,16 +10,29 @@ description: "A collection of nursery Rhymes that are _actually useful_ becaue t
 ## Twinkle Twinkle Little Star
 
 Twinkle twinkle little star, 
-now I know just what you are.
+How I wonder what you are.
 Up above us fusing gas,
 making lights and losing mass.
 Twinkle twinkle little star, 
 Now I know just what you are
 
+Shining Shining moon above
+I wonder what you are made of
+Up above us shining white, 
+reflection of sunlight.
+Shining, shining, moon above,
+now I know what you're made of. 
+
+Gleaming gleaming sun at play
+I wonder why you shine at day 
+Close star above us very bright, 
+Not blocked by Earth like when it's night. 
+Gleaming, gleaming sun at play 
+Now I know what makes the day. 
+ 
 ## 'Wheels on the bus' but better
 
-
-### ATomic physics 
+### Atomic physics 
 Protons and neutrons are tighty bound
 tightly bound
 tightly bound
@@ -36,10 +49,10 @@ When they're in a laser
 ### Combustion Vehicles
 
 Combustion cycles have four stages
-four stages,
-four stages.
+have four stages,
+have four stages.
 Combustion cycles have four stages,
-Four stages.
+In an engine. 
 
 The first stage is to intake air
 intake air
@@ -47,23 +60,22 @@ intake air.
 The first stage is to intake air
 And then compression
 
-The second stage is compression
-Compression
-Compression,
+The second stage is compression,
+compression,
+Compression.
 The second stage is compression,
 And then combustion
 
 The third stage is combustion
 combustion
-combustion
+combustion,
 The third stage is combustion, 
 and finally exhaust. 
 
-
-Combustion is and explosive force,
+Combustion creates an explosive force,
 an explosive force,
 an explosive force.
-Combustion is an explosive force
+Combustion creates an explosive force
 That moves the piston.
 
 The pistons in the car go up and down,
@@ -76,25 +88,30 @@ The crank shaft turns the fly wheel,
 The flywheel,
 The flywheel.
 The crank shaft turns the fly wheel
-And transfers to the the transmission.
+Which connects with the transmission.
 
-The transmision allow speed to change
+The transmission allow speed to change
 Speed to change,
 Speed to change.
-The transmision allows the speed to change,
-so driving is efficient.
+The transmission allows speed to change,
+so driving is better.
 
-The drive train transmits poewer to the wheels,
-To the wheels,
-to the wheels.
-The drive train transmits power 
-to the wheels.
+The drive train transmits power to wheels,
+Powers to wheels,
+Power to wheels.
+The drive train transmits power to wheels
+To move things all around
 
-Combustion car engines work like that,
-work like that,
-work like that.
-combustion car engines work like that
-To move vehicles
+Engine combustion makes wheels go round,
+wheels go round,
+wheels go round.
+Engine combustion makes wheels go round, 
+to move things all around.
+
+Engine combustion makes wheels go round, 
+to move things all around.
+
+
 
 ## Itsy Bitsy Spider (v1)
 
