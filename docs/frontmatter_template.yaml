@@ -1,0 +1,66 @@
+# Frontmatter Template
+# This template defines all available fields for blog post metadata.
+# Required fields are marked with [Required]
+
+# [Required] Basic Post Information
+title: "Your Post Title" # [Required] The main title of your blog post
+date: "YYYY-MM-DD"      # [Required] Publication date
+description: "A brief description of your post" # [Required] Used for SEO and previews
+draft: false           # [Required] Set to true to prevent publication
+
+# Author Information
+author:
+  name: "Author Name"  # Author's full name
+  title: "Author Title" # Author's role or title
+  image: "/images/authors/author.png" # Path to author's profile image
+
+# Categorization
+categories:           # [Required] At least one category
+  - "Primary Category"
+  - "Secondary Category"
+tags:                # Related topics for more granular categorization
+  - "tag1"
+  - "tag2"
+
+# Visual Elements
+coverImage:
+  url: "/images/blog/image.jpg"  # Path to the post's main image
+  alt: "Image description"        # Accessibility text
+  caption: "Image caption"        # Optional caption text
+
+# Series Information (if post is part of a series)
+series:
+  name: "Series Name"    # Name of the series
+  order: 1              # Order in the series
+
+# Social Sharing
+shareBlurbs:           # Platform-specific sharing text
+  facebook: "Facebook-optimized description of your post"
+  twitter: "Twitter-optimized message (X)"
+  linkedin: "LinkedIn-optimized post content"
+
+# Quick Summary Points
+bullets:              # Key takeaways or highlights
+  - "First key point"
+  - "Second key point"
+  - "Third key point"
+
+# Optional Fields
+excerpt: "A brief excerpt for previews" # Alternative to description for previews
+customSlug: "custom-url-slug"          # Override default URL slug
+featured: false                        # Whether to feature this post
+weight: 1                             # Custom ordering weight
+
+# Example Usage:
+# ---
+# title: "Organizations as Code"
+# date: "2024-02-03"
+# description: "The Next Evolution to Enable AI-Native Companies"
+# draft: true
+# categories:
+#   - Business
+#   - Technology
+# author:
+#   name: "Ian Derrington"
+#   image: "/images/authors/i_logo.png"
+# --- 
