@@ -12,7 +12,7 @@
   left: -3.5rem;
   top: 0;
   height: 100%;
-  z-index: 50;
+  z-index: 40;
 }
 
 .nav-button {
@@ -58,7 +58,7 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 0.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  z-index: 40;
+  z-index: 30;
   overflow-y: auto;
   max-height: calc(100vh - var(--header-height) - 2rem);
 }
@@ -1682,7 +1682,7 @@ body {
   left: -4rem;
   top: 0;
   height: 100%;
-  z-index: 50;
+  z-index: 40;
 }
 
 .nav-button {
@@ -1727,7 +1727,7 @@ body {
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 0.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  z-index: 40;
+  z-index: 30;
   overflow-y: auto;
   max-height: calc(100vh - var(--header-height) - 2rem);
 }

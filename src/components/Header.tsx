@@ -28,7 +28,7 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
   return (
     <header className={`
       bg-white/90 dark:bg-gray-900/90 shadow-sm backdrop-blur-sm
-      transition-transform duration-300 ease-in-out fixed w-full top-0 z-50
+      transition-transform duration-300 ease-in-out fixed w-full top-0 z-[100]
       ${behavior === 'slide' ? (isVisible ? 'translate-y-0' : '-translate-y-full') : 
         (isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none')}
     `}>
