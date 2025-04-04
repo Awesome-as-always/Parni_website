@@ -5,7 +5,7 @@ title: "The Age of Moloch"
 description: "Exploring the concept of Moloch and its implications for our future."
 categories: ["Fiction", "Power", "Life"]
 author: "Ian Derrington"
-coverImage: "./images/moloch.jpg"
+coverImage: "./images/molochian_ai-2.png"
 bullets:
   - "Understanding Moloch in mythology, literature, and modern systems"
   - "Manifestations in environmental destruction and social control"

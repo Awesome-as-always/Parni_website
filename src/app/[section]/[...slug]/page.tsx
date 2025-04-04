@@ -110,7 +110,17 @@ export default async function PostPage({ params }: PageProps) {
     return <Collection post={post} />;
   }
   
-  return <PostComponent post={post} />;
+  return (
+    <>
+      <PostComponent post={post} />
+      <FloatingShareButton
+        title={post.metadata.title}
+        description={post.metadata.description}
+        tags={post.metadata.tags}
+        shareBlurbs={post.metadata.shareBlurbs}
+      />
+    </>
+  );
 }
 
 export async function generateMetadata(

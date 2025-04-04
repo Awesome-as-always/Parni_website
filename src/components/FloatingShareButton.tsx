@@ -44,7 +44,7 @@ function FloatingShareButton({
   const { isVisible, behavior } = useFloatingVisibility({
     scrollThreshold: 100,
     mobileTimeout: 0,
-    behavior: 'slide'
+    behavior: 'fade'
   });
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLDivElement>(null);
