@@ -2,9 +2,19 @@
 draft: false
 date: 2025-03-12T21:41:16.176Z
 title: "Actually Useful Nursery Rhymes"
-image: ./images/allegory.jpeg
 description: "A collection of nursery Rhymes that are _actually useful_ becaue they don't just waste children's time and minds."
-
+categories: ["education", "children", "science", "poetry"]
+author: "Ian Derrington"
+coverImage: "./images/allegory.jpeg"
+bullets:
+  - "Educational nursery rhymes teaching science concepts"
+  - "Reimagined classics with meaningful content"
+  - "Making learning fun through familiar tunes"
+shareBlurbs:
+  facebook: "Discover nursery rhymes that actually teach something useful! From atomic physics to evolution, these reimagined classics make learning fun and memorable for children."
+  linkedin: "I've reimagined traditional nursery rhymes to teach valuable scientific concepts to children. From 'Twinkle Twinkle Little Star' explaining stellar physics to 'Wheels on the Bus' teaching combustion engines, these rhymes make learning engaging and memorable. What do you think about incorporating science into early childhood education? #Education #STEM #EarlyLearning"
+  twitter: "Nursery rhymes that actually teach something! Science concepts in familiar tunes - because why waste our children's minds with meaningless rhymes? #Education #STEM #Learning"
+tags: ["education", "nursery-rhymes", "science", "learning", "children", "stem"]
 ---
 
 ## Twinkle Twinkle Little Star
@@ -126,8 +136,6 @@ He had solved a problem by thinking he could win
 and the itsy bitsy spider had a great big grin.
 
 
-
-
 ## I'm a Little Teapot 
 
 ### Cell Biology
@@ -153,7 +161,7 @@ Proteins and sugars made easily!
 
 DNA, DNA,
 See how it coils, see how it coils!
-It’s got a shape like a twisted stair,
+It's got a shape like a twisted stair,
 Genetic code stored safely there,
 Copied precisely with utmost care,
 DNA, DNA.
@@ -178,7 +186,7 @@ That passes down the line.
 Genes mutate as time goes by,
 Some survive, some say goodbye.
 Helpful traits will spread each day,
-That is nature’s clever way.
+That is nature's clever way.
 
 
 
@@ -201,7 +209,7 @@ That's how life evolves today!
 
 Humpty Dumpty sat on a wall,
 Humpty Dumpty had a big fall.
-He didn’t cry, he didn’t complain,
+He didn't cry, he didn't complain,
 He found out why, and tried it again!
 
 
@@ -229,7 +237,7 @@ safe and ready!
 Jack and Jill went up the hill
 To see how gravity acts.
 They dropped a ball; it had to fall,
-Pulled down by gravity’s facts.
+Pulled down by gravity's facts.
 
 ## Little Miss Muffet 
 
@@ -238,7 +246,7 @@ Pulled down by gravity’s facts.
 Little Miss Muffet sat on a tuffet,
 Eating her veggies and whey.
 Along came a spider, who sat down beside her
-And said, “Veggies make strong kids they ay!”
+And said, "Veggies make strong kids they ay!"
 
 
 
@@ -260,7 +268,7 @@ Keeps the heart and mind at ease.
 
 Little Bo Peep must get her sleep,
 So off to bed she goes now.
-When rested she’ll rise, with bright clear eyes,
+When rested she'll rise, with bright clear eyes,
 Sleep helps us stay healthy, and how!
 
 

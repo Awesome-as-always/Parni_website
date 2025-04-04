@@ -1,24 +1,15 @@
 ---
 title: "A Light Bulb in an Empty Closet: When Creations Never See The Light"
 description: "What happens when our ideas, solutions, and creations never reach others? Exploring the hidden cost of keeping our light under a bushel in today's world."
-image: ./images/lightbulb_in_closet.jpeg
 date: 2025-01-22
 draft: false
-authors: [ianderrington]
-slug: lightbulb-in-a-closet
-categories:
-  - Creation
-  - Value
-  - Knowledge Sharing
-  - Digital Waste
-  - Creativity
-tags:
-  - ideas
-  - collaboration
-  - information sharing
-  - digital hoarding
-  - productivity
-  - artificial intelligence
+categories: ["Creation", "Value", "Knowledge Sharing", "Digital Waste", "Creativity"]
+author: "Ian Derrington"
+coverImage: "./images/lightbulb_in_closet.jpeg"
+bullets:
+  - "The hidden cost of creation without sharing"
+  - "Digital hoarding and the modern wasteland of unused ideas"
+  - "Breaking barriers to knowledge sharing and value creation"
 shareBlurbs:
   facebook: "There is a light bulb on in an empty room. It shines brilliantly. Illuminating nothing. Are you that lightbulb? Are your interactions with AI that lightbulb?
   
@@ -26,7 +17,6 @@ shareBlurbs:
   
   How do we change that?
   "
-  
   linkedin: "I've been reflecting on a simple yet powerful metaphor: a light bulb burning in an empty room.
   
   There is a light bulb on in an empty room.
@@ -47,10 +37,10 @@ shareBlurbs:
   - Or into efforts that convert potential value into realized value that benefits ourselves and others
   
   How conscious are you of where your energy is directed? Do you find yourself sometimes being that brilliant light bulb in an empty room? What practices help you ensure your efforts create meaningful value? #ValueCreation #Productivity #PurposefulLiving"
-  
   twitter: "There is a light bulb on in an empty room. It shines brilliantly. Illuminating nothing. Then it burns out. Its potential forever lost.
   
   How much of our energy do we waste on things that create no lasting value? #Potential #ValueCreation"
+tags: ["knowledge-sharing", "creativity", "productivity", "value-creation", "digital-waste", "collaboration"]
 ---
 
 # A Light Bulb in an Empty Closet

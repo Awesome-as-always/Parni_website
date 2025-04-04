@@ -95,20 +95,20 @@ So, how do we minimize entropy-disorder?
 ??? idea "🌐 The Global Dilemma: Replace or Repair?"
 
     In today's world, we often face a choice: invest energy in maintaining and repairing what we have, or replace it entirely, or just never replace it. Consider a torn shirt:
-    1. Repairing requires:
-      - Finding the right thread and needle
-      - Having (or learning) the skills to sew
-      - Taking the time to make the repair
+1. Repairing requires:
+  - Finding the right thread and needle
+  - Having (or learning) the skills to sew
+  - Taking the time to make the repair
 
-    2. Replacing requires:
-      - Money (which represents energy spent earning it)
-      - Shopping time
-      - Environmental cost of production and disposal
+2. Replacing requires:
+  - Money (which represents energy spent earning it)
+  - Shopping time
+  - Environmental cost of production and disposal
 
-    3. Never replacing it requires:
-      - Wearing the shirt anyway
-      - Get another shirt
-      - Go shirtless.
+3. Never replacing it requires:
+  - Wearing the shirt anyway
+  - Get another shirt
+  - Go shirtless.
 
     Often, we choose replacement because it requires less immediate personal energy, even though it may consume more total energy globally. This might not always be the best choice globally, but for us, if our resources of time or energy are saved by replacing it, then it might be the best choice for us locally. 
 

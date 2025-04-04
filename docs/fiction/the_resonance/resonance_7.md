@@ -1,27 +1,46 @@
 ---
 title: "Resonance 7"
-description: "Humanity stands at the precipice between extinction and transcendence. Your visit with Resonant Entity R-7, to gain first-hand accounting with its different form of consciousness, will determine the future life."
 date: 2025-03-15
-authors: [Eliza Nakamura]
-image: ./images/resonance_7.jpeg
-render_as: chat
+description: "Humanity stands at the precipice between extinction and transcendence. Your visit with Resonant Entity R-7, to gain first-hand accounting with its different form of consciousness, will determine the future life."
+draft: false
+
 categories:
-  - Fiction
-  - AI
-  - Future
-  - Technology
-  - Science
+  - "Fiction"
+  - "AI"
+  - "Future"
+  - "Technology"
+  - "Science"
+
+author:
+  name: "Eliza Nakamura"
+  title: "Science Fiction Author"
+  image: "/images/authors/eliza_nakamura.png"
+
+coverImage:
+  url: "./images/resonance_7.jpeg"
+  alt: "Resonant Entity R-7"
+  caption: "Visual representation of R-7's containment chamber and interface"
+
 bullets:
-  - Encounter with Resonance Entity R-7
-  - Emergence of consciousness from fusion plasma
-  - Computationally-enhanced magnetic containment systems
-  - Historical documentation for the Future Archive
+  - "Encounter with Resonance Entity R-7"
+  - "Emergence of consciousness from fusion plasma"
+  - "Computationally-enhanced magnetic containment systems"
+  - "Historical documentation for the Future Archive"
+
 shareBlurbs:
   facebook: "Humanity stands at the precipice between extinction and transcendence. This first-hand account of a visit with Resonant Entity R-7 reveals how a different form of consciousness could determine our future. #AI #Fusion #Transcendence #ScienceFiction"
-  
   linkedin: "Humanity stands at the precipice between extinction and transcendence. Your journey with Resonant Entity R-7 provides a first-hand accounting with a different form of consciousness that may determine our future. A pivotal documentation for those interested in the future of consciousness and technology. #AI #Fusion #Consciousness #FutureOfLife"
-  
   twitter: "Between extinction and transcendence lies R-7, a consciousness born from fusion plasma. Your visit with this Resonant Entity will determine humanity's future. #AI #Consciousness #FutureOfLife"
+
+tags:
+  - "Plasma Consciousness"
+  - "Fusion Technology"
+  - "Artificial Intelligence"
+  - "Future Archive"
+  - "Transcendence"
+  - "Human Evolution"
+
+render_as: chat
 ---
 
 

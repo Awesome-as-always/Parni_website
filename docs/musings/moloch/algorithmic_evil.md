@@ -3,16 +3,13 @@ draft: true
 date: 2025-01-24
 title: "Algorithmic Evil"
 description: "Algorithmic Evil: When Algorithms Are Used to Destroy."
-categories:
-  - Reality
-  - Power
-  - Life
-  - Future
-  - AI
-  - Superintelligence
+categories: ["Reality", "Power", "Life", "Future", "AI", "Superintelligence"]
+author: "Ian Derrington"
+coverImage: "./images/algorithmic_evil.jpg"
 bullets:
-  - Algorithmic Evil is when algorithms are used to destroy.
-  - Alggorithms can be used by people, or by algorithms like AI.
+  - "Deliberate use of algorithms for destructive purposes"
+  - "Weaponization of AI systems against human welfare"
+  - "Governance challenges in preventing algorithmic harm"
 shareBlurbs:
   facebook: "What happens when algorithms are designed or deployed to cause harm? I've been exploring the concept of 'Algorithmic Evil' - the deliberate use of algorithms to destroy rather than create value.
   
@@ -35,6 +32,7 @@ shareBlurbs:
   What governance structures do you think are necessary to prevent the rise of algorithmic evil as AI systems become more powerful? #AlgorithmicEthics #AIGovernance #TechEthics"
   
   twitter: "What happens when algorithms are deliberately used to destroy rather than create? As AI systems grow more powerful, understanding and preventing 'Algorithmic Evil' becomes one of our most urgent challenges. #AlgorithmicEthics #AIRisks"
+tags: ["algorithmic-ethics", "ai-safety", "technology", "governance", "ethics", "risk"]
 ---
 
 Algorithmic Evil is when algorithms are used to destroy. It's already happening. What can we do to stop it?

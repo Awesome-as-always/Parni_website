@@ -3,12 +3,13 @@ draft: true
 date: 2025-01-24
 title: "The Age of Moloch"
 description: "Exploring the concept of Moloch and its implications for our future."
-categories:
-  - Fiction
-  - Power
-  - Life
+categories: ["Fiction", "Power", "Life"]
+author: "Ian Derrington"
+coverImage: "./images/moloch.jpg"
 bullets:
-  - Moloch symbolizes a relentless force that consumes and eliminates anything that does not align with its will.
+  - "Understanding Moloch in mythology, literature, and modern systems"
+  - "Manifestations in environmental destruction and social control"
+  - "Strategies for recognizing and resisting Molochian forces"
 shareBlurbs:
   facebook: "We're living in the Age of Moloch - where power is consolidating and wielding itself to cast aside anything that doesn't align with its will.
   
@@ -31,6 +32,7 @@ shareBlurbs:
   What forces of 'Moloch' do you see in your industry or society? How might we collectively resist these destructive patterns? #SystemicChange #PowerDynamics #FutureSociety"
   
   twitter: "We're living in the Age of Moloch - where power consolidates and eliminates anything not aligned with its will. This isn't just mythology; it's happening now in our systems and institutions. Awareness can be our shield, and action our sword. #Moloch #PowerDynamics"
+tags: ["moloch", "power-dynamics", "systemic-change", "mythology", "society", "resistance"]
 ---
 
 We are living in the Age of Moloch. Power is consolidating, centralizing, and wielding itself to cast aside anything that does not align with its will. This era marks a dramatic shift—where the old ideals of reality, democracy, freedom, and individualism are being eroded, making way for a new order of belief, autocracy, control, and destruction.

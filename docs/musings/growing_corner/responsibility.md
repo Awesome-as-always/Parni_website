@@ -1,30 +1,19 @@
 ---
 title: "Responsibility is Causality: Beyond Risk to Relationships and Reactions"
 description: "An exploration of how we assign responsibility in different contexts and what that reveals about our understanding of agency, choice, and moral culpability."
-image: ./images/responsibility.jpeg
 date: 2025-02-15
 draft: false
-authors: [ianderrington]
-slug: weight-of-responsibility
-categories:
-  - Personal Growth
-  - Ethics
-  - Leadership
-  - Decision Making
-tags:
-  - responsibility
-  - moral agency
-  - causality
-  - ethics
-  - decision-making
-  - risk assessment
-  - relationships
-  - social dynamics
-  - leadership
-  - growth mindset
+categories: ["Personal Growth", "Ethics", "Leadership", "Decision Making"]
+author: "Ian Derrington"
+coverImage: "./images/responsibility.jpeg"
+bullets:
+  - "Understanding different dimensions of responsibility"
+  - "Navigating moral agency and choice in complex situations"
+  - "Balancing accountability with personal growth"
 shareBlurbs:
   facebook: "How do we determine who's responsible when tragedy strikes or relationships falter? This piece explores the complex relationship between causality, agency, and responsibility in our lives."
   linkedin: "I've been contemplating the nature of responsibility and how inconsistently we apply it across different scenarios. When does causality equal responsibility, and what does this mean for how we approach risk, relationships, social interactions, and moral culpability?"
+tags: ["responsibility", "moral-agency", "causality", "ethics", "decision-making", "growth"]
 ---
 
 # Responsibility is Causality

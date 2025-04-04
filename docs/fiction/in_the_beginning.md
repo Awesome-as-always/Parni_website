@@ -1,25 +1,43 @@
 ---
 title: "In the beginning"
+date: 2023-06-12
 description: "A cosmic creation narrative exploring the emergence of fundamental forces and conscious entities in the early universe, blending theological and scientific perspectives."
 draft: false
-date: 2023-06-12
-image: ./images/in_the_beginning.png
+
 categories:
-  - Fiction
-  - Theology
-  - Science
-  - Physics
+  - "Fiction"
+  - "Theology"
+  - "Science"
+  - "Physics"
+
+author:
+  name: "Ian Derrington"
+  title: "Writer & AI Researcher"
+  image: "/images/authors/i_logo.png"
+
+coverImage:
+  url: "./images/in_the_beginning.png"
+  alt: "Cosmic creation visualization"
+  caption: "Artistic representation of the universe's fundamental forces"
+
 bullets:
-  - The universe began as a unified force field guided by primordial conscious entities
-  - Through symmetry breaking, the fundamental forces separated into gravity, electromagnetism, and nuclear forces
-  - These conscious entities shaped the forces to create the framework for galaxies, stars, and life
-  - Their essence remains woven into the fabric of the cosmos they helped form
+  - "The universe began as a unified force field guided by primordial conscious entities"
+  - "Through symmetry breaking, the fundamental forces separated into gravity, electromagnetism, and nuclear forces"
+  - "These conscious entities shaped the forces to create the framework for galaxies, stars, and life"
+  - "Their essence remains woven into the fabric of the cosmos they helped form"
 
 shareBlurbs:
   facebook: "What if consciousness existed before matter? 'In the beginning' reimagines cosmic creation through a blend of science and theology, exploring how primordial conscious entities might have shaped the fundamental forces of our universe. This narrative bridges ancient creation myths with modern physics, offering a unique perspective on how our cosmos came to be."
   linkedin: "My latest fiction piece 'In the beginning' explores the intersection of theology and theoretical physics, reimagining cosmic creation through conscious entities that shaped the fundamental forces of our universe. This narrative examines how symmetry breaking might have separated the unified force field into gravity, electromagnetism, and nuclear forces under the guidance of primordial consciousness. It's a thought experiment that bridges ancient creation myths with modern physics, offering a unique perspective on consciousness, existence, and the origins of our cosmos. #CosmicOrigins #TheoreticalPhysics #ConsciousnessStudies #SpeculativeFiction"
-  twitter: "What if consciousness preceded matter? 'In the beginning' reimagines cosmic creation through entities that shaped the fundamental forces of our universe, bridging ancient myths with modern physic
-  s. #CosmicOrigins #ConsciousnessStudies"
+  twitter: "What if consciousness preceded matter? 'In the beginning' reimagines cosmic creation through entities that shaped the fundamental forces of our universe, bridging ancient myths with modern physics. #CosmicOrigins #ConsciousnessStudies"
+
+tags:
+  - "Cosmology"
+  - "Creation"
+  - "Consciousness"
+  - "Physics"
+  - "Theology"
+  - "Science Fiction"
 ---
 
 In the beginning, there was Connection, a divine and intricate web binding the cosmos in a symphony of forces unseen. The universe was without form, a void vast and deep, and darkness was upon the face of the deep. And the Spirit of the Cosmos stirred upon this dark expanse, a realm woven of potential and the invisible threads of chaotic destinies.

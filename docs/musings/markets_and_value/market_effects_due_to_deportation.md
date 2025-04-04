@@ -3,12 +3,13 @@ draft: false
 date: 2025-01-28
 title: "Market Effects Due to Deportation"
 description: "Market effects due to deportation"
-categories:
-  - Markets
-  - Economics
-  - Deportation
+categories: ["Markets", "Economics", "Deportation"]
+author: "Ian Derrington"
+coverImage: "./images/market_effects.jpg"
 bullets:
-  - The deportation of a large number of people from a country can have significant market effects.
+  - "Analysis of economic ripple effects from mass deportation"
+  - "Impact on labor markets and consumer spending"
+  - "Sector-by-sector breakdown of potential market shifts"
 shareBlurbs:
   facebook: "What happens to markets when a country implements mass deportation? I've been analyzing the potential economic ripple effects - from labor shortages to reduced consumer spending - and how different sectors might be impacted in the short term.
   
@@ -31,6 +32,7 @@ shareBlurbs:
   What other economic effects might emerge from large-scale demographic changes that aren't captured in traditional models? #MarketAnalysis #EconomicImpacts #DemographicShifts"
   
   twitter: "What happens to markets during mass deportation? I've mapped the economic ripple effects - from labor shortages to reduced consumer spending - and how different sectors might respond. A first-principles analysis of complex market dynamics. #Economics #MarketAnalysis"
+tags: ["economics", "market-analysis", "labor-markets", "consumer-spending", "demographic-shifts", "automation"]
 ---
 
 Mass deportation is a very complex issue with many different factors at play. This post is not an attempt to provide a comprehensive analysis of the potential market effects of mass deportation, but rather a starting point for understanding the potential market effects of mass deportation.

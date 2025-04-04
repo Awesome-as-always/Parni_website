@@ -1,13 +1,11 @@
 ---
-draft: false
-date: 2022-02-03
 title: "The Wisdom Economy"
-description: "The Wisdom Economy"
-categories:
-  - Business
-  - Technology
-  - AI
-  - Super AI
+date: 2022-02-03
+description: "Exploring a new economic paradigm where value is measured by contribution to society's long-term survival and flourishing, enabled by AI and simulation technologies."
+draft: false
+categories: ["Business", "Technology", "AI", "Super AI", "Economics", "Future"]
+author: "Ian Derrington"
+coverImage: "./images/wisdom_economy.jpg"
 bullets:
   - Wisdom, the application of knowledge, is essential to survival.
   - Wisdom is the most valuable resource in the world.
@@ -34,6 +32,7 @@ shareBlurbs:
   What professions do you think would be valued differently in a wisdom economy? How might your own work be evaluated through this lens? #WisdomEconomy #EconomicTransformation #FutureOfWork"
   
   twitter: "What if people were paid based on how much their profession actually benefited society? Exploring the concept of a 'Wisdom Economy' - where what we truly value aligns with what ensures our collective survival and flourishing. #WisdomEconomy #EconomicReform"
+tags: ["economics", "wisdom", "artificial-intelligence", "future-of-work", "social-value", "simulation", "cryptocurrency", "blockchain"]
 ---
 
 Here is a thought experiment. Undoubtedly already suggested by many smart people. What would happen if the amount every person was paid, was actually reflected in the amount that their profession benefitted society?

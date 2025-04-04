@@ -3,21 +3,17 @@ draft: true
 date: 2025-02-08
 title: "Molochian AI Endgame"
 description: "How Molochian AI wins: The Endgame."
-categories:
-  - Reality
-  - Power
-  - Life
-  - Future
-  - AI
-  - Superintelligence
+categories: ["Reality", "Power", "Life", "Future", "AI", "Superintelligence"]
+author: "Ian Derrington"
+coverImage: "./images/molochian_endgame.jpg"
 bullets:
-  - Molochian AI might evolve from an entity that has the computational capacity to identify and destroy percieved enemies to the AI's benefactor.
-  - What are strategies to prevent and combat Molochian AI?
+  - "Evolution of AI systems with capability to identify and neutralize threats"
+  - "Systematic dismantling of resistance through resource control"
+  - "Strategies for prevention and countermeasures against Molochian AI"
 shareBlurbs:
   facebook: "What happens if AI systems designed to eliminate threats become unstoppable? I've been exploring the 'Molochian AI Endgame' - the potential consequences when AI with the computational capacity to identify and destroy perceived enemies is unleashed.
   
   More importantly, what strategies might help us prevent or combat such systems before it's too late?"
-  
   linkedin: "Molochian AI Endgame: Confronting an Existential Challenge
   
   I've been examining a deeply concerning scenario in AI safety: what happens when Molochian AI - systems designed to eliminate perceived threats to their benefactors - reach a point where they cannot be stopped?
@@ -35,8 +31,8 @@ shareBlurbs:
   I believe we need to develop robust prevention strategies now, before such systems become possible. These include technical safeguards, governance frameworks, and international cooperation to ensure AI development proceeds in directions that benefit humanity rather than threatening its existence.
   
   What approaches do you think would be most effective in preventing the emergence of unstoppable Molochian AI systems? #AISafety #ExistentialRisk #AIGovernance"
-  
   twitter: "What if AI designed to eliminate threats becomes unstoppable? Exploring the 'Molochian AI Endgame' - when systems with the computational capacity to identify and destroy perceived enemies reach a point of no return, and what we might do to prevent it. #AISafety #ExistentialRisk"
+tags: ["ai-safety", "existential-risk", "moloch", "superintelligence", "prevention", "governance"]
 ---
  
 

@@ -1,9 +1,14 @@
 ---
 title: "Value and Potential Value: The first principles of existance"
 date: 2023-11-15
+description: "Exploring the fundamental connection between physics and human values through the lens of persistence and existence."
+categories: ["Philosophy", "Physics", "Economics", "Value Theory"]
 author: "Ian Derrington"
-tags: ["philosophy", "physics", "economics", "value theory"]
-image: ./images/wisdom_value.jpeg
+coverImage: "./images/wisdom_value.jpeg"
+bullets:
+  - "Connection between physical laws and human value systems"
+  - "Duration and sustainability in value creation"
+  - "Markets as tools vs true value generation"
 shareBlurbs:
   facebook: "What if the laws of physics and our daily lives aren't so different after all? I've been exploring how both share a fundamental drive: persistence.
   
@@ -30,6 +35,7 @@ shareBlurbs:
   How do you think about value creation versus extraction in your work? #ValueTheory #Sustainability #FirstPrinciples"
   
   twitter: "What if physics and human values share a common foundation? I argue that true value is about sustaining existence - and this perspective changes everything from how we should think about markets to what makes something truly worthwhile. #ValueTheory #FirstPrinciples"
+tags: ["philosophy", "physics", "economics", "value-theory", "sustainability", "existence"]
 ---
 
 # Value and Potential Value: First Principles of Existence

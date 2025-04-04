@@ -1,21 +1,39 @@
 ---
-draft: false
-date: 2023-01-01
 title: "Other Interests"
+date: 2023-01-01
 description: "Creative pursuits including sci-fi writing and AI-art"
-image: ./images/other_interests.png
+draft: false
+
 categories:
-  - Creative
-  - Writing
-  - Art
+  - "Creative"
+  - "Writing"
+  - "Art"
+
+author:
+  name: "Ian Derrington"
+  title: "Gen AI Engineer & Developer"
+  image: "/images/authors/i_logo.png"
+
+coverImage:
+  url: "./images/other_interests.png"
+  alt: "Other Interests Visual"
+  caption: "Creative pursuits visualization"
+
 bullets:
-  - Science fiction writing as a creative outlet
-  - Exploring the potential of AI-assisted creative writing
-  - Combining AI with art to create inspiring aesthetics
+  - "Science fiction writing as a creative outlet"
+  - "Exploring the potential of AI-assisted creative writing"
+  - "Combining AI with art to create inspiring aesthetics"
+
 shareBlurbs:
   facebook: "Beyond my technical work, I'm passionate about sci-fi writing and AI-art, exploring creative ways to envision and shape our future."
   linkedin: "My creative interests include science fiction writing and AI-art creation, where I explore the intersection of technology and human creativity to bring inspiring visions to life."
   twitter: "Sci-fi writing and AI-art: my creative outlets for exploring possible futures and bringing inspiring aesthetics into our world. #SciFi #AIArt"
+
+tags:
+  - "SciFi"
+  - "AI-Art"
+  - "Creativity"
+  - "Future"
 ---
 
 Beyond my technical and non-profit work, I pursue several creative interests that complement and inform my professional activities.

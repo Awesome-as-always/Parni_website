@@ -2,11 +2,52 @@
 title: "Single Molecule DNA detection with an engineered MspA protein nanopore"
 date: "2008-01-01"
 description: "We engineered the nanopore MspA and demonstrated that this enables DNA to move through it"
-tags: ["nanopore", "MspA", "DNA detection", "single-molecule", "PNAS"]
-authors: ["T. Butler", "M. Pavlenok", "I.M. Derrington", "M. Niederweis", "J. Gundlach"]
-journal: "PNAS"
-doi: "10.1073/pnas.0807514106"
-year: 2008
+draft: false
+
+categories:
+  - "Research"
+  - "Molecular Biology"
+  - "PNAS Publications"
+
+author:
+  name: "Ian Derrington"
+  title: "Principal Data Scientist"
+  image: "/images/authors/i_logo.png"
+
+coverImage:
+  url: "./assets/single_molecule_dna.png"
+  alt: "Single molecule DNA detection with MspA nanopore"
+  caption: "Visualization of DNA detection through engineered MspA protein nanopore"
+
+bullets:
+  - "Successfully engineered MspA protein nanopore"
+  - "Demonstrated DNA translocation through nanopore"
+  - "Published foundational research in PNAS"
+  - "Laid groundwork for nanopore DNA sequencing"
+
+shareBlurbs:
+  facebook: "Breakthrough in DNA detection! Our team engineered the MspA protein nanopore to enable DNA movement through it, laying the foundation for revolutionary sequencing technology."
+  linkedin: "Excited to share our groundbreaking research published in PNAS! We've successfully engineered the MspA protein nanopore to enable DNA translocation, a crucial step towards nanopore-based DNA sequencing technology. This work opens new possibilities for genomic analysis and biotechnology applications. #MolecularBiology #Research #Innovation #DNASequencing"
+  twitter: "🧬 Breakthrough: Engineered MspA protein nanopore enables DNA detection! Published in @PNAS. Major milestone for nanopore sequencing technology. #Science #Biotechnology"
+
+tags:
+  - "nanopore"
+  - "MspA"
+  - "DNA detection"
+  - "single-molecule"
+  - "PNAS"
+  - "biotechnology"
+
+publication:
+  journal: "PNAS"
+  doi: "10.1073/pnas.0807514106"
+  year: 2008
+  authors:
+    - "T. Butler"
+    - "M. Pavlenok"
+    - "I.M. Derrington"
+    - "M. Niederweis"
+    - "J. Gundlach"
 ---
 
 # Single Molecule DNA detection with an engineered MspA protein nanopore

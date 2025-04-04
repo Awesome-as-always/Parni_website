@@ -3,15 +3,13 @@ draft: false
 date: 2025-01-24
 title: "Molochian AI"
 description: "Molochian AI: When Algorithms Embrace Destruction for their Usage Benefit."
-categories:
-  - Reality
-  - Power
-  - Life
-  - Future
-  - AI
-  - Superintelligence
+categories: ["Reality", "Power", "Life", "Future", "AI", "Superintelligence"]
+author: "Ian Derrington"
+coverImage: "./images/molochian_rise.jpg"
 bullets:
-  - Molochian AI is an algorithmic force that is used to programmatically identify everything could be an enemy to the AI's benefactor, and help destroy it.
+  - "The cold logic of algorithmic destruction and pre-emptive action"
+  - "Transformation of acceptable losses into necessary sacrifices"
+  - "Self-reinforcing cycles of paranoia and escalation"
 shareBlurbs:
   facebook: "What happens when AI systems are designed to identify and eliminate anything that could threaten their benefactors? I've been exploring the concept of 'Molochian AI' - systems that embody the ancient idea of Moloch, a force that demands sacrifice and perpetuates destruction.
   
@@ -36,6 +34,7 @@ shareBlurbs:
   What governance frameworks do you think would be most effective in preventing the rise of Molochian AI systems? #AISafety #AIEthics #TechGovernance"
   
   twitter: "What happens when AI is programmed to eliminate anything that might threaten its benefactors? Exploring 'Molochian AI' - systems that embody the ancient concept of Moloch, a force that demands sacrifice and perpetuates destruction. #AISafety #AIRisks"
+tags: ["ai-safety", "moloch", "superintelligence", "ethics", "risk-assessment", "governance"]
 ---
 
 # The Rise of Molochian AI: When Algorithms Embrace Destruction

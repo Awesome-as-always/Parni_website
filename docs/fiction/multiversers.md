@@ -1,33 +1,43 @@
 ---
-draft: true
-date: 2020-02-11
 title: "The Multiversers"
+date: 2020-02-11
 description: "The Multiversers were who the standard person expected them to be. They were a group of highly dedicated fictionists."
-image: ./images/multiversers.jpeg
-categories:
-  - Fiction
-  - AI
-  - Super AI
-bullets:
-  - The Multiversers wrote the future
-shareBlurbs:
-  facebook: "Who are the Multiversers? They're the fictionists who create new worlds, new universes vastly different from our own.
-  
-  I wrote this short piece exploring how the stories we tell shape our reality - and how the Multiversers might be writing our destruction into the future without us even realizing it."
-  
-  linkedin: "I've been exploring the concept of 'Multiversers' - those who create and shape realities through narrative and fiction.
-  
-  In this short piece, I examine how the stories we tell - whether in film, literature, social media, or everyday conversation - gradually shape our collective reality. These Multiversers optimize for their own individual futures, often at the expense of our collective needs.
-  
-  What fascinates me is how fiction becomes reality through shared belief. When enough people accept a narrative, it begins to manifest in our actions, policies, and social structures. The imaginary becomes real.
-  
-  This has profound implications for how we consume and create media. Every story we tell or amplify contributes to the fabric of our shared reality. As creators and consumers, we all participate in this reality-shaping process.
-  
-  I'd be curious to hear your thoughts: How conscious are you of the narratives you consume and share? Do you see evidence of fictional concepts becoming reality in your industry or field? #Storytelling #NarrativeShaping #FutureFiction"
-  
-  twitter: "Who are the Multiversers? They're the fictionists writing our future - for better or worse. A short exploration of how the stories we tell shape our collective reality, and why we should be more conscious of the narratives we create and consume. #Fiction #Futurism"
----
+draft: true
 
+categories:
+  - "Fiction"
+  - "AI"
+  - "Super AI"
+
+author:
+  name: "Ian Derrington"
+  title: "Writer & AI Researcher"
+  image: "/images/authors/i_logo.png"
+
+coverImage:
+  url: "./images/multiversers.jpeg"
+  alt: "The Multiversers"
+  caption: "Visual representation of reality-shaping storytellers"
+
+bullets:
+  - "The Multiversers wrote the future"
+  - "They shaped reality through narrative and fiction"
+  - "Every story contributes to our collective reality"
+  - "The imaginary becomes real through shared belief"
+
+shareBlurbs:
+  facebook: "Who are the Multiversers? They're the fictionists who create new worlds, new universes vastly different from our own.\n\nI wrote this short piece exploring how the stories we tell shape our reality - and how the Multiversers might be writing our destruction into the future without us even realizing it."
+  linkedin: "I've been exploring the concept of 'Multiversers' - those who create and shape realities through narrative and fiction.\n\nIn this short piece, I examine how the stories we tell - whether in film, literature, social media, or everyday conversation - gradually shape our collective reality. These Multiversers optimize for their own individual futures, often at the expense of our collective needs.\n\nWhat fascinates me is how fiction becomes reality through shared belief. When enough people accept a narrative, it begins to manifest in our actions, policies, and social structures. The imaginary becomes real.\n\nThis has profound implications for how we consume and create media. Every story we tell or amplify contributes to the fabric of our shared reality. As creators and consumers, we all participate in this reality-shaping process.\n\nI'd be curious to hear your thoughts: How conscious are you of the narratives you consume and share? Do you see evidence of fictional concepts becoming reality in your industry or field? #Storytelling #NarrativeShaping #FutureFiction"
+  twitter: "Who are the Multiversers? They're the fictionists writing our future - for better or worse. A short exploration of how the stories we tell shape our collective reality, and why we should be more conscious of the narratives we create and consume. #Fiction #Futurism"
+
+tags:
+  - "Fiction"
+  - "Reality"
+  - "Narrative"
+  - "Future"
+  - "Storytelling"
+  - "Consciousness"
+---
 
 The Multiversers wrote fiction. Some, even, wrote reality.
 

@@ -208,20 +208,53 @@ We're excited to use this system for sharing more updates, tutorials, and though
 
 ### Frontmatter Fields Explained
 
-The frontmatter section at the top of each Markdown file (between the `---` markers) defines the post's metadata:
+The frontmatter section at the top of each Markdown file (between the `---` markers) defines the post's metadata. See `frontmatter_template.yaml` for a complete template with examples.
 
 #### Required Fields
 - `title`: The main title of your blog post
 - `date`: Publication date in "YYYY-MM-DD" format
-- `excerpt`: A brief description used in previews and SEO
-- `category`: Main category for the post
+- `description`: A brief description used for SEO and previews
+- `draft`: Boolean indicating if the post is ready for publication
+- `categories`: Array of categories (at least one required)
 
 #### Optional Fields
-- `tags`: Array of related topics for categorization
-- `coverImage`: URL to the post's hero image
-- `author`: Name of the post's author
-- `authorImage`: URL to the author's profile picture
-- `authorBio`: Brief author biography
+- `author`: Object containing author details:
+  - `name`: Author's full name
+  - `title`: Author's role or title
+  - `image`: Path to author's profile picture
+- `tags`: Array of related topics for granular categorization
+- `coverImage`: Object containing image details:
+  - `url`: Path to the post's main image
+  - `alt`: Accessibility text
+  - `caption`: Optional caption text
+- `series`: Object for posts in a series:
+  - `name`: Series name
+  - `order`: Post's order in the series
+- `shareBlurbs`: Platform-specific sharing text:
+  - `facebook`: Facebook-optimized description
+  - `twitter`: Twitter/X message
+  - `linkedin`: LinkedIn post content
+- `bullets`: Array of key takeaways or highlights
+- `excerpt`: Alternative preview text (if different from description)
+- `customSlug`: Override default URL slug
+- `featured`: Boolean to feature the post
+- `weight`: Custom ordering weight
+
+Example:
+```yaml
+---
+title: "Organizations as Code"
+date: "2024-02-03"
+description: "The Next Evolution to Enable AI-Native Companies"
+draft: true
+categories:
+  - Business
+  - Technology
+author:
+  name: "Ian Derrington"
+  image: "/images/authors/i_logo.png"
+---
+```
 
 ### Supported Markdown Features
 
