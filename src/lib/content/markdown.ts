@@ -28,7 +28,11 @@ export interface PostMetadata {
     medium?: string;
     substack?: string;
   };
-  author?: string;
+  author?: {
+    name: string;
+    title?: string;
+    image?: string;
+  } | string;
   authors?: string;
   authorUrl?: string;
   authorImage?: string;
@@ -103,8 +107,8 @@ export function parseFrontmatter(content: string): {
       draft: data.draft || false,
       image: data.image || '',
       shareBlurbs: data.shareBlurbs || {},
-      author: data.author || 'Ian Derrington',
-      authors: data.authors || data.author || 'Ian Derrington',
+      author: data.author || { name: 'Ian Derrington' },
+      authors: data.authors || 'Ian Derrington',
       authorUrl: data.authorUrl || '/about',
       authorImage: data.authorImage || '',
       authorBio: data.authorBio || '',

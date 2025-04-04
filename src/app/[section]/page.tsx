@@ -80,15 +80,21 @@ export async function generateMetadata(
   const { site } = config;
   
   // Use the appropriate image
-  let imagePath: string = rootPost?.metadata?.image?.startsWith('/')
-    ? (rootPost.metadata.image as keyof typeof DEFAULT_IMAGES.section)
-    : DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
+  let imagePath: string = getImagePath(
+    rootPost?.metadata?.coverImage ?? rootPost?.metadata?.image,
+    DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post,
+    section,
+    rootPost?.slug || section
+  );
   
   // If we have a root post with an image, use that instead
-  if (rootPost && rootPost.metadata.image) {
-    imagePath = rootPost.metadata.image.startsWith('/') 
-      ? rootPost.metadata.image 
-      : `/${section}/${rootPost.metadata.image}`;
+  if (rootPost && (rootPost.metadata.coverImage || rootPost.metadata.image)) {
+    imagePath = getImagePath(
+      rootPost.metadata.coverImage ?? rootPost.metadata.image,
+      DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post,
+      section,
+      rootPost.slug
+    );
   }
   
   // Get the absolute URL for images
@@ -145,8 +151,21 @@ type FolderItem = {
 
 type CombinedItem = FolderItem | Post;
 
+interface CoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
+
 // Helper function to get image path
-function getImagePath(imagePath: string | undefined, section: string, fullSlug: string): string {
+function getImagePath(coverImage: CoverImage | string | null | undefined, fallbackImage: string | undefined, section: string, fullSlug: string): string {
+  // Handle coverImage object or string, ensuring null becomes undefined
+  const imageUrl = coverImage 
+    ? (typeof coverImage === 'string' ? coverImage : coverImage.url) 
+    : undefined;
+  
+  const imagePath = imageUrl || fallbackImage;
+
   if (!imagePath) {
     // Return default image based on section
     return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;

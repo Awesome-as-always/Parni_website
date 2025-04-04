@@ -50,62 +50,59 @@ function getImagePath(coverImage: CoverImage | string | undefined, fallbackImage
 }
 
 interface PostCardProps {
-  post: Post & {
-    metadata: {
-      coverImage?: CoverImage | string;
-      image?: string;
-      title: string;
-      date?: string;
-      description?: string;
-      tags?: string[];
-      shareBlurbs?: {
-        facebook?: string;
-        twitter?: string;
-        linkedin?: string;
-      };
-    };
-  };
+  post: Post;
   section: string;
   showDate?: boolean;
+  imagePath?: string;
 }
 
-export default function PostCard({ post, section, showDate = true }: PostCardProps) {
-  const imagePath = getImagePath(post.metadata.coverImage, post.metadata.image, section, post);
-  const imageAlt = typeof post.metadata.coverImage === 'object' 
-    ? post.metadata.coverImage.alt 
-    : post.metadata.title;
+export default function PostCard({ post, section, showDate = true, imagePath }: PostCardProps) {
+  const title = post.metadata.title;
+  const excerpt = post.excerpt?.replace(/<[^>]*>/g, '') || post.metadata.description;
+  const date = post.metadata.date;
   
-  // Remove section prefix from slug if it exists to avoid duplication
-  const slug = post.slug.startsWith(`${section}/`) ? post.slug.substring(section.length + 1) : post.slug;
-  
+  // Use provided imagePath or fall back to post's image
+  const coverImage = post.metadata.coverImage;
+  const finalImagePath = imagePath || (coverImage 
+    ? (typeof coverImage === 'string' ? coverImage : coverImage.url)
+    : post.metadata.image) || '/images/default-post.jpg';
+
+  // Get the alt text from coverImage if it's an object, otherwise use the title
+  const imageAlt = typeof coverImage === 'object' && coverImage?.alt 
+    ? coverImage.alt 
+    : title;
+
   return (
     <div className="post-card w-full h-full relative group">
-      <Link href={`/${section}/${slug}`} className="block h-full">
-        <div className="post-card-image-container w-full aspect-[3/2] relative overflow-hidden">
+      <Link href={`/${post.slug}`} className="block h-full">
+        <div className="post-card-image-container">
           <SafeImage 
-            src={imagePath}
+            src={finalImagePath}
             alt={imageAlt || 'Post image'}
-            fill={true}
-            className="post-card-image object-cover"
+            width={300}
+            height={200}
+            className="post-card-image"
           />
         </div>
         <div className="post-card-content">
-          <h3 className="post-card-title">{post.metadata.title}</h3>
-          {showDate && post.metadata.date && (
-            <p className="post-card-date">{formatDate(post.metadata.date)}</p>
+          <h3 className="post-card-title">{title}</h3>
+          {excerpt && (
+            <p className="post-card-description">{excerpt}</p>
           )}
-          {post.metadata.description && (
-            <p className="post-card-description">{post.metadata.description}</p>
+          {showDate && date && (
+            <div className="post-card-date">
+              {formatDate(date)}
+            </div>
           )}
         </div>
       </Link>
       
       <div className="card-share-button">
         <SocialShare
-          title={post.metadata.title}
-          description={post.metadata.description}
+          title={title}
+          description={excerpt}
           tags={post.metadata.tags}
-          shareBlurbs={post.metadata.shareBlurbs}
+          isCircular={true}
           isCompact={true}
         />
       </div>

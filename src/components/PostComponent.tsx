@@ -39,7 +39,12 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
 
   // If we have a directory path, join it with the image path
   if (dirPath) {
-    return `/${dirPath}/${cleanImagePath}`;
+    // For images in the same directory as the markdown file
+    if (cleanImagePath.startsWith('images/')) {
+      return `/${dirPath}/${cleanImagePath}`;
+    }
+    // For images relative to the docs directory
+    return `/${cleanImagePath}`;
   }
   
   // If no directory path, the image is at the section root
@@ -57,9 +62,14 @@ export default function PostComponent({ post }: PostComponentProps) {
   const section = post.slug.split('/')[0];
   const slugSegments = post.slug.split('/').slice(1);
   
-  const imagePath = post.metadata.image 
-    ? getImagePath(post.metadata.image, section, slugSegments)
-    : DEFAULT_IMAGES.post;
+  // Handle both image and coverImage
+  const imagePath = post.metadata.coverImage 
+    ? (typeof post.metadata.coverImage === 'object' 
+        ? getImagePath(post.metadata.coverImage.url, section, slugSegments)
+        : getImagePath(post.metadata.coverImage, section, slugSegments))
+    : (post.metadata.image 
+        ? getImagePath(post.metadata.image, section, slugSegments)
+        : DEFAULT_IMAGES.post);
   
   const renderAsChat = post.metadata.render_as === 'chat';
   
@@ -100,7 +110,11 @@ export default function PostComponent({ post }: PostComponentProps) {
                     href={post.metadata.authorUrl || '/about'} 
                     className="text-primary-600 dark:text-primary-400 hover:underline"
                   >
-                    {post.metadata.authors || 'Ian Derrington'}
+                    {typeof post.metadata.author === 'object' && post.metadata.author.name
+                      ? post.metadata.author.name
+                      : (typeof post.metadata.author === 'string' 
+                          ? post.metadata.author 
+                          : post.metadata.authors || 'Ian Derrington')}
                   </Link>
                 </div>
                 {post.metadata.date && (
@@ -111,11 +125,13 @@ export default function PostComponent({ post }: PostComponentProps) {
               </div>
             </header>
 
-            {post.metadata.image && (
+            {(post.metadata.coverImage || post.metadata.image) && (
               <div className="mb-6 -mx-4 sm:-mx-6">
                 <HeroImage 
                   src={imagePath} 
-                  alt={post.metadata.title}
+                  alt={typeof post.metadata.coverImage === 'object' 
+                    ? post.metadata.coverImage.alt || post.metadata.title
+                    : post.metadata.title}
                   className="w-full max-w-3xl mx-auto"
                 />
               </div>

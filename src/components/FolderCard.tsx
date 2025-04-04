@@ -22,10 +22,9 @@ interface FolderCardProps {
   };
   section: string;
   defaultImage: string;
-  getImagePath?: (coverImage: CoverImage | string | undefined, fallbackImage: string | undefined, section: string, fullSlug: string) => string;
 }
 
-export default function FolderCard({ item, section, defaultImage, getImagePath }: FolderCardProps) {
+export default function FolderCard({ item, section, defaultImage }: FolderCardProps) {
   const folderTitle = item.indexPost?.metadata.title || 
     item.slug.charAt(0).toUpperCase() + item.slug.slice(1).replace(/-/g, ' ');
   
@@ -35,22 +34,27 @@ export default function FolderCard({ item, section, defaultImage, getImagePath }
   
   // Get image path from coverImage first, then fall back to image
   const coverImage = item.indexPost?.metadata.coverImage;
-  let imagePath;
-  
-  if (getImagePath) {
-    imagePath = getImagePath(coverImage, item.indexPost?.metadata.image, section, item.fullSlug);
-  } else {
-    // Fallback to default image path resolution if getImagePath not provided
-    imagePath = coverImage 
-      ? (typeof coverImage === 'string' ? coverImage : coverImage.url)
-      : (item.indexPost?.metadata.image || defaultImage);
+  const imagePath = coverImage 
+    ? (typeof coverImage === 'string' ? coverImage : coverImage.url)
+    : (item.indexPost?.metadata.image || defaultImage);
 
-    // Handle relative paths
-    if (imagePath && !imagePath.startsWith('/') && !imagePath.startsWith('http')) {
-      const cleanImagePath = imagePath.replace(/^\.\//, '');
-      imagePath = `/${item.fullSlug}/${cleanImagePath}`;
+  // Handle relative paths
+  const finalImagePath = (() => {
+    if (!imagePath) {
+      return defaultImage;
     }
-  }
+
+    // If the image path is already absolute or a URL, return it as is
+    if (imagePath.startsWith('/') || imagePath.startsWith('http')) {
+      return imagePath;
+    }
+
+    // Remove any './' prefix from the image path
+    const cleanImagePath = imagePath.replace(/^\.\//, '');
+
+    // For relative paths in a post's directory, use the full slug
+    return `/${item.fullSlug}/${cleanImagePath}`;
+  })();
 
   // Get the alt text from coverImage if it's an object, otherwise use the folder title
   const imageAlt = typeof coverImage === 'object' && coverImage?.alt 
@@ -63,7 +67,7 @@ export default function FolderCard({ item, section, defaultImage, getImagePath }
         <div className="folder-card-image-container">
           <div className="folder-card-stack-effect"></div>
           <SafeImage 
-            src={imagePath}
+            src={finalImagePath}
             alt={imageAlt || 'Collection image'}
             width={300}
             height={200}

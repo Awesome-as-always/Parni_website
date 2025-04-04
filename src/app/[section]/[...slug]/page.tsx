@@ -63,55 +63,9 @@ interface PageProps {
 }
 
 // Helper function to get post from params
-async function getPostFromParams(params: { section: string; slug: string[] }) {
-  const { section, slug } = params;
-  const fullSlug = `${section}/${slug.join('/')}`;
-  
-  // Try to find the post with different slug variations
-  let post = await getCachedPostBySlug(fullSlug);
-  
-  if (!post) {
-    // Try with hyphens converted to underscores
-    const underscoreSlug = fullSlug.replace(/-/g, '_');
-    post = await getCachedPostBySlug(underscoreSlug);
-  }
-  
-  if (!post) {
-    // Try with underscores converted to hyphens
-    const hyphenSlug = fullSlug.replace(/_/g, '-');
-    post = await getCachedPostBySlug(hyphenSlug);
-  }
-  
-  if (!post) {
-    // Handle special case for index files
-    if (slug[slug.length - 1] === 'index') {
-      const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
-      post = await getCachedPostBySlug(parentSlug);
-    }
-  }
-  
-  return post;
-}
-
-export default async function PostPage({ params }: PageProps) {
-  // Await params before accessing section and slug
+async function findPost(params: { section: string; slug: string[] }) {
   const resolvedParams = await Promise.resolve(params);
-  
-  // Ensure params.section and params.slug are available and valid
-  if (!resolvedParams?.section || !resolvedParams?.slug) {
-    notFound();
-  }
-  
-  const section = resolvedParams.section;
-  const slug = resolvedParams.slug;
-  
-  // Validate section
-  const sections = await getCachedSections();
-  const sectionInfo = sections.find(s => s.id === section);
-  
-  if (!sectionInfo) {
-    notFound();
-  }
+  const { section, slug } = resolvedParams;
   
   // Handle top-level .md files (like contact.md)
   if (slug.length === 1 && slug[0].endsWith('.md')) {
@@ -122,71 +76,62 @@ export default async function PostPage({ params }: PageProps) {
     const fullSlug = `${section}/${cleanSlug}`;
     
     // Try with the section prefix first
-    let post = await getCachedPostBySlug(fullSlug);
+    let foundPost = await getCachedPostBySlug(fullSlug);
     
     // If not found, try without the section prefix
-    if (!post) {
-      post = await getCachedPostBySlug(cleanSlug);
+    if (!foundPost) {
+      foundPost = await getCachedPostBySlug(cleanSlug);
     }
     
-    if (post) {
-      logger.debug(`Found post content for ${fullSlug}: HTML length ${post.html?.length || 0} bytes`);
-      return <PostComponent post={post} />;
+    if (foundPost) {
+      logger.debug(`Found post content for ${fullSlug}: HTML length ${foundPost.html?.length || 0} bytes`);
+      return foundPost;
     }
   }
-  
+
   // Construct the full slug
   const fullSlug = `${section}/${slug.join('/')}`;
   logger.info(`Attempting to find post with slug: ${fullSlug}`);
   
   // Try with original slug
-  let post = await getCachedPostBySlug(fullSlug);
+  let foundPost = await getCachedPostBySlug(fullSlug);
   
   // If not found, try with hyphens converted to underscores
-  if (!post) {
+  if (!foundPost) {
     const underscoreSlug = fullSlug.replace(/-/g, '_');
     logger.debug(`Not found with original slug, trying with underscores: ${underscoreSlug}`);
-    post = await getCachedPostBySlug(underscoreSlug);
+    foundPost = await getCachedPostBySlug(underscoreSlug);
   }
   
   // If still not found, try with underscores converted to hyphens
-  if (!post) {
+  if (!foundPost) {
     const hyphenSlug = fullSlug.replace(/_/g, '-');
     logger.debug(`Not found with underscores, trying with hyphens: ${hyphenSlug}`);
-    post = await getCachedPostBySlug(hyphenSlug);
+    foundPost = await getCachedPostBySlug(hyphenSlug);
   }
   
   // Handle special case for index files
-  if (!post && slug[slug.length - 1] === 'index') {
+  if (!foundPost && slug[slug.length - 1] === 'index') {
     // If the URL ends with /index, we should look for the parent path
     const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
     logger.debug(`Trying parent slug for index file: ${parentSlug}`);
-    const parentPost = await getCachedPostBySlug(parentSlug);
-    
-    if (parentPost) {
-      return <Collection post={parentPost} />;
-    }
+    foundPost = await getCachedPostBySlug(parentSlug);
   }
-  
-  if (!post) {
+
+  if (!foundPost) {
     logger.error(`Post not found for slug: ${fullSlug}`);
     logger.debug('Available slugs:');
     const allPosts = await getCachedChildPosts(section);
     allPosts.forEach(p => logger.debug(`- ${p.slug}`));
     
     // Check if this is a folder without an index.md file
-    // Look for posts that have this slug as a parent
-    const postsInFolder = allPosts.filter(p => {
-      // Check if the post's slug starts with the current slug
-      // This would indicate it's in this folder
-      return p.slug.startsWith(`${fullSlug}/`);
-    });
+    const postsInFolder = allPosts.filter(p => p.slug.startsWith(`${fullSlug}/`));
     
     if (postsInFolder.length > 0) {
       logger.info(`Found ${postsInFolder.length} posts in folder ${fullSlug}`);
       
       // Create a synthetic post for this folder
-      const syntheticPost: Post = {
+      foundPost = {
         slug: fullSlug,
         path: fullSlug.split('/'),
         content: '',
@@ -200,49 +145,54 @@ export default async function PostPage({ params }: PageProps) {
         isIndex: true,
         childPosts: postsInFolder,
         childSlugs: postsInFolder.map(p => p.slug),
-        parentSlug: `${section}`,
+        displayStyle: 'collection',
+        parentSlug: section,
         sectionId: section,
-        sectionName: section,
-        displayStyle: 'collection'
+        sectionName: section
       };
-      
-      return <Collection post={syntheticPost} />;
     }
-    
-    notFound();
   }
   
-  // If this is a collection page (has child posts), use Collection component
-  if (post.childPosts?.length > 0 || post.isIndex) {
+  return foundPost;
+}
+
+export default async function PostPage({ params }: PageProps) {
+  // Await params before accessing
+  const resolvedParams = await Promise.resolve(params);
+  const { section } = resolvedParams;
+  
+  // Get the post content
+  const post = await findPost(resolvedParams);
+  
+  if (!post) {
+    notFound();
+  }
+
+  // Validate section
+  const sections = await getCachedSections();
+  const sectionInfo = sections.find(s => s.id === section);
+  
+  if (!sectionInfo) {
+    notFound();
+  }
+
+  // Render the appropriate component based on post type
+  if (post.isIndex) {
     return <Collection post={post} />;
   }
   
-  // Only filter draft posts for individual posts, not collections
-  if (!post.isIndex && post.metadata.draft) {
-    notFound();
-  }
-  
-  // Otherwise, render the single post view
-  return (
-    <>
-      <PostComponent post={post} />
-      <FloatingShareButton
-        title={post.metadata.title}
-        description={post.metadata.description}
-        tags={post.metadata.tags}
-        shareBlurbs={post.metadata.shareBlurbs}
-      />
-    </>
-  );
+  return <PostComponent post={post} />;
 }
 
 export async function generateMetadata(
   { params }: PageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
+  // Await params before accessing
+  const resolvedParams = await Promise.resolve(params);
+  
   // Get the post content
-  const { section, slug } = params;
-  const post = await getPostFromParams(params);
+  const post = await findPost(resolvedParams);
   
   if (!post) {
     return {
@@ -260,7 +210,7 @@ export async function generateMetadata(
   const metadataBase = parentMetadata.metadataBase || new URL(site.url);
   
   // Get the post URL
-  const url = `/${section}/${Array.isArray(slug) ? slug.join('/') : slug}`;
+  const url = `/${resolvedParams.section}/${Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join('/') : resolvedParams.slug}`;
   
   // Get title and description
   const title = post.metadata.title;
@@ -271,12 +221,12 @@ export async function generateMetadata(
     ? { url: post.metadata.coverImage } 
     : (post.metadata.coverImage as CoverImage | undefined);
     
-  let imagePath = coverImage?.url || post.metadata.image || DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
+  let imagePath = coverImage?.url || post.metadata.image || DEFAULT_IMAGES.section[resolvedParams.section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
   
   // Ensure image path is absolute
   const absoluteImageUrl = imagePath.startsWith('http') 
     ? imagePath 
-    : new URL(imagePath.startsWith('/') ? imagePath : `/${section}/${imagePath}`, metadataBase).toString();
+    : new URL(imagePath.startsWith('/') ? imagePath : `/${resolvedParams.section}/${imagePath}`, metadataBase).toString();
 
   // Get share blurbs
   const shareBlurbs = post.metadata.shareBlurbs || {};

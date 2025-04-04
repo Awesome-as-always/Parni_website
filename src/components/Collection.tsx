@@ -30,9 +30,12 @@ interface CoverImage {
   caption?: string;
 }
 
-function getImagePath(coverImage: CoverImage | string | undefined, fallbackImage: string | undefined, section: string, fullSlug: string): string {
-  // Handle coverImage object or string
-  const imageUrl = typeof coverImage === 'string' ? coverImage : coverImage?.url;
+// Move getImagePath outside the component and make it handle relative paths
+function getImagePath(coverImage: CoverImage | string | null | undefined, fallbackImage: string | undefined, section: string, fullSlug: string): string {
+  // Handle coverImage object or string, ensuring null becomes undefined
+  const imageUrl = coverImage 
+    ? (typeof coverImage === 'string' ? coverImage : coverImage.url) 
+    : undefined;
   
   if (!imageUrl && !fallbackImage) {
     if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
@@ -52,6 +55,7 @@ function getImagePath(coverImage: CoverImage | string | undefined, fallbackImage
     return imagePath;
   }
 
+  // Handle relative paths
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
@@ -175,7 +179,7 @@ export default async function Collection({ post }: CollectionProps) {
         <CardGrid 
           items={childPosts}
           section={post.sectionId || ''}
-          getImagePath={(coverImage, fallbackImage, section, fullSlug) => getImagePath(coverImage, fallbackImage, section, fullSlug)}
+          getImagePath={getImagePath}
           defaultImage={DEFAULT_IMAGES.collection}
         />
       </div>
