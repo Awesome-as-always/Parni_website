@@ -5,6 +5,13 @@ import { Post } from '@/lib/content';
 import PostCard from '@/components/PostCard';
 import { TagInfo } from '@/lib/content/tags';
 import blogConfig from '@/lib/content/blog-config';
+import { DEFAULT_IMAGES } from '@/lib/constants';
+
+interface CoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
 
 interface BlogGridProps {
   initialPosts: Post[];
@@ -38,7 +45,21 @@ export default function BlogGrid({
 
   // Sort posts based on current sort field and direction
   const sortedPosts = React.useMemo(() => {
-    return [...posts].sort((a, b) => {
+    // Create a map to deduplicate posts by slug
+    const postMap = new Map<string, Post>();
+    posts.forEach(post => {
+      // Skip index posts that should be displayed as collections
+      if (post.isIndex || (post.childPosts && post.childPosts.length > 0)) {
+        return;
+      }
+      // Only keep the first occurrence of each slug
+      if (!postMap.has(post.slug)) {
+        postMap.set(post.slug, post);
+      }
+    });
+    
+    // Convert back to array and sort
+    return Array.from(postMap.values()).sort((a, b) => {
       if (sortField === 'date') {
         const dateA = new Date(a.metadata.date || '').getTime();
         const dateB = new Date(b.metadata.date || '').getTime();
@@ -257,30 +278,30 @@ export default function BlogGrid({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredPosts.map((post, index) => {
             const imagePath = (() => {
-              const coverImage = post.metadata.coverImage;
-              if (!coverImage) return null;
+              // Get the section from the post's slug
+              const section = post.slug.split('/')[0];
               
-              // Handle object format from frontmatter
-              if (typeof coverImage === 'object' && 'url' in coverImage && coverImage.url) {
-                // Use the URL as-is if it's absolute (starts with http/https)
-                if (coverImage.url.startsWith('http')) {
-                  return coverImage.url;
-                }
-                // Otherwise ensure it starts with / for public directory
-                return coverImage.url.startsWith('/') ? coverImage.url : `/${coverImage.url}`;
+              // Get the image path - check coverImage first, then fall back to image
+              const coverImage = typeof post.metadata.coverImage === 'string' 
+                ? { url: post.metadata.coverImage } 
+                : (post.metadata.coverImage as CoverImage | undefined);
+                
+              let imagePath = coverImage?.url || post.metadata.image || DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
+              
+              // Ensure image path is absolute
+              if (imagePath.startsWith('http')) {
+                return imagePath;
               }
               
-              // Handle string format
-              if (typeof coverImage === 'string' && coverImage.trim()) {
-                // Use the URL as-is if it's absolute (starts with http/https)
-                if (coverImage.startsWith('http')) {
-                  return coverImage;
-                }
-                // Otherwise ensure it starts with / for public directory
-                return coverImage.startsWith('/') ? coverImage : `/${coverImage}`;
+              // Handle relative paths starting with ./
+              if (imagePath.startsWith('./')) {
+                const slugParts = post.slug.split('/');
+                const parentDir = slugParts.slice(0, -1).join('/');
+                return `/${parentDir}/${imagePath.slice(2)}`;
               }
               
-              return null;
+              // Otherwise ensure it starts with / for public directory
+              return imagePath.startsWith('/') ? imagePath : `/${section}/${imagePath}`;
             })();
 
             return (
