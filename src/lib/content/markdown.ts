@@ -13,6 +13,13 @@ import remarkGithubBetaBlockquoteAdmonitions from 'remark-github-beta-blockquote
 import { StoryConfig } from '@/types/story-config';
 import { visit } from 'unist-util-visit';
 
+// Add Author interface
+interface Author {
+  name: string;
+  title?: string;
+  image?: string;
+}
+
 export interface PostMetadata {
   title: string;
   date: string;
@@ -28,11 +35,7 @@ export interface PostMetadata {
     medium?: string;
     substack?: string;
   };
-  author?: {
-    name: string;
-    title?: string;
-    image?: string;
-  } | string;
+  author?: Author | string;
   authors?: string;
   authorUrl?: string;
   authorImage?: string;
@@ -107,8 +110,8 @@ export function parseFrontmatter(content: string): {
       draft: data.draft || false,
       image: data.image || '',
       shareBlurbs: data.shareBlurbs || {},
-      author: data.author || { name: 'Ian Derrington' },
-      authors: data.authors || 'Ian Derrington',
+      author: data.author || 'Ian Derrington',
+      authors: data.authors || data.author || 'Ian Derrington',
       authorUrl: data.authorUrl || '/about',
       authorImage: data.authorImage || '',
       authorBio: data.authorBio || '',

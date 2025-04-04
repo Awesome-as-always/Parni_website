@@ -11,24 +11,17 @@ import { DEFAULT_IMAGES } from '@/lib/constants';
 import { filterDrafts } from '@/lib/content/filters';
 import { formatDate } from '@/lib/utils/dates';
 import { Post } from '@/lib/content';
-import { resolveImagePath } from '@/lib/utils/paths';
 
 interface CollectionProps {
-  post?: Post;
-  items?: Post[];
-  section?: string;
-  defaultImage?: string;
+  post: Post;
 }
 
 interface FolderItem {
-  type: 'folder';
   slug: string;
   fullSlug: string;
   posts: Post[];
   indexPost?: Post;
   path: string;
-  title: string;
-  name: string;
 }
 
 interface CoverImage {
@@ -62,29 +55,45 @@ function getImagePath(coverImage: CoverImage | string | null | undefined, fallba
     return imagePath;
   }
 
-  // Handle relative paths
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-  // For relative paths in a post's directory, use the full slug
-  // This ensures we look in the correct directory for the image
-  return `/${fullSlug}/${cleanImagePath}`;
+  // Get the parent directory path (excluding the current file name)
+  const slugParts = fullSlug.split('/');
+  const parentDir = slugParts.slice(0, -1).join('/');
+
+  // For images in the images/ directory, look in the parent directory
+  if (cleanImagePath.includes('images/')) {
+    // Extract the filename from the path, removing any duplicate images/ references
+    const filename = cleanImagePath.split('images/').pop() || '';
+    return `/${parentDir}/images/${filename}`;
+  }
+
+  // If the path starts with the section name, don't add it again
+  if (cleanImagePath.startsWith(`${section}/`)) {
+    return `/${cleanImagePath}`;
+  }
+  
+  // For other cases, assume the image is relative to the section root
+  return `/${section}/${cleanImagePath}`;
 }
 
-export default async function Collection({ post, items: propItems, section: propSection, defaultImage }: CollectionProps) {
-  // If post is provided, use its child posts and section
-  const items = post ? (post.childPosts || []) : (propItems || []);
-  const section = post ? (post.sectionId || '') : (propSection || '');
+export default async function Collection({ post }: CollectionProps) {
+  const { childPosts } = post;
   
-  if (!items.length) {
+  if (!childPosts) {
     return null;
   }
   
+  // Get the section from the post slug
+  const section = post.slug.split('/')[0];
+  
   // Filter out drafts and duplicates
-  const visiblePosts = filterDrafts(items).filter(childPost => {
+  const visiblePosts = filterDrafts(childPosts).filter(childPost => {
+    // Don't show the current post
+    if (childPost.slug === post.slug) return false;
     // Don't show exact duplicates (same slug)
-    if (!childPost || !childPost.metadata) return false;
-    if (items.findIndex(p => p?.slug === childPost.slug) !== items.indexOf(childPost)) return false;
+    if (childPosts.findIndex(p => p.slug === childPost.slug) !== childPosts.indexOf(childPost)) return false;
     return true;
   });
   
@@ -92,78 +101,62 @@ export default async function Collection({ post, items: propItems, section: prop
   const postsByFolder: Record<string, Post[]> = {};
   const directChildPosts: Post[] = [];
   
-  if (post) {
-    visiblePosts.forEach(childPost => {
-      // Get paths without /index suffix
-      const currentPath = post.path.join('/').replace(/\/index$/, '');
-      const childPath = childPost.path.join('/').replace(/\/index$/, '');
-      const childDir = childPost.path.slice(0, -1).join('/');
+  visiblePosts.forEach(childPost => {
+    // Get paths without /index suffix
+    const currentPath = post.path.join('/').replace(/\/index$/, '');
+    const childPath = childPost.path.join('/').replace(/\/index$/, '');
+    const childDir = childPost.path.slice(0, -1).join('/');
+    
+    // A post is a direct child if its directory matches the current path
+    // or if it's an index file whose parent matches the current path
+    if (childDir === currentPath || (childPost.isIndex && childPath === currentPath)) {
+      directChildPosts.push(childPost);
+      return;
+    }
+    
+    // Handle nested directories
+    if (childPath.startsWith(currentPath + '/')) {
+      // Get the next directory level while maintaining full path
+      const remainingPath = childPath.substring(currentPath.length + 1);
+      const nextDir = remainingPath.split('/')[0];
       
-      // A post is a direct child if its directory matches the current path
-      // or if it's an index file whose parent matches the current path
-      if (childDir === currentPath || (childPost.isIndex && childPath === currentPath)) {
-        directChildPosts.push(childPost);
-        return;
+      // Create the folder slug maintaining the full path
+      const folderPath = `${currentPath}/${nextDir}`;
+      const folderSlug = folderPath.replace(/^docs\//, '');
+      
+      if (!postsByFolder[folderSlug]) {
+        postsByFolder[folderSlug] = [];
       }
       
-      // Handle nested directories
-      if (childPath.startsWith(currentPath + '/')) {
-        // Get the next directory level while maintaining full path
-        const remainingPath = childPath.substring(currentPath.length + 1);
-        const nextDir = remainingPath.split('/')[0];
-        
-        // Create the folder slug maintaining the full path
-        const folderPath = `${currentPath}/${nextDir}`;
-        const folderSlug = folderPath.replace(/^docs\//, '');
-        
-        if (!postsByFolder[folderSlug]) {
-          postsByFolder[folderSlug] = [];
-        }
-        
-        // Add to folder if not already present
-        if (!postsByFolder[folderSlug].some(p => p.slug === childPost.slug)) {
-          postsByFolder[folderSlug].push(childPost);
-        }
+      // Add to folder if not already present
+      if (!postsByFolder[folderSlug].some(p => p.slug === childPost.slug)) {
+        postsByFolder[folderSlug].push(childPost);
       }
-    });
-  } else {
-    // If no post is provided, treat all items as direct child posts
-    directChildPosts.push(...visiblePosts);
-  }
+    }
+  });
   
-  // Sort content based on .pages config if we have a post
-  let sortedDirectChildPosts = directChildPosts;
-  let sortedFolderItems: FolderItem[] = [];
+  // Sort content based on .pages config
+  const collectionPath = post.path.join('/');
+  const pagesConfig = await readPagesConfig(collectionPath);
+  const sortedDirectChildPosts = sortByPagesConfig(directChildPosts, pagesConfig);
   
-  if (post) {
-    const collectionPath = post.path.join('/');
-    const pagesConfig = await readPagesConfig(collectionPath);
-    sortedDirectChildPosts = sortByPagesConfig(directChildPosts, pagesConfig);
+  // Sort and prepare folder items
+  const folderItems = Object.entries(postsByFolder).map(([slug, posts]) => {
+    // Find the index post for this folder if it exists
+    const indexPost = posts.find(p => p.isIndex);
+    // Get all non-index posts
+    const regularPosts = posts.filter(p => !p.isIndex);
     
-    // Sort and prepare folder items
-    const folderItems = Object.entries(postsByFolder).map(([slug, posts]) => {
-      // Find the index post for this folder if it exists
-      const indexPost = posts.find(p => p.isIndex);
-      // Get all non-index posts
-      const regularPosts = posts.filter(p => !p.isIndex);
-      
-      // Get the title from either the index post or the folder name
-      const title = indexPost?.metadata.title || slug.split('/').pop()?.replace(/-/g, ' ');
-      
-      return {
-        type: 'folder' as const,
-        slug: slug.split('/').pop() || '',
-        fullSlug: slug,
-        posts: regularPosts,
-        indexPost,
-        path: slug,
-        title,
-        name: title
-      } as FolderItem;
-    });
-    
-    sortedFolderItems = sortByPagesConfig(folderItems, pagesConfig);
-  }
+    return {
+      slug: slug.split('/').pop() || '',
+      fullSlug: slug,
+      posts: regularPosts,
+      indexPost,
+      path: slug
+    } as FolderItem;
+  });
+  
+  const sortedFolderItems = sortByPagesConfig(folderItems, pagesConfig);
   
   // Combine all items
   const allItems = [...sortedFolderItems, ...sortedDirectChildPosts];
@@ -171,7 +164,7 @@ export default async function Collection({ post, items: propItems, section: prop
   return (
     <div className="page-transition-container w-full">
       {/* Index content styled like a post */}
-      {post?.html && (
+      {post.html && (
         <div className="container mx-auto px-4 sm:px-6 max-w-4xl mb-8">
           <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden lg:shadow-lg lg:border lg:border-gray-100 dark:lg:border-gray-800">
             <div className="p-4 sm:p-8">
@@ -198,9 +191,10 @@ export default async function Collection({ post, items: propItems, section: prop
       {/* Card Grid */}
       <div className="container mx-auto px-4 sm:px-6 py-4">
         <CardGrid 
-          items={allItems}
-          section={section}
-          defaultImage={defaultImage || DEFAULT_IMAGES.collection}
+          items={childPosts}
+          section={post.sectionId || ''}
+          getImagePath={getImagePath}
+          defaultImage={DEFAULT_IMAGES.collection}
         />
       </div>
     </div>

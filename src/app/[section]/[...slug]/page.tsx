@@ -13,7 +13,6 @@ import Collection from '@/components/Collection';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import PostComponent from '@/components/PostComponent';
 import FloatingShareButton from '@/components/FloatingShareButton';
-import { resolveImagePath } from '@/lib/utils/paths';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -64,156 +63,63 @@ interface PageProps {
 }
 
 // Helper function to get post from params
-async function findPost(params: { section: string; slug: string[] }) {
+async function getPostFromParams(params: { section: string; slug: string[] }) {
+  // Await params before destructuring
   const resolvedParams = await Promise.resolve(params);
   const { section, slug } = resolvedParams;
   
-  // Handle top-level .md files (like contact.md)
-  if (slug.length === 1 && slug[0].endsWith('.md')) {
-    logger.debug(`Handling top-level .md file: ${section}/${slug[0]}`);
-    
-    // Remove .md extension for the slug
-    const cleanSlug = slug[0].replace(/\.md$/, '');
-    const fullSlug = `${section}/${cleanSlug}`;
-    
-    // Try with the section prefix first
-    let foundPost = await getCachedPostBySlug(fullSlug);
-    
-    // If not found, try without the section prefix
-    if (!foundPost) {
-      foundPost = await getCachedPostBySlug(cleanSlug);
-    }
-    
-    if (foundPost) {
-      logger.debug(`Found post content for ${fullSlug}: HTML length ${foundPost.html?.length || 0} bytes`);
-      return foundPost;
-    }
-  }
-
-  // Construct the full slug
   const fullSlug = `${section}/${slug.join('/')}`;
-  logger.info(`Attempting to find post with slug: ${fullSlug}`);
   
-  // Try with original slug
-  let foundPost = await getCachedPostBySlug(fullSlug);
+  // Try to find the post with different slug variations
+  let post = await getCachedPostBySlug(fullSlug);
   
   // If not found, try with hyphens converted to underscores
-  if (!foundPost) {
+  if (!post) {
     const underscoreSlug = fullSlug.replace(/-/g, '_');
-    logger.debug(`Not found with original slug, trying with underscores: ${underscoreSlug}`);
-    foundPost = await getCachedPostBySlug(underscoreSlug);
+    post = await getCachedPostBySlug(underscoreSlug);
   }
   
   // If still not found, try with underscores converted to hyphens
-  if (!foundPost) {
+  if (!post) {
     const hyphenSlug = fullSlug.replace(/_/g, '-');
-    logger.debug(`Not found with underscores, trying with hyphens: ${hyphenSlug}`);
-    foundPost = await getCachedPostBySlug(hyphenSlug);
+    post = await getCachedPostBySlug(hyphenSlug);
   }
   
-  // Handle special case for index files
-  if (!foundPost && slug[slug.length - 1] === 'index') {
-    // If the URL ends with /index, we should look for the parent path
-    const parentSlug = `${section}/${slug.slice(0, -1).join('/')}`;
-    logger.debug(`Trying parent slug for index file: ${parentSlug}`);
-    foundPost = await getCachedPostBySlug(parentSlug);
-  }
-
-  if (!foundPost) {
-    logger.error(`Post not found for slug: ${fullSlug}`);
-    logger.debug('Available slugs:');
-    const allPosts = await getCachedChildPosts(section);
-    allPosts.forEach(p => logger.debug(`- ${p.slug}`));
-    
-    // Check if this is a folder without an index.md file
-    const postsInFolder = allPosts.filter(p => p.slug.startsWith(`${fullSlug}/`));
-    
-    if (postsInFolder.length > 0) {
-      logger.info(`Found ${postsInFolder.length} posts in folder ${fullSlug}`);
-      
-      // Create a synthetic post for this folder
-      foundPost = {
-        slug: fullSlug,
-        path: fullSlug.split('/'),
-        content: '',
-        html: '',
-        excerpt: '',
-        metadata: {
-          title: slug[slug.length - 1].charAt(0).toUpperCase() + 
-                 slug[slug.length - 1].slice(1).replace(/-/g, ' ').replace(/_/g, ' '),
-          date: new Date().toISOString(),
-        },
-        isIndex: true,
-        childPosts: postsInFolder,
-        childSlugs: postsInFolder.map(p => p.slug),
-        displayStyle: 'collection',
-        parentSlug: section,
-        sectionId: section,
-        sectionName: section
-      };
-    }
-  }
-  
-  return foundPost;
+  return post;
 }
 
 export default async function PostPage({ params }: PageProps) {
-  const { section, slug } = params;
-  const fullSlug = slug ? `${section}/${slug.join('/')}` : section;
+  // Await params before using them
+  const resolvedParams = await Promise.resolve(params);
+  const post = await getPostFromParams(resolvedParams);
   
-  const post = await findPost(params);
   if (!post) {
     notFound();
   }
 
-  // Get child posts for collections
-  const childPosts = post.isIndex ? await getCachedChildPosts(post.slug) : [];
-
-  // Sort child posts by date if available, otherwise by title
-  const sortedChildPosts = childPosts.sort((a, b) => {
-    if (a.metadata.date && b.metadata.date) {
-      return new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime();
-    }
-    return (a.metadata.title || '').localeCompare(b.metadata.title || '');
-  });
-
-  // If this is a collection/index page, render the collection view
-  if (post.isIndex || post.displayStyle === 'collection') {
-    return (
-      <div className="collection-page">
-        <Collection
-          post={post}
-          items={sortedChildPosts}
-          section={section}
-          defaultImage={DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]}
-        />
-      </div>
-    );
+  // Validate section
+  const sections = await getCachedSections();
+  const sectionInfo = sections.find(s => s.id === resolvedParams.section);
+  
+  if (!sectionInfo) {
+    notFound();
   }
 
-  // Otherwise, render the post
-  return (
-    <div className="post-page">
-      <PostComponent post={post} section={section} />
-      <FloatingShareButton
-        title={post.metadata.title}
-        description={post.metadata.description}
-        tags={post.metadata.tags}
-        shareBlurbs={post.metadata.shareBlurbs}
-      />
-    </div>
-  );
+  // Render the appropriate component based on post type
+  if (post.isIndex) {
+    return <Collection post={post} />;
+  }
+  
+  return <PostComponent post={post} />;
 }
 
 export async function generateMetadata(
   { params }: PageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  // Await params before accessing
+  // Await params before using them
   const resolvedParams = await Promise.resolve(params);
-  
-  // Get the post content
-  const post = await findPost(resolvedParams);
+  const post = await getPostFromParams(resolvedParams);
   
   if (!post) {
     return {

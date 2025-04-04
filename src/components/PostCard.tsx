@@ -4,48 +4,39 @@ import React from 'react';
 import Link from 'next/link';
 import SafeImage from './SafeImage';
 import { formatDate } from '@/lib/utils/dates';
-import { resolveImagePath } from '@/lib/utils/paths';
 import SocialShare from './SocialShare';
 import { Post } from '@/lib/content';
 import { DEFAULT_IMAGES } from '@/lib/constants';
+
+interface CoverImage {
+  url: string;
+  alt?: string;
+  caption?: string;
+}
 
 interface PostCardProps {
   post: Post;
   section: string;
   showDate?: boolean;
-  imagePath?: string;
+  imagePath: string;
 }
 
 export default function PostCard({ post, section, showDate = true, imagePath }: PostCardProps) {
-  // Handle potentially undefined metadata
-  if (!post || !post.metadata) {
-    console.error('PostCard received invalid post:', post);
-    return null;
-  }
-
-  const title = post.metadata.title || 'Untitled';
+  const title = post.metadata.title;
   const excerpt = post.excerpt?.replace(/<[^>]*>/g, '') || post.metadata.description;
   const date = post.metadata.date;
   
-  // Use provided imagePath or fall back to post's coverImage/image
-  const finalImagePath = imagePath || resolveImagePath(
-    post.metadata.coverImage || post.metadata.image,
-    post,
-    section
-  );
-
-  // Get alt text from coverImage if it's an object, otherwise use title
-  const imageAlt = typeof post.metadata.coverImage === 'object' && post.metadata.coverImage?.alt 
-    ? post.metadata.coverImage.alt 
-    : title;
+  // Get the alt text from coverImage if it's an object, otherwise use the title
+  const coverImage = post.metadata.coverImage;
+  const imageAlt = typeof coverImage === 'object' ? coverImage.alt : title;
 
   return (
     <div className="post-card w-full h-full relative group">
       <Link href={`/${post.slug}`} className="block h-full">
         <div className="post-card-image-container">
           <SafeImage 
-            src={finalImagePath}
-            alt={imageAlt}
+            src={imagePath}
+            alt={imageAlt || 'Post image'}
             width={300}
             height={200}
             className="post-card-image"

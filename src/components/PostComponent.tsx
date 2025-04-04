@@ -12,14 +12,53 @@ import { DEFAULT_IMAGES } from '@/lib/constants';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 import { Navigation } from '@/components/Navigation';
 import styles from '@/components/Navigation.module.css';
-import { resolveImagePath } from '@/lib/utils/paths';
+
+interface Author {
+  name: string;
+  title?: string;
+  image?: string;
+}
 
 interface PostComponentProps {
   post: Post;
-  section: string;
 }
 
-export default function PostComponent({ post, section }: PostComponentProps) {
+// Helper function to get image path
+function getImagePath(imagePath: string | undefined, section: string, slugSegments: string[]): string {
+  if (!imagePath) {
+    if (section && DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section]) {
+      return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
+    }
+    return DEFAULT_IMAGES.post;
+  }
+
+  // If the image path is already absolute or a URL, return it as is
+  if (imagePath.startsWith('/') || imagePath.startsWith('http')) {
+    return imagePath;
+  }
+
+  // Remove any './' prefix from the image path
+  const cleanImagePath = imagePath.replace(/^\.\//, '');
+
+  // Get the directory path from the slug segments
+  const dirPath = [section, ...slugSegments.slice(0, -1)].join('/');
+
+  // If we have a directory path and the image path includes 'images/', 
+  // assume it's relative to the markdown file's directory
+  if (dirPath && cleanImagePath.includes('images/')) {
+    return `/${dirPath}/${cleanImagePath}`;
+  }
+
+  // If the path starts with the section name, don't add it again
+  if (cleanImagePath.startsWith(`${section}/`)) {
+    return `/${cleanImagePath}`;
+  }
+  
+  // For other cases, assume the image is relative to the section root
+  return `/${section}/${cleanImagePath}`;
+}
+
+export default function PostComponent({ post }: PostComponentProps) {
   const [tocOpen, setTocOpen] = useState(false);
   const { isVisible } = useFloatingVisibility({ 
     scrollThreshold: 100,
@@ -27,16 +66,17 @@ export default function PostComponent({ post, section }: PostComponentProps) {
     behavior: 'fade'
   });
 
-  const { title, description, date, coverImage, image } = post.metadata;
+  const section = post.slug.split('/')[0];
+  const slugSegments = post.slug.split('/').slice(1);
   
-  // Use the centralized image path resolver
-  const finalImagePath = resolveImagePath(coverImage || image, post, section);
-  
-  // Get alt text from coverImage if it's an object, otherwise use title
-  const imageAlt = typeof coverImage === 'object' && coverImage?.alt 
-    ? coverImage.alt 
-    : title;
+  // Handle both coverImage and image properties
+  const coverImage = post.metadata.coverImage;
+  const imagePath = coverImage 
+    ? (typeof coverImage === 'object' ? getImagePath(coverImage.url, section, slugSegments) : getImagePath(coverImage, section, slugSegments))
+    : (post.metadata.image ? getImagePath(post.metadata.image, section, slugSegments) : DEFAULT_IMAGES.post);
 
+  const imageAlt = typeof coverImage === 'object' ? coverImage.alt : post.metadata.title;
+  
   const renderAsChat = post.metadata.render_as === 'chat';
   
   return (
@@ -67,7 +107,7 @@ export default function PostComponent({ post, section }: PostComponentProps) {
           <div className="pt-4 sm:pt-6">
             <header className="mb-6 text-center">
               <h1 className="text-4xl sm:text-5xl font-bold mb-2 text-gray-900 dark:text-gray-50">
-                {title}
+                {post.metadata.title}
               </h1>
               
               <div className="text-sm text-gray-600 dark:text-gray-300">
@@ -76,26 +116,26 @@ export default function PostComponent({ post, section }: PostComponentProps) {
                     href={post.metadata.authorUrl || '/about'} 
                     className="text-primary-600 dark:text-primary-400 hover:underline"
                   >
-                    {typeof post.metadata.author === 'object' && post.metadata.author.name
+                    {typeof post.metadata.author === 'object' && post.metadata.author !== null
                       ? post.metadata.author.name
-                      : (typeof post.metadata.author === 'string' 
-                          ? post.metadata.author 
-                          : post.metadata.authors || 'Ian Derrington')}
+                      : (post.metadata.authors || 
+                         (typeof post.metadata.author === 'string' ? post.metadata.author : 'Ian Derrington'))}
                   </Link>
                 </div>
-                {date && (
+                {post.metadata.date && (
                   <span className="text-gray-500 dark:text-gray-400">
-                    {formatDate(date)}
+                    {formatDate(post.metadata.date)}
                   </span>
                 )}
               </div>
             </header>
 
-            {finalImagePath && (
+            {/* Show image if either coverImage or image exists */}
+            {(post.metadata.coverImage || post.metadata.image) && (
               <div className="mb-6 -mx-4 sm:-mx-6">
                 <HeroImage 
-                  src={finalImagePath} 
-                  alt={imageAlt || 'Post image'}
+                  src={imagePath} 
+                  alt={imageAlt || post.metadata.title}
                   className="w-full max-w-3xl mx-auto"
                 />
               </div>

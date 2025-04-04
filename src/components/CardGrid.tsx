@@ -2,16 +2,12 @@ import React from 'react';
 import { Post } from '@/lib/content';
 import PostCard from './PostCard';
 import FolderCard from './FolderCard';
-import { resolveImagePath } from '@/lib/utils/paths';
 
 interface FolderItem {
-  type: 'folder';
-  fullSlug: string;
   slug: string;
+  fullSlug: string;
   posts: Post[];
   indexPost?: Post;
-  title?: string;
-  name?: string;
 }
 
 interface CoverImage {
@@ -21,48 +17,49 @@ interface CoverImage {
 }
 
 interface CardGridProps {
-  items: Array<FolderItem | Post>;
+  items: (FolderItem | Post)[];
   section: string;
-  defaultImage?: string;
+  getImagePath: (coverImage: CoverImage | string | null | undefined, fallbackImage: string | undefined, section: string, fullSlug: string) => string;
+  defaultImage: string;
 }
 
-function isPost(item: FolderItem | Post): item is Post {
-  return !('type' in item) && !!item.slug && !!item.metadata;
-}
-
-function isFolderItem(item: FolderItem | Post): item is FolderItem {
-  return 'type' in item && item.type === 'folder';
-}
-
-export default function CardGrid({ items, section, defaultImage }: CardGridProps) {
-  // Filter out invalid items
-  const validItems = items.filter((item): item is FolderItem | Post => {
-    if (!item) return false;
-    return isFolderItem(item) || isPost(item);
-  });
-
+export default function CardGrid({ items, section, getImagePath, defaultImage }: CardGridProps) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {validItems.map((item) => {
-        if (isFolderItem(item)) {
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 justify-items-center">
+      {items.map((item) => {
+        if ('posts' in item) { // This is a folder item
+          // Get the image path for the folder
+          const indexPost = item.indexPost;
+          const coverImage = indexPost?.metadata?.coverImage ?? undefined;
+          const fallbackImage = indexPost?.metadata?.image ?? defaultImage;
+          const imagePath = getImagePath(coverImage, fallbackImage, section, item.fullSlug);
+          
           return (
-            <FolderCard
-              key={item.fullSlug}
-              item={item}
-              section={section}
-              defaultImage={defaultImage}
-            />
+            <div key={item.fullSlug} className="card-wrapper">
+              <FolderCard 
+                item={item}
+                section={section}
+                defaultImage={imagePath}
+              />
+            </div>
           );
-        } else if (isPost(item)) {
+        } else { // This is a post
+          // Get the image path for the post
+          const coverImage = item.metadata?.coverImage ?? undefined;
+          const fallbackImage = item.metadata?.image ?? defaultImage;
+          const imagePath = getImagePath(coverImage, fallbackImage, section, item.slug);
+          
           return (
-            <PostCard
-              key={item.slug}
-              post={item}
-              section={section}
-            />
+            <div key={item.slug} className="card-wrapper">
+              <PostCard 
+                post={item} 
+                section={section}
+                showDate={false}
+                imagePath={imagePath}
+              />
+            </div>
           );
         }
-        return null;
       })}
     </div>
   );
