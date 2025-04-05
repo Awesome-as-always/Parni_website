@@ -1,0 +1,39 @@
+Style Guide for Moloch Series Illustrations:
+
+- Dark, imposing architectural elements suggesting vast computational systems
+- Cold, technological aesthetic with hints of ancient/religious motifs
+- Limited color palette dominated by:
+  - Deep blacks and grays
+  - Blood-red accents
+  - Cold blue highlights for technological elements
+  - Sickly green for surveillance elements
+
+Core Visual Elements:
+- Crystalline/geometric structures suggesting both technology and temple architecture
+- Circuit patterns that morph into organic/threatening forms
+- Multiple "watching" elements (cameras, sensors, eyes)
+- Holographic/digital displays showing statistics/data
+- Mechanical tendrils/arms suggesting control and manipulation
+
+Composition Guidelines:
+- Create a sense of overwhelming scale
+- Use dramatic lighting to emphasize the threatening nature
+- Include human elements only as silhouettes or abstractions
+- Layer multiple elements to create depth and complexity
+- Incorporate subtle mathematical/algorithmic patterns
+
+Avoid:
+- Cartoonish or exaggerated elements
+- Bright, cheerful colors
+- Explicit violence or gore
+- Text or readable numbers
+- Traditional religious imagery
+
+The goal is to convey:
+- Technological menace
+- Systemic control
+- Cold calculation
+- Sacrifice and destruction
+- Inhuman scale and power
+
+NO TEXT OR READABLE NUMBERS IN THE IMAGES 
