@@ -43,26 +43,14 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
   // Get the directory path from the slug segments
   const dirPath = [section, ...slugSegments.slice(0, -1)].join('/');
 
-  // Special case for nursery rhymes - they all share the same images folder
-  if (dirPath.includes('growing_corner/actually_useful_nursery_rhymes') && cleanImagePath.includes('images/')) {
-    const filename = cleanImagePath.split('images/').pop() || '';
-    // Use the parent directory that contains the images folder
-    return `/docs/musings/growing_corner/actually_useful_nursery_rhymes/images/${filename}`;
-  }
-
-  // If we have a directory path and the image path includes 'images/',
-  if (dirPath && cleanImagePath.includes('images/')) {
-    // Extract the filename and ensure we have the full path from the root
-    const filename = cleanImagePath.split('images/').pop() || '';
-    return `/${dirPath}/images/${filename}`;
-  }
-
-  // If the path starts with the section name, don't add it again
-  if (cleanImagePath.startsWith(`${section}/`)) {
-    return `/${cleanImagePath}`;
+  // Simple, general solution:
+  // If there's a directory path, resolve the relative path against it
+  if (dirPath) {
+    return `/${dirPath}/${cleanImagePath}`;
   }
   
-  // For other cases, assume the image is relative to the section root
+  // If there's no directory path (root-level content),
+  // resolve against the section
   return `/${section}/${cleanImagePath}`;
 }
 

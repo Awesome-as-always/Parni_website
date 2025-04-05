@@ -55,6 +55,7 @@ function getImagePath(coverImage: CoverImage | string | null | undefined, fallba
     return imagePath;
   }
 
+  // Handle all relative paths by resolving them against the parent directory
   // Remove any './' prefix from the image path
   const cleanImagePath = imagePath.replace(/^\.\//, '');
 
@@ -62,36 +63,15 @@ function getImagePath(coverImage: CoverImage | string | null | undefined, fallba
   const slugParts = fullSlug.split('/');
   const parentDir = slugParts.slice(0, -1).join('/');
 
-  // These are fucking hacks and should not be done this way
-  // Special case for nursery rhymes - they all share the same images folder
-  if (fullSlug.includes('growing_corner/actually_useful_nursery_rhymes') && cleanImagePath.includes('images/')) {
-    const filename = cleanImagePath.split('images/').pop() || '';
-    // Use the parent directory that contains the images folder
-    return `/docs/musings/growing_corner/actually_useful_nursery_rhymes/images/${filename}`;
+  // For any relative path, resolve it against the parent directory
+  // This works for any path structure, not just "images/"
+  if (parentDir) {
+    return `/${parentDir}/${cleanImagePath}`;
+  } else {
+    // If there's no parent directory (we're at the root),
+    // then resolve against the section
+    return `/${section}/${cleanImagePath}`;
   }
-
-  // Special case for intelligent organizations - they all share the same images folder
-  if (fullSlug.includes('the_future/intelligent_organizations') && cleanImagePath.includes('images/')) {
-    const filename = cleanImagePath.split('images/').pop() || '';
-    // Use the parent directory that contains the images folder
-    return `/docs/musings/the_future/intelligent_organizations/images/${filename}`;
-  }
-
-  // For images in the images/ directory, look in the parent directory
-  if (cleanImagePath.includes('images/')) {
-    // Extract the filename from the path, removing any duplicate images/ references
-    const filename = cleanImagePath.split('images/').pop() || '';
-    // Ensure we have the full path from the root
-    return parentDir ? `/${parentDir}/images/${filename}` : `/images/${filename}`;
-  }
-
-  // If the path starts with the section name, don't add it again
-  if (cleanImagePath.startsWith(`${section}/`)) {
-    return `/${cleanImagePath}`;
-  }
-  
-  // For other cases, assume the image is relative to the section root
-  return `/${section}/${cleanImagePath}`;
 }
 
 export default async function Collection({ post }: CollectionProps) {
@@ -139,6 +119,14 @@ export default async function Collection({ post }: CollectionProps) {
       // Create the folder slug maintaining the full path
       const folderPath = `${currentPath}/${nextDir}`;
       const folderSlug = folderPath.replace(/^docs\//, '');
+      
+      // If this is an index file for this exact folder/directory level
+      // We want to treat it as a direct child so it gets rendered properly
+      // This ensures nested collection indexes are treated like other collections
+      if (childPost.isIndex && childPost.slug === folderSlug) {
+        directChildPosts.push(childPost);
+        return;
+      }
       
       if (!postsByFolder[folderSlug]) {
         postsByFolder[folderSlug] = [];

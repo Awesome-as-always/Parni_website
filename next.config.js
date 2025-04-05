@@ -96,7 +96,6 @@ const nextConfig = {
   },
   
   experimental: {
-    scrollRestoration: false,
     mdxRs: true,
     optimizePackageImports: ['react-icons'],
   },

@@ -1,8 +1,8 @@
 ---
+draft: false
 title: "The Resonance"
 date: 2025-03-12T21:41:16.176Z
 description: "'The Resonance' are a speculative form of life based on plasma-based. Evolving from the collaboration between humanity and artificial superintelligence, these beings may provide the bridge to new universes."
-draft: false
 
 categories:
   - "Fiction"
