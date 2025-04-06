@@ -128,61 +128,67 @@
 }
 
 /* Fixed layout to prevent bounce */
-html, body {
+html {
   height: 100%;
   overflow-x: hidden;
   scroll-behavior: smooth;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
 }
 
 body {
-  display: flex;
-  flex-direction: column;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  /* Remove display: flex to prevent layout issues */
+  width: 100%;
+}
+
+#__next {
   min-height: 100vh;
+  width: 100%;
   position: relative;
   overflow-x: hidden;
 }
 
-#__next, main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+main {
+  position: relative;
   width: 100%;
-  overflow: visible;
+  /* Remove overflow: visible which can cause unwanted scrolling */
+  overflow-x: hidden;
 }
 
-/* Enhanced page transitions */
+/* Ensure proper mobile viewport height handling */
+@supports (-webkit-touch-callout: none) {
+  .min-h-screen {
+    min-height: -webkit-fill-available;
+  }
+  
+  html, body {
+    height: -webkit-fill-available;
+  }
+}
+
+/* Fix mobile momentum scrolling */
+.overflow-y-auto,
+.overflow-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Remove any fixed positioning that might interfere with scrolling */
 .page-transition-container {
   padding-top: var(--header-offset);
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeInUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
   width: 100%;
   max-width: 100%;
-  overflow: visible;
   position: relative;
+  overflow-x: hidden;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Post content wrapper */
-.post-content-wrapper {
-  padding-top: calc(var(--header-height) + 0.5rem) !important;
-  width: 100%;
-}
-
-/* Fixed container sizing to prevent layout shifts */
+/* Ensure content doesn't cause horizontal scroll */
 .container {
   width: 100%;
   max-width: 100%;
@@ -191,7 +197,7 @@ body {
   padding-left: 1rem;
   padding-right: 1rem;
   padding-top: 0 !important;
-  flex: 1;
+  overflow-x: hidden;
 }
 
 .prose {
@@ -1780,4 +1786,52 @@ body {
 /* Ensure proper spacing between stanzas in poetry */
 .prose p:empty {
   height: 1.5em;
+}
+
+/* Mobile menu transitions */
+.mobile-menu-enter {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.mobile-menu-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.mobile-menu-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu-exit-active {
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Prevent body scroll when modal is open */
+body.menu-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* Enhanced mobile styles */
+@media (max-width: 768px) {
+  .mobile-nav {
+    height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-nav {
+    scrollbar-width: none;
+  }
 } 

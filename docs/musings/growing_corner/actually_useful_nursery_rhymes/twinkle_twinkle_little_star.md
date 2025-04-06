@@ -16,20 +16,20 @@ coverImage:
 Twinkle twinkle little star, 
 How I wonder what you are.
 Up above us fusing gas,
-making lights and losing mass.
+making light and losing mass.
 Twinkle twinkle little star, 
 Now I know just what you are
 
 Shining Shining moon above
 I wonder what you are made of
-Up above us shining white, 
-reflection of sunlight.
-Shining, shining, moon above,
+Up above rocks shining white, 
+reflecting brightness of sunlight.
+Shining shining moon above,
 now I know what you're made of. 
 
 Gleaming gleaming sun at play
 I wonder why you shine at day 
-Close star above us very bright, 
+Up above close star very bright, 
 Not blocked by Earth like when it's night. 
 Gleaming, gleaming sun at play 
 Now I know what makes the day. 
