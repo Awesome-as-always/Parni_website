@@ -53,6 +53,12 @@ combustion,
 The third stage is combustion, 
 and finally exhaust. 
 
+The final stage is exhaust,
+is exhaust,
+is exhaust.
+The final stage is exhaust,
+Completing one cycle. 
+
 Combustion creates an explosive force,
 an explosive force,
 an explosive force.
@@ -63,22 +69,22 @@ The pistons in the car go up and down,
 up and down, 
 up and down.
 The pistons in the car go up and down,
-And turn the crank shaft!
+And turn the crankshaft!
 
-The crank shaft turns the fly wheel,
+The crankshaft turns the flywheel,
 The flywheel,
 The flywheel.
-The crank shaft turns the fly wheel
+The crankshaft turns the flywheel
 Which connects with the transmission.
 
-The transmission allow speed to change
+The transmission allows speed to change
 Speed to change,
 Speed to change.
 The transmission allows speed to change,
 so driving is better.
 
 The drive train transmits power to wheels,
-Powers to wheels,
+Power to wheels,
 Power to wheels.
 The drive train transmits power to wheels
 To move things all around

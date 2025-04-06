@@ -19,7 +19,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
   // Handle keyboard shortcut
   React.useEffect(() => {
     const handleKeyPress = (event: KeyboardEvent) => {
-      // Only trigger if not in an input/textarea
       if (
         event.key === '/' && 
         !['INPUT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName)
@@ -32,7 +31,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
           setIsMobileSearchOpen(true);
         }
       }
-      // Close on escape
       if (event.key === 'Escape') {
         if (window.innerWidth >= 768) {
           setIsExpanded(false);
@@ -74,11 +72,15 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
     if (!searchTerm.trim()) return [];
     const query = searchTerm.toLowerCase();
     return posts
-      .filter(post => 
-        post.metadata.title.toLowerCase().includes(query) ||
-        post.excerpt?.toLowerCase().includes(query)
-      )
-      .slice(0, 5); // Limit to 5 results
+      .filter(post => {
+        const titleMatch = post.metadata.title.toLowerCase().includes(query);
+        const excerptMatch = post.excerpt?.toLowerCase().includes(query);
+        const contentMatch = post.content?.toLowerCase().includes(query);
+        const tagsMatch = post.metadata.tags?.some(tag => tag.toLowerCase().includes(query));
+        
+        return titleMatch || excerptMatch || contentMatch || tagsMatch;
+      })
+      .slice(0, 8); // Increased limit to 8 results
   }, [posts, searchTerm]);
 
   // Mobile search button
@@ -179,15 +181,15 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
 
   // Desktop search
   return (
-    <div className={`relative group ${className}`}>
-      <div className={`flex items-center transition-all duration-200 ease-in-out ${isExpanded ? 'w-64' : 'w-10'}`}>
+    <div className={`relative group ${className}`} ref={searchRef}>
+      <div className={`flex items-center transition-all duration-200 ease-in-out ${isExpanded ? 'w-96' : 'w-10'}`}>
         <input
           ref={inputRef}
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           onFocus={() => setIsExpanded(true)}
-          placeholder="Search..."
+          placeholder="Search posts..."
           className={`w-full pl-10 pr-4 py-2 text-sm rounded-full border transition-all duration-200 ease-in-out
             ${isExpanded ? 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600' : 'bg-transparent border-transparent'}
             focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-gray-200`}
@@ -203,40 +205,49 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
           }}
           className="absolute left-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+          <Search className="w-4 h-4" />
         </button>
       </div>
 
       {isExpanded && searchResults.length > 0 && (
-        <div className="absolute z-50 w-full mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 max-h-96 overflow-y-auto">
-          {searchResults.slice(0, 5).map((post) => (
+        <div className="absolute z-50 w-full mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 max-h-[calc(100vh-200px)] overflow-y-auto">
+          {searchResults.map((post) => (
             <Link
               key={post.slug}
-              href={`/${post.slug}`}
-              className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+              href={`/${post.sectionId}/${post.slug}`}
+              className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700 last:border-0"
               onClick={() => {
                 setSearchTerm('');
                 setIsExpanded(false);
               }}
             >
-              <div className="font-medium">{post.metadata.title}</div>
-              {post.metadata.description && (
-                <div className="text-sm text-gray-500 dark:text-gray-400">{post.metadata.description}</div>
+              <div className="font-medium text-gray-900 dark:text-gray-100">{post.metadata.title}</div>
+              {post.excerpt && (
+                <div className="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
+                  {post.excerpt.replace(/<[^>]*>/g, '')}
+                </div>
+              )}
+              {post.metadata.tags && (
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {post.metadata.tags.map(tag => (
+                    <span key={tag} className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               )}
             </Link>
           ))}
-          {searchResults.length > 5 && (
+          {searchResults.length > 7 && (
             <Link
               href={`/search?q=${encodeURIComponent(searchTerm)}`}
-              className="block px-4 py-2 text-sm text-blue-500 hover:bg-gray-100 dark:hover:bg-gray-700 text-center"
+              className="block px-4 py-3 text-sm text-blue-500 hover:bg-gray-100 dark:hover:bg-gray-700 text-center font-medium"
               onClick={() => {
                 setSearchTerm('');
                 setIsExpanded(false);
               }}
             >
-              View all {searchResults.length} results
+              View all results →
             </Link>
           )}
         </div>

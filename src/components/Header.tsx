@@ -23,7 +23,7 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
   return (
     <header className="fixed w-full top-0 z-[9999] bg-white/90 dark:bg-gray-900/90 shadow-sm backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+        <div className="flex justify-between items-center py-4 md:justify-start md:space-x-6">
           {/* Logo */}
           <div className="flex justify-start lg:w-0 lg:flex-1">
             <Link href="/" className="text-2xl font-bold text-gray-900 dark:text-white hover:text-gray-600 dark:hover:text-gray-300">
@@ -63,19 +63,21 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
           </div>
 
           {/* Desktop menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            <SearchBar posts={posts || []} />
-            <nav className="flex space-x-6">
-              {sections.map((section) => (
-                <Link
-                  key={section.id}
-                  href={`/${section.id}`}
-                  className="text-base font-medium text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
-                >
-                  {section.title}
-                </Link>
-              ))}
-            </nav>
+          <nav className="hidden md:flex items-center space-x-6">
+            {sections.map((section) => (
+              <Link
+                key={section.id}
+                href={`/${section.id}`}
+                className="text-base font-medium text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+              >
+                {section.title}
+              </Link>
+            ))}
+          </nav>
+          
+          {/* Search and Theme Toggle */}
+          <div className="hidden md:flex items-center space-x-4 ml-auto">
+            <SearchBar posts={posts || []} className="flex-grow" />
             <ThemeToggle />
           </div>
         </div>
