@@ -20,6 +20,10 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ sections }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { posts } = React.useContext(BlogContext);
+  const pathname = usePathname();
+
+  // Get current section from pathname
+  const currentSection = pathname?.split('/')[1];
 
   // Handle body scroll lock
   React.useEffect(() => {
@@ -34,7 +38,6 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
   }, [isOpen]);
 
   // Close menu when route changes
-  const pathname = usePathname();
   React.useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
@@ -85,15 +88,22 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
 
             {/* Desktop menu */}
             <nav className="hidden md:flex items-center space-x-6">
-              {sections.map((section) => (
-                <Link
-                  key={section.id}
-                  href={`/${section.id}`}
-                  className="text-base font-medium text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
-                >
-                  {section.title}
-                </Link>
-              ))}
+              {sections.map((section) => {
+                const isActive = section.id === currentSection;
+                return (
+                  <Link
+                    key={section.id}
+                    href={`/${section.id}`}
+                    className={`text-base font-medium transition-colors ${
+                      isActive 
+                        ? 'text-blue-600 dark:text-blue-400' 
+                        : 'text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {section.title}
+                  </Link>
+                );
+              })}
             </nav>
             
             {/* Search and Theme Toggle */}
@@ -118,16 +128,23 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
               <SearchBar posts={posts || []} />
             </div>
             <nav className="grid gap-y-4">
-              {sections.map((section) => (
-                <Link
-                  key={section.id}
-                  href={`/${section.id}`}
-                  className="text-base font-medium text-gray-900 dark:text-white hover:text-gray-600 dark:hover:text-gray-300"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {section.title}
-                </Link>
-              ))}
+              {sections.map((section) => {
+                const isActive = section.id === currentSection;
+                return (
+                  <Link
+                    key={section.id}
+                    href={`/${section.id}`}
+                    className={`text-base font-medium transition-colors ${
+                      isActive 
+                        ? 'text-blue-600 dark:text-blue-400' 
+                        : 'text-gray-900 dark:text-white hover:text-gray-600 dark:hover:text-gray-300'
+                    }`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {section.title}
+                  </Link>
+                );
+              })}
             </nav>
             <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
               <ThemeToggle />

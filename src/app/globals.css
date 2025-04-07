@@ -220,12 +220,11 @@ body.menu-open {
 /* Container adjustments */
 .container {
   width: 100%;
-  max-width: var(--max-width, 1200px);
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
-  position: relative;
+  overflow: visible;
 }
 
 /* Mobile-specific container adjustments */
@@ -244,46 +243,85 @@ body.menu-open {
 .page-transition-container {
   width: 100%;
   position: relative;
+  overflow: visible;
 }
 
-/* Container sizing */
+/* Remove old container sizing */
 .container {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  position: relative;
+  max-width: none;
 }
 
-/* Mobile-specific fixes */
+/* Remove page transition container styles */
+.page-transition-container {
+  width: 100%;
+  position: relative;
+  overflow: visible;
+}
+
+/* Card grid layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Card wrapper */
+.card-wrapper {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Image container */
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 200px !important;
+  overflow: hidden;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+
+/* Image styling */
+.image-container img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* Safe image container */
+.safe-image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.safe-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* Mobile adjustments */
 @media (max-width: 768px) {
-  /* Ensure proper mobile height calculations */
-  html, body {
-    height: 100%;
-    height: -webkit-fill-available;
+  .grid {
+    gap: 1rem;
+    padding: 0 0.5rem;
   }
-
-  main {
-    min-height: 100%;
-    min-height: -webkit-fill-available;
-  }
-
-  /* Fix mobile menu scrolling */
-  .mobile-nav {
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    bottom: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* Remove nested scrollable areas */
-  .container,
-  .page-transition-container {
-    overflow: visible;
+  
+  .card-wrapper {
+    max-width: none;
   }
 }
 
@@ -606,41 +644,6 @@ a.block:before {
     transform: none;
     box-shadow: var(--card-shadow);
   }
-}
-
-/* Image container */
-.image-container {
-  position: relative;
-  width: 100%;
-  height: 180px !important;
-  overflow: hidden;
-  background: none;
-  z-index: 1;
-}
-
-.safe-image-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: none;
-}
-
-/* Remove old hover effects */
-.folder-card-stacked .folder-card-stack-effect,
-.folder-card::after,
-.folder-card::before {
-  display: none;
-}
-
-/* Simplified folder card hover effect */
-.folder-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.folder-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--card-hover-shadow);
 }
 
 /* Post date and folder count styling */

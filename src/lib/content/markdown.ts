@@ -67,6 +67,7 @@ export interface PostMetadata {
       link: string;
     };
   };
+  breadcrumbs?: boolean;
 }
 
 /**
@@ -131,6 +132,7 @@ export function parseFrontmatter(content: string): {
       storyConfig: data.storyConfig || {},
       features: Array.isArray(data.features) ? data.features : [],
       cta: data.cta || {},
+      breadcrumbs: data.breadcrumbs || false,
     };
     
     return { metadata, content: markdownContent };

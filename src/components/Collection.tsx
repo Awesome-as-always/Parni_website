@@ -166,10 +166,10 @@ export default async function Collection({ post }: CollectionProps) {
   const allItems = [...sortedFolderItems, ...sortedDirectChildPosts];
   
   return (
-    <div className="page-transition-container">
+    <div className="w-full">
       {/* Index content styled like a post */}
       {post.html && (
-        <div className="container max-w-4xl mb-8">
+        <div className="max-w-4xl mx-auto mb-8">
           <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden lg:shadow-lg lg:border lg:border-gray-100 dark:lg:border-gray-800">
             <div className="p-4 sm:p-8">
               <header className="mb-8 text-center">
@@ -193,7 +193,7 @@ export default async function Collection({ post }: CollectionProps) {
       )}
       
       {/* Card Grid */}
-      <div className="container py-4">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
         <CardGrid 
           items={childPosts}
           section={post.sectionId || ''}

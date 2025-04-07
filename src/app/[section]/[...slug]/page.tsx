@@ -13,6 +13,7 @@ import Collection from '@/components/Collection';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import PostComponent from '@/components/PostComponent';
 import FloatingShareButton from '@/components/FloatingShareButton';
+import Breadcrumb from '@/components/Breadcrumb';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -105,13 +106,22 @@ export default async function PostPage({ params }: PageProps) {
     notFound();
   }
 
+  // Get breadcrumb path from slug
+  const breadcrumbPath = resolvedParams.slug;
+
   // Render the appropriate component based on post type
   if (post.isIndex) {
-    return <Collection post={post} />;
+    return (
+      <>
+        <Breadcrumb path={breadcrumbPath} />
+        <Collection post={post} />
+      </>
+    );
   }
   
   return (
     <>
+      <Breadcrumb path={breadcrumbPath} />
       <PostComponent post={post} />
       <FloatingShareButton
         title={post.metadata.title}
