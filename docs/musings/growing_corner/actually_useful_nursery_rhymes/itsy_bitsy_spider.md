@@ -14,11 +14,12 @@ coverImage:
 ## Itsy Bitsy Spider (v1)
 
 The itsy bitsy spider climbed up the water spout. 
-Out came the rain and washed the spider out,
+Down came the rain and washed the spider out,
 Out came the sun and dried up all the rain,
 So the itsy bitsy spider stopped to think again.
 
-Up went the spider, safe and warm and dry. 
-Because he found a way up to get him to the top,
-He had solved a problem by thinking he could win
-and the itsy bitsy spider had a great big grin.
+
+Instead of climbing quickly, he looked to find out why,
+Down came the rain while he climbed up warm and dry. 
+Out came the sun and he had a great big grin.
+For he had solved a problem and climbed the spout again. 
