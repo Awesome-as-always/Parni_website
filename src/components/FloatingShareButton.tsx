@@ -150,8 +150,8 @@ function FloatingShareButton({
     >
       <div 
         className={`
-          mb-2 bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-3
-          grid grid-cols-3 gap-2 w-[240px]
+          mb-2 bg-gray-800/90 backdrop-blur-sm rounded-lg shadow-xl p-2
+          grid grid-cols-2 gap-1
           transform transition-all duration-300 ease-in-out
           opacity-0 scale-95 pointer-events-none
           md:group-hover:opacity-100 md:group-hover:scale-100 md:group-hover:pointer-events-auto
@@ -160,7 +160,7 @@ function FloatingShareButton({
       >
         <button 
           onClick={(e) => shareContent(e, 'copy')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-gray-700/80 text-white hover:bg-gray-600 transition-colors"
+          className="flex items-center justify-center w-11 h-11 rounded-full bg-gray-700/80 text-white hover:bg-gray-600 transition-colors"
           title="Copy Link"
         >
           <FaLink className="w-5 h-5" />
@@ -168,7 +168,7 @@ function FloatingShareButton({
         
         <button 
           onClick={(e) => shareContent(e, 'twitter')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-black/80 text-white hover:bg-gray-900 transition-colors"
+          className="flex items-center justify-center w-11 h-11 rounded-full bg-black text-white hover:bg-gray-900 transition-colors"
           title="Share on Twitter"
         >
           <RiTwitterXFill className="w-5 h-5" />
@@ -176,7 +176,7 @@ function FloatingShareButton({
         
         <button 
           onClick={(e) => shareContent(e, 'facebook')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-[#4267B2]/80 text-white hover:opacity-90 transition-opacity"
+          className="flex items-center justify-center w-11 h-11 rounded-full bg-[#4267B2] text-white hover:opacity-90 transition-opacity"
           title="Share on Facebook"
         >
           <FaFacebook className="w-5 h-5" />
@@ -184,7 +184,7 @@ function FloatingShareButton({
         
         <button 
           onClick={(e) => shareContent(e, 'linkedin')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-[#0077B5]/80 text-white hover:opacity-90 transition-opacity"
+          className="flex items-center justify-center w-11 h-11 rounded-full bg-[#0077B5] text-white hover:opacity-90 transition-opacity"
           title="Share on LinkedIn"
         >
           <FaLinkedin className="w-5 h-5" />
@@ -192,7 +192,7 @@ function FloatingShareButton({
         
         <button 
           onClick={(e) => shareContent(e, 'whatsapp')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-[#25D366]/80 text-white hover:opacity-90 transition-opacity"
+          className="flex items-center justify-center w-11 h-11 rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity"
           title="Share on WhatsApp"
         >
           <FaWhatsapp className="w-5 h-5" />
@@ -200,7 +200,7 @@ function FloatingShareButton({
         
         <button 
           onClick={(e) => shareContent(e, 'threads')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-black/80 text-white hover:bg-gray-900 transition-colors"
+          className="flex items-center justify-center w-11 h-11 rounded-full bg-black text-white hover:bg-gray-900 transition-colors"
           title="Share on Threads"
         >
           <TbBrandThreads className="w-5 h-5" />
@@ -219,7 +219,7 @@ function FloatingShareButton({
           }
         }}
         className={`
-          w-12 h-12 rounded-full bg-gray-800/90 backdrop-blur-sm text-gray-200
+          w-11 h-11 rounded-full bg-gray-800/90 backdrop-blur-sm text-gray-200
           shadow-lg hover:shadow-xl flex items-center justify-center 
           transition-all duration-300 transform
           ${isOpen ? 'scale-110' : 'scale-100'}
