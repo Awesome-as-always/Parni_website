@@ -106,7 +106,7 @@ const SocialShare = ({
 
     return () => {
       // Cleanup portal container
-      if (portalContainer) {
+      if (portalContainer && document.body.contains(portalContainer)) {
         document.body.removeChild(portalContainer);
       }
       window.removeEventListener('resize', handleResize);
