@@ -22,12 +22,14 @@ export default async function RootLayout({
   
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <Providers>
-          <PageLayout sections={formattedSections}>
-            {children}
-          </PageLayout>
-        </Providers>
+      <body>
+        <div className={inter.className}>
+          <Providers>
+            <PageLayout sections={formattedSections}>
+              {children}
+            </PageLayout>
+          </Providers>
+        </div>
       </body>
     </html>
   );

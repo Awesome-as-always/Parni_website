@@ -62,6 +62,13 @@ export default function PostComponent({ post }: PostComponentProps) {
     behavior: 'fade'
   });
 
+  const handleTocLinkClick = () => {
+    // Close TOC on mobile after clicking a link
+    if (window.innerWidth < 768) {
+      setTocOpen(false);
+    }
+  };
+
   const section = post.slug.split('/')[0];
   const slugSegments = post.slug.split('/').slice(1);
   
@@ -78,7 +85,7 @@ export default function PostComponent({ post }: PostComponentProps) {
   return (
     <div className="post-container">
       {/* Navigation Component for TOC */}
-      <div className={`transition-opacity duration-200 ${tocOpen || isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+      <div className={`transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
         <Navigation
           type="toc"
           isOpen={tocOpen}
@@ -91,7 +98,7 @@ export default function PostComponent({ post }: PostComponentProps) {
             <div className={styles['nav-panel-content']}>
               <TableOfContents 
                 content={post.html} 
-                onLinkClick={undefined}
+                onLinkClick={handleTocLinkClick}
               />
             </div>
           </div>

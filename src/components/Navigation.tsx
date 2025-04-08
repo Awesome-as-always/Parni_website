@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { List } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Navigation.module.css';
@@ -18,6 +18,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 }) => {
   const [localIsOpen, setLocalIsOpen] = useState(isOpen);
   const isControlled = typeof onToggle === 'function';
+  const navRef = useRef<HTMLDivElement>(null);
   
   const handleToggle = () => {
     if (isControlled) {
@@ -27,14 +28,47 @@ export const Navigation: React.FC<NavigationProps> = ({
     }
   };
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        if (isControlled) {
+          onToggle?.();
+        } else {
+          setLocalIsOpen(false);
+        }
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (isControlled) {
+          onToggle?.();
+        } else {
+          setLocalIsOpen(false);
+        }
+      }
+    };
+
+    if (isControlled ? isOpen : localIsOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleEscape);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isControlled, isOpen, localIsOpen, onToggle]);
+
   const currentIsOpen = isControlled ? isOpen : localIsOpen;
   
   return (
-    <div className={styles['navigation-container']}>
+    <div className={styles['navigation-container']} ref={navRef}>
       <button
         onClick={handleToggle}
         className={`${styles['nav-button']} ${currentIsOpen ? styles.active : ''}`}
         aria-label={`Toggle ${type}`}
+        aria-expanded={currentIsOpen}
       >
         <List className="w-5 h-5" />
       </button>
