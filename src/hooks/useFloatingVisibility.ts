@@ -131,7 +131,7 @@ export function useFloatingVisibility({
         element.removeEventListener('scroll', handleScroll);
       }
     };
-  }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer]);
+  }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer, footerRef]);
 
   return {
     isVisible,

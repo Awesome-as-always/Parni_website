@@ -79,4 +79,6 @@ const Footer = forwardRef<HTMLElement>((props, ref) => {
   );
 });
 
+Footer.displayName = 'Footer';
+
 export default Footer; 
