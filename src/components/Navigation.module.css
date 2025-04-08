@@ -1,16 +1,16 @@
 .navigation-container {
   position: fixed;
   left: calc(50% - 48rem); /* Position on left side of content */
-  top: calc(var(--header-height) + 1rem);
+  top: calc(var(--header-height) + 5rem);
   z-index: 100;
   width: 20rem; /* Set fixed width for container */
 }
 
 /* Default state - just the button */
 .nav-button {
-  position: absolute;
-  right: 1rem;
-  top: 0.75rem; /* Align with header height */
+  position: relative;
+  right: -5rem;
+  
   background-color: white;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 50%;
