@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 import Header from './Header';
 import Breadcrumb from './Breadcrumb';
+import Footer from './Footer';
 import { usePathname } from 'next/navigation';
 
 interface PageLayoutProps {
@@ -16,17 +17,19 @@ interface PageLayoutProps {
 
 const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
   const pathname = usePathname();
+  const footerRef = useRef<HTMLElement>(null);
   const { isVisible, behavior } = useFloatingVisibility({
     scrollThreshold: 100,
     mobileTimeout: 0,
-    behavior: 'slide'
+    behavior: 'slide',
+    footerRef
   });
 
   // Get breadcrumb path from pathname
   const breadcrumbPath = pathname?.split('/').slice(2).filter(Boolean) || [];
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <div className={`header-and-breadcrumbs ${!isVisible ? 'slide-up' : ''}`}>
         <Header sections={sections} />
         <Breadcrumb path={breadcrumbPath} />
@@ -34,7 +37,8 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
       <main className="flex-grow">
         {children}
       </main>
-    </>
+      <Footer ref={footerRef} />
+    </div>
   );
 };
 

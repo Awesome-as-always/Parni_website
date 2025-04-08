@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, RefObject } from 'react';
 import { scrollThrottle } from '@/utils/debounce';
 
 type VisibilityBehavior = 'fade' | 'slide';
@@ -9,6 +9,7 @@ interface UseFloatingVisibilityOptions {
   bottomOffset?: number;
   footerBuffer?: number;
   behavior?: VisibilityBehavior;
+  footerRef?: RefObject<HTMLElement>;
 }
 
 interface ScrollContainer {
@@ -21,20 +22,17 @@ interface ScrollContainer {
 export function useFloatingVisibility({
   mobileTimeout = 3000,
   scrollThreshold = 100,
-  bottomOffset = 50,
-  footerBuffer = 150, // Buffer space before footer
+  bottomOffset = 10,
+  footerBuffer = 50, // Buffer space before footer
   behavior = 'fade',
+  footerRef,
 }: UseFloatingVisibilityOptions = {}) {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
   const timeoutRef = useRef<NodeJS.Timeout>();
-  const footerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-
-    // Cache footer reference
-    footerRef.current = document.querySelector('footer');
 
     // Find the scrollable container
     const getScrollContainer = (): ScrollContainer => {
@@ -67,7 +65,7 @@ export function useFloatingVisibility({
     lastScrollY.current = container.getScrollTop();
 
     const checkFooterOverlap = () => {
-      if (!footerRef.current) return false;
+      if (!footerRef?.current) return false;
       
       const footerRect = footerRef.current.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
@@ -89,8 +87,16 @@ export function useFloatingVisibility({
       const isAtBottom = Math.ceil(containerHeight + currentScroll) >= (scrollHeight - bottomOffset);
       const isAtTop = currentScroll < scrollThreshold;
       const isOverlappingFooter = checkFooterOverlap();
-
-      const shouldBeVisible = (isAtTop || isAtBottom || !isScrollingDown) && !isOverlappingFooter;
+      
+      // For short pages where content fits in viewport
+      const isShortPage = scrollHeight <= containerHeight + 100; // Adding small buffer
+      
+      // Show header if:
+      // 1. It's a short page, OR
+      // 2. We're at the top/bottom, OR
+      // 3. We're scrolling up AND not overlapping footer
+      const shouldBeVisible = isShortPage || isAtTop || isAtBottom || 
+        (!isScrollingDown && !isOverlappingFooter);
       
       setIsVisible(shouldBeVisible);
       lastScrollY.current = currentScroll;

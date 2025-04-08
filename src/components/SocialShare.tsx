@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef, KeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { FaTwitter, FaFacebook, FaLinkedin, FaWhatsapp, FaLink } from 'react-icons/fa';
 import { SiBluesky, SiMedium, SiSubstack } from 'react-icons/si';
 import { TbBrandThreads } from 'react-icons/tb';
@@ -55,12 +56,25 @@ const SocialShare = ({
   const [isMobile, setIsMobile] = useState(false);
   const [isCtrlPressed, setIsCtrlPressed] = useState(false);
   const [isMac, setIsMac] = useState(false);
+  const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
   const shareButtonRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   
   // Show menu based on isAlwaysVisible prop or hover/expanded state or on mobile when expanded
   const showMenu = isAlwaysVisible || isExpanded || (isHovering && !isMobile);
   
   useEffect(() => {
+    // Create portal container
+    if (typeof document !== 'undefined') {
+      let container = document.getElementById('share-menu-portal');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'share-menu-portal';
+        document.body.appendChild(container);
+      }
+      setPortalContainer(container);
+    }
+
     // Set the URL and check mobile state
     setCurrentUrl(window.location.href);
     setIsMobile(window.innerWidth < 768);
@@ -91,11 +105,32 @@ const SocialShare = ({
     document.addEventListener('keyup', handleKeyUp as any);
 
     return () => {
+      // Cleanup portal container
+      if (portalContainer) {
+        document.body.removeChild(portalContainer);
+      }
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('keydown', handleKeyDown as any);
       document.removeEventListener('keyup', handleKeyUp as any);
     };
   }, [isMac]);
+
+  useEffect(() => {
+    // Update menu position when shown
+    if (showMenu && shareButtonRef.current && menuRef.current) {
+      const buttonRect = shareButtonRef.current.getBoundingClientRect();
+      
+      if (isCircular) {
+        menuRef.current.style.position = 'fixed';
+        menuRef.current.style.left = `${buttonRect.left + (buttonRect.width / 2)}px`;
+        menuRef.current.style.top = `${buttonRect.top + (buttonRect.height / 2)}px`;
+      } else {
+        menuRef.current.style.position = 'fixed';
+        menuRef.current.style.left = `${buttonRect.left}px`;
+        menuRef.current.style.top = `${buttonRect.bottom + 8}px`;
+      }
+    }
+  }, [showMenu, isCircular]);
 
   const handleCopyLink = (e: React.MouseEvent) => {
     // Restrict event handling to this component only
@@ -227,172 +262,163 @@ const SocialShare = ({
     setIsExpanded(!isExpanded);
   };
 
+  const renderMenu = () => {
+    if (!showMenu || !portalContainer) return null;
+
+    const menu = (
+      <div 
+        ref={menuRef}
+        className={`
+          fixed ${isCompact ? 'w-[180px] h-[180px]' : 'w-[240px] h-[240px]'}
+          transition-all duration-300 ease-in-out
+          ${showMenu ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}
+        `}
+        style={{
+          transform: isCircular ? 'translate(-50%, -50%)' : 'none',
+          zIndex: 999999
+        }}
+      >
+        {/* Add center button */}
+        <div 
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: '50%',
+            transform: 'translate(-50%, -50%)',
+            zIndex: 999999
+          }}
+        >
+          <button
+            onClick={handleShareButtonClick}
+            className={`
+              ${isCompact ? 'w-8 h-8' : 'w-10 h-10'} 
+              rounded-full shadow-lg
+              flex items-center justify-center
+              bg-white dark:bg-gray-800 
+              text-gray-700 dark:text-white 
+              border border-gray-200 dark:border-gray-700
+              hover:bg-blue-50 dark:hover:bg-gray-700
+              transition-all duration-300
+              animate-glow
+            `}
+            aria-label="Share content"
+          >
+            <FiShare2 className={isCompact ? "w-4 h-4" : "w-5 h-5"} />
+          </button>
+        </div>
+
+        {displayPlatforms.map((platform, index) => {
+          const angle = ((index * (360 / displayPlatforms.length)) * Math.PI) / 180;
+          const radius = isCompact ? 50 : 70;
+          const centerPoint = isCompact ? 90 : 120;
+          const left = Math.cos(angle) * radius + centerPoint;
+          const top = Math.sin(angle) * radius + centerPoint;
+          
+          const buttonContent = platform.name === 'copyLink' ? (
+            <button
+              onClick={handleCopyLink}
+              className={`
+                ${isCompact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full shadow-lg
+                flex items-center justify-center
+                ${platform.bgColor} ${platform.textColor}
+                hover:opacity-90 transform hover:scale-110
+                transition-all duration-200
+                ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 cursor-not-allowed' : ''}
+              `}
+              title={platform.requiresCtrl ? `Press ${isMac ? 'Cmd' : 'Ctrl'} for ${platform.label}` : platform.label}
+              disabled={platform.requiresCtrl && !isCtrlPressed}
+            >
+              <platform.icon className={isCompact ? "w-4 h-4" : "w-5 h-5"} />
+            </button>
+          ) : (
+            <a
+              href={platform.getShareUrl?.(currentUrl, title, description, tags)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`
+                ${isCompact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full shadow-lg
+                flex items-center justify-center
+                ${platform.bgColor} ${platform.textColor}
+                hover:opacity-90 transform hover:scale-110
+                transition-all duration-200
+                ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 pointer-events-none' : ''}
+              `}
+              title={platform.requiresCtrl ? `Press ${isMac ? 'Cmd' : 'Ctrl'} for ${platform.label}` : platform.label}
+              onClick={(e) => {
+                if (platform.requiresCtrl && !isCtrlPressed) {
+                  e.preventDefault();
+                }
+              }}
+            >
+              <platform.icon className={isCompact ? "w-4 h-4" : "w-5 h-5"} />
+            </a>
+          );
+
+          return (
+            <div 
+              key={platform.name}
+              style={{
+                position: 'absolute',
+                left: `${left - 15}px`,
+                top: `${top - 15}px`,
+                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                transform: showMenu ? 'scale(1)' : 'scale(0)',
+                opacity: showMenu ? 1 : 0,
+                zIndex: 999999
+              }}
+              className={platform.requiresCtrl && !isCtrlPressed ? 'opacity-40' : ''}
+            >
+              {buttonContent}
+            </div>
+          );
+        })}
+      </div>
+    );
+
+    return createPortal(menu, portalContainer);
+  };
+
   return (
     <div 
       ref={shareButtonRef}
-      className={`inline-block relative ${isMobile ? 'mobile-share-visible' : ''}`}
+      className={`inline-block ${isMobile ? 'mobile-share-visible' : ''}`}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
-      style={{ opacity: 1, transform: 'scale(1)', pointerEvents: 'auto' }}
     >
-      {/* Main share button */}
       <button
         onClick={handleShareButtonClick}
-        className={`${
-          isCircular 
+        className={`
+          ${isCircular 
             ? `rounded-full ${isCompact ? 'w-8 h-8' : 'w-12 h-12'} flex items-center justify-center` 
             : 'px-3 py-2 rounded-lg flex items-center gap-2'
-        } bg-white dark:bg-gray-800 text-gray-700 dark:text-white border border-gray-200 dark:border-gray-700 shadow-md hover:bg-blue-50 dark:hover:bg-gray-700 relative z-10 ${
-          isCompact ? 'scale-90' : ''
-        }`}
+          } 
+          bg-white dark:bg-gray-800 
+          text-gray-700 dark:text-white 
+          border border-gray-200 dark:border-gray-700 
+          shadow-md hover:bg-blue-50 dark:hover:bg-gray-700
+          transition-all duration-300
+          animate-glow
+        `}
         aria-label="Share content"
       >
         <FiShare2 className={isCompact ? "w-4 h-4" : "w-6 h-6"} />
       </button>
 
-      {isCircular ? (
-        /* Circular menu - NO OVERLAY */
-        <div className={`
-          absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
-          ${isCompact ? 'w-[180px] h-[180px]' : 'w-[240px] h-[240px]'} rounded-full 
-          transition-all duration-300 ease-in-out
-          ${showMenu ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}
-          z-[9999]
-        `}>
-          {/* Platform buttons arranged in a circle */}
-          {displayPlatforms.map((platform, index) => {
-            // Calculate position
-            // For many buttons, arrange in a perfect circle
-            const numPlatforms = displayPlatforms.length;
-            // Full circle (360 degrees), evenly spaced
-            const angle = ((index * (360 / numPlatforms)) * Math.PI) / 180;
-            
-            // Reduced radius to bring icons closer to center but avoid overlap
-            const radius = isCompact ? 50 : 70;
-            
-            // Calculate position
-            const centerPoint = isCompact ? 90 : 120; // Center point (half of width/height)
-            const left = Math.cos(angle) * radius + centerPoint; 
-            const top = Math.sin(angle) * radius + centerPoint;
-            
-            return (
-              <div 
-                key={platform.name}
-                style={{
-                  position: 'absolute',
-                  left: `${left - 15}px`, // Adjust for button size (30/2)
-                  top: `${top - 15}px`,   // Adjust for button size (30/2)
-                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                  transform: showMenu ? 'scale(1)' : 'scale(0)',
-                  opacity: showMenu ? 1 : 0,
-                  zIndex: 9999
-                }}
-                className={platform.requiresCtrl && !isCtrlPressed ? 'opacity-40' : ''}
-              >
-                {platform.name === 'copyLink' ? (
-                  <button
-                    onClick={handleCopyLink}
-                    className={`
-                      ${isCompact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full shadow-lg
-                      flex items-center justify-center
-                      ${platform.bgColor} ${platform.textColor}
-                      hover:opacity-90 transform hover:scale-110
-                      transition-all duration-200
-                      ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 cursor-not-allowed' : ''}
-                    `}
-                    title={platform.requiresCtrl ? `Press ${isMac ? 'Cmd' : 'Ctrl'} for ${platform.label}` : platform.label}
-                    disabled={platform.requiresCtrl && !isCtrlPressed}
-                  >
-                    <platform.icon className={isCompact ? "w-4 h-4" : "w-5 h-5"} />
-                  </button>
-                ) : (
-                  <a
-                    href={platform.getShareUrl?.(currentUrl, title, description, tags)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`
-                      ${isCompact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full shadow-lg
-                      flex items-center justify-center
-                      ${platform.bgColor} ${platform.textColor}
-                      hover:opacity-90 transform hover:scale-110
-                      transition-all duration-200
-                      ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 pointer-events-none' : ''}
-                    `}
-                    title={platform.requiresCtrl ? `Press ${isMac ? 'Cmd' : 'Ctrl'} for ${platform.label}` : platform.label}
-                    onClick={(e) => {
-                      if (platform.requiresCtrl && !isCtrlPressed) {
-                        e.preventDefault();
-                      }
-                    }}
-                  >
-                    <platform.icon className={isCompact ? "w-4 h-4" : "w-5 h-5"} />
-                  </a>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        /* Simple dropdown menu for non-circular */
-        <div className={`
-          absolute top-full right-0 mt-2 
-          bg-white dark:bg-gray-800 
-          rounded-lg shadow-xl
-          border border-gray-200 dark:border-gray-700
-          transition-all duration-200 
-          z-[9999]
-          ${showMenu ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}
-          w-48
-        `}>
-          {displayPlatforms.map((platform) => (
-            <div key={platform.name} className="p-2">
-              {platform.name === 'copyLink' ? (
-                <button
-                  onClick={handleCopyLink}
-                  className={`
-                    flex items-center w-full px-3 py-2 rounded-md 
-                    ${platform.bgColor} ${platform.textColor}
-                    hover:opacity-90 disabled:opacity-50
-                    ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 cursor-not-allowed' : ''}
-                  `}
-                  disabled={platform.requiresCtrl && !isCtrlPressed}
-                >
-                  <platform.icon className="w-5 h-5 mr-2" />
-                  <span className="text-sm">{platform.label}</span>
-                  {platform.requiresCtrl && <span className="ml-auto text-xs">{isMac ? 'Cmd' : 'Ctrl'}</span>}
-                </button>
-              ) : (
-                <a
-                  href={platform.getShareUrl?.(currentUrl, title, description, tags)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`
-                    flex items-center w-full px-3 py-2 rounded-md
-                    ${platform.bgColor} ${platform.textColor}
-                    hover:opacity-90
-                    ${platform.requiresCtrl && !isCtrlPressed ? 'opacity-50 pointer-events-none' : ''}
-                  `}
-                  onClick={(e) => {
-                    if (platform.requiresCtrl && !isCtrlPressed) {
-                      e.preventDefault();
-                    }
-                  }}
-                >
-                  <platform.icon className="w-5 h-5 mr-2" />
-                  <span className="text-sm">{platform.label}</span>
-                  {platform.requiresCtrl && <span className="ml-auto text-xs">{isMac ? 'Cmd' : 'Ctrl'}</span>}
-                </a>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
+      {renderMenu()}
 
-      {/* Tooltip for copy success */}
-      {showTooltip && (
-        <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 px-3 py-1 bg-black text-white text-sm rounded-md z-[9999]">
+      {showTooltip && portalContainer && createPortal(
+        <div 
+          className="fixed px-3 py-1 bg-black text-white text-sm rounded-md"
+          style={{
+            zIndex: 999999,
+            left: `${shareButtonRef.current?.getBoundingClientRect().left ?? 0}px`,
+            top: `${(shareButtonRef.current?.getBoundingClientRect().bottom ?? 0) + 8}px`,
+            transform: 'translateX(-50%)'
+          }}
+        >
           {tooltipText}
-        </div>
+        </div>,
+        portalContainer
       )}
     </div>
   );
