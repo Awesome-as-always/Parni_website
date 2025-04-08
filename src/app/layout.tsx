@@ -3,6 +3,7 @@ import './globals.css';
 import { Inter } from 'next/font/google';
 import { Providers } from '@/app/providers';
 import { getCachedSections } from '@/lib/content';
+import { getRootPagesConfig } from '@/lib/content/pages-config';
 import PageLayout from '@/components/PageLayout';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -13,19 +14,32 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const sections = await getCachedSections();
+  const pagesConfig = await getRootPagesConfig();
   
   // Transform sections to match PageLayout props
   const formattedSections = sections.map(section => ({
     id: section.id,
     title: section.name
   }));
+
+  // Create ordered sections based on .pages config
+  const orderedSections = pagesConfig?.nav
+    ? pagesConfig.nav.map(navItem => {
+        const section = formattedSections.find(s => 
+          s.id === navItem || 
+          s.id === `${navItem}.md` || 
+          s.id.replace(/\.md$/, '') === navItem
+        );
+        return section;
+      }).filter((s): s is NonNullable<typeof s> => s !== undefined)
+    : formattedSections;
   
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
         <div className={inter.className}>
           <Providers>
-            <PageLayout sections={formattedSections}>
+            <PageLayout sections={orderedSections}>
               {children}
             </PageLayout>
           </Providers>
