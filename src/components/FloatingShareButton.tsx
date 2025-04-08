@@ -147,15 +147,11 @@ function FloatingShareButton({
         }
         group
       `}
-      style={{
-        willChange: 'transform, opacity',
-        isolation: 'isolate',
-      }}
     >
       <div 
         className={`
-          mb-2 bg-white dark:bg-gray-800 rounded-lg shadow-xl p-3 
-          grid grid-cols-3 gap-2 min-w-[180px]
+          mb-2 bg-gray-800/90 backdrop-blur-sm rounded-2xl shadow-xl p-3
+          grid grid-cols-3 gap-2 w-[240px]
           transform transition-all duration-300 ease-in-out
           opacity-0 scale-95 pointer-events-none
           md:group-hover:opacity-100 md:group-hover:scale-100 md:group-hover:pointer-events-auto
@@ -164,68 +160,66 @@ function FloatingShareButton({
       >
         <button 
           onClick={(e) => shareContent(e, 'copy')}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-600 text-white hover:bg-gray-700 transition-colors"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-gray-700/80 text-white hover:bg-gray-600 transition-colors"
           title="Copy Link"
         >
-          <FaLink className="w-4 h-4" />
+          <FaLink className="w-5 h-5" />
         </button>
         
         <button 
           onClick={(e) => shareContent(e, 'twitter')}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-black text-white hover:bg-gray-900 transition-colors"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-black/80 text-white hover:bg-gray-900 transition-colors"
           title="Share on Twitter"
         >
-          <RiTwitterXFill className="w-4 h-4" />
+          <RiTwitterXFill className="w-5 h-5" />
         </button>
         
         <button 
           onClick={(e) => shareContent(e, 'facebook')}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-[#4267B2] text-white hover:opacity-90 transition-opacity"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-[#4267B2]/80 text-white hover:opacity-90 transition-opacity"
           title="Share on Facebook"
         >
-          <FaFacebook className="w-4 h-4" />
+          <FaFacebook className="w-5 h-5" />
         </button>
         
         <button 
           onClick={(e) => shareContent(e, 'linkedin')}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-[#0077B5] text-white hover:opacity-90 transition-opacity"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-[#0077B5]/80 text-white hover:opacity-90 transition-opacity"
           title="Share on LinkedIn"
         >
-          <FaLinkedin className="w-4 h-4" />
+          <FaLinkedin className="w-5 h-5" />
         </button>
         
         <button 
           onClick={(e) => shareContent(e, 'whatsapp')}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-[#25D366]/80 text-white hover:opacity-90 transition-opacity"
           title="Share on WhatsApp"
         >
-          <FaWhatsapp className="w-4 h-4" />
+          <FaWhatsapp className="w-5 h-5" />
         </button>
         
         <button 
           onClick={(e) => shareContent(e, 'threads')}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-black text-white hover:bg-gray-900 transition-colors"
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-black/80 text-white hover:bg-gray-900 transition-colors"
           title="Share on Threads"
         >
-          <TbBrandThreads className="w-4 h-4" />
+          <TbBrandThreads className="w-5 h-5" />
         </button>
       </div>
       
       <button
         onClick={() => {
-          // Only toggle on click for mobile or if already open
           if (window.matchMedia('(hover: none)').matches || isOpen) {
             setIsOpen(!isOpen);
           }
         }}
         onMouseEnter={() => {
-          // Only set open on hover for non-mobile
           if (window.matchMedia('(hover: hover)').matches) {
             setIsOpen(true);
           }
         }}
         className={`
-          w-12 h-12 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 
+          w-12 h-12 rounded-full bg-gray-800/90 backdrop-blur-sm text-gray-200
           shadow-lg hover:shadow-xl flex items-center justify-center 
           transition-all duration-300 transform
           ${isOpen ? 'scale-110' : 'scale-100'}
