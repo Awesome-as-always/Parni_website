@@ -76,82 +76,78 @@ export default function PostComponent({ post }: PostComponentProps) {
   const renderAsChat = post.metadata.render_as === 'chat';
   
   return (
-    <div className="post-content-wrapper relative">
-      <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
-        {/* Navigation Component for TOC */}
-        <div className={`transition-opacity duration-200 ${tocOpen || isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
-          <Navigation
-            type="toc"
-            isOpen={tocOpen}
-            onToggle={() => setTocOpen(!tocOpen)}
-          >
-            <div className="flex flex-col h-full">
-              <div className={styles['nav-panel-header']}>
-                <span className="font-semibold text-gray-900 dark:text-gray-100">Contents</span>
-              </div>
-              <div className={styles['nav-panel-content']}>
-                <TableOfContents 
-                  content={post.html} 
-                  onLinkClick={undefined}
-                />
-              </div>
+    <div className="post-container">
+      {/* Navigation Component for TOC */}
+      <div className={`transition-opacity duration-200 ${tocOpen || isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+        <Navigation
+          type="toc"
+          isOpen={tocOpen}
+          onToggle={() => setTocOpen(!tocOpen)}
+        >
+          <div className="flex flex-col h-full">
+            <div className={styles['nav-panel-header']}>
+              <span className="font-semibold text-gray-900 dark:text-gray-100">Contents</span>
             </div>
-          </Navigation>
-        </div>
-
-        <article className="bg-white dark:bg-gray-900 overflow-hidden">
-          <div className="pt-4 sm:pt-6">
-            <header className="mb-6 text-center">
-              <h1 className="text-4xl sm:text-5xl font-bold mb-2 text-gray-900 dark:text-gray-50">
-                {post.metadata.title}
-              </h1>
-              
-              <div className="text-sm text-gray-600 dark:text-gray-300">
-                <div className="mb-1">
-                  <Link 
-                    href={post.metadata.authorUrl || '/about'} 
-                    className="text-primary-600 dark:text-primary-400 hover:underline"
-                  >
-                    {typeof post.metadata.author === 'object' && post.metadata.author !== null
-                      ? post.metadata.author.name
-                      : (post.metadata.authors || 
-                         (typeof post.metadata.author === 'string' ? post.metadata.author : 'Ian Derrington'))}
-                  </Link>
-                </div>
-                {post.metadata.date && (
-                  <span className="text-gray-500 dark:text-gray-400">
-                    {formatDate(post.metadata.date)}
-                  </span>
-                )}
-              </div>
-            </header>
-
-            {/* Show image if either coverImage or image exists */}
-            {(post.metadata.coverImage || post.metadata.image) && (
-              <div className="mb-6 -mx-4 sm:-mx-6">
-                <HeroImage 
-                  src={imagePath} 
-                  alt={imageAlt || post.metadata.title}
-                  className="w-full max-w-3xl mx-auto"
-                />
-              </div>
-            )}
-
-            <div className="prose prose-lg max-w-none dark:prose-invert text-left dark:text-gray-200">
-              {renderAsChat ? (
-                <div className="chat-container">
-                  <DynamicChatRenderer 
-                    content={post.html}
-                    config={post.metadata.storyConfig}
-                  />
-                </div>
-              ) : (
-                <SafeHTML html={post.html} />
-              )}
+            <div className={styles['nav-panel-content']}>
+              <TableOfContents 
+                content={post.html} 
+                onLinkClick={undefined}
+              />
             </div>
           </div>
-        </article>
+        </Navigation>
       </div>
+
+      <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm">
+        <div className="post-header">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
+            {post.metadata.title}
+          </h1>
+          
+          <div className="text-sm text-gray-600 dark:text-gray-300">
+            <div className="mb-1">
+              <Link 
+                href={post.metadata.authorUrl || '/about'} 
+                className="text-primary-600 dark:text-primary-400 hover:underline"
+              >
+                {typeof post.metadata.author === 'object' && post.metadata.author !== null
+                  ? post.metadata.author.name
+                  : (post.metadata.authors || 
+                     (typeof post.metadata.author === 'string' ? post.metadata.author : 'Ian Derrington'))}
+              </Link>
+            </div>
+            {post.metadata.date && (
+              <span className="text-gray-500 dark:text-gray-400">
+                {formatDate(post.metadata.date)}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Show image if either coverImage or image exists */}
+        {(post.metadata.coverImage || post.metadata.image) && (
+          <div className="mb-8">
+            <HeroImage 
+              src={imagePath} 
+              alt={imageAlt || post.metadata.title}
+              className="w-full"
+            />
+          </div>
+        )}
+
+        <div className="post-content prose prose-lg max-w-none dark:prose-invert">
+          {renderAsChat ? (
+            <div className="chat-container">
+              <DynamicChatRenderer 
+                content={post.html}
+                config={post.metadata.storyConfig}
+              />
+            </div>
+          ) : (
+            <SafeHTML html={post.html} />
+          )}
+        </div>
+      </article>
     </div>
   );
 } 

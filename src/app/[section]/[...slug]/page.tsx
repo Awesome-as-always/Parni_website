@@ -109,27 +109,26 @@ export default async function PostPage({ params }: PageProps) {
   // Get breadcrumb path from slug
   const breadcrumbPath = resolvedParams.slug;
 
-  // Render the appropriate component based on post type
-  if (post.isIndex) {
-    return (
-      <>
-        <Breadcrumb path={breadcrumbPath} />
-        <Collection post={post} />
-      </>
-    );
-  }
-  
+  // Render with consistent layout structure
   return (
-    <>
-      <Breadcrumb path={breadcrumbPath} />
-      <PostComponent post={post} />
-      <FloatingShareButton
-        title={post.metadata.title}
-        description={post.metadata.description}
-        tags={post.metadata.tags}
-        shareBlurbs={post.metadata.shareBlurbs}
-      />
-    </>
+    <div className="w-full">
+      <div className="flex flex-col items-center w-full">
+        <Breadcrumb path={breadcrumbPath} />
+        {post.isIndex ? (
+          <Collection post={post} />
+        ) : (
+          <>
+            <PostComponent post={post} />
+            <FloatingShareButton
+              title={post.metadata.title}
+              description={post.metadata.description}
+              tags={post.metadata.tags}
+              shareBlurbs={post.metadata.shareBlurbs}
+            />
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 

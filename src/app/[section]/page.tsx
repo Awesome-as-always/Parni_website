@@ -315,12 +315,12 @@ export default async function SectionPage({ params }: SectionPageProps) {
   
   return (
     <div className="w-full">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
+      <div className="flex flex-col items-center w-full px-4 sm:px-6 py-4">
         {/* Add Breadcrumb only if specified in frontmatter */}
         {indexPost?.metadata?.breadcrumbs && <Breadcrumb path={[]} />}
         
         {indexPost && indexPost.html && (
-          <div className="prose max-w-none dark:prose-invert text-gray-600 dark:text-gray-300 mb-8">
+          <div className="prose max-w-none dark:prose-invert text-gray-600 dark:text-gray-300 mb-8 w-full max-w-[1600px]">
             <SafeHTML html={indexPost.html} />
           </div>
         )}
