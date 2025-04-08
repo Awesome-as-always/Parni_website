@@ -22,6 +22,7 @@ import { loadConfig } from '@/lib/content/resolver';
 import CardGrid from '@/components/CardGrid';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import Breadcrumb from '@/components/Breadcrumb';
+import FloatingShareButton from '@/components/FloatingShareButton';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -314,25 +315,28 @@ export default async function SectionPage({ params }: SectionPageProps) {
   const allItems = [...sortedFolderItems, ...sortedDirectChildPosts];
   
   return (
-    <div className="w-full">
-      <div className="flex flex-col items-center w-full px-4 sm:px-6 py-4">
-        {/* Add Breadcrumb only if specified in frontmatter */}
-        {indexPost?.metadata?.breadcrumbs && <Breadcrumb path={[]} />}
-        
+    <>
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
         {indexPost && indexPost.html && (
-          <div className="prose max-w-none dark:prose-invert text-gray-600 dark:text-gray-300 mb-8 w-full max-w-[1600px]">
+          <div className="prose max-w-none dark:prose-invert text-gray-600 dark:text-gray-300 mb-8">
             <SafeHTML html={indexPost.html} />
           </div>
         )}
         
         <CardGrid 
           items={allItems}
-          section={section}
+          section={params.section}
           getImagePath={getImagePath}
           defaultImage={DEFAULT_IMAGES.collection}
         />
       </div>
-    </div>
+      <FloatingShareButton
+        title={indexPost?.metadata?.title || params.section}
+        description={indexPost?.metadata?.description || ''}
+        tags={indexPost?.metadata?.tags || []}
+        shareBlurbs={indexPost?.metadata?.shareBlurbs || {}}
+      />
+    </>
   );
 }
 

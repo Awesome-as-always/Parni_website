@@ -11,7 +11,6 @@ import { DEFAULT_IMAGES } from '@/lib/constants';
 import { filterDrafts } from '@/lib/content/filters';
 import { formatDate } from '@/lib/utils/dates';
 import { Post } from '@/lib/content';
-import FloatingShareButton from '@/components/FloatingShareButton';
 
 interface CollectionProps {
   post: Post;
@@ -167,49 +166,41 @@ export default async function Collection({ post }: CollectionProps) {
   const allItems = [...sortedFolderItems, ...sortedDirectChildPosts];
   
   return (
-    <>
-      <div className="w-full">
-        {/* Index content styled like a post */}
-        {post.html && (
-          <div className="max-w-4xl mx-auto mb-8">
-            <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden lg:shadow-lg lg:border lg:border-gray-100 dark:lg:border-gray-800">
-              <div className="p-4 sm:p-8">
-                <header className="mb-8 text-center">
-                  <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
-                    {post.metadata.title}
-                  </h1>
-                  
-                  {post.metadata.date && (
-                    <div className="text-sm text-gray-500 dark:text-gray-400">
-                      {formatDate(post.metadata.date)}
-                    </div>
-                  )}
-                </header>
+    <div className="w-full">
+      {/* Index content styled like a post */}
+      {post.html && (
+        <div className="max-w-4xl mx-auto mb-8">
+          <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden lg:shadow-lg lg:border lg:border-gray-100 dark:lg:border-gray-800">
+            <div className="p-4 sm:p-8">
+              <header className="mb-8 text-center">
+                <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
+                  {post.metadata.title}
+                </h1>
+                
+                {post.metadata.date && (
+                  <div className="text-sm text-gray-500 dark:text-gray-400">
+                    {formatDate(post.metadata.date)}
+                  </div>
+                )}
+              </header>
 
-                <div className="prose prose-lg max-w-none dark:prose-invert text-gray-600 dark:text-gray-300">
-                  <SafeHTML html={post.html} />
-                </div>
+              <div className="prose prose-lg max-w-none dark:prose-invert text-gray-600 dark:text-gray-300">
+                <SafeHTML html={post.html} />
               </div>
-            </article>
-          </div>
-        )}
-        
-        {/* Card Grid */}
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
-          <CardGrid 
-            items={allItems}
-            section={post.sectionId || ''}
-            getImagePath={getImagePath}
-            defaultImage={DEFAULT_IMAGES.collection}
-          />
+            </div>
+          </article>
         </div>
+      )}
+      
+      {/* Card Grid */}
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
+        <CardGrid 
+          items={childPosts}
+          section={post.sectionId || ''}
+          getImagePath={getImagePath}
+          defaultImage={DEFAULT_IMAGES.collection}
+        />
       </div>
-      <FloatingShareButton
-        title={post.metadata.title}
-        description={post.metadata.description}
-        tags={post.metadata.tags}
-        shareBlurbs={post.metadata.shareBlurbs}
-      />
-    </>
+    </div>
   );
 } 

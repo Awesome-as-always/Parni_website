@@ -38,8 +38,6 @@ tags:
   - growth
 ---
 
-# Responsibility is Causality
-
 A mountaineering team ventures into the wilderness.
 An avalanche roars down the slope. A tree crashes in their campsite.
 Tragedy follows.

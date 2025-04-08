@@ -39,6 +39,7 @@ tags:
 
 hide:
   - navigation
+  - breadcrumbs
 
 show_bullets: true
 ---

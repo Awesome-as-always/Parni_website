@@ -6,6 +6,7 @@ description: Musings section
 categories:
   - musings
 author: Ian Derrington
+
 coverImage:
   url: ./images/index.png
   alt: Illustration for index
