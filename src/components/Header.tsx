@@ -12,9 +12,10 @@ interface HeaderProps {
     id: string;
     title: string;
   }>;
+  onMenuToggle?: (isOpen: boolean) => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ sections }) => {
+const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { posts } = React.useContext(BlogContext);
   const pathname = usePathname();
@@ -22,22 +23,23 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
   // Get current section from pathname
   const currentSection = pathname?.split('/')[1];
 
-  // Handle body scroll lock
-  React.useEffect(() => {
-    if (isOpen) {
-      document.body.classList.add('menu-open');
-    } else {
-      document.body.classList.remove('menu-open');
-    }
-    return () => {
-      document.body.classList.remove('menu-open');
-    };
-  }, [isOpen]);
-
-  // Close menu when route changes
+  // Close menu when route changes AND NOTIFY PARENT
   React.useEffect(() => {
     setIsOpen(false);
-  }, [pathname]);
+    onMenuToggle?.(false);
+  }, [pathname, onMenuToggle]);
+
+  // Add handlers that notify parent
+  const handleMenuButtonClick = () => {
+    const newState = !isOpen;
+    setIsOpen(newState);
+    onMenuToggle?.(newState);
+  };
+
+  const handleMobileLinkClick = () => {
+    setIsOpen(false);
+    onMenuToggle?.(false);
+  };
 
   return (
     <header>
@@ -54,7 +56,7 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
           <div className="md:hidden flex items-center">
             <button
               type="button"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={handleMenuButtonClick}
               className="text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
               aria-expanded={isOpen}
             >
@@ -117,7 +119,7 @@ const Header: React.FC<HeaderProps> = ({ sections }) => {
                       ? 'text-blue-600 dark:text-blue-400' 
                       : 'text-gray-900 dark:text-white hover:text-gray-600 dark:hover:text-gray-300'
                   }`}
-                  onClick={() => setIsOpen(false)}
+                  onClick={handleMobileLinkClick}
                 >
                   {section.title}
                 </Link>
