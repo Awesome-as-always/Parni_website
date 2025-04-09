@@ -23,6 +23,7 @@ import CardGrid from '@/components/CardGrid';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import Breadcrumb from '@/components/Breadcrumb';
 import FloatingShareButton from '@/components/FloatingShareButton';
+import { CoverImage, resolveImagePath } from '@/lib/imageUtils';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -152,12 +153,6 @@ type FolderItem = {
 };
 
 type CombinedItem = FolderItem | Post;
-
-interface CoverImage {
-  url: string;
-  alt?: string;
-  caption?: string;
-}
 
 // Helper function to get image path
 function getImagePath(coverImage: CoverImage | string | null | undefined, fallbackImage: string | undefined, section: string, fullSlug: string): string {
@@ -318,20 +313,22 @@ export default async function SectionPage({ params }: SectionPageProps) {
     <>
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
         {indexPost && indexPost.html && (
-          <div className="prose max-w-none dark:prose-invert text-gray-600 dark:text-gray-300 mb-8">
+          <div className="prose-sm md:prose-sm max-w-2xl mx-auto dark:prose-invert text-gray-600 dark:text-gray-300 mb-8">
             <SafeHTML html={indexPost.html} />
           </div>
         )}
         
-        <CardGrid 
-          items={allItems}
-          section={params.section}
-          getImagePath={getImagePath}
-          defaultImage={DEFAULT_IMAGES.collection}
-        />
+        <div className="flex justify-center">
+          <CardGrid 
+            items={allItems}
+            section={section}
+            getImagePath={resolveImagePath}
+            defaultImage={DEFAULT_IMAGES.collection}
+          />
+        </div>
       </div>
       <FloatingShareButton
-        title={indexPost?.metadata?.title || params.section}
+        title={indexPost?.metadata?.title || section}
         description={indexPost?.metadata?.description || ''}
         tags={indexPost?.metadata?.tags || []}
         shareBlurbs={indexPost?.metadata?.shareBlurbs || {}}

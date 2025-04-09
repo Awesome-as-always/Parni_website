@@ -35,7 +35,7 @@ export default async function RootLayout({
     : formattedSections;
   
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" >
       <body>
         <div className={inter.className}>
           <Providers>
