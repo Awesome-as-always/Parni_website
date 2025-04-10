@@ -8,7 +8,6 @@ import { TbBrandThreads } from 'react-icons/tb';
 import { SiBluesky } from 'react-icons/si';
 import { toast } from 'react-hot-toast';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
-import { useTheme } from 'next-themes';
 
 // Throttle helper
 function throttle<T extends (...args: any[]) => any>(
@@ -51,7 +50,6 @@ function FloatingShareButton({
   const buttonRef = useRef<HTMLDivElement>(null);
   const [currentUrl, setCurrentUrl] = useState('');
   const [mounted, setMounted] = useState(false);
-  const { theme } = useTheme();
   
   // Initialize component
   useEffect(() => {
@@ -148,7 +146,6 @@ function FloatingShareButton({
           : (isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none')
         }
         group
-        ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}
       `}
       style={{
         willChange: 'transform, opacity',
@@ -158,7 +155,7 @@ function FloatingShareButton({
     >
       <div 
         className={`
-          absolute bottom-full right-0 mb-2 ${theme === 'dark' ? 'bg-gray-800' : 'bg-gray-200'} backdrop-blur-sm rounded-3xl shadow-xl
+          absolute bottom-full right-0 mb-2 dark:bg-gray-800/90 bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl
           flex flex-col gap-2 p-3
           transform transition-all duration-300 ease-in-out origin-bottom-right
           opacity-0 scale-95 pointer-events-none
@@ -168,7 +165,7 @@ function FloatingShareButton({
       >
         <button 
           onClick={(e) => shareContent(e, 'copy')}
-          className="flex items-center justify-center w-12 h-12 rounded-full bg-gray-700/80 text-white hover:bg-gray-600 transition-colors"
+          className="flex items-center justify-center w-12 h-12 rounded-full dark:bg-gray-700/80 bg-gray-200/80 dark:text-white text-gray-800 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
           title="Copy Link"
         >
           <FaLink className="w-5 h-5" />
@@ -227,7 +224,7 @@ function FloatingShareButton({
           }
         }}
         className={`
-          w-12 h-12 rounded-full bg-gray-800/90 backdrop-blur-sm text-gray-200
+          w-12 h-12 rounded-full dark:bg-gray-800/90 bg-white/90 backdrop-blur-sm dark:text-gray-200 text-gray-800
           shadow-lg hover:shadow-xl flex items-center justify-center 
           transition-all duration-300 transform
           ${isOpen ? 'scale-110' : 'scale-100'}
