@@ -8,6 +8,7 @@ import { TbBrandThreads } from 'react-icons/tb';
 import { SiBluesky } from 'react-icons/si';
 import { toast } from 'react-hot-toast';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
+import { useTheme } from 'next-themes';
 
 // Throttle helper
 function throttle<T extends (...args: any[]) => any>(
@@ -50,6 +51,7 @@ function FloatingShareButton({
   const buttonRef = useRef<HTMLDivElement>(null);
   const [currentUrl, setCurrentUrl] = useState('');
   const [mounted, setMounted] = useState(false);
+  const { theme } = useTheme();
   
   // Initialize component
   useEffect(() => {
@@ -146,6 +148,7 @@ function FloatingShareButton({
           : (isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none')
         }
         group
+        ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}
       `}
       style={{
         willChange: 'transform, opacity',
@@ -155,7 +158,7 @@ function FloatingShareButton({
     >
       <div 
         className={`
-          absolute bottom-full right-0 mb-2 bg-gray-800/90 backdrop-blur-sm rounded-3xl shadow-xl
+          absolute bottom-full right-0 mb-2 ${theme === 'dark' ? 'bg-gray-800' : 'bg-gray-200'} backdrop-blur-sm rounded-3xl shadow-xl
           flex flex-col gap-2 p-3
           transform transition-all duration-300 ease-in-out origin-bottom-right
           opacity-0 scale-95 pointer-events-none

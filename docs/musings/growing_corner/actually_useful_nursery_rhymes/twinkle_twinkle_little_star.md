@@ -18,7 +18,7 @@ How I wonder what you are.
 Up above us fusing gas,
 making light and losing mass.
 Twinkle twinkle little star, 
-Now I know just what you are
+Now I know just what you are.
 
 Shining Shining moon above
 I wonder what you are made of
