@@ -3,9 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 import Header from './Header';
-import Breadcrumb from './Breadcrumb';
 import Footer from './Footer';
-import { usePathname } from 'next/navigation';
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -16,7 +14,6 @@ interface PageLayoutProps {
 }
 
 const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
-  const pathname = usePathname();
   const footerRef = useRef<HTMLElement>(null);
   const [hasMounted, setHasMounted] = useState(false);
   const { isVisible, behavior } = useFloatingVisibility({
@@ -30,17 +27,14 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
     setHasMounted(true);
   }, []);
 
-  const breadcrumbPath = pathname?.split('/').slice(2).filter(Boolean) || [];
-
   const headerClass = hasMounted && !isVisible ? 'slide-up' : '';
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className={`header-and-breadcrumbs ${headerClass}`}>
+      <div className={`header-wrapper sticky top-0 z-40 ${headerClass}`}>
         <Header sections={sections} />
-        <Breadcrumb path={breadcrumbPath} />
       </div>
-      <main className="flex-grow">
+      <main className="flex-grow pt-6">
         {children}
       </main>
       <Footer ref={footerRef} />

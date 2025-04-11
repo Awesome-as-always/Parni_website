@@ -36,8 +36,10 @@ export async function generateStaticParams() {
 }
 
 export default async function Page({ params }: PageProps) {
-  const { section, slug } = params;
-  const post = await getPostFromParams(params);
+  const resolvedParams = await params;
+  const { section, slug } = resolvedParams;
+  
+  const post = await getPostFromParams(resolvedParams);
 
   if (!post) {
     notFound();
@@ -103,7 +105,9 @@ export async function generateMetadata(
   { params }: PageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  const post = await getPostFromParams(params);
+  const resolvedParams = await params;
+  
+  const post = await getPostFromParams(resolvedParams);
 
   if (!post) {
     return {
@@ -118,7 +122,7 @@ export async function generateMetadata(
   const parentMetadata = await parent;
   const metadataBase = parentMetadata.metadataBase || new URL(site.url);
   
-  const url = `/${params.section}/${Array.isArray(params.slug) ? params.slug.join('/') : params.slug}`;
+  const url = `/${resolvedParams.section}/${Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join('/') : resolvedParams.slug}`;
   
   const title = post.metadata.title;
   const description = post.metadata.description || post.excerpt || '';
@@ -126,7 +130,7 @@ export async function generateMetadata(
   const resolvedImageUrl = resolveImagePath(
     post.metadata.coverImage ?? post.metadata.image,
     DEFAULT_IMAGES.post,
-    params.section,
+    resolvedParams.section,
     post.slug
   );
 
