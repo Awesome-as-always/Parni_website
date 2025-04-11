@@ -1729,8 +1729,7 @@ body {
 .floating-share-button,
 .floating-share-button.hidden,
 .floating-share-button > div,
-.floating-share-button button,
-.chat-renderer-container {
+.floating-share-button button {
   display: none !important;
 }
 

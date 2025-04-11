@@ -4,7 +4,7 @@ import { generateSlug } from '@/lib/content/slugs';
 import { readPagesConfig, sortByPagesConfig } from '@/lib/content/pages-config';
 import path from 'path';
 import { getContentDirectory } from '@/lib/content/filesystem';
-import { markdownToHtml, splitContentByHorizontalRule, ChatSegment, PostMetadata } from '@/lib/content/markdown';
+import { markdownToHtml, PostMetadata } from '@/lib/content/markdown';
 import type { Metadata, ResolvingMetadata } from 'next';
 import { formatDate } from '@/lib/utils/dates';
 import { logger } from '@/lib/logger';
@@ -33,10 +33,13 @@ interface PageProps {
 }
 
 // Helper function to get post data based on params
+// Revert signature back to accepting params object
 async function getPostFromParams(params: PageProps['params']): Promise<Post | null> {
+  // Destructure params inside the helper function
+  const { section, slug } = params;
   // generateSlug expects a single file path string
   // We need to reconstruct the expected file path structure
-  const relativePath = path.join(params.section, ...params.slug);
+  const relativePath = path.join(section, ...slug);
   // Assuming content directory structure matches slugs, append .md (or handle .mdx)
   const filePath = `${relativePath}.md`; // Adjust if using .mdx
   const fullSlug = generateSlug(filePath);
@@ -49,28 +52,28 @@ export async function generateStaticParams() {
 }
 
 export default async function Page({ params }: PageProps) {
-  const post = await getPostFromParams(params);
+  // Call the async data fetching function FIRST, passing params directly
+  const post = await getPostFromParams(params); 
 
   if (!post) {
     notFound();
   }
 
-  // Handle content splitting correctly
-  const contentParts: ChatSegment[] = splitContentByHorizontalRule(post.html);
-  post.html = contentParts[0]?.content || post.html; 
-
   // Get child posts if any
   const childPosts = await getCachedChildPosts(post.slug);
   
   // Sort child posts if applicable
+  // Use params.section and params.slug directly
   const postDirPath = path.join(getContentDirectory(), params.section, ...params.slug);
   const pagesConfig = await readPagesConfig(postDirPath);
   const sortedChildPosts = sortByPagesConfig(childPosts, pagesConfig);
 
   // Get breadcrumb path from slug
-  const slugPath = params.slug;
+  // Use params.slug directly
+  const slugPath = Array.isArray(params.slug) ? params.slug : [params.slug]; // Ensure slug is an array
   
   // Resolve the image path for the PostComponent
+  // Use params.section directly
   const imagePath = resolveImagePath(
     post.metadata.coverImage, 
     post.metadata.image, 
@@ -82,9 +85,10 @@ export default async function Page({ params }: PageProps) {
   const renderAsCollection = post.isIndex; 
 
   // Prepare props for Collection component if needed
+  // Use params.section directly
   const collectionProps: CollectionProps | null = renderAsCollection ? {
-    post: post,
-    section: params.section, // Pass section prop if Collection needs it
+    post: post, 
+    section: params.section,
   } : null;
 
   return (
@@ -109,10 +113,9 @@ export async function generateMetadata(
   { params }: PageProps,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  // Await params before using them
-  const resolvedParams = await Promise.resolve(params);
-  const post = await getPostFromParams(resolvedParams);
-  
+  // Call the async data fetching function FIRST, passing params directly
+  const post = await getPostFromParams(params);
+
   if (!post) {
     return {
       title: 'Not Found',
@@ -128,18 +131,19 @@ export async function generateMetadata(
   const parentMetadata = await parent;
   const metadataBase = parentMetadata.metadataBase || new URL(site.url);
   
-  // Get the post URL
-  const url = `/${resolvedParams.section}/${Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join('/') : resolvedParams.slug}`;
+  // Get the post URL - Use params.section and params.slug directly
+  const url = `/${params.section}/${Array.isArray(params.slug) ? params.slug.join('/') : params.slug}`;
   
   // Get title and description
   const title = post.metadata.title;
   const description = post.metadata.description || post.excerpt || '';
   
   // Use resolveImagePath for Open Graph and Twitter images
+  // Use params.section directly
   const resolvedImageUrl = resolveImagePath(
     post.metadata.coverImage ?? post.metadata.image, 
     DEFAULT_IMAGES.post, // Fallback
-    resolvedParams.section,
+    params.section,
     post.slug
   );
 

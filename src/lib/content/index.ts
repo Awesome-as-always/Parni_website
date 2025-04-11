@@ -1,9 +1,16 @@
 import path from 'path';
 import { readDirectoryRecursively, readMarkdownFile, getContentDirectory, getAbsolutePath } from './filesystem';
-import { parseFrontmatter, markdownToHtml, generateExcerpt, PostMetadata } from './markdown';
+import { parseFrontmatter, markdownToHtml, generateExcerpt, PostMetadata, splitMarkdownIntoSegments, ChatSegmentMetadata } from './markdown';
 import { generateSlug, getParentSlug, getSectionFromSlug, isIndexSlug } from './slugs';
 import { logger } from '../logger';
 import { cache } from 'react';
+
+// Define a plain object type for chat segments to pass to client components
+export interface ChatSegmentData {
+  content: string; // Processed HTML
+  metadata: ChatSegmentMetadata;
+  index: number;
+}
 
 export interface Post {
   slug: string;
@@ -19,6 +26,8 @@ export interface Post {
   sectionId?: string;
   sectionName?: string;
   displayStyle: string;
+  // Use the plain data interface here
+  chatSegmentsHtml?: ChatSegmentData[]; 
 }
 
 /**
@@ -36,8 +45,35 @@ export async function processMarkdownFile(filePath: string): Promise<Post | null
     }
     
     const { metadata, content: markdownContent } = parseFrontmatter(content);
-    const html = await markdownToHtml(markdownContent, filePath);
+    // --- DEBUG LOG: Check parsed metadata --- 
+    logger.info(`[Metadata Check: ${filePath}] Parsed render_as: '${metadata.render_as}'`);
+    // --- END DEBUG LOG --- 
     const excerpt = await generateExcerpt(markdownContent, 160, filePath);
+    
+    let html = '';
+    // Initialize with the correct type
+    let chatSegmentsHtml: ChatSegmentData[] | undefined = undefined; 
+
+    if (metadata.render_as === 'chat') {
+      const segments = splitMarkdownIntoSegments(markdownContent);
+      chatSegmentsHtml = [];
+      logger.info(`[Chat Processing: ${filePath}] Found ${segments.length} raw segments.`); // Log segment count
+      for (const segment of segments) {
+        // --- DEBUG LOG --- 
+        logger.info(`[Chat Processing: ${filePath}] Segment ${segment.index} Raw Markdown:\n---\n${segment.rawMarkdown}\n---`);
+        logger.info(`[Chat Processing: ${filePath}] Segment ${segment.index} Metadata: ${JSON.stringify(segment.metadata)}`);
+        // --- END DEBUG LOG --- 
+
+        const segmentHtml = await markdownToHtml(segment.rawMarkdown, filePath);
+        chatSegmentsHtml.push({
+          content: segmentHtml, 
+          index: segment.index, 
+          metadata: segment.metadata
+        });
+      }
+    } else {
+      html = await markdownToHtml(markdownContent, filePath);
+    }
     
     // Generate slug from file path
     const slug = generateSlug(filePath);
@@ -77,7 +113,8 @@ export async function processMarkdownFile(filePath: string): Promise<Post | null
       parentSlug,
       sectionId,
       sectionName: sectionId,
-      displayStyle: isIndex ? 'collection' : 'standard'
+      displayStyle: isIndex ? 'collection' : 'standard',
+      chatSegmentsHtml
     };
     
     return post;
@@ -139,6 +176,9 @@ export async function getAllContent(): Promise<Post[]> {
     
     // Process all markdown files
     const postsPromises = filePaths.map(async filePath => {
+      // --- DEBUG LOG: Check file path being processed --- 
+      logger.info(`[getAllContent] Attempting to process: ${filePath}`);
+      // --- END DEBUG LOG --- 
       return await processMarkdownFile(filePath);
     });
     

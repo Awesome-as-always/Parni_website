@@ -146,7 +146,7 @@ export default function PostComponent({ post }: PostComponentProps) {
           {renderAsChat ? (
             <div className="chat-container">
               <DynamicChatRenderer 
-                content={post.html}
+                chatSegments={post.chatSegmentsHtml || []}
                 config={post.metadata.storyConfig}
               />
             </div>
