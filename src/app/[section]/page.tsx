@@ -1,20 +1,12 @@
 import { notFound, redirect } from 'next/navigation';
 import { getCachedSectionContent, getCachedSections, Post } from '@/lib/content';
-import { readPagesConfig, sortByPagesConfig } from '@/lib/content/pages-config';
-import path from 'path';
 import { getContentDirectory } from '@/lib/content/filesystem';
 import { markdownToHtml } from '@/lib/content/markdown';
 import SafeHTML from '@/components/SafeHTML';
-import Image from 'next/image';
-import Link from 'next/link';
-import { isIndexSlug } from '@/lib/content/slugs';
-import SafeImage from '@/components/SafeImage';
-import ImageDebug from '@/components/ImageDebug';
 import BlogList from '@/components/BlogList';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import SocialShare from '@/components/SocialShare';
 import SearchUI from '@/components/SearchUI';
-import PostCard from '@/components/PostCard';
 import type { Metadata, ResolvingMetadata } from 'next';
 import blogConfig from '@/lib/content/blog-config';
 import { logger } from '@/lib/logger';
@@ -24,6 +16,8 @@ import { DEFAULT_IMAGES } from '@/lib/constants';
 import Breadcrumb from '@/components/Breadcrumb';
 import FloatingShareButton from '@/components/FloatingShareButton';
 import { CoverImage, resolveImagePath } from '@/lib/imageUtils';
+import { prepareGridItems, CombinedItem } from '@/lib/content/collectionUtils';
+import CollectionDisplay from '@/components/CollectionDisplay';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -76,28 +70,26 @@ export async function generateMetadata(
   
   // Get the section content
   const contentResult = await getCachedSectionContent(section);
-  const rootPost = contentResult.find(post => post.slug === section || post.slug === `${section}/index`);
+  const rootPost = contentResult.find(post => post.isIndex && (post.slug === section || post.slug === `${section}/index`));
   
   // Load site configuration
   const config = loadConfig();
   const { site } = config;
   
+  // Determine the base slug for image resolution (just the section)
+  const baseSlugForImage = section;
+  
   // Use the appropriate image
-  let imagePath: string = getImagePath(
-    rootPost?.metadata?.coverImage ?? rootPost?.metadata?.image,
-    DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post,
-    section,
-    rootPost?.slug || section
+  let imagePath: string = resolveImagePath(
+    rootPost?.metadata?.coverImage,
+    rootPost?.metadata?.image,
+    section, // section context
+    baseSlugForImage // base slug for relative paths
   );
   
-  // If we have a root post with an image, use that instead
-  if (rootPost && (rootPost.metadata.coverImage || rootPost.metadata.image)) {
-    imagePath = getImagePath(
-      rootPost.metadata.coverImage ?? rootPost.metadata.image,
-      DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post,
-      section,
-      rootPost.slug
-    );
+  // Fallback logic if resolveImagePath didn't find one
+  if (!imagePath || imagePath === DEFAULT_IMAGES.post /* Check against the default post image */ ) {
+     imagePath = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
   }
   
   // Get the absolute URL for images
@@ -117,10 +109,10 @@ export async function generateMetadata(
   
   return {
     title: sectionTitle,
-    description: `Explore ${sectionTitle} content by ${site.title}`,
+    description: description, // Use the determined description
     openGraph: {
       title: sectionTitle,
-      description: `Explore ${sectionTitle} content by ${site.title}`,
+      description: description, // Use the determined description
       url: `/${section}`,
       siteName: site.title,
       images: [
@@ -144,96 +136,30 @@ export async function generateMetadata(
   };
 }
 
-// Add type definitions at the top of the file
-type FolderItem = {
-  slug: string;
-  fullSlug: string;
-  posts: Post[];
-  indexPost?: Post;
-};
-
-type CombinedItem = FolderItem | Post;
-
-// Helper function to get image path
-function getImagePath(coverImage: CoverImage | string | null | undefined, fallbackImage: string | undefined, section: string, fullSlug: string): string {
-  // Handle coverImage object or string, ensuring null becomes undefined
-  const imageUrl = coverImage 
-    ? (typeof coverImage === 'string' ? coverImage : coverImage.url) 
-    : undefined;
-  
-  const imagePath = imageUrl || fallbackImage;
-
-  if (!imagePath) {
-    // Return default image based on section
-    return DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
-  }
-
-  // If the image path is absolute or a URL, return it as is
-  if (imagePath.startsWith('/') || imagePath.startsWith('http')) {
-    return imagePath;
-  }
-
-  // Remove any './' prefix from the image path
-  const cleanImagePath = imagePath.replace(/^\.\//, '');
-
-  // Convert hyphens to underscores in the path segments
-  const convertedSlug = fullSlug.split('/').map(segment => segment.replace(/-/g, '_')).join('/');
-
-  // If the path starts with 'images/', it's relative to the current folder
-  if (cleanImagePath.startsWith('images/')) {
-    // Get the parent directory path from the full slug
-    const parentPath = convertedSlug.split('/').slice(0, -1).join('/');
-    // Get the content directory name from config
-    const contentDir = getContentDirectory().split('/').pop() || 'docs';
-    // Construct the path relative to the content directory
-    return `/${contentDir}/${parentPath}/${cleanImagePath}`;
-  }
-
-  // Otherwise, assume it's relative to the section root
-  // Convert section name if it contains hyphens
-  const convertedSection = section.replace(/-/g, '_');
-  const contentDir = getContentDirectory().split('/').pop() || 'docs';
-  return `/${contentDir}/${convertedSection}/${cleanImagePath}`;
-}
-
 export default async function SectionPage({ params }: SectionPageProps) {
-  // Await params before accessing section
   const resolvedParams = await Promise.resolve(params);
-  
-  // Ensure params.section is available and valid
   if (!resolvedParams?.section) {
     notFound();
   }
-  
-  const section = resolvedParams.section;
-  
-  // Use our custom blog page if it's the blog section and enabled
+  const { section } = resolvedParams;
+
   if (section === 'blog' && blogConfig.enabled) {
     redirect('/blog');
   }
-  
-  // Validate section - try both with and without .md extension
+
   const sections = await getCachedSections();
-  const sectionInfo = sections.find(s => 
-    s.id === section || 
-    s.id === `${section}.md` || 
-    s.id.replace(/\.md$/, '') === section
-  );
-  
+  const sectionInfo = sections.find(s => s.id === section);
   if (!sectionInfo) {
     notFound();
   }
-  
-  // Get posts for this section
-  const posts = await getCachedSectionContent(sectionInfo.id);
-  
-  // For top-level .md files, find the actual markdown content
+
+  const allPostsInSection = await getCachedSectionContent(sectionInfo.id);
+
+  // Handle top-level .md file case (remains unchanged)
   const isTopLevelMd = sectionInfo.id.endsWith('.md');
   if (isTopLevelMd) {
-    // The slug will be just the base name without .md
     const baseSlug = sectionInfo.id.replace(/\.md$/, '');
-    const post = posts.find(p => p.slug === baseSlug);
-    
+    const post = allPostsInSection.find(p => p.slug === baseSlug);
     if (post) {
       return (
         <div className="container mx-auto px-4 py-8">
@@ -243,92 +169,36 @@ export default async function SectionPage({ params }: SectionPageProps) {
           </div>
         </div>
       );
+    } else {
+       notFound();
     }
   }
-  
-  // Find the index post for this section
-  const indexPost = posts.find(post => post.isIndex && post.slug === section);
-  
-  // Filter out ALL index posts from the list of posts
-  const nonIndexPosts = posts.filter(post => {
-    if (post.isIndex) return false;
-    if (post.metadata.title === sectionInfo.name) return false;
-    if (post.slug === section) return false;
-    return true;
-  });
-  
-  // Group posts by their parent folder
-  const postsByFolder: Record<string, Post[]> = {};
-  const directChildPosts: Post[] = [];
-  
-  nonIndexPosts.forEach(post => {
-    const relativePath = post.slug.replace(`${section}/`, '');
-    
-    if (relativePath.includes('/')) {
-      const folderName = relativePath.split('/')[0];
-      const folderSlug = `${section}/${folderName}`;
-      
-      if (folderName === section) {
-        return;
-      }
-      
-      if (!postsByFolder[folderSlug]) {
-        postsByFolder[folderSlug] = [];
-      }
-      
-      postsByFolder[folderSlug].push(post);
-    } else {
-      directChildPosts.push(post);
-    }
-  });
-  
-  // Find index posts for each folder
-  const folderIndexPosts: Record<string, Post> = {};
-  posts.filter(post => post.isIndex && post.slug !== section).forEach(indexPost => {
-    const parentFolder = indexPost.slug.replace('/index', '');
-    if (postsByFolder[parentFolder]) {
-      folderIndexPosts[parentFolder] = indexPost;
-    }
-  });
-  
-  // Sort content based on .pages config
-  const sectionPath = path.join(getContentDirectory(), section);
-  const pagesConfig = await readPagesConfig(sectionPath);
-  const sortedDirectChildPosts = sortByPagesConfig(directChildPosts, pagesConfig);
-  
-  // Sort and prepare folder items
-  const folderItems = Object.keys(postsByFolder).map(slug => ({
-    slug: slug.split('/').pop() || '',
-    fullSlug: slug,
-    posts: postsByFolder[slug],
-    indexPost: folderIndexPosts[slug]
-  }));
-  
-  const sortedFolderItems = sortByPagesConfig(folderItems, pagesConfig);
-  
-  // Combine all items
-  const allItems = [...sortedFolderItems, ...sortedDirectChildPosts];
-  
+
+  // Find the index post for this section (for potential intro content)
+  const indexPost = allPostsInSection.find(post => post.isIndex && (post.slug === section || post.slug === `${section}/index`));
+
+  // Prepare items for the grid using the utility
+  const allItems: CombinedItem[] = await prepareGridItems(allPostsInSection, section);
+
+  // Prepare breadcrumb path
+  const sectionDisplayName = sectionInfo.name || section.charAt(0).toUpperCase() + section.slice(1);
+  const breadcrumbPath = [{ name: sectionDisplayName, href: `/${section}` }];
+
   return (
     <>
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
-        {indexPost && indexPost.html && (
-          <div className="prose-sm md:prose-sm max-w-2xl mx-auto dark:prose-invert text-gray-600 dark:text-gray-300 mb-8">
-            <SafeHTML html={indexPost.html} />
-          </div>
-        )}
-        
-        <div className="flex justify-center">
-          <CardGrid 
-            items={allItems}
-            section={section}
-            getImagePath={resolveImagePath}
-            defaultImage={DEFAULT_IMAGES.collection}
-          />
-        </div>
-      </div>
+      {/* Use the CollectionDisplay component - Replaces the previous JSX */}
+      <CollectionDisplay
+        indexPost={indexPost}
+        items={allItems}
+        section={section}
+        breadcrumbPath={breadcrumbPath}
+        getImagePath={resolveImagePath}
+        // defaultImage uses the component's default
+      />
+
+      {/* FloatingShareButton remains outside CollectionDisplay */}
       <FloatingShareButton
-        title={indexPost?.metadata?.title || section}
+        title={indexPost?.metadata?.title || sectionDisplayName}
         description={indexPost?.metadata?.description || ''}
         tags={indexPost?.metadata?.tags || []}
         shareBlurbs={indexPost?.metadata?.shareBlurbs || {}}
@@ -337,11 +207,3 @@ export default async function SectionPage({ params }: SectionPageProps) {
   );
 }
 
-// Helper function to format dates
-function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
-} 

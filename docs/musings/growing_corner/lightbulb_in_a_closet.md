@@ -18,7 +18,7 @@ coverImage:
   alt: Illustration for lightbulb_in_a_closet
   caption: Generated illustration
 bullets:
-  - The hidden cost of creation without sharing
+  - The cost of lost creation
   - Digital hoarding and the modern wasteland of unused ideas
   - Breaking barriers to knowledge sharing and value creation
 shareBlurbs:
@@ -88,7 +88,7 @@ Its potential forever lost.
 
 <!-- more -->
 
-## The Hidden Cost of Creation Without Sharing
+## Cost of Lost Creation 
 
 Last week, I solved a persistent problem that had plagued my team for months. The solution was elegant—simple, efficient, and robust. 
 
@@ -177,7 +177,9 @@ When we break this cycle—especially at the sharing stage—we short-circuit th
 
 ## Why We Keep Our Light Bulbs in Closets
 
-If sharing created value is so obviously beneficial, why don't we do it more? Several barriers stand in our way:
+If sharing created value can bebeneficial, why don't we do it more? 
+
+Several barriers stand in our way:
 
 ### It Takes Time To Share Quality Content
 
@@ -223,7 +225,7 @@ This problem is particularly acute across organizational boundaries. Where does 
 
 We assume that if something is obvious or simple to us, it must be obvious to everyone. But our unique experiences and perspectives mean we each solve problems in ways that others might never consider.
 
-## From Light Bulbs to Lighthouses: Practical Steps
+## Creating Lighthouses from Light Bulbs
 
 How do we ensure our creations create value beyond our own immediate needs? Here are practical steps:
 
