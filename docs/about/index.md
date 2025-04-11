@@ -51,6 +51,6 @@ Who is Ian?
 Gen AI engineer and developer 
 PhD Physics
 
-* Inventor of [Nanopore Sequencing Tech](./research/)
+* Inventor of [Nanopore Sequencing Tech](./about/research/)
 * Creator of [Managen AI](https://www.managen.ai)
 * Creator of [Make Truth Matter](https://www.maketruthmatter.org)

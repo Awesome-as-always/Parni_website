@@ -32,7 +32,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
   defaultImage = DEFAULT_IMAGES.collection, // Provide a default
 }) => {
   return (
-    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       {/* Render Breadcrumbs */}
       <div className="mb-6">
         <Breadcrumb path={breadcrumbPath} />
@@ -40,7 +40,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
 
       {/* Render Optional Index Post Content */}
       {indexPost && indexPost.html && (
-        <div className="prose-sm md:prose-base max-w-4xl mx-auto dark:prose-invert text-gray-600 dark:text-gray-300 mb-8 p-4 md:p-6 bg-white dark:bg-gray-850 rounded-lg shadow-sm">
+        <div className="prose-sm md:prose-base max-w-4xl mx-auto dark:prose-invert mb-8 p-4 md:p-6 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
           {/* Optionally render indexPost.metadata.title here */}
           {/* <h1 className="text-2xl font-bold mb-4">{indexPost.metadata.title}</h1> */}
           <SafeHTML html={indexPost.html} />
@@ -59,7 +59,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
           </div>
         ) : (
           // Optional: Render a message if there are no items to display
-          <div className="text-center text-gray-500 dark:text-gray-400 mt-8">
+          <div className="text-center text-gray-600 dark:text-gray-300 mt-8">
             No items found in this collection.
           </div>
         )
