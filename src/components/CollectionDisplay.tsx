@@ -18,9 +18,7 @@ interface CollectionDisplayProps {
   items: CombinedItem[]; // The items (folders/posts) to display in the grid
   section: string; // Current section context (e.g., for image resolution)
   breadcrumbPath: BreadcrumbItem[]; // Path for the Breadcrumb component
-  getImagePath: typeof resolveImagePath; // Function to resolve image paths
   defaultImage?: string; // Default image for grid items (optional, defaults to collection default)
-  // Add any other common props needed, e.g., styling classes
 }
 
 const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
@@ -28,7 +26,6 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
   items,
   section,
   breadcrumbPath,
-  getImagePath,
   defaultImage = DEFAULT_IMAGES.collection, // Provide a default
 }) => {
   return (
@@ -41,8 +38,9 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
       {/* Render Optional Index Post Content */}
       {indexPost && indexPost.html && (
         <div className="prose-sm md:prose-base max-w-4xl mx-auto dark:prose-invert mb-8 p-4 md:p-6 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
-          {/* Optionally render indexPost.metadata.title here */}
-          {/* <h1 className="text-2xl font-bold mb-4">{indexPost.metadata.title}</h1> */}
+          {indexPost.metadata.title && (
+            <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display">{indexPost.metadata.title}</h1>
+          )}
           <SafeHTML html={indexPost.html} />
         </div>
       )}
@@ -53,7 +51,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
             <CardGrid
               items={items}
               section={section} // Pass section context
-              getImagePath={getImagePath} // Pass image resolver
+              getImagePath={resolveImagePath} // Pass image resolver
               defaultImage={defaultImage} // Pass default image
             />
           </div>

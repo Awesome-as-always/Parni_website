@@ -3,6 +3,22 @@ import { getContentDirectory } from './content/filesystem';
 import { DEFAULT_IMAGES } from './constants';
 
 /**
+ * Represents the structure of a media object in metadata.
+ */
+export interface CoverMedia {
+  type: 'image' | 'video';
+  url: string;
+  alt?: string;
+  caption?: string;
+  // Video specific properties
+  posterImage?: string; // Thumbnail/poster for video
+  autoplay?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  controls?: boolean;
+}
+
+/**
  * Represents the structure of a cover image object in metadata.
  */
 export interface CoverImage {
@@ -12,70 +28,106 @@ export interface CoverImage {
 }
 
 /**
- * Resolves the final image path for use in components.
+ * Resolves the final media path for use in components.
  * 
  * Handles:
  * - External URLs (http/https)
  * - Absolute paths starting with '/'
  * - Relative paths within the content directory
- * - Fallback images
- * - Section-specific default images
+ * - Fallback media
+ * - Section-specific default media
  * 
- * @param imageSource - The primary image source (string URL or CoverImage object).
- * @param fallbackImage - A secondary image source (string URL) if the primary is not found.
+ * @param mediaSource - The primary media source (string URL or CoverMedia object).
+ * @param fallbackMedia - A secondary media source (string URL) if the primary is not found.
  * @param section - The current content section (e.g., 'blog', 'projects').
- * @param fullSlug - The full slug of the content item (e.g., 'blog/my-post' or 'projects/my-project/sub-folder').
- * @returns The resolved image path (string).
+ * @param fullSlug - The full slug of the content item.
+ * @returns The resolved media path and type information.
  */
+export function resolveMediaPath(
+  mediaSource: CoverMedia | CoverImage | string | null | undefined,
+  fallbackMedia: string | null | undefined,
+  section: string,
+  fullSlug: string
+): { url: string; type: 'image' | 'video'; posterImage?: string; options?: { autoplay?: boolean; muted?: boolean; loop?: boolean; controls?: boolean; } } {
+  let mediaPath: string | undefined | null = null;
+  let mediaType: 'image' | 'video' = 'image';
+  let posterImage: string | undefined;
+  let options: { autoplay?: boolean; muted?: boolean; loop?: boolean; controls?: boolean; } | undefined;
+
+  // 1. Check if mediaSource is a CoverMedia object
+  if (mediaSource && typeof mediaSource === 'object' && 'type' in mediaSource && mediaSource.url) {
+    mediaPath = mediaSource.url;
+    mediaType = mediaSource.type;
+    if (mediaType === 'video') {
+      posterImage = mediaSource.posterImage;
+      options = {
+        autoplay: mediaSource.autoplay,
+        muted: mediaSource.muted,
+        loop: mediaSource.loop,
+        controls: mediaSource.controls ?? true
+      };
+    }
+  }
+  // 2. Check if mediaSource is a CoverImage object
+  else if (typeof mediaSource === 'object' && mediaSource?.url) {
+    mediaPath = mediaSource.url;
+  }
+  // 3. Check if mediaSource is a non-empty string
+  else if (typeof mediaSource === 'string' && mediaSource.trim() !== '') {
+    mediaPath = mediaSource;
+    // Infer type from extension
+    mediaType = /\.(mp4|webm|ogg)$/i.test(mediaPath) ? 'video' : 'image';
+  }
+  // 4. Check if fallbackMedia is a non-empty string
+  else if (typeof fallbackMedia === 'string' && fallbackMedia.trim() !== '') {
+    mediaPath = fallbackMedia;
+    mediaType = /\.(mp4|webm|ogg)$/i.test(mediaPath) ? 'video' : 'image';
+  }
+
+  // 5. If we have a potential path, resolve it
+  if (mediaPath) {
+    let resolvedPath: string;
+    
+    // a. If it's an external URL, use as is
+    if (mediaPath.startsWith('http://') || mediaPath.startsWith('https://')) {
+      resolvedPath = mediaPath;
+    }
+    // b. If it's an absolute path (starts with '/'), assume it's relative to the public dir
+    else if (mediaPath.startsWith('/')) {
+      resolvedPath = path.join('/', mediaPath).replace(/\\/g, '/');
+    }
+    // c. If it's relative, assume it's relative to the content item's directory
+    else {
+      const contentDir = getContentDirectory().split('/').pop() || 'docs';
+      const itemDir = path.dirname(fullSlug);
+      resolvedPath = path.join('/', contentDir, itemDir, mediaPath).replace(/\\/g, '/');
+    }
+
+    return {
+      url: resolvedPath,
+      type: mediaType,
+      ...(posterImage && { posterImage }),
+      ...(options && { options })
+    };
+  }
+
+  // 6. If no specific media path found, use default images
+  const sectionDefault = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
+  const postDefault = DEFAULT_IMAGES.post;
+  const collectionDefault = DEFAULT_IMAGES.collection;
+
+  return {
+    url: sectionDefault || postDefault || collectionDefault || '/default-image.png',
+    type: 'image'
+  };
+}
+
+// Keep the old function for backwards compatibility
 export function resolveImagePath(
   imageSource: CoverImage | string | null | undefined,
   fallbackImage: string | null | undefined,
   section: string,
   fullSlug: string
 ): string {
-  let imagePath: string | undefined | null = null;
-
-  // 1. Check if imageSource is a CoverImage object
-  if (typeof imageSource === 'object' && imageSource?.url) {
-    imagePath = imageSource.url;
-  } 
-  // 2. Check if imageSource is a non-empty string
-  else if (typeof imageSource === 'string' && imageSource.trim() !== '') {
-    imagePath = imageSource;
-  } 
-  // 3. Check if fallbackImage is a non-empty string
-  else if (typeof fallbackImage === 'string' && fallbackImage.trim() !== '') {
-    imagePath = fallbackImage;
-  }
-
-  // 4. If we have a potential path, resolve it
-  if (imagePath) {
-    // a. If it's an external URL, return as is
-    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
-      return imagePath;
-    }
-
-    // b. If it's an absolute path (starts with '/'), assume it's relative to the public dir
-    if (imagePath.startsWith('/')) {
-      // Ensure no double slashes
-      return path.join('/', imagePath).replace(/\\/g, '/'); 
-    }
-
-    // c. If it's relative, assume it's relative to the content item's directory
-    const contentDir = getContentDirectory().split('/').pop() || 'docs';
-    // Determine the base directory for the content item
-    const itemDir = path.dirname(fullSlug); 
-    // Construct the path relative to the '/docs' route prefix
-    const relativePath = path.join('/', contentDir, itemDir, imagePath);
-    // Normalize path separators for URL
-    return relativePath.replace(/\\/g, '/'); 
-  }
-
-  // 5. If no specific image path found, use default images
-  const sectionDefault = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
-  const postDefault = DEFAULT_IMAGES.post;
-  const collectionDefault = DEFAULT_IMAGES.collection; // Assuming a default collection image exists
-
-  // Prefer section default, then post, then collection, then a final fallback
-  return sectionDefault || postDefault || collectionDefault || '/default-image.png'; // Add a final fallback if needed
+  return resolveMediaPath(imageSource, fallbackImage, section, fullSlug).url;
 } 

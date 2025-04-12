@@ -27,7 +27,7 @@ Electrons in their orbit go up and down
 When they're in a laser
 
 
-### Combustion Vehicles
+### Combustion Vehicles v1
 
 Combustion cycles have four stages
 have four stages,
@@ -97,3 +97,69 @@ to move things all around.
 
 Engine combustion makes wheels go round, 
 to move things all around.
+
+### Combustion Vehicles v2
+
+Combustion cycles have four stages
+intake air
+intake air.
+The first stage is to intake air
+And then compression
+The second stage is compression
+Compression
+Compression,
+The second stage is compression,
+Combustion cycles have four stages
+four stages,
+The first stage is to intake air
+intake air
+intake air.
+The first stage is to intake air
+And then compression
+The second stage is compression
+Compression
+Compression,
+The second stage is compression,
+And then combustion
+The third stage is combustion
+combustion
+combustion
+The third stage is combustion,
+and finally exhaust.
+Combustion creates an explosive force,
+an explosive force,
+an explosive force.
+Combustion creates an explosive force
+That moves the piston.
+The pistons in the engine go up and down,
+up and down,
+up and down.
+The pistons in the engine go up and down,
+And turn the crank shaft!
+The crank shaft turns the fly wheel,
+The flywheel,
+The flywheel.
+The crank shaft turns the fly wheel
+And transfers to the the transmission.
+The transmision allow speed to change
+Speed to change,
+Speed to change.
+The transmision allows the speed to change,
+so driving is efficient.
+The drive train transmits power ewer to the wheels,
+To the wheels,
+to the wheels.
+To the wheels,
+to the wheels.
+The drive train transmits power
+to the wheels.
+Combustion car engines work like that,
+work like that,
+work like that.
+combustion car engines work like that
+To move vehiclevehicles
+Combustion car engines work like that,
+work like that,
+work like that.
+combustion car engines work like that
+To move vehicles

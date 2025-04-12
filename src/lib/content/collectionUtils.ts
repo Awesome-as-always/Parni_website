@@ -4,15 +4,18 @@ import path from 'path';
 import { getContentDirectory } from '@/lib/content/filesystem';
 import { logger } from '../logger';
 
-// Type definition for a folder item in the grid
-type FolderItem = {
-  slug: string; // Folder name only
-  fullSlug: string; // Full path slug to folder (e.g., section/folder)
-  posts: Post[]; // Non-index posts directly inside the folder
-  indexPost?: Post; // The index post of the folder itself, if it exists
-};
+export interface FolderItem {
+  slug: string;
+  fullSlug: string;
+  section: string;
+  title: string;
+  description?: string;
+  path: string;
+  metadata?: Post['metadata'];
+  posts: Post[];
+  indexPost?: Post;
+}
 
-// Combined type for items that can be in the grid (either a folder or a direct post)
 export type CombinedItem = FolderItem | Post;
 
 /**
@@ -21,9 +24,8 @@ export type CombinedItem = FolderItem | Post;
  * Filters out the main index post, groups other posts by immediate subfolder,
  * finds index posts for those subfolders, and sorts all items based on .pages config.
  *
- * @param allPostsInScope - All posts relevant to the current view (e.g., all posts in a section, or all direct children of an index post).
- * @param scopeSlug - The base slug for the current scope (e.g., 'docs', or 'docs/subfolder'). Used for path calculations and finding .pages.
- * @param isTopLevelSection - True if processing for a main section page ([section]/page.tsx), false if for a subdirectory index page ([...slug]/page.tsx).
+ * @param allPostsInScope - All posts relevant to the current view
+ * @param scopeSlug - The base slug for the current scope (e.g., 'docs', or 'docs/subfolder')
  * @returns An array of CombinedItem sorted and ready for CardGrid.
  */
 export async function prepareGridItems(
@@ -32,6 +34,7 @@ export async function prepareGridItems(
 ): Promise<CombinedItem[]> {
   // Normalize scopeSlug by removing trailing slash if present
   const cleanScopeSlug = scopeSlug.endsWith('/') ? scopeSlug.slice(0, -1) : scopeSlug;
+  const section = cleanScopeSlug.split('/')[0];
 
   // 1. Filter out the main index post for the current scope
   const nonIndexPostsAndFolderIndices = allPostsInScope.filter(post => {
@@ -44,11 +47,12 @@ export async function prepareGridItems(
   const directChildPosts: Post[] = []; 
 
   nonIndexPostsAndFolderIndices.forEach(post => {
-    if (post.isIndex) return; // Still skip index posts in this initial grouping pass
+    if (post.isIndex) return;
+    
     // Calculate path relative to the current scopeSlug
     const relativePath = post.slug.startsWith(`${cleanScopeSlug}/`)
                          ? post.slug.substring(cleanScopeSlug.length + 1)
-                         : '';
+                         : post.slug;
     if (!relativePath) { return; }
     const pathSegments = relativePath.split('/');
 
@@ -56,63 +60,86 @@ export async function prepareGridItems(
         const folderName = pathSegments[0];
         const folderSlug = `${cleanScopeSlug}/${folderName}`;
         if (!postsByFolder[folderSlug]) { postsByFolder[folderSlug] = []; }
-        postsByFolder[folderSlug].push(post);
+        postsByFolder[folderSlug].push({
+          ...post,
+          sectionId: section,
+          sectionName: section
+        });
     } else if (pathSegments.length === 1 && !post.isIndex) {
-         directChildPosts.push(post);
+         directChildPosts.push({
+           ...post,
+           sectionId: section,
+           sectionName: section
+         });
     }
   });
 
   // 3. Find index posts for all relevant subfolders
   const folderIndexPosts: Record<string, Post> = {}; 
-  const indexOnlyFolders: Record<string, Post> = {}; // Track folders ONLY containing an index
+  const indexOnlyFolders: Record<string, Post> = {}; 
 
   nonIndexPostsAndFolderIndices
     .filter(post => post.isIndex) 
     .forEach(indexPost => {
       const parentFolderSlug = indexPost.slug.replace(/\/index$/, '');
-      // Check if the parent folder is an immediate subdirectory of the current scope
       if (parentFolderSlug.startsWith(`${cleanScopeSlug}/`) && parentFolderSlug.split('/').length === cleanScopeSlug.split('/').length + 1) {
-        // It's an index for an immediate subfolder
-        folderIndexPosts[parentFolderSlug] = indexPost;
-        // If this folder wasn't found in step 2 (no non-index posts), track it separately
+        folderIndexPosts[parentFolderSlug] = {
+          ...indexPost,
+          sectionId: section,
+          sectionName: section
+        };
         if (postsByFolder[parentFolderSlug] === undefined) {
-          indexOnlyFolders[parentFolderSlug] = indexPost;
+          indexOnlyFolders[parentFolderSlug] = {
+            ...indexPost,
+            sectionId: section,
+            sectionName: section
+          };
         }
       }
-  });
+    });
 
   // 4. Sort direct children and folder items based on .pages config
   const scopePath = path.join(getContentDirectory(), cleanScopeSlug);
   const pagesConfig = await readPagesConfig(scopePath);
-  // Ensure directChildPosts are actually being sorted and included
-  logger.debug(`Direct child posts before sort for ${scopeSlug}: ${directChildPosts.map(p => p.slug).join(', ')}`);
   const sortedDirectChildPosts = sortByPagesConfig(directChildPosts, pagesConfig);
-  logger.debug(`Direct child posts after sort for ${scopeSlug}: ${sortedDirectChildPosts.map(p => p.slug).join(', ')}`);
 
   // 5. Prepare folder items structure, including index-only folders
-  let folderItems: FolderItem[] = Object.keys(postsByFolder).map(folderSlug => ({
-    slug: folderSlug.split('/').pop() || '',
-    fullSlug: folderSlug,
-    posts: postsByFolder[folderSlug], // Non-index posts (could be empty array)
-    indexPost: folderIndexPosts[folderSlug] // Corresponding index post (if found)
-  }));
+  let folderItems: FolderItem[] = Object.keys(postsByFolder).map(folderSlug => {
+    const folderName = folderSlug.split('/').pop() || '';
+    const indexPost = folderIndexPosts[folderSlug];
+    return {
+      slug: folderName,
+      fullSlug: folderSlug, // Keep the full slug for proper path resolution
+      section,
+      title: indexPost?.metadata.title || folderName,
+      description: indexPost?.metadata.description,
+      path: `/${section}/${folderSlug}`, // Keep the full path for proper routing
+      metadata: indexPost?.metadata,
+      posts: postsByFolder[folderSlug],
+      indexPost
+    };
+  });
 
   // Add items for folders that only had an index post
   Object.keys(indexOnlyFolders).forEach(folderSlug => {
-     folderItems.push({
-        slug: folderSlug.split('/').pop() || '',
-        fullSlug: folderSlug,
-        posts: [], // No non-index posts in this folder
-        indexPost: indexOnlyFolders[folderSlug] // The index post itself
-     });
+    const indexPost = indexOnlyFolders[folderSlug];
+    const folderName = folderSlug.split('/').pop() || '';
+    folderItems.push({
+      slug: folderName,
+      fullSlug: folderSlug, // Keep the full slug for proper path resolution
+      section,
+      title: indexPost.metadata.title || folderName,
+      description: indexPost.metadata.description,
+      path: `/${section}/${folderSlug}`, // Keep the full path for proper routing
+      metadata: indexPost.metadata,
+      posts: [],
+      indexPost
+    });
   });
 
   // 6. Sort the combined folder items
   const sortedFolderItems = sortByPagesConfig(folderItems, pagesConfig);
 
   // 7. Combine sorted folders and sorted direct posts
-  logger.debug(`Final combined items for ${scopeSlug}: Folders: ${sortedFolderItems.map(f => f.fullSlug).join(', ')}, Posts: ${sortedDirectChildPosts.map(p => p.slug).join(', ')}`);
-  const allItems: CombinedItem[] = [...sortedFolderItems, ...sortedDirectChildPosts];
-
-  return allItems;
+  return [...sortedFolderItems, ...sortedDirectChildPosts];
 } 

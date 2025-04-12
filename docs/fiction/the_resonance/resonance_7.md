@@ -16,6 +16,16 @@ author:
   title: "Science Fiction Author"
   image: "/images/authors/eliza_nakamura.png"
 
+coverMedia:
+  type: "video"
+  url: "https://youtu.be/bLbmoiaHi1U"
+  posterImage: "./images/resonance_7.jpeg"
+  caption: "Visual representation of R-7's containment chamber and interface"
+  autoplay: false
+  muted: true
+  loop: false
+  controls: true
+
 coverImage:
   url: "./images/resonance_7.jpeg"
   alt: "Resonant Entity R-7"

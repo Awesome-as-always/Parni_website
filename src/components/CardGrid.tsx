@@ -3,16 +3,10 @@ import { Post } from '@/lib/content';
 import PostCard from './PostCard';
 import FolderCard from './FolderCard';
 import { CoverImage } from '@/lib/imageUtils';
-
-interface FolderItem {
-  slug: string;
-  fullSlug: string;
-  posts: Post[];
-  indexPost?: Post;
-}
+import { FolderItem, CombinedItem } from '@/lib/content/collectionUtils';
 
 interface CardGridProps {
-  items: (FolderItem | Post)[];
+  items: CombinedItem[];
   section: string;
   getImagePath: (
     imageSource: CoverImage | string | null | undefined,

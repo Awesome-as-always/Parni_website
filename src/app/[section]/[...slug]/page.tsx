@@ -9,7 +9,7 @@ import { DEFAULT_IMAGES } from '@/lib/constants';
 import PostComponent from '@/components/PostComponent';
 import FloatingShareButton from '@/components/FloatingShareButton';
 import Breadcrumb from '@/components/Breadcrumb';
-import { CoverImage, resolveImagePath } from '@/lib/imageUtils';
+import { resolveMediaPath } from '@/lib/mediaUtils';
 import SafeHTML from '@/components/SafeHTML';
 import CardGrid from '@/components/CardGrid';
 import { prepareGridItems, CombinedItem } from '@/lib/content/collectionUtils';
@@ -81,7 +81,7 @@ export default async function Page({ params }: PageProps) {
           items={allItems}
           section={section}
           breadcrumbPath={breadcrumbPath}
-          getImagePath={resolveImagePath}
+          getMediaPath={resolveMediaPath}
         />
       ) : (
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
@@ -127,16 +127,16 @@ export async function generateMetadata(
   const title = post.metadata.title;
   const description = post.metadata.description || post.excerpt || '';
   
-  const resolvedImageUrl = resolveImagePath(
-    post.metadata.coverImage ?? post.metadata.image,
+  const resolvedMedia = resolveMediaPath(
+    post.metadata.coverMedia || post.metadata.coverImage,
     DEFAULT_IMAGES.post,
     resolvedParams.section,
     post.slug
   );
 
-  const absoluteImageUrl = resolvedImageUrl.startsWith('http') 
-    ? resolvedImageUrl 
-    : new URL(resolvedImageUrl, metadataBase).toString();
+  const absoluteImageUrl = resolvedMedia.url.startsWith('http') 
+    ? resolvedMedia.url 
+    : new URL(resolvedMedia.url, metadataBase).toString();
 
   const shareBlurbs = post.metadata.shareBlurbs || {};
 

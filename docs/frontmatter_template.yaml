@@ -3,30 +3,53 @@
 # Required fields are marked with [Required]
 
 # [Required] Basic Post Information
-title: "Your Post Title" # [Required] The main title of your blog post
-date: "YYYY-MM-DD"      # [Required] Publication date
-description: "A brief description of your post" # [Required] Used for SEO and previews
+title: "Your Title Here" # [Required] The main title of your blog post
+date: 2024-01-01      # [Required] Publication date
+description: "A concise description of your content" # [Required] Used for SEO and previews
 draft: false           # [Required] Set to true to prevent publication
 
 # Author Information
 author:
   name: "Author Name"  # Author's full name
   title: "Author Title" # Author's role or title
-  image: "/images/authors/author.png" # Path to author's profile image
+  image: "/images/authors/author_image.png" # Path to author's profile image
 
 # Categorization
 categories:           # [Required] At least one category
-  - "Primary Category"
-  - "Secondary Category"
+  - "Category 1"
+  - "Category 2"
 tags:                # Related topics for more granular categorization
   - "tag1"
   - "tag2"
+  - "tag3"
 
 # Visual Elements
+coverMedia:
+  type: "video" # Options: "video", "image", "sound"
+  url: "https://youtu.be/your-video-id" # URL to media
+  alt: "Alt text for accessibility"
+  caption: "Caption text"
+  # Video specific options
+  posterImage: "./images/poster.jpg" # Thumbnail for video
+  autoplay: false
+  muted: true
+  loop: false
+  controls: true
+  # Sound specific options (if type is "sound")
+  soundType: "soundcloud" # Options: "soundcloud", "direct"
+  soundOptions:
+    autoPlay: false
+    hideRelated: true
+    showComments: false
+    showUser: true
+    showReposts: false
+    visual: true
+
+# Legacy coverImage (used as fallback if coverMedia is not present)
 coverImage:
-  url: "/images/blog/image.jpg"  # Path to the post's main image
-  alt: "Image description"        # Accessibility text
-  caption: "Image caption"        # Optional caption text
+  url: "./images/cover.jpg"
+  alt: "Alt text for image"
+  caption: "Image caption"
 
 # Series Information (if post is part of a series)
 series:
@@ -35,21 +58,29 @@ series:
 
 # Social Sharing
 shareBlurbs:           # Platform-specific sharing text
-  facebook: "Facebook-optimized description of your post"
-  twitter: "Twitter-optimized message (X)"
-  linkedin: "LinkedIn-optimized post content"
+  facebook: "Custom text for Facebook sharing"
+  twitter: "Custom text for Twitter sharing"
+  linkedin: "Custom text for LinkedIn sharing"
 
 # Quick Summary Points
 bullets:              # Key takeaways or highlights
-  - "First key point"
-  - "Second key point"
-  - "Third key point"
+  - "Key point 1"
+  - "Key point 2"
+  - "Key point 3"
 
 # Optional Fields
 excerpt: "A brief excerpt for previews" # Alternative to description for previews
 customSlug: "custom-url-slug"          # Override default URL slug
 featured: false                        # Whether to feature this post
 weight: 1                             # Custom ordering weight
+
+# Special rendering instructions
+render_as: "default" # Options: "default", "chat", etc.
+
+# Additional metadata as needed
+metadata:
+  key1: "value1"
+  key2: "value2"
 
 # Example Usage:
 # ---
