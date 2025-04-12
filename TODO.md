@@ -2,7 +2,8 @@
 
 ## Search System Issues
 - [ ] Fix broken search-results page at `/search`
-- [ ] Fix the 
+- [ ] Make an image serving location with Supabase
+
 - [ ] Improve search indexing to include all content
 - [ ] Fix search result quality and relevance
 - [ ] Ensure search works across all sections
