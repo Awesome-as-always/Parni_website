@@ -1,7 +1,7 @@
 import React from 'react';
 import { Post } from '@/lib/content';
 import { CombinedItem } from '@/lib/content/collectionUtils';
-import { resolveImagePath } from '@/lib/imageUtils';
+import { CoverImage } from '@/lib/imageUtils';
 import Breadcrumb from './Breadcrumb';
 import SafeHTML from './SafeHTML';
 import CardGrid from './CardGrid';
@@ -19,6 +19,12 @@ interface CollectionDisplayProps {
   section: string; // Current section context (e.g., for image resolution)
   breadcrumbPath: BreadcrumbItem[]; // Path for the Breadcrumb component
   defaultImage?: string; // Default image for grid items (optional, defaults to collection default)
+  getImagePath: (
+    imageSource: CoverImage | string | null | undefined,
+    fallbackImage: string | null | undefined,
+    section: string,
+    fullSlug: string
+  ) => string;
 }
 
 const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
@@ -27,6 +33,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
   section,
   breadcrumbPath,
   defaultImage = DEFAULT_IMAGES.collection, // Provide a default
+  getImagePath
 }) => {
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
@@ -50,9 +57,9 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
           <div className="flex justify-center">
             <CardGrid
               items={items}
-              section={section} // Pass section context
-              getImagePath={resolveImagePath} // Pass image resolver
-              defaultImage={defaultImage} // Pass default image
+              section={section}
+              getImagePath={getImagePath}
+              defaultImage={defaultImage}
             />
           </div>
         ) : (
