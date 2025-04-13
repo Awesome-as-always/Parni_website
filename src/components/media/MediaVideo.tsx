@@ -17,19 +17,19 @@ const MediaVideo: React.FC<MediaProps> = ({
     switch (videoType) {
       case 'youtube':
         return (
-          <div className="relative aspect-video">
+          <div className="relative w-full">
             <YouTubeEmbed url={url} options={options} />
           </div>
         );
       case 'vimeo':
         return (
-          <div className="relative aspect-video">
+          <div className="relative w-full">
             <VimeoEmbed url={url} options={options} />
           </div>
         );
       case 'direct':
         return (
-          <div className="relative aspect-video">
+          <div className="relative w-full">
             <HTML5Video url={url} posterImage={posterImage} options={options} />
           </div>
         );

@@ -138,10 +138,7 @@ export default function PostComponent({ post }: PostComponentProps) {
       : processMediaItem(coverMedia)
     : null;
 
-  console.log('Media Props:', {
-    coverMedia,
-    mediaProps
-  });
+
 
   const renderAsChat = post.metadata.render_as === 'chat';
   

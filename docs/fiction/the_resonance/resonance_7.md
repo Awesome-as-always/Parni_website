@@ -20,7 +20,6 @@ coverMedia:
   type: "video"
   url: "./images/resonance_7.mp4"
   posterImage: "./images/resonance_7.jpeg"
-  caption: "Visual representation of R-7's containment chamber and interface"
   autoplay: false
   muted: true
   loop: false

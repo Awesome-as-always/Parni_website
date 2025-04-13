@@ -75,7 +75,8 @@ export function YouTubeEmbed({ url, options = {} }: YouTubeEmbedProps) {
       src={`https://www.youtube.com/embed/${videoId}?${params.toString()}`}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowFullScreen
-      className="absolute inset-0 w-full h-full"
+      className="w-full"
+      height="480"
     />
   );
 }
@@ -103,7 +104,8 @@ export function VimeoEmbed({ url, options = {} }: VimeoEmbedProps) {
       src={`https://player.vimeo.com/video/${videoId}?${params.toString()}`}
       allow="autoplay; fullscreen; picture-in-picture"
       allowFullScreen
-      className="absolute inset-0 w-full h-full"
+      className="w-full"
+      height="480"
     />
   );
 }
@@ -120,7 +122,7 @@ export function HTML5Video({ url, posterImage, options = {} }: HTML5VideoProps) 
       loop={loop}
       controls={controls}
       playsInline
-      className="absolute inset-0 w-full h-full object-cover"
+      className="w-full"
     >
       Your browser does not support the video tag.
     </video>
