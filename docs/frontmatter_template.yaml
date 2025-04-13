@@ -31,6 +31,7 @@ coverMedia:
   caption: "Caption text"
   # Video specific options
   posterImage: "./images/poster.jpg" # Thumbnail for video
+  remote_url: "" # Remote URL after media sync
   autoplay: false
   muted: true
   loop: false
@@ -50,6 +51,7 @@ coverImage:
   url: "./images/cover.jpg"
   alt: "Alt text for image"
   caption: "Image caption"
+  remote_url: "" # Remote URL after media sync
 
 # Series Information (if post is part of a series)
 series:

@@ -14,11 +14,11 @@ categories:
 author:
   name: "Eliza Nakamura"
   title: "Science Fiction Author"
-  image: "/images/authors/eliza_nakamura.png"
+  image: "./images/eliza_nakamura.png"
 
 coverMedia:
   type: "video"
-  url: "https://youtu.be/bLbmoiaHi1U"
+  url: "./images/resonance_7.mp4"
   posterImage: "./images/resonance_7.jpeg"
   caption: "Visual representation of R-7's containment chamber and interface"
   autoplay: false

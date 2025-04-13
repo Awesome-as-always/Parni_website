@@ -13,12 +13,14 @@ import remarkGithubBetaBlockquoteAdmonitions from 'remark-github-beta-blockquote
 import { StoryConfig } from '@/types/story-config';
 import { visit } from 'unist-util-visit';
 import { z } from 'zod';
+import { MediaConfig } from '@/lib/types/media';
 
 // Add Author interface
 interface Author {
   name: string;
   title?: string;
   image?: string;
+  bio?: string;
 }
 
 export type ChatSegmentType = 
@@ -53,6 +55,7 @@ export interface PostMetadata {
     alt?: string;
     caption?: string;
   } | string;
+  coverMedia?: MediaConfig;
   readingTime?: string;
   bullets?: string[];
   key_points?: string[];
@@ -76,6 +79,7 @@ export interface PostMetadata {
     };
   };
   breadcrumbs?: boolean;
+  chatSegments?: ChatSegment[];
 }
 
 /**
@@ -131,6 +135,7 @@ export function parseFrontmatter(content: string): {
       authorImage: data.authorImage || '',
       authorBio: data.authorBio || '',
       coverImage: coverImage || '',
+      coverMedia: data.coverMedia || undefined,
       bullets: Array.isArray(data.bullets) ? data.bullets : [],
       key_points: Array.isArray(data.key_points) ? data.key_points : [],
       show_bullets: data.show_bullets || false,

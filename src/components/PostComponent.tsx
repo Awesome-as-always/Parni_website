@@ -1,17 +1,18 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils/dates';
 import { Post } from '@/lib/content';
 import SafeHTML from '@/components/SafeHTML';
 import TableOfContents from '@/components/TableOfContents';
 import DynamicChatRenderer from '@/components/DynamicChatRenderer';
-import HeroImage from '@/components/images/HeroImage';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 import { Navigation } from '@/components/Navigation';
 import styles from '@/components/Navigation.module.css';
+import { MediaResolver } from '@/lib/utils/mediaResolver';
+import Media from '@/components/media/Media';
 
 interface Author {
   name: string;
@@ -63,29 +64,81 @@ export default function PostComponent({ post }: PostComponentProps) {
   });
 
   const handleTocLinkClick = () => {
-    // Close TOC on mobile after clicking a link
     if (window.innerWidth < 768) {
       setTocOpen(false);
     }
   };
 
   const section = post.slug.split('/')[0];
-  const slugSegments = post.slug.split('/').slice(1);
+  const slugSegments = post.slug.split('/');
   
-  // Handle both coverImage and image properties
+  // Handle both coverMedia and coverImage
+  const coverMedia = post.metadata.coverMedia;
   const coverImage = post.metadata.coverImage;
-  const imagePath = coverImage 
-    ? (typeof coverImage === 'object' ? getImagePath(coverImage.url, section, slugSegments) : getImagePath(coverImage, section, slugSegments))
-    : (post.metadata.image ? getImagePath(post.metadata.image, section, slugSegments) : DEFAULT_IMAGES.post);
-
-  const imageAlt = typeof coverImage === 'object' ? coverImage.alt : post.metadata.title;
   
+  const mediaContext = {
+    section,
+    slug: post.slug,
+  };
+
+  // Resolve image URL first
+  const imageUrl = coverImage 
+    ? (typeof coverImage === 'object' ? coverImage.url : coverImage)
+    : post.metadata.image;
+
+  const resolvedImageUrl = MediaResolver.resolveUrl(
+    imageUrl,
+    mediaContext,
+    DEFAULT_IMAGES.post
+  );
+
+  // Then handle media if it exists
+  const mediaUrl = coverMedia?.url || null;
+  const resolvedMediaUrl = mediaUrl ? MediaResolver.resolveUrl(
+    mediaUrl,
+    mediaContext
+  ) : null;
+
+  // Create props for both image and media
+  const imageProps = {
+    url: resolvedImageUrl,
+    alt: typeof coverImage === 'object' ? coverImage.alt : post.metadata.title,
+    type: 'image' as const,
+    caption: typeof coverImage === 'object' ? coverImage.caption : undefined,
+    options: {
+      priority: true,
+      quality: 95
+    }
+  };
+
+  const mediaProps = coverMedia ? {
+    url: resolvedMediaUrl!,
+    alt: coverMedia.alt || post.metadata.title,
+    type: coverMedia.type || MediaResolver.getMediaType(resolvedMediaUrl!),
+    caption: coverMedia.caption,
+    posterImage: resolvedImageUrl,
+    options: {
+      ...coverMedia.options,
+      priority: true,
+      autoplay: true,
+      muted: true,
+      loop: true,
+      controls: true
+    }
+  } : null;
+
+  console.log('Media Props:', {
+    coverMedia,
+    resolvedMediaUrl,
+    mediaProps
+  });
+
   const renderAsChat = post.metadata.render_as === 'chat';
   
   return (
     <div className="post-container">
       {/* Navigation Component for TOC */}
-      <div className={`transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+      <div className={`${styles.floatingNav} ${isVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
         <Navigation
           type="toc"
           isOpen={tocOpen}
@@ -131,25 +184,22 @@ export default function PostComponent({ post }: PostComponentProps) {
           </div>
         </div>
 
-        {/* Show image if either coverImage or image exists */}
-        {(post.metadata.coverImage || post.metadata.image) && (
-          <div className="mb-8">
-            <HeroImage 
-              src={imagePath} 
-              alt={imageAlt || post.metadata.title}
-              className="w-full"
-            />
-          </div>
-        )}
+        {/* Media container */}
+        <div className="mb-8 relative">
+          {mediaProps ? (
+            <Media {...mediaProps} />
+          ) : (
+            <Media {...imageProps} />
+          )}
+        </div>
 
+        {/* Content */}
         <div className="post-content prose prose-lg max-w-none dark:prose-invert">
           {renderAsChat ? (
-            <div className="chat-container">
-              <DynamicChatRenderer 
-                chatSegments={post.chatSegmentsHtml || []}
-                config={post.metadata.storyConfig}
-              />
-            </div>
+            <DynamicChatRenderer 
+              chatSegments={post.chatSegmentsHtml || []}
+              config={post.metadata.storyConfig}
+            />
           ) : (
             <SafeHTML html={post.html} />
           )}
