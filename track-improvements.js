@@ -1,10 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import chalk from 'chalk';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const fs = require('fs');
+const path = require('path');
+const chalk = require('chalk');
 
 // Metrics we want to track
 const METRICS = ['performance', 'accessibility', 'bestPractices', 'seo'];
@@ -27,33 +23,16 @@ auditFiles.forEach(file => {
   const data = JSON.parse(fs.readFileSync(path.join('audit-reports', file)));
   const date = fs.statSync(path.join('audit-reports', file)).mtime;
   
-  // Handle both old and new format
-  if (data.categories) {
-    // Old format with categories
-    PAGES.forEach(page => {
-      reports[page] = reports[page] || {};
+  PAGES.forEach(page => {
+    if (data[page]) {
       METRICS.forEach(metric => {
-        reports[page][metric] = reports[page][metric] || [];
-        const score = data.categories[metric.toLowerCase()]?.score * 100;
-        if (score !== undefined) {
-          reports[page][metric].push({ date, score });
-        }
-      });
-    });
-  } else {
-    // New format with direct page scores
-    Object.entries(data).forEach(([page, scores]) => {
-      if (PAGES.includes(page)) {
-        METRICS.forEach(metric => {
-          reports[page][metric] = reports[page][metric] || [];
-          const score = scores[metric];
-          if (score !== undefined) {
-            reports[page][metric].push({ date, score });
-          }
+        reports[page][metric].push({
+          date,
+          score: data[page][metric]
         });
-      }
-    });
-  }
+      });
+    }
+  });
 });
 
 // Calculate trends and generate report
@@ -64,7 +43,7 @@ PAGES.forEach(page => {
   
   METRICS.forEach(metric => {
     const scores = reports[page][metric];
-    if (!scores || scores.length === 0) {
+    if (scores.length === 0) {
       output += `${metric}: No data available\n`;
       return;
     }
@@ -92,7 +71,7 @@ PAGES.forEach(page => {
   const needsImprovement = METRICS
     .filter(metric => {
       const scores = reports[page][metric];
-      return scores && scores.length > 0 && scores[scores.length - 1].score < 90;
+      return scores.length > 0 && scores[scores.length - 1].score < 90;
     })
     .map(metric => `${metric} (${reports[page][metric][reports[page][metric].length - 1].score.toFixed(1)}%)`);
 
