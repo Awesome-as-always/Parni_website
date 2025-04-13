@@ -11,7 +11,7 @@ export interface PostMetadata {
     title?: string;
     image?: string;
   };
-  coverMedia?: CoverMedia;
+  coverMedia?: CoverMedia | CoverMedia[];
   coverImage?: CoverImage;
   bullets?: string[];
   shareBlurbs?: {

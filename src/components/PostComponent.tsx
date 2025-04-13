@@ -13,6 +13,8 @@ import { Navigation } from '@/components/Navigation';
 import styles from '@/components/Navigation.module.css';
 import { MediaResolver } from '@/lib/utils/mediaResolver';
 import Media from '@/components/media/Media';
+import { MediaProps, MediaType } from '@/lib/types/media';
+import { CoverMedia } from '@/lib/mediaUtils';
 
 interface Author {
   name: string;
@@ -93,17 +95,36 @@ export default function PostComponent({ post }: PostComponentProps) {
   );
 
   // Then handle media if it exists
-  const mediaUrl = coverMedia?.url || null;
-  const resolvedMediaUrl = mediaUrl ? MediaResolver.resolveUrl(
-    mediaUrl,
-    mediaContext
-  ) : null;
+  const processMediaItem = (mediaItem: CoverMedia): MediaProps | null => {
+    const mediaUrl = mediaItem?.url || null;
+    const resolvedMediaUrl = mediaUrl ? MediaResolver.resolveUrl(
+      mediaUrl,
+      mediaContext
+    ) : null;
+
+    if (!resolvedMediaUrl) return null;
+
+    return {
+      url: resolvedMediaUrl,
+      alt: mediaItem.alt || post.metadata.title,
+      type: (mediaItem.type || MediaResolver.getMediaType(resolvedMediaUrl)) as MediaType,
+      caption: mediaItem.caption,
+      posterImage: resolvedImageUrl,
+      options: {
+        priority: true,
+        autoplay: true,
+        muted: true,
+        loop: true,
+        controls: true
+      }
+    };
+  };
 
   // Create props for both image and media
-  const imageProps = {
+  const imageProps: MediaProps = {
     url: resolvedImageUrl,
     alt: typeof coverImage === 'object' ? coverImage.alt : post.metadata.title,
-    type: 'image' as const,
+    type: 'image' as MediaType,
     caption: typeof coverImage === 'object' ? coverImage.caption : undefined,
     options: {
       priority: true,
@@ -111,25 +132,14 @@ export default function PostComponent({ post }: PostComponentProps) {
     }
   };
 
-  const mediaProps = coverMedia ? {
-    url: resolvedMediaUrl!,
-    alt: coverMedia.alt || post.metadata.title,
-    type: coverMedia.type || MediaResolver.getMediaType(resolvedMediaUrl!),
-    caption: coverMedia.caption,
-    posterImage: resolvedImageUrl,
-    options: {
-      ...coverMedia.options,
-      priority: true,
-      autoplay: true,
-      muted: true,
-      loop: true,
-      controls: true
-    }
-  } : null;
+  const mediaProps = coverMedia 
+    ? Array.isArray(coverMedia)
+      ? coverMedia.map(processMediaItem).filter((props): props is MediaProps => Boolean(props?.url))
+      : processMediaItem(coverMedia)
+    : null;
 
   console.log('Media Props:', {
     coverMedia,
-    resolvedMediaUrl,
     mediaProps
   });
 
@@ -186,10 +196,18 @@ export default function PostComponent({ post }: PostComponentProps) {
 
         {/* Media container */}
         <div className="mb-8 relative">
-          {mediaProps ? (
-            <Media {...mediaProps} />
+          {Array.isArray(mediaProps) ? (
+            <div className="space-y-4">
+              {mediaProps.map((props, index) => (
+                <Media key={`media-${index}`} {...props} />
+              ))}
+            </div>
           ) : (
-            <Media {...imageProps} />
+            mediaProps && mediaProps.url ? (
+              <Media {...mediaProps} />
+            ) : (
+              <Media {...imageProps} />
+            )
           )}
         </div>
 
@@ -207,4 +225,4 @@ export default function PostComponent({ post }: PostComponentProps) {
       </article>
     </div>
   );
-} 
+}

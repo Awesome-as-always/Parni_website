@@ -1,9 +1,10 @@
 import { SupabaseClient } from '@supabase/supabase-js'
-import { MediaAsset, MediaSyncConfig, MediaSyncStatus, MediaSyncReport } from '../types/media'
+import { MediaAsset, MediaSyncConfig, MediaSyncStatus, MediaSyncReport, MediaFile } from '../types/media'
 import { promises as fs } from 'fs'
 import path from 'path'
 import crypto from 'crypto'
 import mime from 'mime-types'
+import yaml from 'js-yaml'
 
 export class MediaSyncService {
   private client: SupabaseClient
@@ -24,19 +25,45 @@ export class MediaSyncService {
     return crypto.createHash('sha256').update(fileBuffer).digest('hex')
   }
 
-  private getStoragePath(contentRoot: string, filePath: string): string {
-    // Get the relative path from content root, preserving the exact folder structure
-    return path.relative(contentRoot, filePath)
+  private getStoragePath(filePath: string): string {
+    // Generate a flat storage path using hash to avoid collisions
+    const ext = path.extname(filePath)
+    const hash = crypto.createHash('md5').update(filePath).digest('hex').slice(0, 8)
+    return `${hash}${ext}`
+  }
+
+  private async loadMediaRegistry(): Promise<Record<string, MediaFile>> {
+    try {
+      const content = await fs.readFile(this.config.registryPath, 'utf-8')
+      return JSON.parse(content)
+    } catch {
+      return {}
+    }
+  }
+
+  private async saveMediaRegistry(registry: Record<string, MediaFile>): Promise<void> {
+    await fs.writeFile(this.config.registryPath, JSON.stringify(registry, null, 2))
   }
 
   private async updateFrontmatterWithRemoteUrl(mdFilePath: string, localPath: string, remoteUrl: string): Promise<void> {
     try {
       const content = await fs.readFile(mdFilePath, 'utf-8')
-      const updatedContent = content.replace(
-        new RegExp(`(url:\\s*["']?)${localPath.replace('./', '')}(["']?)`, 'g'),
-        `$1${localPath}$2\n  remote_url: "${remoteUrl}"`
-      )
-      await fs.writeFile(mdFilePath, updatedContent)
+      const [frontmatter, ...contentParts] = content.split('---\n')
+      
+      if (!frontmatter || contentParts.length === 0) return
+
+      const data = yaml.load(frontmatter) as Record<string, any>
+      
+      // Update URLs in coverMedia and coverImage
+      if (data.coverMedia?.url === localPath) {
+        data.coverMedia.remote_url = remoteUrl
+      }
+      if (data.coverImage?.url === localPath) {
+        data.coverImage.remote_url = remoteUrl
+      }
+      
+      const updatedFrontmatter = yaml.dump(data)
+      await fs.writeFile(mdFilePath, `---\n${updatedFrontmatter}---\n${contentParts.join('---\n')}`)
     } catch (error) {
       console.error(`Failed to update frontmatter in ${mdFilePath}:`, error)
     }
@@ -60,82 +87,104 @@ export class MediaSyncService {
     return mdFiles
   }
 
-  async syncFile(contentRoot: string, filePath: string): Promise<MediaAsset> {
-    const stats = await fs.stat(filePath)
-    const mimeType = mime.lookup(filePath) || ''
+  async findMediaFilesToSync(dir: string, dryRun = false): Promise<MediaFile[]> {
+    const mediaFiles: MediaFile[] = []
+    const registry = await this.loadMediaRegistry()
     
-    if (stats.size > this.config.maxFileSize) {
-      throw new Error(`File size exceeds maximum allowed size of ${this.config.maxFileSize} bytes`)
-    }
-
-    const isVideo = mimeType.startsWith('video/')
-    const allowedTypes = isVideo ? this.config.allowedVideoTypes : this.config.allowedImageTypes
-    
-    if (!allowedTypes.includes(mimeType)) {
-      throw new Error(`Unsupported file type: ${mimeType}`)
-    }
-
-    const hash = await this.calculateFileHash(filePath)
-    const storagePath = this.getStoragePath(contentRoot, filePath)
-    
-    const { data, error } = await this.client.storage
-      .from(this.config.bucket)
-      .upload(storagePath, await fs.readFile(filePath), {
-        contentType: mimeType,
-        upsert: true
-      })
-
-    if (error) {
-      throw error
-    }
-
-    const { data: { publicUrl } } = this.client.storage
-      .from(this.config.bucket)
-      .getPublicUrl(storagePath)
-
-    // Find and update associated markdown files with the remote URL
-    const mdFiles = await this.findAssociatedMarkdownFiles(contentRoot, filePath)
-    for (const mdFile of mdFiles) {
-      await this.updateFrontmatterWithRemoteUrl(mdFile, `./${path.relative(path.dirname(mdFile), filePath)}`, publicUrl)
-    }
-
-    return {
-      id: data.path,
-      hash,
-      filename: path.basename(filePath),
-      path: storagePath,
-      publicUrl,
-      mimeType,
-      size: stats.size,
-      lastModified: stats.mtime
-    }
-  }
-
-  private async findMediaFiles(dir: string): Promise<string[]> {
-    const mediaFiles: string[] = []
-    const entries = await fs.readdir(dir, { withFileTypes: true })
-
-    for (const entry of entries) {
-      const fullPath = path.join(dir, entry.name)
+    const processFile = async (filePath: string) => {
+      const mimeType = mime.lookup(filePath) || ''
+      if (!mimeType.startsWith('image/') && !mimeType.startsWith('video/')) return null
       
-      if (entry.isDirectory()) {
-        // Skip node_modules, .git, and other system directories
-        if (!entry.name.startsWith('.') && entry.name !== 'node_modules') {
-          const subDirFiles = await this.findMediaFiles(fullPath)
-          mediaFiles.push(...subDirFiles)
-        }
-      } else {
-        const mimeType = mime.lookup(fullPath) || ''
-        if (mimeType.startsWith('image/') || mimeType.startsWith('video/')) {
-          mediaFiles.push(fullPath)
+      const hash = await this.calculateFileHash(filePath)
+      const existing = registry[filePath]
+      
+      if (existing && existing.hash === hash) return null
+      
+      return {
+        localPath: filePath,
+        storagePath: this.getStoragePath(filePath),
+        hash,
+        mimeType,
+        size: (await fs.stat(filePath)).size,
+        lastModified: new Date(),
+        needsSync: true
+      }
+    }
+
+    const walkDir = async (currentDir: string) => {
+      const entries = await fs.readdir(currentDir, { withFileTypes: true })
+      
+      for (const entry of entries) {
+        const fullPath = path.join(currentDir, entry.name)
+        if (entry.isDirectory()) {
+          if (!entry.name.startsWith('.') && entry.name !== 'node_modules') {
+            await walkDir(fullPath)
+          }
+        } else {
+          const mediaFile = await processFile(fullPath)
+          if (mediaFile) mediaFiles.push(mediaFile)
         }
       }
+    }
+
+    await walkDir(dir)
+
+    if (dryRun) {
+      await fs.writeFile(
+        'files_to_upload.md',
+        `# Files to Upload\n\n${mediaFiles.map(f => `- ${f.localPath}`).join('\n')}`
+      )
     }
 
     return mediaFiles
   }
 
-  async syncDirectory(contentRoot: string): Promise<MediaSyncReport> {
+  async syncFile(filePath: string, mediaFile: MediaFile): Promise<MediaAsset> {
+    const { data, error } = await this.client.storage
+      .from(this.config.bucket)
+      .upload(mediaFile.storagePath, await fs.readFile(filePath), {
+        contentType: mediaFile.mimeType,
+        upsert: true
+      })
+
+    if (error) throw error
+
+    const { data: { publicUrl } } = this.client.storage
+      .from(this.config.bucket)
+      .getPublicUrl(mediaFile.storagePath)
+
+    // Update registry
+    const registry = await this.loadMediaRegistry()
+    registry[filePath] = {
+      ...mediaFile,
+      publicUrl,
+      needsSync: false
+    }
+    await this.saveMediaRegistry(registry)
+
+    // Update markdown files
+    const mdFiles = await this.findAssociatedMarkdownFiles(this.config.contentRoot, filePath)
+    for (const mdFile of mdFiles) {
+      await this.updateFrontmatterWithRemoteUrl(
+        mdFile,
+        `./${path.relative(path.dirname(mdFile), filePath)}`,
+        publicUrl
+      )
+    }
+
+    return {
+      id: data.path,
+      hash: mediaFile.hash,
+      filename: path.basename(filePath),
+      path: mediaFile.storagePath,
+      publicUrl,
+      mimeType: mediaFile.mimeType,
+      size: mediaFile.size,
+      lastModified: mediaFile.lastModified
+    }
+  }
+
+  async syncDirectory(dryRun = false): Promise<MediaSyncReport> {
     const report: MediaSyncReport = {
       startTime: new Date(),
       endTime: null,
@@ -148,20 +197,40 @@ export class MediaSyncService {
     this.status.inProgress = true
 
     try {
-      const mediaFiles = await this.findMediaFiles(contentRoot)
-      report.totalFiles = mediaFiles.length
+      const filesToSync = await this.findMediaFilesToSync(this.config.contentRoot, dryRun)
+      report.totalFiles = filesToSync.length
 
-      for (const filePath of mediaFiles) {
+      if (dryRun) {
+        return {
+          ...report,
+          endTime: new Date()
+        }
+      }
+
+      for (const mediaFile of filesToSync) {
         try {
-          await this.syncFile(contentRoot, filePath)
+          await this.syncFile(mediaFile.localPath, mediaFile)
           report.successfulUploads++
         } catch (error) {
           report.failedUploads++
           report.errors.push({
-            file: path.relative(contentRoot, filePath),
+            file: mediaFile.localPath,
             error: error instanceof Error ? error.message : String(error)
           })
         }
+      }
+
+      // Generate removable files list
+      const registry = await this.loadMediaRegistry()
+      const removableFiles = Object.entries(registry)
+        .filter(([_, file]) => !file.needsSync)
+        .map(([path]) => path)
+
+      if (removableFiles.length > 0) {
+        await fs.writeFile(
+          'removable_files.md',
+          `# Files Safe to Remove\nThese files have been synced to storage and can be removed from the repository:\n\n${removableFiles.join('\n')}`
+        )
       }
 
       return {

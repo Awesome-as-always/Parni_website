@@ -6,6 +6,7 @@ export interface MediaAsset {
   filename: string
   path: string
   publicUrl: string
+  remote_url?: string
   mimeType: string
   size: number
   lastModified: Date
@@ -31,9 +32,21 @@ export interface MediaSyncStatus {
   }>
 }
 
+export interface MediaFile {
+  localPath: string
+  storagePath: string
+  hash: string
+  mimeType: string
+  size: number
+  lastModified: Date
+  needsSync: boolean
+  publicUrl?: string
+}
+
 export interface MediaSyncConfig {
   bucket: string
   contentRoot: string
+  registryPath: string
   maxFileSize: number
   allowedImageTypes: string[]
   allowedVideoTypes: string[]
