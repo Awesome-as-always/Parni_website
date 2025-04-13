@@ -1,14 +1,21 @@
 ---
 draft: false
 date: 2025-03-12T21:41:16.176Z
-title: Wheels on the Bus 
+title: Wheels on the Bus
 description: |
   An educational version of Wheels on the Bus teaching about atomic structure
   and laser physics.
 coverImage:
   url: ./images/wheels_on_the_bus-1.png
-  alt: A fantastical atomic 'bus' where protons and neutrons sit like cheerful passengers, connected by glowing strong force 'seatbelts', while electron clouds zoom around them like ethereal wheels, leaving quantum probability trails in their wake
+  alt: >-
+    A fantastical atomic 'bus' where protons and neutrons sit like cheerful
+    passengers, connected by glowing strong force 'seatbelts', while electron
+    clouds zoom around them like ethereal wheels, leaving quantum probability
+    trails in their wake
   caption: Generated illustration
+hide:
+  - navigation
+  - toc
 ---
 
 ## 'Wheels on the bus' but better

@@ -24,8 +24,14 @@ bullets:
   - Using repetitive verse to reinforce scientific concepts
 coverImage:
   url: ./images/three_blind_mice-1.png
-  alt: A mesmerizing DNA double helix dancing like a ribbon in space, its base pairs glowing like colorful musical notes on a spiral staircase, while three tiny molecular machines scurry along its length reading the genetic code
+  alt: >-
+    A mesmerizing DNA double helix dancing like a ribbon in space, its base
+    pairs glowing like colorful musical notes on a spiral staircase, while three
+    tiny molecular machines scurry along its length reading the genetic code
   caption: Generated illustration
+hide:
+  - navigation
+  - toc
 ---
 
 # Three Blind Mice Variations

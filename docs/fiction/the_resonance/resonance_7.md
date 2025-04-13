@@ -4,6 +4,10 @@ date: 2025-03-15
 description: "Humanity stands at the precipice between extinction and transcendence. Your visit with Resonant Entity R-7, to gain first-hand accounting with its different form of consciousness, will determine the future life."
 draft: false
 
+hide:
+  - navigation
+  - toc
+
 categories:
   - "Fiction"
   - "AI"

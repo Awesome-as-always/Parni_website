@@ -25,8 +25,15 @@ bullets:
   - Maintaining the original rhythm while introducing scientific concepts
 coverImage:
   url: ./images/im_a_little_teapot-1.png
-  alt: A charming cellular teapot where the cell membrane shimmers like fine porcelain, its handle formed by a graceful endoplasmic reticulum, while golden ATP molecules steam from a spout-shaped Golgi apparatus, all set against a backdrop of softly glowing organelles
+  alt: >-
+    A charming cellular teapot where the cell membrane shimmers like fine
+    porcelain, its handle formed by a graceful endoplasmic reticulum, while
+    golden ATP molecules steam from a spout-shaped Golgi apparatus, all set
+    against a backdrop of softly glowing organelles
   caption: Generated illustration
+hide:
+  - navigation
+  - toc
 ---
 
 

@@ -23,8 +23,15 @@ bullets:
   - Using familiar baking metaphors to explain chemical reactions
 coverImage:
   url: ./images/pat_a_cake-3.png
-  alt: A whimsical enzyme-baker in a molecular kitchen, wearing a protein-fold apron, its active site glowing like a magical cookie cutter as it perfectly shapes a substrate molecule into its product, surrounded by sparkles of catalytic energy
+  alt: >-
+    A whimsical enzyme-baker in a molecular kitchen, wearing a protein-fold
+    apron, its active site glowing like a magical cookie cutter as it perfectly
+    shapes a substrate molecule into its product, surrounded by sparkles of
+    catalytic energy
   caption: Generated illustration
+hide:
+  - navigation
+  - toc
 ---
 
 

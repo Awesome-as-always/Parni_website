@@ -8,8 +8,14 @@ description: |
   children's songs.
 coverImage:
   url: ./images/index-3.png
-  alt: A vibrant collage showing children learning through nursery rhymes, with scientific concepts like atoms, cells, and stars woven into traditional nursery rhyme scenes
+  alt: >-
+    A vibrant collage showing children learning through nursery rhymes, with
+    scientific concepts like atoms, cells, and stars woven into traditional
+    nursery rhyme scenes
   caption: Generated illustration
+hide:
+  - navigation
+  - toc
 ---
 
 

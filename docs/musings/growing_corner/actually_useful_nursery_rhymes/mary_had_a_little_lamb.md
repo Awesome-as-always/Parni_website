@@ -1,5 +1,5 @@
 ---
-title: Mary Had a Little Lamb 
+title: Mary Had a Little Lamb
 date: '2025-03-12'
 description: |
   Scientific adaptations of Mary Had a Little Lamb teaching evolution and
@@ -26,8 +26,14 @@ bullets:
   - Using repetitive verse to explain complex biological processes
 coverImage:
   url: ./images/mary_had_a_little_lamb-1.png
-  alt: A simple illustration of a lamb with its genetic code visible as a glowing pattern within its outline, showing how DNA instructions create and maintain its distinctive features
+  alt: >-
+    A simple illustration of a lamb with its genetic code visible as a glowing
+    pattern within its outline, showing how DNA instructions create and maintain
+    its distinctive features
   caption: Generated illustration
+hide:
+  - navigation
+  - toc
 ---
 
 

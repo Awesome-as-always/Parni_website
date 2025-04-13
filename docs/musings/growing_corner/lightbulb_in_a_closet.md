@@ -1,5 +1,5 @@
 ---
-title: 'A Light Bulb in an Empty Closet'
+title: A Light Bulb in an Empty Closet
 description: >-
   What happens when our ideas, solutions, and creations never reach others?
   Exploring the hidden cost of keeping our light under a bushel in today's
@@ -74,6 +74,9 @@ tags:
   - value-creation
   - digital-waste
   - collaboration
+hide:
+  - navigation
+  - toc
 ---
 
 

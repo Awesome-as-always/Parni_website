@@ -1,5 +1,5 @@
 ---
-title: Little Miss Muffet 
+title: Little Miss Muffet
 date: '2025-03-12'
 description: |
   Scientific adaptations of Little Miss Muffet teaching cellular respiration and
@@ -27,8 +27,14 @@ bullets:
   - Making complex biological processes accessible to children
 coverImage:
   url: ./images/little_miss_muffet-2.png
-  alt: A friendly mitochondrion shown as a tiny power plant, converting a sugar molecule into visible energy sparks, with ATP molecules emerging like twinkling stars
+  alt: >-
+    A friendly mitochondrion shown as a tiny power plant, converting a sugar
+    molecule into visible energy sparks, with ATP molecules emerging like
+    twinkling stars
   caption: Generated illustration
+hide:
+  - navigation
+  - toc
 ---
 
 

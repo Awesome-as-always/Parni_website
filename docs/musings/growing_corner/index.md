@@ -38,6 +38,9 @@ tags:
   - leadership
   - nurturing
 displayStyle: collection
+hide:
+  - navigation
+  - toc
 ---
 
 Have Ideas? Contact me ^

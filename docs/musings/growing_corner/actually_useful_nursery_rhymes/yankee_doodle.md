@@ -1,14 +1,20 @@
 ---
 draft: false
 date: 2025-03-12T21:41:16.176Z
-title: Yankee Doodle 
+title: Yankee Doodle
 description: |
   An educational version of Yankee Doodle teaching about the scientific method,
   critical thinking, and the process of discovery.
 coverImage:
   url: ./images/yankee_doodle-2.png
-  alt: A friendly classroom scene where glowing electric blue question marks transform into emerald microscopes and test tubes, with white sparkles showing the magic of discovery, all drawn in a playful storybook style
+  alt: >-
+    A friendly classroom scene where glowing electric blue question marks
+    transform into emerald microscopes and test tubes, with white sparkles
+    showing the magic of discovery, all drawn in a playful storybook style
   caption: Generated illustration
+hide:
+  - navigation
+  - toc
 ---
 
 ### Scientific Method

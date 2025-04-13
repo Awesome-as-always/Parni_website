@@ -12,7 +12,7 @@ categories:
   - Decision Making
 author: Ian Derrington
 coverImage:
-  url: null 
+  url: null
   alt: Illustration for responsibility
   caption: Generated illustration
 bullets:
@@ -36,6 +36,9 @@ tags:
   - ethics
   - decision-making
   - growth
+hide:
+  - navigation
+  - toc
 ---
 
 A mountaineering team ventures into the wilderness.

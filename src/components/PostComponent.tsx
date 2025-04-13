@@ -138,32 +138,35 @@ export default function PostComponent({ post }: PostComponentProps) {
       : processMediaItem(coverMedia)
     : null;
 
-
-
   const renderAsChat = post.metadata.render_as === 'chat';
+  
+  // Check if TOC should be hidden
+  const shouldShowToc = !post.metadata.hide?.includes('toc');
   
   return (
     <div className="post-container">
       {/* Navigation Component for TOC */}
-      <div className={`${styles.floatingNav} ${isVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
-        <Navigation
-          type="toc"
-          isOpen={tocOpen}
-          onToggle={() => setTocOpen(!tocOpen)}
-        >
-          <div className="flex flex-col h-full">
-            <div className={styles['nav-panel-header']}>
-              <span className="font-semibold text-gray-900 dark:text-gray-100">Contents</span>
+      {shouldShowToc && (
+        <div className={`${styles.floatingNav} ${isVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
+          <Navigation
+            type="toc"
+            isOpen={tocOpen}
+            onToggle={() => setTocOpen(!tocOpen)}
+          >
+            <div className="flex flex-col h-full">
+              <div className={styles['nav-panel-header']}>
+                <span className="font-semibold text-gray-900 dark:text-gray-100">Contents</span>
+              </div>
+              <div className={styles['nav-panel-content']}>
+                <TableOfContents 
+                  content={post.html} 
+                  onLinkClick={handleTocLinkClick}
+                />
+              </div>
             </div>
-            <div className={styles['nav-panel-content']}>
-              <TableOfContents 
-                content={post.html} 
-                onLinkClick={handleTocLinkClick}
-              />
-            </div>
-          </div>
-        </Navigation>
-      </div>
+          </Navigation>
+        </div>
+      )}
 
       <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm">
         <div className="post-header">
