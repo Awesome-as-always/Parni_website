@@ -7,7 +7,7 @@ categories:
   - Critical Thinking
 author: Ian Derrington
 coverImage:
-  url: ./images/extremists_are_always_wrong.png
+  url: ./images/extremism_is_bad.png
   alt: Illustration for extremists_are_always_wrong
   caption: Generated illustration
 bullets:
@@ -29,9 +29,7 @@ shareBlurbs:
     leads to more accurate understanding of our world. #CriticalThinking
     #Epistemology #DecisionMaking
   twitter: >-
-    Is saying 'extremists are always wrong' itself extreme? Explore this paradox
-    and discover why extremism fails in our complex world that demands nuance,
-    evidence, and adaptability. #CriticalThinking #Paradox
+    Is saying 'extremists are always wrong' itself wrong in its extremeness? Not when thought of holistically. #CriticalThinking #Paradox
 tags:
   - critical-thinking
   - paradox

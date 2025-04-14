@@ -1,17 +1,13 @@
 import { notFound } from 'next/navigation';
 import { getCachedPostBySlug, getCachedChildPosts, getCachedSections, Post } from '@/lib/content';
 import { generateSlug } from '@/lib/content/slugs';
-import { getContentDirectory } from '@/lib/content/filesystem';
 import type { Metadata, ResolvingMetadata } from 'next';
-import { logger } from '@/lib/logger';
 import { loadConfig } from '@/lib/content/resolver';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import PostComponent from '@/components/PostComponent';
 import FloatingShareButton from '@/components/FloatingShareButton';
 import Breadcrumb from '@/components/Breadcrumb';
 import { resolveImagePath } from '@/lib/imageUtils';
-import SafeHTML from '@/components/SafeHTML';
-import CardGrid from '@/components/CardGrid';
 import { prepareGridItems, CombinedItem } from '@/lib/content/collectionUtils';
 import CollectionDisplay from '@/components/CollectionDisplay';
 

@@ -54,7 +54,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
 
       {/* Render Card Grid */}
       {items.length > 0 ? (
-          <div className="flex justify-center">
+          <div className={`flex justify-center ${items.length === 1 ? 'max-w-[300px] mx-auto' : ''}`}>
             <CardGrid
               items={items}
               section={section}

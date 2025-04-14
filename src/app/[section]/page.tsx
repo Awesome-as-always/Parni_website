@@ -3,7 +3,6 @@ import { getCachedSectionContent, getCachedSections, Post } from '@/lib/content'
 import { getContentDirectory } from '@/lib/content/filesystem';
 import { markdownToHtml } from '@/lib/content/markdown';
 import SafeHTML from '@/components/SafeHTML';
-import BlogList from '@/components/BlogList';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import SocialShare from '@/components/SocialShare';
 import SearchUI from '@/components/SearchUI';
