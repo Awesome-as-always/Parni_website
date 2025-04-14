@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node src/scripts/renderMermaid.js && node src/scripts/loadConfig.js",
+    "prebuild": "node src/scripts/renderMermaid.js",
     "render-mermaid": "node src/scripts/renderMermaid.js",
     "predev": "npm run lint",
     "dev": "next dev",
@@ -21,7 +21,11 @@
     "preview:test": "node src/scripts/previewTestSite.js",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "media:sync": "ts-node media/scripts/sync.ts",
+    "media:sync:dry": "ts-node media/scripts/sync.ts --dry-run",
+    "media:clean": "ts-node media/scripts/clean.ts",
+    "media:setup": "ts-node media/scripts/create-bucket.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
@@ -41,6 +45,7 @@
     "@vercel/analytics": "^1.5.0",
     "chalk": "^5.4.1",
     "chrome-launcher": "^1.1.2",
+    "commander": "^13.1.0",
     "esbuild": "^0.25.1",
     "framer-motion": "^11.11.10",
     "gray-matter": "^4.0.3",
@@ -100,7 +105,7 @@
     "@typescript-eslint/eslint-plugin": "^7.0.1",
     "@typescript-eslint/parser": "^7.0.1",
     "autoprefixer": "^10.4.17",
-    "dotenv": "^16.4.7",
+    "dotenv": "^16.5.0",
     "eslint": "^8.56.0",
     "eslint-config-next": "^14.1.0",
     "eslint-plugin-react-hooks": "^5.2.0",

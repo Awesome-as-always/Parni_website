@@ -10,7 +10,7 @@ site:
   social:
     twitter:
       card: summary_large_image
-      handle: '@ianderrington'
+      handle: "@ianderrington"
     openGraph:
       type: website
       locale: en_US
@@ -26,9 +26,15 @@ layout:
       variable: --font-space-grotesk
   header:
     navigation:
-      default_order: [about, blog, fiction, musings, projects, contact]
+      default_order:
+        - about
+        - blog
+        - fiction
+        - musings
+        - projects
+        - contact
   footer:
-    copyright: © {year} Ian Derrington. All rights reserved.
+    copyright: "© {year} Ian Derrington. All rights reserved."
 
 # Landing page content
 landing:

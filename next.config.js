@@ -96,7 +96,7 @@ const nextConfig = {
   },
   
   experimental: {
-    mdxRs: true,
+    mdxRs: false, // Set to false since we're using custom MDX options
     optimizePackageImports: ['react-icons'],
   },
   
@@ -124,10 +124,5 @@ const nextConfig = {
 // Export the final configuration with MDX support
 module.exports = withMDX({
   ...nextConfig,
-  experimental: {
-    ...nextConfig.experimental,
-    mdxRs: {
-      ...mdxOptions
-    }
-  }
+  pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx']
 }); 

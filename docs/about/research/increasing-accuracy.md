@@ -78,4 +78,5 @@ DOI: [10.1038/s41587-019-0096-0](https://doi.org/10.1038/s41587-019-0096-0)
 
 - [Nanopore tweezers show fractional-nucleotide translocation](./nanopore-tweezers.html)
 - [Single Molecule DNA detection with MspA](./single-molecule-detection.html)
-- [Nanopore DNA sequencing with MspA](./nanopore-dna-sequencing.html) 
+- [Nanopore DNA sequencing with MspA](./nanopore-dna-sequencing.html)
+- Noakes, M.T., Brinkerhoff, H., Laszlo, A.H., Derrington, I.M., Langford, K.W., Mount, J.W., Bowman, J.L., Doering, K.M., Tickman, B., Gundlach, J.H. (2019). [Increasing the accuracy of nanopore DNA sequencing using a time-varying cross-membrane voltage](https://www.nature.com/articles/s41587-019-0096-0). Nature Biotechnology. doi: 10.1038/s41587-019-0096-0 

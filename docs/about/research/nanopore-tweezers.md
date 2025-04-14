@@ -15,7 +15,7 @@ author:
   image: "/images/authors/i_logo.png"
 
 coverImage:
-  url: "./assets/rnap.png"
+  url: "./images/rnap.png"
   alt: "RNA polymerase nanopore measurement"
   caption: "Single-Molecule Picometer Resolution Nanopore Tweezers measurement of RNA polymerase"
 
@@ -63,7 +63,7 @@ publication:
 
 # Nanopore tweezers show fractional-nucleotide translocation in sequence-dependent pausing by RNA polymerase
 
-![RNA polymerase nanopore measurement](./assets/rnap.png)
+![RNA polymerase nanopore measurement](./images/rnap.png)
 
 ## Summary
 

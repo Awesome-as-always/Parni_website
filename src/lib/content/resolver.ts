@@ -14,6 +14,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeHighlight from 'rehype-highlight';
+import { existsSync } from 'fs';
 
 // Define proper types for the site configuration
 interface SiteConfig {
@@ -52,6 +53,7 @@ interface SiteConfig {
       copyright: string;
     };
   };
+  landing: any;
 }
 
 // Default site configuration
@@ -96,7 +98,8 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
     footer: {
       copyright: '© {year} All rights reserved.'
     }
-  }
+  },
+  landing: {}
 };
 
 interface ContentConfig {
@@ -135,87 +138,49 @@ export const loadConfig = cache(() => {
   }
 
   try {
-    // During build/server-side, load from file
-    if (typeof window === 'undefined') {
-      const configPath = join(process.cwd(), 'docs', 'config.yaml');
-      const configContent = readFileSync(configPath, 'utf8');
-      const loadedConfig = yaml.load(configContent) as Partial<SiteConfig>;
-      
-      runtimeConfig = {
-        site: {
-          ...DEFAULT_SITE_CONFIG.site,
-          ...(loadedConfig?.site || {}),
-          social: {
-            ...DEFAULT_SITE_CONFIG.site.social,
-            ...(loadedConfig?.site?.social || {}),
-            twitter: {
-              ...DEFAULT_SITE_CONFIG.site.social.twitter,
-              ...(loadedConfig?.site?.social?.twitter || {}),
-            },
-            openGraph: {
-              ...DEFAULT_SITE_CONFIG.site.social.openGraph,
-              ...(loadedConfig?.site?.social?.openGraph || {}),
-            }
+    const configPath = join(process.cwd(), 'docs', '_pages', 'config.yaml');
+    const configContent = readFileSync(configPath, 'utf8');
+    const loadedConfig = yaml.load(configContent) as Partial<SiteConfig>;
+    
+    runtimeConfig = {
+      site: {
+        ...DEFAULT_SITE_CONFIG.site,
+        ...(loadedConfig?.site || {}),
+        social: {
+          ...DEFAULT_SITE_CONFIG.site.social,
+          ...(loadedConfig?.site?.social || {}),
+          twitter: {
+            ...DEFAULT_SITE_CONFIG.site.social.twitter,
+            ...(loadedConfig?.site?.social?.twitter || {}),
+          },
+          openGraph: {
+            ...DEFAULT_SITE_CONFIG.site.social.openGraph,
+            ...(loadedConfig?.site?.social?.openGraph || {}),
           }
-        },
-        layout: {
-          ...DEFAULT_SITE_CONFIG.layout,
-          ...(loadedConfig?.layout || {})
         }
-      };
-      return runtimeConfig;
-    }
-
-    // In browser, use environment variable
-    const configJson = process.env.NEXT_PUBLIC_SITE_CONFIG;
-    if (configJson) {
-      const loadedConfig = JSON.parse(configJson) as Partial<SiteConfig>;
-      runtimeConfig = {
-        site: {
-          ...DEFAULT_SITE_CONFIG.site,
-          ...(loadedConfig?.site || {}),
-          social: {
-            ...DEFAULT_SITE_CONFIG.site.social,
-            ...(loadedConfig?.site?.social || {}),
-            twitter: {
-              ...DEFAULT_SITE_CONFIG.site.social.twitter,
-              ...(loadedConfig?.site?.social?.twitter || {}),
-            },
-            openGraph: {
-              ...DEFAULT_SITE_CONFIG.site.social.openGraph,
-              ...(loadedConfig?.site?.social?.openGraph || {}),
-            }
-          }
-        },
-        layout: {
-          ...DEFAULT_SITE_CONFIG.layout,
-          ...(loadedConfig?.layout || {})
-        }
-      };
-      return runtimeConfig;
-    }
+      },
+      layout: {
+        ...DEFAULT_SITE_CONFIG.layout,
+        ...(loadedConfig?.layout || {})
+      },
+      landing: loadedConfig?.landing || {}
+    };
+    return runtimeConfig;
   } catch (e) {
     console.warn('Could not parse config, using defaults:', e);
+    return DEFAULT_SITE_CONFIG;
   }
-
-  return DEFAULT_SITE_CONFIG;
 });
 
 // Load page content - only used in server components
 export const loadPageContent = cache((pageName: string) => {
   try {
-    if (typeof window === 'undefined') {
-      const contentPath = join(process.cwd(), 'docs', pageName, 'content.yaml');
-      const content = readFileSync(contentPath, 'utf8');
-      return yaml.load(content);
+    const contentPath = join(process.cwd(), 'docs', '_pages', pageName, 'content.yaml');
+    if (!existsSync(contentPath)) {
+      return null;
     }
-
-    // In browser, use environment variable
-    const contentJson = process.env[`NEXT_PUBLIC_PAGE_${pageName.toUpperCase()}`];
-    if (contentJson) {
-      return JSON.parse(contentJson);
-    }
-    return null;
+    const content = readFileSync(contentPath, 'utf8');
+    return yaml.load(content);
   } catch (e) {
     console.warn(`Could not load content for ${pageName}:`, e);
     return null;
@@ -288,58 +253,58 @@ interface MDXOptions {
   rehypePlugins?: any[];
 }
 
-export async function resolveContent(filePath: string) {
-  const config = loadConfig();
-  const contentDir = getContentDirectory();
-  const fullPath = path.join(contentDir, filePath);
+// export async function resolveContent(filePath: string) {
+//   const config = loadConfig();
+//   const contentDir = getContentDirectory();
+//   const fullPath = path.join(contentDir, filePath);
   
-  try {
-    const fileContent = await fs.readFile(fullPath, 'utf-8');
-    const { data: frontMatter, content } = matter(fileContent);
+//   try {
+//     const fileContent = await fs.readFile(fullPath, 'utf-8');
+//     const { data: frontMatter, content } = matter(fileContent);
     
-    // Check if file is MDX
-    const isMDX = path.extname(filePath) === '.mdx';
+//     // Check if file is MDX
+//     const isMDX = path.extname(filePath) === '.mdx';
     
-    let html;
-    if (isMDX) {
-      // Process MDX content
-      const { code } = await bundleMDX({
-        source: content,
-        mdxOptions(options: MDXOptions) {
-          options.remarkPlugins = [...(options.remarkPlugins ?? []), remarkGfm];
-          options.rehypePlugins = [
-            ...(options.rehypePlugins ?? []),
-            rehypeSlug,
-            [rehypeAutolinkHeadings, { behavior: 'wrap' }],
-            rehypeHighlight,
-          ];
-          return options;
-        },
-      });
-      html = code;
-    } else {
-      // Process regular markdown
-      const mdxSource = await serialize(content, {
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-          rehypePlugins: [
-            rehypeSlug,
-            [rehypeAutolinkHeadings, { behavior: 'wrap' }],
-            rehypeHighlight,
-          ],
-        },
-        parseFrontmatter: true,
-      });
-      html = mdxSource.compiledSource;
-    }
+//     let html;
+//     if (isMDX) {
+//       // Process MDX content
+//       const { code } = await bundleMDX({
+//         source: content,
+//         mdxOptions(options: MDXOptions) {
+//           options.remarkPlugins = [...(options.remarkPlugins ?? []), remarkGfm];
+//           options.rehypePlugins = [
+//             ...(options.rehypePlugins ?? []),
+//             rehypeSlug,
+//             [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+//             rehypeHighlight,
+//           ];
+//           return options;
+//         },
+//       });
+//       html = code;
+//     } else {
+//       // Process regular markdown
+//       const mdxSource = await serialize(content, {
+//         mdxOptions: {
+//           remarkPlugins: [remarkGfm],
+//           rehypePlugins: [
+//             rehypeSlug,
+//             [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+//             rehypeHighlight,
+//           ],
+//         },
+//         parseFrontmatter: true,
+//       });
+//       html = mdxSource.compiledSource;
+//     }
     
-    return {
-      frontMatter,
-      content,
-      html,
-    };
-  } catch (error) {
-    console.error(`Error resolving content for ${filePath}:`, error);
-    throw error;
-  }
-} 
+//     return {
+//       frontMatter,
+//       content,
+//       html,
+//     };
+//   } catch (error) {
+//     console.error(`Error resolving content for ${filePath}:`, error);
+//     throw error;
+//   }
+// } 

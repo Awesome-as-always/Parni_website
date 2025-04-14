@@ -7,6 +7,7 @@ import MediaButton from './MediaButton';
 
 interface MediaItem {
   url: string;
+  remote_url?: string;
   type: 'image' | 'video' | 'sound';
   alt?: string;
   caption?: string;
@@ -35,14 +36,21 @@ interface CoverMediaProps {
 }
 
 export default function CoverMedia({ media, className = '', priority = false }: CoverMediaProps) {
+  const getMediaUrl = (item: MediaItem) => {
+    // Use remote_url if available and we're in production, otherwise fallback to local url
+    return process.env.NODE_ENV === 'production' && item.remote_url ? item.remote_url : item.url;
+  };
+
   const renderSingleMedia = (item: MediaItem) => {
+    const mediaUrl = getMediaUrl(item);
+
     switch (item.type) {
       case 'video':
-        if (item.url.includes('youtu')) {
+        if (mediaUrl.includes('youtu')) {
           return (
             <div className="relative aspect-video">
               <YouTubeEmbed
-                url={item.url}
+                url={mediaUrl}
                 options={item.options}
               />
             </div>
@@ -50,7 +58,7 @@ export default function CoverMedia({ media, className = '', priority = false }: 
         }
         return (
           <video
-            src={item.url}
+            src={mediaUrl}
             poster={item.posterImage}
             controls={item.options?.controls ?? true}
             autoPlay={item.options?.autoplay}
@@ -63,11 +71,11 @@ export default function CoverMedia({ media, className = '', priority = false }: 
         );
 
       case 'sound':
-        if (item.url.includes('soundcloud') || item.options?.soundType === 'soundcloud') {
+        if (mediaUrl.includes('soundcloud') || item.options?.soundType === 'soundcloud') {
           return (
             <div className="w-full">
               <SoundCloudEmbed
-                url={item.url}
+                url={mediaUrl}
                 options={item.options?.soundOptions}
               />
             </div>
@@ -75,7 +83,7 @@ export default function CoverMedia({ media, className = '', priority = false }: 
         }
         return (
           <audio
-            src={item.url}
+            src={mediaUrl}
             controls={true}
             className={`w-full ${className}`}
             autoPlay={item.options?.autoplay}
@@ -89,7 +97,7 @@ export default function CoverMedia({ media, className = '', priority = false }: 
         return (
           <div className={`relative ${className}`}>
             <Image
-              src={item.url}
+              src={mediaUrl}
               alt={item.alt || ''}
               fill
               className="object-cover"
@@ -105,7 +113,7 @@ export default function CoverMedia({ media, className = '', priority = false }: 
       return (
         <div className="space-y-4">
           {media.map((item, index) => (
-            <div key={`${item.url}-${index}`} className="relative">
+            <div key={`${getMediaUrl(item)}-${index}`} className="relative">
               {renderSingleMedia(item)}
               {item.caption && (
                 <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white p-2 text-sm">
