@@ -15,7 +15,7 @@ author:
   image: "/images/authors/i_logo.png"
 
 coverImage:
-  url: "./images/roche.png"
+  url: "./images/roche-logo-blue.png"
   alt: "Roche Healthcare Innovation"
   caption: "AI and Healthcare Innovation at Roche"
 

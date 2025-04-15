@@ -1,197 +1,187 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef, useEffect, useState } from 'react';
-import * as THREE from 'three';
-import { BlogPostProps } from '@/lib/getBlogPosts';
-import { getCachedAllContent, Post } from '@/lib/content';
-import { getContentDirectory } from '@/lib/content/filesystem';
-import { loadConfig } from '@/lib/content/resolver';
-import { SiteConfig } from '@/lib/types';
-import yaml from 'js-yaml';
-import fs from 'fs/promises';
-import path from 'path';
-import { PostMetadata } from '@/lib/content/types';
+import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { Post } from '@/lib/content';
+import { getCachedAllContent } from '@/lib/content';
+import { loadPageContent } from '@/lib/content/resolver';
 
-// Dynamically import components
-const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
-const FeatureCard = dynamic(() => import('@/components/home/FeatureCard'), { ssr: true });
-const BlogCard = dynamic(() => import('@/components/BlogCard'), { ssr: true });
-
-// SVG icons
-const LightbulbIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 18h6"></path>
-    <path d="M10 22h4"></path>
-    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+// Define icon components
+const IconComponents = {
+  lightbulb: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+    </svg>
+  ),
+  pen: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+    </svg>
+  ),
+  code: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+    </svg>
+  ),
+  brain: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+    </svg>
+  ),
+  users: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+    </svg>
+  ),
+  book: () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
   </svg>
-);
-
-// Add other icons as needed...
-
-const ParticleBackground = () => {
-  const mountRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!mountRef.current) return;
-
-    // Scene setup
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    mountRef.current.appendChild(renderer.domElement);
-
-    // Create particles
-    const particlesGeometry = new THREE.BufferGeometry();
-    const particlesCount = 15000;
-    const posArray = new Float32Array(particlesCount * 3);
-    
-    for (let i = 0; i < particlesCount * 3; i++) {
-      posArray[i] = (Math.random() - 0.5) * 10;
-    }
-    
-    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    
-    // Create material with custom shader
-    const particlesMaterial = new THREE.ShaderMaterial({
-      vertexShader: `
-        varying vec3 vPosition;
-        void main() {
-          vPosition = position;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = 2.0;
-        }
-      `,
-      fragmentShader: `
-        varying vec3 vPosition;
-        void main() {
-          float strength = distance(gl_PointCoord, vec2(0.5));
-          strength = 1.0 - strength;
-          strength = pow(strength, 3.0);
-          vec3 color = mix(vec3(0.1, 0.1, 0.9), vec3(0.9, 0.1, 0.5), vPosition.z * 0.5 + 0.5);
-          gl_FragColor = vec4(color, strength);
-        }
-      `,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
-    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-    scene.add(particlesMesh);
-    camera.position.z = 3;
-
-    // Mouse movement
-    const mouse = {
-      x: 0,
-      y: 0,
-      target: { x: 0, y: 0 }
-    };
-
-    const handleMouseMove = (event: MouseEvent) => {
-      mouse.target.x = (event.clientX / window.innerWidth) - 0.5;
-      mouse.target.y = (event.clientY / window.innerHeight) - 0.5;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    // Animation
-    const animate = () => {
-      requestAnimationFrame(animate);
-
-      // Smooth mouse movement
-      mouse.x += (mouse.target.x - mouse.x) * 0.05;
-      mouse.y += (mouse.target.y - mouse.y) * 0.05;
-
-      particlesMesh.rotation.y += 0.001;
-      particlesMesh.rotation.x += mouse.y * 0.01;
-      particlesMesh.rotation.y += mouse.x * 0.01;
-
-      renderer.render(scene, camera);
-    };
-
-    animate();
-
-    // Handle resize
-    const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', handleResize);
-      mountRef.current?.removeChild(renderer.domElement);
-    };
-  }, []);
-
-  return <div ref={mountRef} className="fixed inset-0 z-0" />;
+  )
 };
 
+// Dynamically import components
+const BlogCard = dynamic(() => import('@/components/BlogCard'), { ssr: true });
+
 // Featured Posts Carousel
-const FeaturedPosts = ({ posts, title, description }: { posts: BlogPostProps[]; title: string; description: string }) => {
+const FeaturedPosts = ({ posts, title, description }: { posts: Post[]; title: string; description: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % posts.length);
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % posts.length);
     }, 5000);
-    return () => clearInterval(timer);
+    return () => clearInterval(interval);
   }, [posts.length]);
 
+  const currentPost = posts[currentIndex];
+
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 py-12">
-      <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{title}</h2>
-        <p className="mt-4 text-xl text-gray-600 dark:text-gray-400">{description}</p>
-      </div>
-      <div className="relative">
-        <div className="overflow-hidden">
+    <section className="py-16 bg-gray-50">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold mb-4">{title}</h2>
+          <p className="text-gray-600">{description}</p>
+        </div>
+        <div className="max-w-4xl mx-auto">
           <motion.div
-            className="flex"
-            animate={{ x: `-${currentIndex * 100}%` }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            key={currentPost.slug}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5 }}
+            className="bg-white rounded-lg shadow-lg overflow-hidden"
           >
-            {posts.map((post) => (
-              <div key={post.slug} className="w-full flex-shrink-0 px-2">
-                <BlogCard post={post} showDate={true} />
+            <div className="md:flex">
+              <div className="md:flex-shrink-0">
+                {currentPost.metadata.coverImage && (
+                  <img
+                    className="h-48 w-full object-cover md:w-48"
+                    src={typeof currentPost.metadata.coverImage === 'string' 
+                      ? currentPost.metadata.coverImage 
+                      : currentPost.metadata.coverImage.url}
+                    alt={typeof currentPost.metadata.coverImage === 'string'
+                      ? currentPost.metadata.title
+                      : currentPost.metadata.coverImage.alt || currentPost.metadata.title}
+                  />
+                )}
               </div>
-            ))}
+              <div className="p-8">
+                <div className="uppercase tracking-wide text-sm text-indigo-500 font-semibold">
+                  {currentPost.metadata.categories?.[0] || 'Blog'}
+                </div>
+                <Link
+                  href={`/blog/${currentPost.slug}`}
+                  className="block mt-1 text-lg leading-tight font-medium text-black hover:underline"
+                >
+                  {currentPost.metadata.title}
+                </Link>
+                <p className="mt-2 text-gray-500">{currentPost.metadata.description || currentPost.excerpt}</p>
+                <div className="mt-4">
+                  <span className="text-gray-500 text-sm">
+                    {new Date(currentPost.metadata.date).toLocaleDateString()}
+                  </span>
+                  {currentPost.metadata.tags && currentPost.metadata.tags.length > 0 && (
+                    <div className="mt-2">
+                      {currentPost.metadata.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2"
+                        >
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
           </motion.div>
-        </div>
-        <div className="flex justify-center mt-4 gap-2">
-          {posts.map((_, index) => (
-            <button
-              key={index}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                index === currentIndex
-                  ? 'bg-blue-600 dark:bg-blue-400'
-                  : 'bg-gray-300 dark:bg-gray-700'
-              }`}
-              onClick={() => setCurrentIndex(index)}
-            />
-          ))}
+          <div className="flex justify-center mt-4">
+            {posts.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                className={`mx-1 w-3 h-3 rounded-full ${
+                  index === currentIndex ? 'bg-indigo-500' : 'bg-gray-300'
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
-interface HomeContent {
-  title: string;
-  description: string;
-  features: Array<{
+// Features Grid
+const Features = ({ title, description, items }: { title: string; description: string; items: any[] }) => (
+  <div className="text-center mb-12">
+    <h2 className="text-3xl font-bold mb-2 text-gray-900 dark:text-gray-100">{title}</h2>
+    <p className="text-gray-600 dark:text-gray-400 mb-8">{description}</p>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {items.map((feature, index) => {
+        const Icon = IconComponents[feature.icon as keyof typeof IconComponents] || IconComponents.lightbulb;
+        return (
+          <div
+            key={index}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow"
+          >
+            <div className="text-blue-600 dark:text-blue-400 mb-4">
+              <Icon />
+            </div>
+            <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-gray-100">{feature.title}</h3>
+            <p className="text-gray-600 dark:text-gray-300">{feature.description}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+);
+
+interface HomePageContent {
+  hero: {
+    title: string;
+    subtitle: string;
+    cta: {
+      text: string;
+      link: string;
+    };
+  };
+  featured_posts: {
     title: string;
     description: string;
-    icon: string;
-  }>;
+    pinned: string[];
+  };
+  features: {
+    title: string;
+    description: string;
+    items: Array<{
+      title: string;
+      description: string;
+      icon: keyof typeof IconComponents;
+    }>;
+  };
   cta: {
     title: string;
     description: string;
@@ -200,142 +190,36 @@ interface HomeContent {
       link: string;
     };
   };
-  featured_posts: {
-    title: string;
-    description: string;
-    posts: Array<{
-      slug: string;
-      highlight: boolean;
-    }>;
-  };
 }
 
-interface HomePageProps {
-  content: HomeContent;
-  featuredPosts: BlogPostProps[];
-}
-
-export async function getStaticProps() {
-  try {
-    // Load content from YAML file
-    const contentPath = path.join(process.cwd(), 'docs/home/content.yaml');
-    const contentFile = await fs.readFile(contentPath, 'utf8');
-    const content = yaml.load(contentFile) as HomeContent;
-
-    // Get all posts
-    const posts = await getCachedAllContent();
-    const featuredPosts = posts
-      .filter(post => !post.draft)
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-      .slice(0, 5)
-      .map(post => ({
-        slug: post.slug,
-        title: post.title,
-        date: post.date,
-        content: post.content,
-        htmlContent: post.htmlContent,
-        excerpt: post.excerpt,
-        description: post.description,
-        categories: post.categories,
-        bullets: post.bullets || [],
-        draft: post.draft,
-        path: post.path,
-        childPosts: [],
-        childSlugs: [],
-        displayStyle: post.displayStyle || 'standard',
-        hierarchicalSlug: post.hierarchicalSlug,
-        coverImage: post.coverImage,
-        author: post.author,
-        authorImage: post.authorImage,
-        authorBio: post.authorBio,
-        readingTime: post.readingTime,
-        tags: post.tags,
-        parentSlug: post.parentSlug,
-        sectionId: post.sectionId,
-        sectionName: post.sectionName,
-        isIndexFile: post.isIndexFile || false,
-        originalPath: post.originalPath,
-        hide: post.hide,
-        show_bullets: post.show_bullets,
-        key_points: post.key_points,
-        shareBlurbs: post.shareBlurbs
-      }));
-
-    return {
-      props: {
-        content,
-        featuredPosts
-      }
-    };
-  } catch (error) {
-    console.error('Error loading content:', error);
-    return {
-      notFound: true
-    };
+export default async function HomePage() {
+  // Load content configuration
+  const content = (await loadPageContent('home')) as HomePageContent;
+  if (!content) {
+    throw new Error('Failed to load home page content');
   }
-}
-
-export default function HomePage({ content, featuredPosts }: HomePageProps) {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
-  });
   
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
+  // Get all blog posts
+  const allPosts = await getCachedAllContent();
   
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth) - 0.5,
-        y: (e.clientY / window.innerHeight) - 0.5
-      });
-    };
-    
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setCursorPosition({
-        x: e.clientX,
-        y: e.clientY
-      });
-    };
-    
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-  const opacityProgress = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.5, 0]);
+  // Get featured posts
+  const pinnedPosts = content.featured_posts.pinned
+    .map(slug => allPosts.find(post => post.slug === slug))
+    .filter((post): post is Post => post !== undefined);
+  
+  // Get recent posts excluding pinned ones
+  const recentPosts = allPosts
+    .filter(post => !content.featured_posts.pinned.includes(post.slug))
+    .slice(0, 3);
+  
+  // Combine pinned and recent posts
+  const featuredPosts = [...pinnedPosts, ...recentPosts];
 
   return (
-    <div ref={containerRef} className="min-h-screen">
-      <ParticleBackground />
-      
-      {/* Custom cursor */}
-      <motion.div
-        className="fixed w-8 h-8 rounded-full border-2 border-white pointer-events-none z-50 mix-blend-difference"
-        animate={{
-          x: cursorPosition.x - 16,
-          y: cursorPosition.y - 16,
-          scale: 1,
-        }}
-        transition={{
-          type: "spring",
-          damping: 10,
-          mass: 0.1,
-          stiffness: 100
-        }}
-      />
-
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
       {/* Hero Section */}
       <div className="relative min-h-screen flex items-center justify-center">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gray-900/50 to-gray-900 dark:from-transparent dark:via-gray-900/50 dark:to-gray-900" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white dark:to-gray-900 z-10" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -343,57 +227,57 @@ export default function HomePage({ content, featuredPosts }: HomePageProps) {
           className="relative z-20 text-center px-4 max-w-4xl mx-auto"
         >
           <h1 className="text-6xl md:text-8xl font-black mb-6">
-            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
-              {content.title}
+            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">
+              {content.hero.title.split(' ')[0]}
+            </span>
+            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400">
+              {content.hero.title.split(' ')[1]}
             </span>
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-gray-100">
-            {content.description}
+          <p className="text-xl md:text-2xl mb-8 text-gray-700 dark:text-gray-300">
+            {content.hero.subtitle}
+          </p>
+          <Link
+            href={content.hero.cta.link}
+            className="inline-block px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600"
+          >
+            {content.hero.cta.text} →
+                </Link>
+        </motion.div>
+      </div>
+
+      {/* Featured Posts Section */}
+      <FeaturedPosts 
+        posts={featuredPosts}
+        title={content.featured_posts.title}
+        description={content.featured_posts.description}
+      />
+
+      {/* Features Section */}
+      <div className="relative z-10 bg-gray-50 dark:bg-gray-900 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Features 
+            title={content.features.title}
+            description={content.features.description}
+            items={content.features.items}
+          />
+        </div>
+      </div>
+
+      {/* CTA Section */}
+      <div className="relative z-10 bg-white dark:bg-gray-800 py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+            {content.cta.title}
+          </h2>
+          <p className="text-xl mb-8 text-gray-600 dark:text-gray-400">
+            {content.cta.description}
           </p>
           <Link
             href={content.cta.button.link}
             className="inline-block px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600"
           >
             {content.cta.button.text} →
-          </Link>
-        </motion.div>
-      </div>
-
-      {/* Features Section */}
-      <div className="relative z-10 bg-white dark:bg-gray-900 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {content.features.map((feature, index) => (
-              <FeatureCard
-                key={index}
-                title={feature.title}
-                description={feature.description}
-                icon={feature.icon}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Featured Posts Section */}
-      <div className="relative z-10 bg-gray-50 dark:bg-gray-800">
-        <FeaturedPosts
-          posts={featuredPosts}
-          title={content.featured_posts.title}
-          description={content.featured_posts.description}
-        />
-      </div>
-
-      {/* CTA Section */}
-      <div className="relative z-10 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-800 dark:to-blue-900">
-        <div className="max-w-3xl mx-auto text-center py-16 px-4 sm:py-20 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-white mb-4">{content.cta.title}</h2>
-          <p className="text-xl text-blue-100 mb-8">{content.cta.description}</p>
-          <Link
-            href={content.cta.button.link}
-            className="inline-block px-8 py-4 text-lg font-semibold text-blue-600 bg-white rounded-full hover:bg-blue-50 transition-colors"
-          >
-            {content.cta.button.text}
           </Link>
         </div>
       </div>

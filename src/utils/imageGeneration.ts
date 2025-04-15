@@ -1,8 +1,11 @@
-const { GoogleGenAI } = require("@google/genai");
-const fs = require("node:fs");
-const path = require("path");
-const dotenv = require("dotenv");
-const yaml = require('js-yaml');
+import { GoogleGenAI } from "@google/genai";
+import * as fs from 'fs/promises';
+import path from 'path';
+import dotenv from "dotenv";
+import yaml from 'js-yaml';
+import matter from 'gray-matter';
+import { readdirSync } from 'fs';
+import type { Stats } from 'fs';
 
 // Load environment variables
 dotenv.config();
@@ -24,6 +27,7 @@ interface ImageGenerationTask {
 
 interface FrontmatterImageInfo {
   filePath: string;
+  frontmatter: Record<string, unknown>;
   hasCoverImage: boolean;
   expectedImagePath: string;
 }
@@ -45,29 +49,33 @@ class GeminiImageGenerator {
     this.ai = new GoogleGenAI({ apiKey });
   }
 
-  private getImageStyle(outputDir: string): string {
-    let styleGuides: string[] = [];
+  private async getImageStyle(outputDir: string): Promise<string> {
+    const styleGuides: string[] = [];
 
-    // Try to get global style guide
     try {
       const globalStyleFile = path.join(process.cwd(), 'docs', 'global_image_style.txt');
-      if (fs.existsSync(globalStyleFile)) {
-        const globalStyle = fs.readFileSync(globalStyleFile, 'utf-8');
+      try {
+        await fs.access(globalStyleFile);
+        const globalStyle = await fs.readFile(globalStyleFile, 'utf-8');
         styleGuides.push('Global style:\n' + globalStyle.trim());
+      } catch (error) {
+        // File doesn't exist, skip
       }
     } catch (error) {
-      console.log('Note: No global style guide found in docs/global_image_style.txt');
+      console.warn('Error reading global style:', error);
     }
 
-    // Try to get local style guide
     try {
       const localStyleFile = path.join(outputDir, 'image_style.txt');
-      if (fs.existsSync(localStyleFile)) {
-        const localStyle = fs.readFileSync(localStyleFile, 'utf-8');
+      try {
+        await fs.access(localStyleFile);
+        const localStyle = await fs.readFile(localStyleFile, 'utf-8');
         styleGuides.push('Local style:\n' + localStyle.trim());
+      } catch (error) {
+        // File doesn't exist, skip
       }
     } catch (error) {
-      console.log(`Note: No local style guide found in ${outputDir}`);
+      console.warn('Error reading local style:', error);
     }
 
     if (styleGuides.length > 0) {
@@ -92,12 +100,12 @@ class GeminiImageGenerator {
 
     // Ensure output directory exists
     const absoluteOutputDir = path.isAbsolute(outputDir!) ? outputDir! : path.resolve(outputDir!);
-    if (!fs.existsSync(absoluteOutputDir)) {
-      fs.mkdirSync(absoluteOutputDir, { recursive: true });
+    if (!await fs.access(absoluteOutputDir).then(stats => stats.isDirectory())) {
+      await fs.mkdir(absoluteOutputDir, { recursive: true });
     }
 
     // Get style guide if it exists
-    const style = this.getImageStyle(absoluteOutputDir);
+    const style = await this.getImageStyle(absoluteOutputDir);
     const fullPrompt = style ? `${prompt}\n\nStyle guide:\n${style}` : prompt;
 
     if (style) {
@@ -127,7 +135,7 @@ class GeminiImageGenerator {
             const buffer = Buffer.from(imageData, "base64");
             const filename = `${outputFilename}-${i + 1}.png`;
             const filepath = path.join(absoluteOutputDir, filename);
-            fs.writeFileSync(filepath, buffer);
+            await fs.writeFile(filepath, buffer);
             generatedFiles.push(filepath);
             console.log(`Image saved as ${filepath}`);
           } else if (part.text) {
@@ -160,7 +168,7 @@ class GeminiImageGenerator {
         const imagePath = path.join(fileDir, imageUrl);
         
         // Check if image exists
-        if (!fs.existsSync(imagePath)) {
+        if (!fs.access(imagePath).then(stats => stats.isFile())) {
           tasks.push({
             filePath,
             description: imageAlt,
@@ -257,138 +265,82 @@ class GeminiImageGenerator {
     return tasks;
   }
 
-  async processMarkdownFiles(target: string, options: ImageGenerationOptions = {}): Promise<void> {
-    const tasks: ImageGenerationTask[] = [];
-    const files: string[] = [];
-
-    // Check if target is a file or directory
-    const stats = fs.statSync(target);
-    if (stats.isFile()) {
-      if (target.endsWith('.md')) {
-        files.push(target);
-      }
-    } else if (stats.isDirectory()) {
-      // Use existing directory scanning logic
-      const findMarkdownFiles = (dir: string): string[] => {
-        const entries = fs.readdirSync(dir);
-        return entries.reduce((acc: string[], entry: string) => {
-          const fullPath = path.join(dir, entry);
-          const stat = fs.statSync(fullPath);
-          if (stat.isDirectory()) {
-            return [...acc, ...findMarkdownFiles(fullPath)];
-          } else if (entry.endsWith('.md')) {
-            return [...acc, fullPath];
-          }
-          return acc;
-        }, []);
-      };
-      files.push(...findMarkdownFiles(target));
-    } else {
-      throw new Error(`Invalid target: ${target} is neither a file nor a directory`);
-    }
-
-    console.log(`\nFound ${files.length} markdown file${files.length === 1 ? '' : 's'} to process:\n`);
-
-    // Process each file
-    for (const file of files) {
-      const content = fs.readFileSync(file, 'utf-8');
-      const fileTasks = this.findImageTasks(content, file);
-      tasks.push(...fileTasks);
-
-      if (fileTasks.length > 0) {
-        console.log(`File: ${file}`);
-        console.log(`  Found ${fileTasks.length} image task(s):\n`);
-        for (const task of fileTasks) {
-          console.log(`  Line ${task.line}: "${task.description}"`);
-          console.log(`  Would save to: ${task.outputDir}`);
-          console.log(`  Context:\n  ${task.context}\n`);
-        }
-      }
-    }
-
-    console.log(`\nSummary:`);
-    console.log(`Total files to process: ${files.length}`);
-    console.log(`Total images to generate: ${tasks.length}`);
-    console.log(`Would generate ${options.numImages} variations per image`);
-    console.log(`Total images that would be generated: ${tasks.length * options.numImages!}`);
-    
-    if (options.dryRun) {
-      return;
-    }
-
-    // Ask for confirmation
-    const readline = require('readline').createInterface({
-      input: process.stdin,
-      output: process.stdout
-    });
-
-    const answer = await new Promise<string>(resolve => {
-      readline.question('\nWould you like to proceed with image generation? (y/N) ', resolve);
-    });
-    readline.close();
-
-    if (answer.toLowerCase() !== 'y') {
-      console.log('Image generation cancelled.');
-      return;
-    }
-
-    // Process tasks with rate limiting
-    const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-    const RATE_LIMIT_DELAY = 15000; // 15 seconds between batches
-    const BATCH_SIZE = 3; // Number of images to generate before waiting
-
-    for (let i = 0; i < tasks.length; i++) {
-      const task = tasks[i];
-      console.log(`\nProcessing image task from ${task.filePath}:${task.line}`);
-      console.log(`Description: "${task.description}"`);
-      
-      try {
-        await this.generateImage(task.description, {
-          ...options,
-          outputDir: task.outputDir,
-          outputFilename: path.basename(task.filePath, path.extname(task.filePath))
-        });
-
-        // If we've processed BATCH_SIZE tasks or it's the last task, wait
-        if ((i + 1) % BATCH_SIZE === 0 && i < tasks.length - 1) {
-          console.log(`\nWaiting ${RATE_LIMIT_DELAY/1000} seconds to respect rate limits...`);
-          await delay(RATE_LIMIT_DELAY);
-        }
-      } catch (error: any) {
-        if (error.message?.includes('429')) {
-          console.log(`\nRate limit hit, waiting ${RATE_LIMIT_DELAY/1000} seconds before retrying...`);
-          await delay(RATE_LIMIT_DELAY);
-          i--; // Retry this task
-        } else {
-          console.error(`Error processing task:`, error);
-        }
-      }
+  private extractFrontmatter(content: string): Record<string, any> | null {
+    try {
+      const { data } = matter(content);
+      return data;
+    } catch (error) {
+      console.error('Error extracting frontmatter:', error);
+      return null;
     }
   }
 
-  private getFrontmatterImageInfo(filePath: string): FrontmatterImageInfo | null {
+  private async processMarkdownFile(filePath: string): Promise<void> {
     try {
-      const content = fs.readFileSync(filePath, 'utf-8');
+      const content = await fs.readFile(filePath, 'utf-8');
+      const frontmatter = this.extractFrontmatter(content);
+      if (!frontmatter) {
+        console.warn(`No frontmatter found in ${filePath}`);
+        return;
+      }
+      
+      const fileTasks = this.findImageTasks(content, filePath);
+      for (const task of fileTasks) {
+        await this.generateImage(task.description, {
+          ...this.defaultOptions,
+          outputDir: task.outputDir,
+          outputFilename: path.basename(filePath, path.extname(filePath))
+        });
+      }
+    } catch (error) {
+      console.error(`Error processing markdown file ${filePath}:`, error);
+      throw error;
+    }
+  }
+
+  public async processMarkdownFiles(target: string): Promise<void> {
+    try {
+      const stats: Stats = await fs.stat(target);
+      if (stats.isDirectory()) {
+        const entries = await fs.readdir(target, { withFileTypes: true });
+        for (const entry of entries) {
+          const fullPath = path.join(target, entry.name);
+          if (entry.isDirectory()) {
+            await this.processMarkdownFiles(fullPath);
+          } else if (entry.isFile() && entry.name.endsWith('.md')) {
+            await this.processMarkdownFile(fullPath);
+          }
+        }
+      } else if (target.endsWith('.md')) {
+        await this.processMarkdownFile(target);
+      }
+    } catch (error) {
+      console.error(`Error processing ${target}:`, error);
+      throw error;
+    }
+  }
+
+  private async getFrontmatterImageInfo(filePath: string): Promise<FrontmatterImageInfo | null> {
+    try {
+      const content = await fs.readFile(filePath, 'utf-8');
       const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
       
-      if (!frontmatterMatch) {
-        return null;
+      if (frontmatterMatch) {
+        const frontmatterContent = frontmatterMatch[1];
+        const frontmatter = yaml.load(frontmatterContent) as Record<string, unknown>;
+        const hasCoverImage = 'coverImage' in frontmatter;
+        
+        return {
+          filePath,
+          frontmatter,
+          hasCoverImage,
+          expectedImagePath: hasCoverImage ? frontmatter.coverImage as string : ''
+        };
       }
-
-      const frontmatter = yaml.load(frontmatterMatch[1]);
-      const fileDir = path.dirname(filePath);
-      const fileName = path.basename(filePath, path.extname(filePath));
-      const expectedImagePath = `./images/${fileName}.png`;
-
-      return {
-        filePath,
-        hasCoverImage: !!(frontmatter?.coverImage?.url),
-        expectedImagePath
-      };
     } catch (error) {
-      console.error(`Error processing frontmatter in ${filePath}:`, error);
-      return null;
+      console.error(`Error reading frontmatter from ${filePath}:`, error);
     }
+    return null;
   }
 
   async auditFrontmatterImages(directory: string): Promise<void> {
@@ -398,7 +350,7 @@ class GeminiImageGenerator {
     console.log(`\nAuditing ${files.length} markdown files for frontmatter images:`);
     
     for (const file of files) {
-      const info = this.getFrontmatterImageInfo(file);
+      const info = await this.getFrontmatterImageInfo(file);
       if (info && !info.hasCoverImage) {
         missingImages.push(info);
         console.log(`\nFile: ${file}`);
@@ -424,48 +376,53 @@ class GeminiImageGenerator {
 
       if (answer.toLowerCase() === 'y') {
         for (const info of missingImages) {
-          this.addCoverImageToFrontmatter(info);
+          await this.addCoverImageToFrontmatter(info);
         }
         console.log('\nFrontmatter updates complete.');
       }
     }
   }
 
-  private addCoverImageToFrontmatter(info: FrontmatterImageInfo): void {
+  private async addCoverImageToFrontmatter(info: FrontmatterImageInfo): Promise<void> {
     try {
-      const content = fs.readFileSync(info.filePath, 'utf-8');
+      const content = await fs.readFile(info.filePath, 'utf-8');
       const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
       
       if (!frontmatterMatch) {
-        return;
+        throw new Error('No frontmatter found');
       }
 
-      const frontmatter = yaml.load(frontmatterMatch[1]);
-      frontmatter.coverImage = {
-        url: info.expectedImagePath,
-        alt: `Illustration for ${path.basename(info.filePath, path.extname(info.filePath))}`,
-        caption: `Generated illustration`
-      };
-
+      const frontmatterContent = frontmatterMatch[1];
+      const frontmatter = yaml.load(frontmatterContent) as Record<string, unknown>;
+      
+      // Add cover image path
+      const imagesDir = 'images';
+      const imageFilename = `cover.png`;
+      frontmatter.coverImage = path.join(imagesDir, imageFilename);
+      
+      // Convert back to YAML
       const newFrontmatterText = yaml.dump(frontmatter);
       const newContent = content.replace(/^---\n[\s\S]*?\n---/, `---\n${newFrontmatterText}---`);
       
-      fs.writeFileSync(info.filePath, newContent, 'utf-8');
+      await fs.writeFile(info.filePath, newContent, 'utf-8');
       console.log(`Updated frontmatter in ${info.filePath}`);
 
       // Create images directory if it doesn't exist
-      const imagesDir = path.join(path.dirname(info.filePath), 'images');
-      if (!fs.existsSync(imagesDir)) {
-        fs.mkdirSync(imagesDir, { recursive: true });
+      const imagesDirPath = path.join(path.dirname(info.filePath), 'images');
+      try {
+        await fs.access(imagesDirPath);
+      } catch {
+        await fs.mkdir(imagesDirPath, { recursive: true });
       }
     } catch (error) {
       console.error(`Error updating frontmatter in ${info.filePath}:`, error);
+      throw error;
     }
   }
 
   private findMarkdownFiles(dir: string): string[] {
     const files: string[] = [];
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    const entries = readdirSync(dir, { withFileTypes: true });
     
     for (const entry of entries) {
       const fullPath = path.join(dir, entry.name);
@@ -477,6 +434,41 @@ class GeminiImageGenerator {
     }
     
     return files;
+  }
+
+  public async findMissingCoverImages(directory: string): Promise<FrontmatterImageInfo[]> {
+    const missingImages: FrontmatterImageInfo[] = [];
+    
+    try {
+      const entries = await fs.readdir(directory, { withFileTypes: true });
+      
+      for (const entry of entries) {
+        const fullPath = path.join(directory, entry.name);
+        
+        if (entry.isDirectory() && !entry.name.startsWith('.') && entry.name !== 'node_modules') {
+          const subDirResults = await this.findMissingCoverImages(fullPath);
+          missingImages.push(...subDirResults);
+        } else if (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')) {
+          const content = await fs.readFile(fullPath, 'utf-8');
+          const frontmatter = this.extractFrontmatter(content);
+          const hasCoverImage = frontmatter && frontmatter.coverImage && typeof frontmatter.coverImage === 'string';
+          
+          if (!hasCoverImage) {
+            missingImages.push({
+              filePath: fullPath,
+              frontmatter: frontmatter || {},
+              hasCoverImage: false,
+              expectedImagePath: path.join(path.dirname(fullPath), 'images', path.basename(fullPath, path.extname(fullPath)) + '.png')
+            });
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error finding missing cover images:', error);
+      throw error;
+    }
+    
+    return missingImages;
   }
 }
 
@@ -525,7 +517,7 @@ if (require.main === module) {
       process.exit(1);
     }
 
-    generator.processMarkdownFiles(directory, { numImages, dryRun: isDryRun })
+    generator.processMarkdownFiles(directory)
       .then(() => console.log("Markdown processing complete"))
       .catch(console.error);
   } else if (command === "audit") {

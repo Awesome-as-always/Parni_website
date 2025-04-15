@@ -22,6 +22,11 @@ hide:
 Traditional nursery rhymes, while beloved and memorable, often tell stories that have little educational value for modern children. This collection reimagines classic nursery rhymes to teach actual concepts from science, engineering, and life skills, while maintaining the familiar rhythms and structures that make the original rhymes so engaging and easy to remember.
 
 
+## Listen Along
+
+All songs in this collection are available with audio recordings! You can listen to them on our [SoundCloud channel](https://soundcloud.com/supernalfamily/). Each song page includes an embedded player for easy listening while reading the lyrics.
+
+
 ## Contribute
 
 This is a living collection. Contact us if you want to add some!

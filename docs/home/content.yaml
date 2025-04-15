@@ -1,40 +1,52 @@
 title: Welcome to Ian Derrington's Space
 description: Exploring ideas at the intersection of technology, innovation, and human potential
+
+hero:
+  title: Tomorrow's Innovations
+  subtitle: Exploring ideas at the intersection of technology, innovation, and human potential
+  cta:
+    text: Get in Touch
+    link: /contact
+
+featured_posts:
+  title: Featured Posts
+  description: Latest insights and discoveries
+  # Posts will be dynamically loaded from the most recent ones
+  # You can pin specific posts by adding their slugs here
+  pinned:
+    - musings/growing_corner/wise_songs/five_whys
+    # Add more pinned posts as needed
+
 features:
-  - title: Research & Innovation
-    description: Exploring breakthrough ideas and concepts at the frontier of technology and science
-    icon: lightbulb
-  - title: Technical Writing
-    description: Clear, concise explanations of complex technical concepts and emerging technologies
-    icon: pen
-  - title: Projects & Code
-    description: Open-source contributions and practical implementations of innovative ideas
-    icon: code
-  - title: AI & Machine Learning
-    description: Insights into artificial intelligence, machine learning, and their applications
-    icon: brain
-  - title: Consulting
-    description: Expert guidance on technology strategy and implementation
-    icon: users
-  - title: Education
-    description: Resources and tutorials to help others learn and grow
-    icon: book
+  title: What I Do
+  description: Areas of expertise and focus
+  items:
+    - title: Research & Innovation
+      description: Exploring breakthrough ideas and concepts at the frontier of technology and science
+      icon: lightbulb
+    - title: Technical Writing
+      description: Clear, concise explanations of complex technical concepts and emerging technologies
+      icon: pen
+    - title: Projects & Code
+      description: Open-source contributions and practical implementations of innovative ideas
+      icon: code
+    - title: AI & Machine Learning
+      description: Insights into artificial intelligence, machine learning, and their applications
+      icon: brain
+    - title: Consulting
+      description: Expert guidance on technology strategy and implementation
+      icon: users
+    - title: Education
+      description: Resources and tutorials to help others learn and grow
+      icon: book
+
 cta:
   title: Let's Connect
   description: Interested in collaboration, speaking engagements, or just want to share ideas? Reach out today.
   button:
     text: Get in Touch
     link: /contact
-featured_posts:
-  title: Featured Content
-  description: Explore some of my highlighted work and latest thoughts
-  posts:
-    - slug: musings/growing_corner/wise_songs/five_whys
-      highlight: true
-    - slug: blog/latest-post
-      highlight: true
-    - slug: projects/featured-project
-      highlight: true
+
 content: |
   Welcome to my digital garden - a space where ideas grow and evolve. Here, you'll find a collection of thoughts, research, and projects at the intersection of technology and human potential.
 

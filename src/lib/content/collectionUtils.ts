@@ -59,12 +59,23 @@ export async function prepareGridItems(
     if (pathSegments.length > 1 && !pathSegments[0].endsWith('.md') && !pathSegments[0].endsWith('.mdx')) {
         const folderName = pathSegments[0];
         const folderSlug = `${cleanScopeSlug}/${folderName}`;
-        if (!postsByFolder[folderSlug]) { postsByFolder[folderSlug] = []; }
+        if (!postsByFolder[folderSlug]) { 
+          postsByFolder[folderSlug] = [];
+        }
+        // Add the post and all its child posts to the folder
         postsByFolder[folderSlug].push({
           ...post,
           sectionId: section,
           sectionName: section
         });
+        // If the post has child posts, add them too
+        if (post.childPosts?.length > 0) {
+          postsByFolder[folderSlug].push(...post.childPosts.map(childPost => ({
+            ...childPost,
+            sectionId: section,
+            sectionName: section
+          })));
+        }
     } else if (pathSegments.length === 1 && !post.isIndex) {
          directChildPosts.push({
            ...post,

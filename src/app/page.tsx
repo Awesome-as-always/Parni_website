@@ -9,6 +9,37 @@ import { markdownToHtml } from '@/lib/content/markdown';
 
 const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
 
+interface HomePageContent {
+  title: string;
+  description: string;
+  hero: {
+    title: string;
+    subtitle: string;
+    cta: {
+      text: string;
+      link: string;
+    };
+  };
+  features: {
+    title: string;
+    description: string;
+    items: Array<{
+      title: string;
+      description: string;
+      icon: string;
+    }>;
+  };
+  cta: {
+    title: string;
+    description: string;
+    button: {
+      text: string;
+      link: string;
+    };
+  };
+  content: string;
+}
+
 // Generate metadata from config
 export async function generateMetadata(): Promise<Metadata> {
   const config = loadConfig();
@@ -48,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   // Load the home page content using the resolver
-  let content = await loadPageContent('home');
+  let content = await loadPageContent('home') as HomePageContent;
   
   if (!content) {
     console.error('Error: Home page content not found');
@@ -56,23 +87,35 @@ export default async function Home() {
     content = {
       title: 'Welcome to Ian Derrington\'s Space',
       description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
-      features: [
-        {
-          title: 'Research & Innovation',
-          description: 'Exploring breakthrough ideas and concepts at the frontier of technology and science',
-          icon: 'lightbulb'
-        },
-        {
-          title: 'Technical Writing',
-          description: 'Clear, concise explanations of complex technical concepts and emerging technologies',
-          icon: 'pen'
-        },
-        {
-          title: 'Projects & Code',
-          description: 'Open-source contributions and practical implementations of innovative ideas',
-          icon: 'code'
+      hero: {
+        title: 'Tomorrow\'s Innovations',
+        subtitle: 'Exploring ideas at the intersection of technology, innovation, and human potential',
+        cta: {
+          text: 'Get in Touch',
+          link: '/contact'
         }
-      ],
+      },
+      features: {
+        title: 'What I Do',
+        description: 'Areas of expertise and focus',
+        items: [
+          {
+            title: 'Research & Innovation',
+            description: 'Exploring breakthrough ideas and concepts at the frontier of technology and science',
+            icon: 'lightbulb'
+          },
+          {
+            title: 'Technical Writing',
+            description: 'Clear, concise explanations of complex technical concepts and emerging technologies',
+            icon: 'pen'
+          },
+          {
+            title: 'Projects & Code',
+            description: 'Open-source contributions and practical implementations of innovative ideas',
+            icon: 'code'
+          }
+        ]
+      },
       cta: {
         title: 'Let\'s Connect',
         description: 'Interested in collaboration, speaking engagements, or just want to share ideas? Reach out today.',
@@ -88,7 +131,7 @@ export default async function Home() {
   const html = await markdownToHtml(content.content || '');
 
   // Create components for the home page
-  const CustomFeatures = () => <Features features={content.features || []} />;
+  const CustomFeatures = () => <Features features={content.features?.items || []} />;
   
   const CustomCTA = () => (
     <div className="relative overflow-hidden">

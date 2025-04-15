@@ -41,13 +41,25 @@ export default async function Page({ params }: PageProps) {
     notFound();
   }
 
-  const renderAsCollection = post.isIndex;
+  let renderAsCollection = post.isIndex;
 
   let allItems: CombinedItem[] = [];
   if (renderAsCollection) {
     const childPosts = await getCachedChildPosts(post.slug);
     const scopeSlug = post.slug.replace(/\/index$/, '');
-    allItems = await prepareGridItems(childPosts, scopeSlug);
+    const getAllNestedPosts = async (posts: Post[]): Promise<Post[]> => {
+      const allPosts: Post[] = [];
+      for (const post of posts) {
+        allPosts.push(post);
+        if (post.isIndex || post.childSlugs?.length > 0) {
+          const nestedPosts = await getCachedChildPosts(post.slug);
+          allPosts.push(...await getAllNestedPosts(nestedPosts));
+        }
+      }
+      return allPosts;
+    };
+    const allNestedPosts = await getAllNestedPosts(childPosts);
+    allItems = await prepareGridItems(allNestedPosts, scopeSlug);
   }
 
   const sections = await getCachedSections();
