@@ -457,14 +457,26 @@ main:has(.breadcrumb-container) {
   height: 200px !important;
   overflow: hidden;
   border-radius: var(--card-radius) var(--card-radius) 0 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Image styling */
+.post-card:hover .image-container, 
+.folder-card:hover .image-container {
+  height: 220px !important;
+}
+
 .image-container img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   object-position: center !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.post-card:hover .image-container img,
+.folder-card:hover .image-container img {
+  transform: scale(1.05);
 }
 
 /* Safe image container */
@@ -705,7 +717,7 @@ a.block:before {
 .post-card, .folder-card {
   @apply bg-white dark:bg-gray-800 overflow-visible relative border border-gray-100 dark:border-gray-700;
   position: relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
   min-height: 360px;
@@ -718,71 +730,13 @@ a.block:before {
   perspective: 1000px;
 }
 
-/* Enhanced glow effect */
-.post-card::before,
-.folder-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  background: linear-gradient(
-    135deg,
-    var(--card-glow) 0%,
-    transparent 50%,
-    var(--card-glow) 100%
-  );
-  border-radius: var(--card-radius);
-  opacity: 0;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: -1;
-  pointer-events: none;
-  transform: translateZ(-1px);
-  filter: blur(15px);
+.post-card:hover, .folder-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
 }
 
-.post-card:hover::before,
-.folder-card:hover::before {
-  opacity: 0.5;
-}
-
-/* Ambient glow */
-.post-card::after,
-.folder-card::after {
-  content: '';
-  position: absolute;
-  top: -40px;
-  left: -40px;
-  right: -40px;
-  bottom: -40px;
-  border-radius: var(--card-radius);
-  background: radial-gradient(
-    2000px circle at var(--mouse-x) var(--mouse-y),
-    var(--card-glow),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-  z-index: -2;
-  transform: translateZ(-2px);
-  filter: blur(10px);
-}
-
-.post-card:hover::after,
-.folder-card:hover::after {
-  opacity: 1;
-}
-
-/* Ensure proper stacking context and prevent scroll interference */
-.post-card a.block, .folder-card a.block {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  text-decoration: none;
-  color: inherit;
-  z-index: 1;
-  position: relative;
-  transform: translateZ(0);
-  pointer-events: auto;
+.dark .post-card:hover, .dark .folder-card:hover {
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
 }
 
 /* Card content */
@@ -796,21 +750,35 @@ a.block:before {
   z-index: 1;
   transform: translateZ(0);
   pointer-events: auto;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.post-card:hover .post-card-content,
+.folder-card:hover .folder-card-content {
+  padding-bottom: 1.5rem;
 }
 
 /* Ensure proper touch behavior on mobile */
 @media (hover: none) {
-  .post-card::before,
-  .folder-card::before,
-  .post-card::after,
-  .folder-card::after {
-    display: none;
-  }
-  
   .post-card:hover,
   .folder-card:hover {
     transform: none;
     box-shadow: var(--card-shadow);
+  }
+
+  .post-card:hover .image-container,
+  .folder-card:hover .image-container {
+    height: 200px !important;
+  }
+
+  .post-card:hover .image-container img,
+  .folder-card:hover .image-container img {
+    transform: none;
+  }
+
+  .post-card:hover .post-card-content,
+  .folder-card:hover .folder-card-content {
+    padding-bottom: 1.25rem;
   }
 }
 
