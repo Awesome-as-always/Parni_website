@@ -273,6 +273,27 @@ footer {
   transform: translateY(-100%);
 }
 
+/* Header animations */
+.header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--header-bg, rgba(255, 255, 255, 0.9));
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+.dark .header-wrapper {
+  background: var(--header-bg, rgba(17, 24, 39, 0.9));
+}
+
+.header-wrapper.slide-up {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
 /* Header styles */
 header {
   position: relative;
