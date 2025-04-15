@@ -1,17 +1,17 @@
 ---
 draft: false
 date: 2025-03-12T21:41:16.176Z
-title: Actually Useful Nursery Rhymes
+title: Wise Songs
 description: |
-  A collection of nursery rhymes that are _actually useful_ because they teach
-  real concepts while maintaining the familiar rhythm and structure of classic
-  children's songs.
+  A collection of songs that harness the power of music to enhance learning and memory,
+  teaching important concepts through melody and rhythm in ways that traditional
+  instruction cannot match.
 coverImage:
   url: ./images/index-3.png
   alt: >-
-    A vibrant collage showing children learning through nursery rhymes, with
-    scientific concepts like atoms, cells, and stars woven into traditional
-    nursery rhyme scenes
+    A vibrant collage showing children and adults learning through music, with
+    concepts from science, mathematics, and life skills woven into musical
+    notation and instruments
   caption: Generated illustration
 hide:
   - navigation

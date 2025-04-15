@@ -74,9 +74,7 @@ tags:
   - value-creation
   - digital-waste
   - collaboration
-hide:
-  - navigation
-  - toc
+
 ---
 
 
