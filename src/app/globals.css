@@ -125,23 +125,33 @@
     --card-glow: rgba(96, 165, 250, 0.5);
     --card-border: rgba(96, 165, 250, 0.7);
   }
-}
 
-/* Base layout structure */
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-}
+  /* Base layout structure */
+  html {
+    background-color: white;
+    color: rgb(17, 24, 39);
+  }
 
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  position: relative;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  .dark html {
+    background-color: rgb(17, 24, 39);
+    color: rgb(243, 244, 246);
+  }
+
+  body {
+    background-color: white;
+    color: rgb(17, 24, 39);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dark body {
+    background-color: rgb(17, 24, 39);
+    color: rgb(243, 244, 246);
+  }
 }
 
 /* Main layout container */

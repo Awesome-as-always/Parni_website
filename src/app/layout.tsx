@@ -36,7 +36,7 @@ export default async function RootLayout({
   
   return (
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>
+      <body className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <div className={inter.className}>
           <Providers>
             <PageLayout sections={orderedSections}>
