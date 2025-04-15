@@ -1,0 +1,47 @@
+name: Site Audit
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 0 * * 0'  # Run weekly
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '18'
+        
+    - name: Install dependencies
+      run: |
+        npm ci
+        npm install -g lighthouse chrome-launcher
+        
+    - name: Build site
+      run: npm run build
+        
+    - name: Start server
+      run: npm run start & npx wait-on http://localhost:3000
+      
+    - name: Run audits
+      run: node audit_site.js
+      
+    - name: Upload audit results
+      uses: actions/upload-artifact@v2
+      with:
+        name: audit-reports
+        path: audit-reports/
+        
+    - name: Check performance thresholds
+      run: |
+        PERF_SCORE=$(node -e "const report = require('./audit-reports/latest.json'); process.exit(report.categories.performance.score < 0.8 ? 1 : 0)")
+        if [ $? -eq 1 ]; then
+          echo "Performance score below threshold"
+          exit 1
+        fi 

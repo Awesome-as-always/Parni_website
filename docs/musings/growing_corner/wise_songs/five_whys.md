@@ -1,0 +1,77 @@
+---
+title: 'Five Little Whys: Finding Root Causes'
+description: >-
+  A children's song that teaches the problem-solving technique of asking 'why'
+  five times to discover root causes
+date: '2023-11-21'
+author: Nursery Wisdom Collective
+tags:
+  - Problem Solving
+  - Critical Thinking
+  - Root Cause Analysis
+  - Five Whys
+  - Learning Songs
+coverImage: ./images/five_whys.jpg
+bullets:
+  - Introduces the 'Five Whys' problem-solving technique in a fun, memorable way
+  - Teaches children to look beyond surface problems to find deeper causes
+  - Encourages critical thinking and analytical skills
+  - Uses a relatable example of a wet teddy bear to demonstrate the technique
+shareBlurbs:
+  facebook: >-
+    Help your little ones develop problem-solving skills with this delightful
+    song about the 'Five Whys' technique! Perfect for raising curious,
+    analytical thinkers who don't just accept problems but solve them at their
+    root.
+  twitter: >-
+    Teaching kids to be problem solvers! This 'Five Little Whys' song makes root
+    cause analysis fun and memorable. #ChildDevelopment #CriticalThinking
+    #ParentingTips
+  linkedin: >-
+    Introducing critical thinking early: How the 'Five Whys' technique can be
+    taught to children through song, developing valuable problem-solving skills
+    that will serve them throughout life and future careers.
+hide:
+  - navigation
+  - toc
+---
+
+
+
+Five little whys, five little whys,
+Dig down deep to find what lies
+Beneath the surface, oh so shy,
+One, two, three, four, five little whys!
+
+Little Detective Why asks once, asks twice,
+Digging deeper with each "why" so nice.
+"Why is my teddy bear wet today?"
+"It fell in the puddle while at play."
+
+Five little whys, five little whys,
+Dig down deep to find what lies
+Beneath the surface, oh so shy,
+One, two, three, four, five little whys!
+
+"But why was teddy near the puddle there?"
+"Because you left him on the garden chair."
+"Why did I leave him on the chair outside?"
+"You were called for lunch and ran inside."
+
+Five little whys, five little whys,
+Dig down deep to find what lies
+Beneath the surface, oh so shy,
+One, two, three, four, five little whys!
+
+"Why didn't I remember to bring him in?"
+"You were so hungry when lunch did begin."
+"Why was I hungry and in such a rush?"
+"You skipped your breakfast in the morning rush."
+
+Five little whys, five little whys,
+Dig down deep to find what lies
+Beneath the surface, oh so shy,
+One, two, three, four, five little whys!
+
+Root causes found through patient tries,
+That's the magic of five little whys!

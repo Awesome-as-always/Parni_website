@@ -62,3 +62,32 @@ yarn-error.log*
 
 # Archive
 archive/
+
+# IDE
+.cursor/
+.vscode/
+.idea/
+
+# Build and Cache
+.turbo/
+.next/
+node_modules/
+dist/
+build/
+
+# Environment
+.env*
+!.env.example
+
+# OS
+.DS_Store
+*.pem
+
+# Debug and Reports
+*.log
+npm-debug.log*
+audit-reports/
+diffs.txt
+
+# Generated files
+media/generated/
