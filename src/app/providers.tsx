@@ -38,7 +38,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const [posts, setPosts] = React.useState<Post[]>([]);
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider 
+      attribute="class" 
+      defaultTheme="light"
+      storageKey="blog-theme-preference"
+      enableSystem={false}
+    >
       <BlogContext.Provider value={{ posts, setPosts }}>
         <PostsLoader>
           {children}
