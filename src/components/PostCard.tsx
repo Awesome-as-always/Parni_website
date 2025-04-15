@@ -24,57 +24,53 @@ interface PostCardProps {
 }
 
 export default function PostCard({ post, section, showDate = true, imagePath, priority = false }: PostCardProps) {
-  const [excerptHtml, setExcerptHtml] = React.useState<string>('');
-  const title = post.metadata.title;
-  const excerpt = post.excerpt || post.metadata.description;
-  const date = post.metadata.date;
-  
-  // Get the alt text from coverImage if it's an object, otherwise use the title
-  const coverImage = post.metadata.coverImage;
-  const imageAlt = typeof coverImage === 'object' ? coverImage.alt : title;
+  const { title, description, date, tags } = post.metadata;
+  const formattedDate = date ? new Date(date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  }) : null;
 
-  React.useEffect(() => {
-    if (excerpt) {
-      markdownToHtml(excerpt).then(html => {
-        setExcerptHtml(html);
-      });
-    }
-  }, [excerpt]);
+  const showTags = section === 'blog' && tags && tags.length > 0;
 
   return (
-    <div className="post-card w-full h-full relative group">
+    <div className="post-card group">
       <Link href={`/${post.slug}`} className="block h-full">
-        <div className="post-card-image-container">
-          <SafeImage 
-            src={imagePath}
-            alt={imageAlt || 'Post image'}
+        <div className="image-container">
+          <SafeImage
+            src={imagePath || ''}
+            alt={title}
             width={300}
             height={200}
-            className="post-card-image"
+            className="object-cover"
             priority={priority}
           />
         </div>
-        <div className="post-card-content">
-          <h3 className="post-card-title">{title}</h3>
-          {excerptHtml && (
-            <div 
-              className="post-card-description"
-              dangerouslySetInnerHTML={{ __html: excerptHtml }}
-            />
+        <div className="content">
+          <h3 className="title">{title}</h3>
+          {showDate && formattedDate && (
+            <span className="date">{formattedDate}</span>
           )}
-          {showDate && date && (
-            <div className="post-card-date">
-              {formatDate(date)}
+          {description && (
+            <p className="description">{description}</p>
+          )}
+          {showTags && (
+            <div className="tags">
+              {tags.slice(0, 3).map((tag, index) => (
+                <span key={index} className="tag">{tag}</span>
+              ))}
+              {tags.length > 3 && (
+                <span className="tag">+{tags.length - 3}</span>
+              )}
             </div>
           )}
         </div>
       </Link>
-      
       <div className="card-share-button">
         <SocialShare
           title={title}
-          description={excerpt}
-          tags={post.metadata.tags}
+          description={description}
+          tags={showTags ? tags : undefined}
           isCircular={true}
           isCompact={true}
         />

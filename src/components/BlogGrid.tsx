@@ -144,14 +144,24 @@ export default function BlogGrid({
           }
         }
       },
-      { threshold: 0.1 }
+      { 
+        root: null,
+        rootMargin: '100px',
+        threshold: 0.5
+      }
     );
     
-    if (observerTarget.current) {
-      observer.observe(observerTarget.current);
+    const target = observerTarget.current;
+    if (target) {
+      observer.observe(target);
     }
     
-    return () => observer.disconnect();
+    return () => {
+      if (target) {
+        observer.unobserve(target);
+      }
+      observer.disconnect();
+    };
   }, [hasMore, loadMorePosts, loading, noMorePosts]);
 
   const handleTagClick = useCallback((tagSlug: string) => {
@@ -275,7 +285,7 @@ export default function BlogGrid({
 
       {/* Posts grid */}
       {filteredPosts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid justify-items-stretch gap-8 md:gap-10">
           {filteredPosts.map((post, index) => {
             const imagePath = (() => {
               // Get the section from the post's slug
@@ -305,10 +315,10 @@ export default function BlogGrid({
             })();
 
             return (
-              <div key={post.slug} className="w-full">
+              <div key={post.slug}>
                 <PostCard
                   post={post}
-                  section={post.slug.split('/')[0]}
+                  section="blog"
                   showDate={true}
                   imagePath={imagePath}
                   priority={index === 0}
@@ -325,7 +335,11 @@ export default function BlogGrid({
 
       {/* Loading indicator and observer target */}
       {hasMore && !noMorePosts && (
-        <div ref={observerTarget} className="w-full py-8 text-center">
+        <div 
+          ref={observerTarget}
+          className="w-full py-8 text-center mt-8"
+          style={{ minHeight: '100px' }}
+        >
           {loading ? (
             <div className="flex justify-center items-center space-x-2">
               <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
@@ -333,7 +347,7 @@ export default function BlogGrid({
               <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce delay-150"></div>
             </div>
           ) : (
-            <span className="text-gray-500 dark:text-gray-400">Scroll for more</span>
+            <span className="text-gray-500 dark:text-gray-400">Loading more posts...</span>
           )}
         </div>
       )}

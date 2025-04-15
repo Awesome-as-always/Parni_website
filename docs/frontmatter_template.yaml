@@ -14,61 +14,65 @@ author:
   title: "Author Title" # Author's role or title
   image: "/images/authors/author_image.png" # Path to author's profile image
 
-# Categorization
-categories:           # [Required] At least one category
+# [Required] Content Classification
+contentType: # [Required] Primary content type (pick one)
+  - "article"    # Standard article
+  - "song"       # Musical content
+  - "story"      # Narrative content
+  - "tutorial"   # Educational content
+  - "research"   # Research paper or analysis
+  - "review"     # Review or critique
+  - "opinion"    # Opinion piece
+  - "news"       # News article
+
+# [Required] Categorization
+categories:           # [Required] Broad topic areas (1-3 categories)
   - "Category 1"
   - "Category 2"
-tags:                # Related topics for more granular categorization
-  - "tag1"
-  - "tag2"
-  - "tag3"
+
+# [Required] Core Tags
+tags:                # [Required] Specific topic identifiers (3-7 tags)
+  - "primary-topic"
+  - "secondary-topic"
+  - "specific-focus"
+
+# Media Elements
+mediaTypes:          # Types of media included in the content
+  - "text"          # Written content
+  - "image"         # Contains images
+  - "audio"         # Has audio content
+  - "video"         # Contains video
+  - "interactive"   # Has interactive elements
 
 # Visual Elements
-# coverMedia can be a single object or an array of media objects
-coverMedia:
-  - type: "sound"   # First media item (e.g. enhanced version)
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/your-audio-enhanced"
-    soundOptions:
-      autoPlay: false
-      hideRelated: true
-      showComments: false
-      showUser: true
-      showReposts: false
-      visual: true
-  - type: "sound"   # Second media item (e.g. simple version)
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/your-audio-simple"
-    soundOptions:
-      autoPlay: false
-      hideRelated: true
-      showComments: false
-      showUser: true
-      showReposts: false
-      visual: true
-  - type: "video"   # Example video media
-    url: "https://youtu.be/your-video-id"
-    alt: "Alt text for accessibility"
-    caption: "Caption text"
-    posterImage: "./images/poster.jpg"
-    autoplay: false
-    muted: true
-    loop: false
-    controls: true
-  - type: "image"   # Example image media
-    url: "./images/your-image.jpg"
-    alt: "Alt text for image"
-    caption: "Image caption"
-    remote_url: ""
-
-# Legacy coverImage (used as fallback if coverMedia is not present)
 coverImage:
   url: "./images/cover.jpg"
   alt: "Alt text for image"
   caption: "Image caption"
   remote_url: "" # Remote URL after media sync
 
-# Series Information (if post is part of a series)
+# Media Content
+mediaContent:        # Detailed media specifications
+  - type: "sound"   # audio type
+    platform: "soundcloud"  # hosting platform
+    url: "https://soundcloud.com/your-audio"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
+  - type: "video"   # video type
+    platform: "youtube"
+    url: "https://youtu.be/your-video-id"
+    options:
+      autoplay: false
+      muted: true
+      loop: false
+      controls: true
+
+# Series Information
 series:
   name: "Series Name"    # Name of the series
   order: 1              # Order in the series
@@ -105,10 +109,15 @@ metadata:
 # date: "2024-02-03"
 # description: "The Next Evolution to Enable AI-Native Companies"
 # draft: true
+# contentType: "article"
 # categories:
-#   - Business
-#   - Technology
-# author:
-#   name: "Ian Derrington"
-#   image: "/images/authors/i_logo.png"
+#   - "Technology"
+#   - "Business"
+# tags:
+#   - "organization"
+#   - "automation"
+#   - "future-of-work"
+# mediaTypes:
+#   - "text"
+#   - "image"
 # --- 

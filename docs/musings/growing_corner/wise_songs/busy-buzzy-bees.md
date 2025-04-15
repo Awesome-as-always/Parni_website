@@ -3,25 +3,28 @@ title: "Busy Buzzy Bees"
 date: "2025-04-13"
 description: "A delightful children's song about the fascinating world of bees, their hive life, and honey-making process"
 draft: false
+contentType: "song"
 categories:
-  - "Wise Songs"
+  - "Education"
   - "Nature"
-  - "Children's Songs"
 tags:
-  - "bees"
   - "insects"
-  - "nature"
-  - "educational"
+  - "biology"
+  - "music"
   - "children"
+mediaTypes:
+  - "text"
+  - "audio"
+  - "image"
 coverImage:
   url: "./images/beez.jpeg"
   alt: "Busy buzzing bee collecting pollen"
   caption: "A honey bee at work"
-coverMedia:
+mediaContent:
   - type: "sound"
-    soundType: "soundcloud"
+    platform: "soundcloud"
     url: "https://soundcloud.com/supernalfamily/busy-buzzy-bees"
-    soundOptions:
+    options:
       autoPlay: false
       hideRelated: true
       showComments: false

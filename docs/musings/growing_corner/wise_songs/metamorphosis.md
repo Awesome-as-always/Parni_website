@@ -1,29 +1,30 @@
 ---
 title: "Scutter to Flutter: A Butterfly's Journey"
-date: "2025-04-15"
+date: "2024-04-13"
 description: "A musical journey through the amazing transformation of a butterfly, teaching children about metamorphosis and life cycles"
 draft: false
+contentType: "song"
 categories:
-  - "Wise Songs"
+  - "Education"
   - "Nature"
-  - "Children's Songs"
 tags:
-  - "butterflies"
-  - "metamorphosis"
-  - "life cycles"
-  - "nature"
-  - "insects"
-  - "educational"
+  - "biology"
+  - "music"
+  - "science"
   - "children"
+mediaTypes:
+  - "text"
+  - "audio"
+  - "image"
 coverImage:
   url: "./images/metamorphasis.jpeg"
   alt: "Beautiful stages of butterfly metamorphosis"
   caption: "The magical transformation from caterpillar to butterfly"
-coverMedia:
+mediaContent:
   - type: "sound"
-    soundType: "soundcloud"
+    platform: "soundcloud"
     url: "https://soundcloud.com/supernalfamily/metamorphasis"
-    soundOptions:
+    options:
       autoPlay: false
       hideRelated: true
       showComments: false

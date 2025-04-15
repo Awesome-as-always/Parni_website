@@ -145,6 +145,7 @@
     flex-direction: column;
     position: relative;
     overflow-y: auto;
+    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -373,11 +374,16 @@ main:has(.breadcrumb-container) {
 /* Container adjustments */
 .container {
   width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  overflow: visible;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
 }
 
 /* Mobile-specific container adjustments */
@@ -414,24 +420,26 @@ main:has(.breadcrumb-container) {
 /* Grid layout */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
+  padding: 1rem;
 }
 
 @media (min-width: 1024px) {
   .grid {
-    grid-template-columns: repeat(auto-fill, minmax(280px, calc(25% - 1rem))); /* Ensures max 4 columns */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2.5rem;
   }
 }
 
 @media (max-width: 768px) {
   .grid {
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1rem;
-    padding: 0 0.5rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1rem;
   }
 }
 
@@ -708,72 +716,65 @@ a.block:before {
 }
 
 /* Base card styles */
-.post-card, .folder-card {
-  @apply bg-white dark:bg-gray-800 overflow-visible relative border border-gray-100 dark:border-gray-700;
-  position: relative;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
-  min-height: 360px;
+.post-card {
+  @apply relative flex flex-col w-full bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden;
+  transition: all 0.2s ease-in-out;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  will-change: transform, box-shadow;
-  isolation: isolate;
-  transform-style: preserve-3d;
-  perspective: 1000px;
 }
 
-.post-card:hover, .folder-card:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+.post-card:hover {
+  @apply border-blue-400 dark:border-blue-500;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
-.dark .post-card:hover, .dark .folder-card:hover {
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+.post-card .image-container {
+  @apply relative w-full h-[200px] overflow-hidden;
 }
 
-/* Card content */
-.post-card-content, .folder-card-content {
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 180px;
-  position: relative;
-  z-index: 1;
-  transform: translateZ(0);
-  pointer-events: auto;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.post-card .image-container img {
+  @apply w-full h-full object-cover transition-transform duration-300;
 }
 
-.post-card:hover .post-card-content,
-.folder-card:hover .folder-card-content {
-  padding-bottom: 1.5rem;
+.post-card:hover .image-container img {
+  transform: scale(1.03);
 }
 
-/* Ensure proper touch behavior on mobile */
-@media (hover: none) {
-  .post-card:hover,
-  .folder-card:hover {
-    transform: none;
-    box-shadow: var(--card-shadow);
-  }
+.post-card .content {
+  @apply flex flex-col flex-grow p-5;
+}
 
-  .post-card:hover .image-container,
-  .folder-card:hover .image-container {
-    height: 200px !important;
-  }
+.post-card .title {
+  @apply text-xl font-bold mb-2 text-gray-900 dark:text-gray-100 line-clamp-2 transition-colors;
+}
 
-  .post-card:hover .image-container img,
-  .folder-card:hover .image-container img {
-    transform: none;
-  }
+.post-card:hover .title {
+  @apply text-blue-600 dark:text-blue-400;
+}
 
-  .post-card:hover .post-card-content,
-  .folder-card:hover .folder-card-content {
-    padding-bottom: 1.25rem;
-  }
+.post-card .date {
+  @apply text-sm text-gray-600 dark:text-gray-400 mb-3;
+}
+
+.post-card .description {
+  @apply text-base text-gray-700 dark:text-gray-300 mb-4 line-clamp-3;
+}
+
+.post-card .tags {
+  @apply mt-auto flex flex-wrap gap-2;
+}
+
+.post-card .tag {
+  @apply px-2 py-1 text-sm rounded-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 whitespace-nowrap;
+}
+
+/* Remove old hover expansion effects */
+.post-card:hover .image-container {
+  height: 200px !important;
+}
+
+.post-card .image-container {
+  height: 200px !important;
 }
 
 /* Post date and folder count styling */
