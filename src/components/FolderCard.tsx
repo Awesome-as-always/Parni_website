@@ -6,6 +6,7 @@ import SafeImage from './SafeImage';
 import SocialShare from './SocialShare';
 import { Post } from '@/lib/content';
 import { DEFAULT_IMAGES } from '@/lib/constants';
+import { markdownToHtml } from '@/lib/content/markdown';
 
 interface CoverImage {
   url: string;
@@ -25,18 +26,26 @@ interface FolderCardProps {
 }
 
 export default function FolderCard({ item, section, defaultImage }: FolderCardProps) {
+  const [excerptHtml, setExcerptHtml] = React.useState<string>('');
   const folderTitle = item.indexPost?.metadata.title || 
     item.slug.charAt(0).toUpperCase() + item.slug.slice(1).replace(/-/g, ' ');
   
   const postCount = item.posts.length;
-  const folderExcerpt = item.indexPost?.excerpt?.replace(/<[^>]*>/g, '') || 
-    item.indexPost?.metadata.description;
+  const folderExcerpt = item.indexPost?.excerpt || item.indexPost?.metadata.description;
   
   // Get image path from coverImage first, then fall back to image
   const coverImage = item.indexPost?.metadata.coverImage;
   const imagePath = coverImage 
     ? (typeof coverImage === 'string' ? coverImage : coverImage.url)
     : (item.indexPost?.metadata.image || defaultImage);
+
+  React.useEffect(() => {
+    if (folderExcerpt) {
+      markdownToHtml(folderExcerpt).then(html => {
+        setExcerptHtml(html);
+      });
+    }
+  }, [folderExcerpt]);
 
   // Handle relative paths
   const finalImagePath = (() => {
@@ -76,8 +85,11 @@ export default function FolderCard({ item, section, defaultImage }: FolderCardPr
         </div>
         <div className="folder-card-content">
           <h3 className="folder-card-title">{folderTitle}</h3>
-          {folderExcerpt && (
-            <p className="folder-card-description">{folderExcerpt}</p>
+          {excerptHtml && (
+            <div 
+              className="folder-card-description"
+              dangerouslySetInnerHTML={{ __html: excerptHtml }}
+            />
           )}
           <div className="folder-card-action">
             <span>Browse {postCount} {postCount === 1 ? 'post' : 'posts'}</span>

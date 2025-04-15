@@ -7,6 +7,7 @@ import { formatDate } from '@/lib/utils/dates';
 import SocialShare from './SocialShare';
 import { Post } from '@/lib/content';
 import { DEFAULT_IMAGES } from '@/lib/constants';
+import { markdownToHtml } from '@/lib/content/markdown';
 
 interface CoverImage {
   url: string;
@@ -23,13 +24,22 @@ interface PostCardProps {
 }
 
 export default function PostCard({ post, section, showDate = true, imagePath, priority = false }: PostCardProps) {
+  const [excerptHtml, setExcerptHtml] = React.useState<string>('');
   const title = post.metadata.title;
-  const excerpt = post.excerpt?.replace(/<[^>]*>/g, '') || post.metadata.description;
+  const excerpt = post.excerpt || post.metadata.description;
   const date = post.metadata.date;
   
   // Get the alt text from coverImage if it's an object, otherwise use the title
   const coverImage = post.metadata.coverImage;
   const imageAlt = typeof coverImage === 'object' ? coverImage.alt : title;
+
+  React.useEffect(() => {
+    if (excerpt) {
+      markdownToHtml(excerpt).then(html => {
+        setExcerptHtml(html);
+      });
+    }
+  }, [excerpt]);
 
   return (
     <div className="post-card w-full h-full relative group">
@@ -46,8 +56,11 @@ export default function PostCard({ post, section, showDate = true, imagePath, pr
         </div>
         <div className="post-card-content">
           <h3 className="post-card-title">{title}</h3>
-          {excerpt && (
-            <p className="post-card-description">{excerpt}</p>
+          {excerptHtml && (
+            <div 
+              className="post-card-description"
+              dangerouslySetInnerHTML={{ __html: excerptHtml }}
+            />
           )}
           {showDate && date && (
             <div className="post-card-date">

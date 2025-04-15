@@ -285,35 +285,60 @@ export async function generateExcerpt(content: string, maxLength: number = 160, 
     if (firstParagraphMatch && firstParagraphMatch[1]) {
       const firstParagraph = firstParagraphMatch[1].trim();
       
-      // Remove any markdown formatting for length calculation
+      // Calculate length without markdown formatting for length check only
       const plainText = firstParagraph
-        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Remove links
-        .replace(/[*_~`]/g, '') // Remove emphasis markers
-        .replace(/#+\s/g, '') // Remove headings
-        .trim();
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Keep link text
+        .replace(/[*_~`#]/g, ''); // Remove markdown markers for length calculation only
       
       if (plainText.length <= maxLength) {
-        excerptMarkdown = firstParagraph; // Return with markdown intact
+        excerptMarkdown = firstParagraph; // Use full markdown paragraph
       } else {
-        // For longer content, we'll need to truncate
-        // This is more complex with markdown, so we'll just return a truncated plain text
-        excerptMarkdown = plainText.slice(0, maxLength - 3) + '...';
+        // Find a good breaking point in the original markdown
+        let currentLength = 0;
+        let breakIndex = firstParagraph.length;
+        let inMarkdown = false;
+        let markdownBuffer = '';
+        
+        for (let i = 0; i < firstParagraph.length; i++) {
+          const char = firstParagraph[i];
+          
+          if (char === '[' || char === '*' || char === '_' || char === '`') {
+            inMarkdown = true;
+            markdownBuffer += char;
+            continue;
+          }
+          
+          if (inMarkdown) {
+            markdownBuffer += char;
+            if (char === ']' || char === '*' || char === '_' || char === '`') {
+              inMarkdown = false;
+              // Only count the actual text length, not the markdown
+              currentLength += markdownBuffer.replace(/[\[\]_*`]/g, '').length;
+              markdownBuffer = '';
+            }
+            continue;
+          }
+          
+          currentLength++;
+          if (currentLength > maxLength - 3) {
+            // Find the last space before this point
+            const lastSpace = firstParagraph.lastIndexOf(' ', i);
+            if (lastSpace !== -1) {
+              breakIndex = lastSpace;
+            } else {
+              breakIndex = i;
+            }
+            break;
+          }
+        }
+        
+        excerptMarkdown = firstParagraph.slice(0, breakIndex).trim() + '...';
       }
     }
   }
   
-  // Convert the excerpt markdown to HTML
-  if (excerptMarkdown) {
-    try {
-      return await markdownToHtml(excerptMarkdown);
-    } catch (error) {
-      logger.error(`Error converting excerpt to HTML: ${error}`);
-      return excerptMarkdown; // Fallback to the markdown if conversion fails
-    }
-  }
-  
-  // Fallback to empty excerpt
-  return '';
+  // Return the markdown directly instead of converting to HTML
+  return excerptMarkdown || '';
 }
 
 // Define Zod schema for ChatSegmentMetadata
