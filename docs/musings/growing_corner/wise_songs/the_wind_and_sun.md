@@ -3,7 +3,7 @@ title: 'The Wind and the Sun'
 description: >-
   A reimagined version of the classic fable that teaches children about the
   power of gentleness and kindness over force
-date: '2023-11-22'
+date: '2025-04-09'
 author: Nursery Wisdom Collective
 tags:
   - Fables

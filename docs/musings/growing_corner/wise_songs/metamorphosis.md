@@ -1,6 +1,6 @@
 ---
 title: "Scutter to Flutter: A Butterfly's Journey"
-date: "2024-04-13"
+date: "2025-04-15"
 description: "A musical journey through the amazing transformation of a butterfly, teaching children about metamorphosis and life cycles"
 draft: false
 categories:

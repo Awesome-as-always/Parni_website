@@ -1,7 +1,7 @@
 ---
 title: "The Boy Who Cried Wolf"
 description: "A reimagined version of the classic fable that teaches both honesty and the importance of community safety systems"
-date: "2023-11-15"
+date: "2025-04-08"
 author: "Nursery Wisdom Collective"
 tags:
   - "Fables"

@@ -3,7 +3,7 @@ title: The Tortoise and the Hare
 description: >-
   A reimagined version of the classic fable that teaches children about the
   value of persistence, patience, and steady effort
-date: '2023-11-20'
+date: '2025-04-08'
 author: Nursery Wisdom Collective
 tags:
   - Fables

@@ -1,6 +1,6 @@
 ---
 title: "What Is WiFi?"
-date: "2024-04-13"
+date: "2025-04-14"
 description: "A children's song explaining the invisible magic of WiFi and how it connects us to the internet and each other"
 draft: false
 categories:

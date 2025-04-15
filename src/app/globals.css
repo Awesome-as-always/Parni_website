@@ -411,15 +411,28 @@ main:has(.breadcrumb-container) {
   overflow: visible;
 }
 
-/* Card grid layout */
+/* Grid layout */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
   width: 100%;
-  max-width: 1600px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, calc(25% - 1rem))); /* Ensures max 4 columns */
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    padding: 0 0.5rem;
+  }
 }
 
 /* Card wrapper */
