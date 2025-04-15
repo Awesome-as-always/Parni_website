@@ -165,10 +165,11 @@
 main {
   flex: 1 0 auto; /* This ensures main content pushes footer down */
   width: 100%;
-  padding-top: calc(var(--header-height) + 1rem);
+  padding-top: calc(var(--header-height) + 0.5rem);
   position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
 }
 
 /* Footer positioning */
@@ -318,13 +319,13 @@ header {
 
 /* Ensure proper main content spacing */
 main {
-  padding-top: calc(var(--header-height) + 1rem);
+  padding-top: calc(var(--header-height) + 0.5rem);
   min-height: 100vh;
 }
 
 /* When breadcrumbs are present */
 main:has(.breadcrumb-container) {
-  padding-top: calc(var(--header-height) + 0.5rem);
+  padding-top: var(--header-height);
 }
 
 /* Share button styles */

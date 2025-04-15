@@ -11,7 +11,7 @@ categories:
   - Business
 author: Ian Derrington
 coverImage:
-  url: ./images/index.png
+  url: ./images/markets_and_value.jpeg
   alt: Illustration for index
   caption: Generated illustration
 bullets:

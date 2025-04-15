@@ -34,7 +34,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
       <div className={`header-wrapper sticky top-0 z-40 ${headerClass}`}>
         <Header sections={sections} />
       </div>
-      <main className="flex-grow pt-6">
+      <main className="flex-grow">
         {children}
       </main>
       <Footer ref={footerRef} />
