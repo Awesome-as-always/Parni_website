@@ -11,7 +11,18 @@ tags:
   - Root Cause Analysis
   - Five Whys
   - Learning Songs
-coverImage: ./images/five_whys.jpg
+coverImage: ./images/five_whys.jpeg
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/five-little-whys-five-little"
+    soundOptions:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
 bullets:
   - Introduces the 'Five Whys' problem-solving technique in a fun, memorable way
   - Teaches children to look beyond surface problems to find deeper causes

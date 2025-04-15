@@ -3,12 +3,14 @@ import dynamic from 'next/dynamic';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
+import { BlogPostProps } from '@/lib/getBlogPosts';
 
-// Dynamically import components that use client-side functionality
+// Dynamically import components
 const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
 const FeatureCard = dynamic(() => import('@/components/home/FeatureCard'), { ssr: true });
+const BlogCard = dynamic(() => import('@/components/BlogCard'), { ssr: true });
 
-// SVG icons (you could also move these to a separate file)
+// SVG icons
 const LightbulbIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M9 18h6"></path>
@@ -125,6 +127,114 @@ const ParticleBackground = () => {
   return <div ref={mountRef} className="fixed inset-0 z-0" />;
 };
 
+// Featured Posts Carousel
+const FeaturedPosts = ({ posts }: { posts: BlogPostProps[] }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % posts.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [posts.length]);
+
+  return (
+    <div className="w-full max-w-7xl mx-auto px-4 py-12">
+      <h2 className="text-3xl font-bold mb-8 text-gray-900 dark:text-gray-100">Featured Posts</h2>
+      <div className="relative">
+        <div className="overflow-hidden">
+          <motion.div
+            className="flex"
+            animate={{ x: `-${currentIndex * 100}%` }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          >
+            {posts.map((post) => (
+              <div key={post.slug} className="w-full flex-shrink-0 px-2">
+                <BlogCard post={post} showDate={true} />
+              </div>
+            ))}
+          </motion.div>
+        </div>
+        <div className="flex justify-center mt-4 gap-2">
+          {posts.map((_, index) => (
+            <button
+              key={index}
+              className={`w-2 h-2 rounded-full transition-colors ${
+                index === currentIndex
+                  ? 'bg-blue-600'
+                  : 'bg-gray-300 dark:bg-gray-700'
+              }`}
+              onClick={() => setCurrentIndex(index)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Mock featured posts - replace with actual data
+const mockFeaturedPosts: BlogPostProps[] = [
+  {
+    slug: 'post-1',
+    title: 'Featured Post 1',
+    date: '2024-03-20',
+    content: '',
+    htmlContent: '',
+    excerpt: 'Description of featured post 1',
+    description: 'Description of featured post 1',
+    categories: ['Technology'],
+    bullets: [],
+    draft: false,
+    path: ['blog'],
+    childPosts: [],
+    childSlugs: [],
+    displayStyle: 'standard',
+    hierarchicalSlug: 'blog/post-1',
+    coverImage: '/images/default.jpg',
+    author: 'Ian Derrington',
+    authorImage: '/images/authors/i_logo.png',
+    authorBio: '',
+    readingTime: '5 min',
+    tags: ['tech'],
+    isIndexFile: false,
+    shareBlurbs: {
+      twitter: '',
+      facebook: '',
+      linkedin: ''
+    }
+  },
+  {
+    slug: 'post-2',
+    title: 'Featured Post 2',
+    date: '2024-03-19',
+    content: '',
+    htmlContent: '',
+    excerpt: 'Description of featured post 2',
+    description: 'Description of featured post 2',
+    categories: ['Innovation'],
+    bullets: [],
+    draft: false,
+    path: ['blog'],
+    childPosts: [],
+    childSlugs: [],
+    displayStyle: 'standard',
+    hierarchicalSlug: 'blog/post-2',
+    coverImage: '/images/default.jpg',
+    author: 'Ian Derrington',
+    authorImage: '/images/authors/i_logo.png',
+    authorBio: '',
+    readingTime: '5 min',
+    tags: ['innovation'],
+    isIndexFile: false,
+    shareBlurbs: {
+      twitter: '',
+      facebook: '',
+      linkedin: ''
+    }
+  }
+];
+
 // The actual page component
 export default function HomePage() {
   const containerRef = useRef(null);
@@ -165,7 +275,7 @@ export default function HomePage() {
   const opacityProgress = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.5, 0]);
 
   return (
-    <div ref={containerRef} className="relative min-h-screen bg-black text-white overflow-hidden">
+    <div ref={containerRef} className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
       <ParticleBackground />
       
       {/* Custom cursor */}
@@ -184,52 +294,41 @@ export default function HomePage() {
         }}
       />
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4">
+      {/* Hero Section */}
+      <div className="relative min-h-screen flex items-center justify-center">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white dark:to-gray-900 z-10" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="text-center"
+          className="relative z-20 text-center px-4 max-w-4xl mx-auto"
         >
           <h1 className="text-6xl md:text-8xl font-black mb-6">
-            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
+            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">
               Tomorrow's
             </span>
-            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-purple-500 via-pink-500 to-red-500">
+            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400">
               Innovations
             </span>
           </h1>
-          
-          <motion.div 
-            className="flex flex-wrap justify-center gap-4 mt-12"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
+          <p className="text-xl md:text-2xl mb-8 text-gray-700 dark:text-gray-300">
+            Exploring ideas at the intersection of technology, innovation, and human potential
+          </p>
+          <Link
+            href="/contact"
+            className="inline-block px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600"
           >
-            {[
-              { text: "Explore", href: "/blog", color: "from-blue-500 to-purple-500" },
-              { text: "Create", href: "/projects", color: "from-purple-500 to-pink-500" },
-              { text: "Connect", href: "/contact", color: "from-pink-500 to-red-500" }
-            ].map((item, index) => (
-              <motion.div
-                key={item.text}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative group"
-              >
-                <Link href={item.href}>
-                  <motion.div 
-                    className={`relative px-8 py-4 rounded-full bg-gradient-to-r ${item.color} opacity-20 group-hover:opacity-100 transition-opacity duration-300`}
-                  />
-                  <span className="absolute inset-0 flex items-center justify-center text-lg font-medium">
-                    {item.text}
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
-          </motion.div>
+            Get in Touch →
+          </Link>
         </motion.div>
+      </div>
+
+      {/* Featured Posts Section */}
+      <FeaturedPosts posts={mockFeaturedPosts} />
+
+      {/* Rest of the content */}
+      <div className="relative z-10 bg-white dark:bg-gray-900 py-20">
+        {/* Add more sections as needed */}
       </div>
     </div>
   );

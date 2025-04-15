@@ -1,0 +1,64 @@
+---
+title: "Busy Buzzy Bees"
+date: "2024-04-13"
+description: "A delightful children's song about the fascinating world of bees, their hive life, and honey-making process"
+draft: false
+categories:
+  - "Wise Songs"
+  - "Nature"
+  - "Children's Songs"
+tags:
+  - "bees"
+  - "insects"
+  - "nature"
+  - "educational"
+  - "children"
+coverImage:
+  url: "./images/beez.jpeg"
+  alt: "Busy buzzing bee collecting pollen"
+  caption: "A honey bee at work"
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/busy-buzzy-bees"
+    soundOptions:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
+bullets:
+  - "Learn about bee anatomy: six legs, four wings, and five eyes"
+  - "Discover how bees work together in their hexagon hive"
+  - "Understand bee communication through dance"
+  - "Learn about honey production from flower nectar"
+hide:
+  - navigation
+  - toc
+---
+
+Busy buzzy bees, busy buzzy bees,
+Six legs, four wings, busy buzzy bees!
+Five eyes to see with, body striped with gold,
+Busy buzzy bees are wonders to behold!
+
+Insect, insect, flying all around,
+Collecting golden pollen that they've found!
+Insect, insect, tiny but so strong,
+Working as a team all the day long!
+
+Hive, hive, hexagon home,
+Where the busy bees will roam!
+Hive, hive, built with beeswax neat,
+Where the queen and workers meet!
+
+Honey, honey, sticky and sweet,
+Made from flower nectar, what a treat!
+Honey, honey, stored in the comb,
+Feeding baby bees in their home!
+
+Dancing, dancing, telling the way,
+Where to find the flowers that bloom today!
+Dancing, dancing, sharing the news,
+Which garden paths the bees should choose! 
