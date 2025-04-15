@@ -25,6 +25,16 @@ cta:
   button:
     text: Get in Touch
     link: /contact
+featured_posts:
+  title: Featured Content
+  description: Explore some of my highlighted work and latest thoughts
+  posts:
+    - slug: musings/growing_corner/wise_songs/five_whys
+      highlight: true
+    - slug: blog/latest-post
+      highlight: true
+    - slug: projects/featured-project
+      highlight: true
 content: |
   Welcome to my digital garden - a space where ideas grow and evolve. Here, you'll find a collection of thoughts, research, and projects at the intersection of technology and human potential.
 

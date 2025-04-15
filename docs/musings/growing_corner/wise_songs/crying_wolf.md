@@ -1,4 +1,3 @@
-
 ---
 title: "The Boy Who Cried Wolf: A Modern Lesson"
 description: "A reimagined version of the classic fable that teaches both honesty and the importance of community safety systems"
@@ -11,7 +10,7 @@ tags:
   - "Trust"
   - "Systems Thinking"
   - "Aesop's Fables"
-coverImage: "./images/shepherd_boy.jpg"
+coverImage: "./images/crying_wolf.png"
 bullets:
   - "Classic fable reimagined with a modern safety perspective"
   - "Teaches the value of honesty while acknowledging the need for verification"
@@ -24,7 +23,7 @@ shareBlurbs:
 ---
 
 
-## The Village and the Shepherd
+
 In a small village by the woods, a young shepherd watched over sheep. He grew bored one day and called out that a wolf was attacking, causing the villagers to rush to his aid. When they discovered there was no wolf, they were upset at the false alarm but simply warned him not to do it again.
 
 The boy, still seeking attention, cried wolf again the next week. This time, the villagers came but decided they needed a better system. They appointed several watchful neighbors to take turns verifying alarms before the whole village responded.

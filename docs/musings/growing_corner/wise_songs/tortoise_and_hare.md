@@ -12,7 +12,7 @@ tags:
   - Effort
   - Consistency
   - Aesop's Fables
-coverImage: ./images/tortoise_hare.jpg
+coverImage: ./images/tortoise_and_hare.png
 coverMedia:
   - type: sound
     soundType: soundcloud

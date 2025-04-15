@@ -4,6 +4,14 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { BlogPostProps } from '@/lib/getBlogPosts';
+import { getCachedAllContent, Post } from '@/lib/content';
+import { getContentDirectory } from '@/lib/content/filesystem';
+import { loadConfig } from '@/lib/content/resolver';
+import { SiteConfig } from '@/lib/types';
+import yaml from 'js-yaml';
+import fs from 'fs/promises';
+import path from 'path';
+import { PostMetadata } from '@/lib/content/types';
 
 // Dynamically import components
 const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
@@ -128,7 +136,7 @@ const ParticleBackground = () => {
 };
 
 // Featured Posts Carousel
-const FeaturedPosts = ({ posts }: { posts: BlogPostProps[] }) => {
+const FeaturedPosts = ({ posts, title, description }: { posts: BlogPostProps[]; title: string; description: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -140,7 +148,10 @@ const FeaturedPosts = ({ posts }: { posts: BlogPostProps[] }) => {
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-12">
-      <h2 className="text-3xl font-bold mb-8 text-gray-900 dark:text-gray-100">Featured Posts</h2>
+      <div className="text-center mb-8">
+        <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{title}</h2>
+        <p className="mt-4 text-xl text-gray-600 dark:text-gray-400">{description}</p>
+      </div>
       <div className="relative">
         <div className="overflow-hidden">
           <motion.div
@@ -161,7 +172,7 @@ const FeaturedPosts = ({ posts }: { posts: BlogPostProps[] }) => {
               key={index}
               className={`w-2 h-2 rounded-full transition-colors ${
                 index === currentIndex
-                  ? 'bg-blue-600'
+                  ? 'bg-blue-600 dark:bg-blue-400'
                   : 'bg-gray-300 dark:bg-gray-700'
               }`}
               onClick={() => setCurrentIndex(index)}
@@ -173,70 +184,98 @@ const FeaturedPosts = ({ posts }: { posts: BlogPostProps[] }) => {
   );
 };
 
-// Mock featured posts - replace with actual data
-const mockFeaturedPosts: BlogPostProps[] = [
-  {
-    slug: 'post-1',
-    title: 'Featured Post 1',
-    date: '2024-03-20',
-    content: '',
-    htmlContent: '',
-    excerpt: 'Description of featured post 1',
-    description: 'Description of featured post 1',
-    categories: ['Technology'],
-    bullets: [],
-    draft: false,
-    path: ['blog'],
-    childPosts: [],
-    childSlugs: [],
-    displayStyle: 'standard',
-    hierarchicalSlug: 'blog/post-1',
-    coverImage: '/images/default.jpg',
-    author: 'Ian Derrington',
-    authorImage: '/images/authors/i_logo.png',
-    authorBio: '',
-    readingTime: '5 min',
-    tags: ['tech'],
-    isIndexFile: false,
-    shareBlurbs: {
-      twitter: '',
-      facebook: '',
-      linkedin: ''
-    }
-  },
-  {
-    slug: 'post-2',
-    title: 'Featured Post 2',
-    date: '2024-03-19',
-    content: '',
-    htmlContent: '',
-    excerpt: 'Description of featured post 2',
-    description: 'Description of featured post 2',
-    categories: ['Innovation'],
-    bullets: [],
-    draft: false,
-    path: ['blog'],
-    childPosts: [],
-    childSlugs: [],
-    displayStyle: 'standard',
-    hierarchicalSlug: 'blog/post-2',
-    coverImage: '/images/default.jpg',
-    author: 'Ian Derrington',
-    authorImage: '/images/authors/i_logo.png',
-    authorBio: '',
-    readingTime: '5 min',
-    tags: ['innovation'],
-    isIndexFile: false,
-    shareBlurbs: {
-      twitter: '',
-      facebook: '',
-      linkedin: ''
-    }
-  }
-];
+interface HomeContent {
+  title: string;
+  description: string;
+  features: Array<{
+    title: string;
+    description: string;
+    icon: string;
+  }>;
+  cta: {
+    title: string;
+    description: string;
+    button: {
+      text: string;
+      link: string;
+    };
+  };
+  featured_posts: {
+    title: string;
+    description: string;
+    posts: Array<{
+      slug: string;
+      highlight: boolean;
+    }>;
+  };
+}
 
-// The actual page component
-export default function HomePage() {
+interface HomePageProps {
+  content: HomeContent;
+  featuredPosts: BlogPostProps[];
+}
+
+export async function getStaticProps() {
+  try {
+    // Load content from YAML file
+    const contentPath = path.join(process.cwd(), 'docs/home/content.yaml');
+    const contentFile = await fs.readFile(contentPath, 'utf8');
+    const content = yaml.load(contentFile) as HomeContent;
+
+    // Get all posts
+    const posts = await getCachedAllContent();
+    const featuredPosts = posts
+      .filter(post => !post.draft)
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .slice(0, 5)
+      .map(post => ({
+        slug: post.slug,
+        title: post.title,
+        date: post.date,
+        content: post.content,
+        htmlContent: post.htmlContent,
+        excerpt: post.excerpt,
+        description: post.description,
+        categories: post.categories,
+        bullets: post.bullets || [],
+        draft: post.draft,
+        path: post.path,
+        childPosts: [],
+        childSlugs: [],
+        displayStyle: post.displayStyle || 'standard',
+        hierarchicalSlug: post.hierarchicalSlug,
+        coverImage: post.coverImage,
+        author: post.author,
+        authorImage: post.authorImage,
+        authorBio: post.authorBio,
+        readingTime: post.readingTime,
+        tags: post.tags,
+        parentSlug: post.parentSlug,
+        sectionId: post.sectionId,
+        sectionName: post.sectionName,
+        isIndexFile: post.isIndexFile || false,
+        originalPath: post.originalPath,
+        hide: post.hide,
+        show_bullets: post.show_bullets,
+        key_points: post.key_points,
+        shareBlurbs: post.shareBlurbs
+      }));
+
+    return {
+      props: {
+        content,
+        featuredPosts
+      }
+    };
+  } catch (error) {
+    console.error('Error loading content:', error);
+    return {
+      notFound: true
+    };
+  }
+}
+
+export default function HomePage({ content, featuredPosts }: HomePageProps) {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -275,7 +314,7 @@ export default function HomePage() {
   const opacityProgress = useTransform(scrollYProgress, [0, 0.5, 1], [1, 0.5, 0]);
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+    <div ref={containerRef} className="min-h-screen">
       <ParticleBackground />
       
       {/* Custom cursor */}
@@ -296,7 +335,7 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <div className="relative min-h-screen flex items-center justify-center">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white dark:to-gray-900 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gray-900/50 to-gray-900 dark:from-transparent dark:via-gray-900/50 dark:to-gray-900" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -304,31 +343,59 @@ export default function HomePage() {
           className="relative z-20 text-center px-4 max-w-4xl mx-auto"
         >
           <h1 className="text-6xl md:text-8xl font-black mb-6">
-            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">
-              Tomorrow's
-            </span>
-            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400">
-              Innovations
+            <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
+              {content.title}
             </span>
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-gray-700 dark:text-gray-300">
-            Exploring ideas at the intersection of technology, innovation, and human potential
+          <p className="text-xl md:text-2xl mb-8 text-gray-100">
+            {content.description}
           </p>
           <Link
-            href="/contact"
+            href={content.cta.button.link}
             className="inline-block px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600"
           >
-            Get in Touch →
+            {content.cta.button.text} →
           </Link>
         </motion.div>
       </div>
 
-      {/* Featured Posts Section */}
-      <FeaturedPosts posts={mockFeaturedPosts} />
-
-      {/* Rest of the content */}
+      {/* Features Section */}
       <div className="relative z-10 bg-white dark:bg-gray-900 py-20">
-        {/* Add more sections as needed */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {content.features.map((feature, index) => (
+              <FeatureCard
+                key={index}
+                title={feature.title}
+                description={feature.description}
+                icon={feature.icon}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Featured Posts Section */}
+      <div className="relative z-10 bg-gray-50 dark:bg-gray-800">
+        <FeaturedPosts
+          posts={featuredPosts}
+          title={content.featured_posts.title}
+          description={content.featured_posts.description}
+        />
+      </div>
+
+      {/* CTA Section */}
+      <div className="relative z-10 bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-800 dark:to-blue-900">
+        <div className="max-w-3xl mx-auto text-center py-16 px-4 sm:py-20 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-white mb-4">{content.cta.title}</h2>
+          <p className="text-xl text-blue-100 mb-8">{content.cta.description}</p>
+          <Link
+            href={content.cta.button.link}
+            className="inline-block px-8 py-4 text-lg font-semibold text-blue-600 bg-white rounded-full hover:bg-blue-50 transition-colors"
+          >
+            {content.cta.button.text}
+          </Link>
+        </div>
       </div>
     </div>
   );
