@@ -1,5 +1,5 @@
 ---
-title: 'The Wind and the Sun: Gentle Persuasion'
+title: 'The Wind and the Sun'
 description: >-
   A reimagined version of the classic fable that teaches children about the
   power of gentleness and kindness over force

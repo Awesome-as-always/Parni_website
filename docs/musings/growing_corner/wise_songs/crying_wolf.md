@@ -1,5 +1,5 @@
 ---
-title: "The Boy Who Cried Wolf: A Modern Lesson"
+title: "The Boy Who Cried Wolf"
 description: "A reimagined version of the classic fable that teaches both honesty and the importance of community safety systems"
 date: "2023-11-15"
 author: "Nursery Wisdom Collective"

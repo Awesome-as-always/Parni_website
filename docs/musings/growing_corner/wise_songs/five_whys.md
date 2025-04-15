@@ -1,5 +1,5 @@
 ---
-title: 'Five Little Whys: Finding Root Causes'
+title: 'Five Little Whys'
 description: >-
   A children's song that teaches the problem-solving technique of asking 'why'
   five times to discover root causes

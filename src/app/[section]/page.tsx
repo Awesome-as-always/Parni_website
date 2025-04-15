@@ -10,7 +10,6 @@ import type { Metadata, ResolvingMetadata } from 'next';
 import blogConfig from '@/lib/content/blog-config';
 import { logger } from '@/lib/logger';
 import { loadConfig } from '@/lib/content/resolver';
-import CardGrid from '@/components/CardGrid';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import Breadcrumb from '@/components/Breadcrumb';
 import FloatingShareButton from '@/components/FloatingShareButton';
