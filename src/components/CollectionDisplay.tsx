@@ -35,6 +35,10 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
   defaultImage = DEFAULT_IMAGES.collection, // Provide a default
   getImagePath
 }) => {
+  // Check if this is an index post and if it has actual content
+  const isIndex = indexPost?.isIndex || false;
+  const hasIndexContent = indexPost?.html && indexPost.html.trim() !== '';
+
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       {/* Render Breadcrumbs */}
@@ -43,17 +47,19 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
       </div>
 
       {/* Render Optional Index Post Content */}
-      {indexPost && indexPost.html && (
+      {hasIndexContent && (
         <div className="prose-sm md:prose-base max-w-4xl mx-auto dark:prose-invert mb-8 p-4 md:p-6 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
-          {indexPost.metadata.title && (
+          {/* Only show title if it's not an index page */}
+          {indexPost.metadata.title && !isIndex && (
             <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display">{indexPost.metadata.title}</h1>
           )}
           <SafeHTML html={indexPost.html} />
         </div>
       )}
 
-      {/* Render Card Grid */}
-      {items.length > 0 ? (
+      {/* Render Card Grid with consistent spacing */}
+      <div className={`mt-${hasIndexContent ? '8' : '0'}`}>
+        {items.length > 0 ? (
           <div className={`flex justify-center ${items.length === 1 ? 'max-w-[300px] mx-auto' : ''}`}>
             <CardGrid
               items={items}
@@ -67,8 +73,8 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
           <div className="text-center text-gray-600 dark:text-gray-300 mt-8">
             No items found in this collection.
           </div>
-        )
-      }
+        )}
+      </div>
     </div>
   );
 };
