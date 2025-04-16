@@ -6,78 +6,18 @@
 - [ ] SEO optimizaion checks for the content
 - [ ] Make an image serving location with Supabase
 
-- [ ] Improve search indexing to include all content
+
 - [ ] Fix search result quality and relevance
 - [ ] Ensure search works across all sections
 - [ ] Add proper search result highlighting
 - [ ] Fix mobile search experience
-
-## Image Handling Issues
-- [ ] Fix SafeImage component error in blog page:
-  ```
-  Error: Cannot read properties of undefined (reading 'length')
-  Location: src/components/SafeImage.tsx (89:29) @ getPlaceholderColor
-  ```
-  - Note: Image paths from frontmatter work in other components but fail here
-  - Need to add null checks and fallbacks for undefined image URLs
-  - Investigate why image paths are undefined in blog page context
-
-## Content Indexing
-- [ ] Ensure all content is properly indexed for search
-- [ ] Add proper content type handling in search index
-- [ ] Implement proper section-aware search
-- [ ] Add search result scoring and ranking
-- [ ] Fix content filtering in API routes
-
-Sharing
+- [ ] Evaluat emobile 
 
 # Build Issues Fixed
 - [ ] Front page
 - [ ] Share front matter appropriately
 - [ ] Validate link referencing
-- [ ] IMPROVE CONTENT
-- [x] Fixed logger formatting issues
-- [x] Resolved import path conflicts
-- [x] Fixed missing dependencies in useEffect hooks
-- [x] Updated OG metadata generation for proper social sharing
-- [x] Fixed blog page infinite navigation loop issue that caused browser throttling
-- [x] Improved client-side useEffect hooks to prevent excessive re-rendering
-- [x] Added proper caching for API routes to improve performance
-- [x] Added error handling for blog page rendering
-- [x] Fixed "Throttling navigation" browser warning due to excessive history.replaceState calls during scrolling
-- [x] Applied proper scroll event throttling in all components with scroll listeners
-- [x] Added fundamental fixes to prevent excessive history API calls:
-  - [x] Disabled Next.js automatic scroll restoration in next.config.js
-  - [x] Implemented requestAnimationFrame-based scroll throttling
-  - [x] Optimized scroll event handling across all components
-  - [x] Fixed the root cause in multiple components (BlogPost, FloatingShareButton, MobileNavWrapper, BlogNav)
-- [x] Fixed Next.js 15 build error by wrapping useSearchParams() in Suspense boundary in ClientLayout component
-- [x] Eliminated deployment throttling warnings by replacing scroll event listeners with IntersectionObserver in key components:
-  - [x] FloatingShareButton - changed to use sentinels instead of scroll position tracking
-  - [x] MobileNavWrapper - replaced scroll events with top/bottom sentinels for nav visibility
-  - [x] BlogPost - implemented observer pattern for header visibility
-  - [x] TableOfContents - replaced scroll tracking with IntersectionObserver for header visibility
-  - [x] BlogNav - implemented sentinel-based visibility detection
-  - [x] ScrollProgressBar - optimized with requestAnimationFrame to prevent excessive updates
-  - [x] ScrollToTopButton - replaced scroll listener with IntersectionObserver for button visibility
-
-## Post URL and Key Handling
-
-### Current Approach
-- [x] Use direct post slugs as React keys for consistency with URL structure
-- [x] Keep URL sharing and component keys aligned to support analytics tracking
-- [x] Created tools to identify and fix duplicate slugs rather than masking with synthetic keys
-- [x] Added scripts to easily add custom slugs to markdown frontmatter when needed
-
-### Tools
-- [x] `find-duplicate-slugs.js` - Identifies any duplicate slug conflicts in content
-- [x] `add-custom-slug.js` - Adds a custom slug to a markdown file's frontmatter
-
-### Best Practices
-- [ ] When creating new content, ensure unique paths and slugs
-- [ ] For posts with duplicate paths, add explicit slugs in frontmatter
-- [ ] Use consistent naming conventions for content files
-- [ ] Maintain direct mapping between URLs and React keys for better tracking
+- [ ] IMPROVE HIGH LEVEL CONTENT
 
 ---
 

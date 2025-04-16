@@ -33,8 +33,9 @@ export async function GET(request: NextRequest) {
       });
     }
     
-    // Filter out empty posts
+    // Filter out empty posts and index posts
     filteredPosts = filteredPosts.filter(post => 
+      !post.isIndex && 
       post.html && 
       post.html.length > 0
     );
@@ -47,7 +48,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Sort posts by date (newest first by default)
+    // Sort posts by date (newest first)
     filteredPosts = filteredPosts.sort((a, b) => {
       const dateA = new Date(a.metadata.date || '').getTime();
       const dateB = new Date(b.metadata.date || '').getTime();
