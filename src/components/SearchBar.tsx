@@ -1,7 +1,4 @@
-'use client';
-
-import React, { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import React from 'react';
 import { Post } from '@/lib/content';
 import Link from 'next/link';
 import { getBlogUrl } from '@/lib/urlUtils';
@@ -13,18 +10,20 @@ interface SearchBarProps {
 }
 
 const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
-  const searchRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const router = useRouter();
+  const [isExpanded, setIsExpanded] = React.useState(false);
+  const [searchTerm, setSearchTerm] = React.useState('');
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = React.useState(false);
+  const searchRef = React.useRef<HTMLDivElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
   // Handle keyboard shortcut
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)) {
-        e.preventDefault();
+  React.useEffect(() => {
+    const handleKeyPress = (event: KeyboardEvent) => {
+      if (
+        event.key === '/' && 
+        !['INPUT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName)
+      ) {
+        event.preventDefault();
         if (window.innerWidth >= 768) {
           setIsExpanded(true);
           inputRef.current?.focus();
@@ -32,7 +31,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
           setIsMobileSearchOpen(true);
         }
       }
-      if (e.key === 'Escape') {
+      if (event.key === 'Escape') {
         if (window.innerWidth >= 768) {
           setIsExpanded(false);
           setSearchTerm('');
@@ -43,12 +42,12 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyPress);
+    return () => document.removeEventListener('keydown', handleKeyPress);
   }, []);
 
   // Handle clicks outside search to collapse it
-  useEffect(() => {
+  React.useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
         setIsExpanded(false);
@@ -62,7 +61,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
   }, []);
 
   // Focus input when mobile search opens
-  useEffect(() => {
+  React.useEffect(() => {
     if (isMobileSearchOpen && inputRef.current) {
       inputRef.current.focus();
     }
@@ -83,16 +82,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
       })
       .slice(0, 8); // Increased limit to 8 results
   }, [posts, searchTerm]);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!searchTerm.trim()) return;
-    
-    // Redirect to blog page with search query
-    router.push(`/blog?q=${encodeURIComponent(searchTerm.trim())}`);
-    setIsExpanded(false);
-    setSearchTerm('');
-  };
 
   // Mobile search button
   const mobileSearchButton = (
@@ -166,7 +155,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
                 </Link>
               ))}
               <Link
-                href={`/blog?q=${encodeURIComponent(searchTerm)}`}
+                href={`/blog/search?q=${encodeURIComponent(searchTerm)}`}
                 className="block px-4 py-3 text-sm text-blue-300 
                   hover:bg-blue-500/10 font-medium text-center"
                 onClick={() => setIsMobileSearchOpen(false)}
@@ -206,7 +195,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
             focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-gray-200`}
         />
         <button
-          onClick={handleSubmit}
+          onClick={() => {
+            if (!isExpanded) {
+              setIsExpanded(true);
+              inputRef.current?.focus();
+            } else if (searchTerm) {
+              window.location.href = `/search?q=${encodeURIComponent(searchTerm)}`;
+            }
+          }}
           className="absolute left-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
         >
           <Search className="w-4 h-4" />
@@ -244,7 +240,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
           ))}
           {searchResults.length > 7 && (
             <Link
-              href={`/blog?q=${encodeURIComponent(searchTerm)}`}
+              href={`/search?q=${encodeURIComponent(searchTerm)}`}
               className="block px-4 py-3 text-sm text-blue-500 hover:bg-gray-100 dark:hover:bg-gray-700 text-center font-medium"
               onClick={() => {
                 setSearchTerm('');

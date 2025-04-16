@@ -20,11 +20,10 @@ export default function BlogGridClient({
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(hasMoreInitial);
-  const [initialFilteredPosts, setInitialFilteredPosts] = useState<Post[]>(initialPosts);
   const [isLoading, setIsLoading] = useState(false);
+  const [currentPosts, setCurrentPosts] = useState<Post[]>(initialPosts);
   const [isMounted, setIsMounted] = useState(false);
 
-  // Set mounted flag on initial render to prevent useEffect from running during SSR
   useEffect(() => {
     setIsMounted(true);
   }, []);
@@ -34,7 +33,7 @@ export default function BlogGridClient({
       setSelectedTags([]);
       setPage(1);
       setHasMore(hasMoreInitial);
-      setInitialFilteredPosts(initialPosts);
+      setCurrentPosts(initialPosts);
       return;
     }
     
@@ -73,13 +72,13 @@ export default function BlogGridClient({
       const data = await response.json();
       setPage(nextPage);
       setHasMore(data.pagination.hasMore);
-      setIsLoading(false);
       
-      return data.posts as Post[];
+      return data.posts;
     } catch (error) {
       console.error('Error loading more posts:', error);
-      setIsLoading(false);
       return [];
+    } finally {
+      setIsLoading(false);
     }
   }, [page, selectedTags, isLoading]);
 
@@ -90,8 +89,9 @@ export default function BlogGridClient({
     
     // Skip unnecessary fetches for empty tag selections
     if (selectedTags.length === 0) {
-      setInitialFilteredPosts(initialPosts);
+      setCurrentPosts(initialPosts);
       setHasMore(hasMoreInitial);
+      setPage(1);
       return;
     }
     
@@ -115,8 +115,9 @@ export default function BlogGridClient({
         }
         
         const data = await response.json();
-        setInitialFilteredPosts(data.posts);
+        setCurrentPosts(data.posts);
         setHasMore(data.pagination.hasMore);
+        setPage(1);
       } catch (error) {
         console.error('Error fetching posts for tags:', error);
         // On error, just keep showing what we had
@@ -130,7 +131,7 @@ export default function BlogGridClient({
 
   return (
     <BlogGrid
-      initialPosts={initialFilteredPosts}
+      initialPosts={currentPosts}
       tags={tags}
       onTagSelected={handleTagSelected}
       selectedTags={selectedTags}
