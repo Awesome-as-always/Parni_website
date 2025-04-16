@@ -1,16 +1,26 @@
 ---
-draft: true
-date: 2024-06-12T00:00:00.000Z
 title: Information Pollution
+date: 2024-06-12T00:00:00.000Z
 description: >-
   An exploration of how recursive AI training can lead to model collapse,
   explained through the lens of thermodynamics and information physics.
+contentType: article
+draft: true
 categories:
   - AI
   - Recursive
   - Physics
   - Entropy
   - Information
+tags:
+  - Model Collapse
+  - Thermodynamics
+  - Information Theory
+  - AI Training
+  - System Complexity
+mediaTypes:
+  - text
+  - image
 bullets:
   - >-
     Recursive AI training without new data can lead to model collapse, similar

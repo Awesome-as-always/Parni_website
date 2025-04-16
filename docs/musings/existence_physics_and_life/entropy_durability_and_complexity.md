@@ -1,21 +1,30 @@
 ---
 title: Entropy, Durability, and Complexity
 date: 2024-11-12T00:00:00.000Z
-authors:
-  - ianderrington
 description: >-
   Exploring the relationship between complexity, durability, and entropy - why
   complex systems are more fragile and require more energy to maintain.
-image: ./images/broken_complex_system.jpeg
+contentType: article
+draft: false
+author: Ian Derrington
+categories:
+  - General
+  - Science
+  - Systems Thinking
+tags:
+  - Entropy
+  - Systems Design
+  - Complexity
+  - Sustainability
+  - Physics
+mediaTypes:
+  - text
+  - image
 bullets:
   - Complex systems have more potential failure points than simple ones
   - Durability decreases as complexity increases
   - Maintaining complex systems requires proportionally more energy
   - Understanding these relationships helps us design more sustainable systems
-categories:
-  - General
-  - Science
-  - Systems Thinking
 shareBlurbs:
   facebook: >-
     Why do complex things break more easily than simple ones? It's not just bad

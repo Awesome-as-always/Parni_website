@@ -8,6 +8,16 @@ import { Post } from '@/lib/content';
 import { Suspense } from 'react';
 import { getBlogUrl } from '@/lib/urlUtils';
 
+const formatDate = (date: string | Date): string => {
+  if (!date) return '';
+  const d = new Date(date);
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+};
+
 function SearchContent() {
   const { posts } = React.useContext(BlogContext);
   const params = useSearchParams();
@@ -107,8 +117,8 @@ function SearchContent() {
                 )}
                 <div className="text-sm text-gray-500">
                   {post.metadata.date && (
-                    <time dateTime={post.metadata.date}>
-                      {new Date(post.metadata.date).toLocaleDateString()}
+                    <time dateTime={new Date(post.metadata.date).toISOString()}>
+                      {formatDate(post.metadata.date)}
                     </time>
                   )}
                   {post.metadata.tags && post.metadata.tags.length > 0 && (

@@ -1,8 +1,9 @@
 ---
-draft: true
-date: 2024-10-22T00:00:00.000Z
 title: Timescales of Intelligence and how life is not certainly doomed -- yet
+date: 2024-10-22T00:00:00.000Z
 description: The timescales of intelligence are changing. We need to change with them.
+contentType: article
+draft: true
 categories:
   - AI
   - People
@@ -12,6 +13,17 @@ categories:
   - Bacteria
   - Physics
   - Super AI
+tags:
+  - Intelligence
+  - Evolution
+  - Time Scales
+  - Adaptation
+  - Survival
+  - AI Systems
+  - Biology
+mediaTypes:
+  - text
+  - image
 bullets:
   - Intelligence can operates at different timescales.
   - Bacteria are intelligent.

@@ -1,15 +1,28 @@
 ---
-draft: true
-date: 2025-02-08T00:00:00.000Z
 title: True Immortality
+date: 2025-02-08T00:00:00.000Z
 description: 'True Immortality: The Eternal Battle Against the Inevitable.'
+contentType: article
+draft: true
 categories:
   - Religion
   - Philosophy
   - Poetry
   - Future
+tags:
+  - Immortality
+  - Entropy
+  - Existence
+  - Philosophy
+  - Poetry
+  - Meaning
+mediaTypes:
+  - text
+  - image
 bullets:
   - True immortality is the eternal battle against the inevitable.
+  - We are all warriors in the fight against entropy
+  - Our collective struggle gives meaning to individual existence
 shareBlurbs:
   facebook: >-
     We are all warriors in an eternal battle against the inevitable - the

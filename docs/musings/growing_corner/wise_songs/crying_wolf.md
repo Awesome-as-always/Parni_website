@@ -17,7 +17,7 @@ mediaTypes:
   - "audio"
   - "image"
 coverImage:
-  url: "./images/crying_wolf.jpeg"
+  url: "./images/crying_wolf.png"
   alt: "A shepherd boy learning about trust"
   caption: "The importance of being truthful"
 coverMedia:

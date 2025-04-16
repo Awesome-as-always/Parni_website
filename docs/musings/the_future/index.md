@@ -1,10 +1,19 @@
 ---
-draft: false
-date: 2025-02-22T00:00:00.000Z
 title: The Future
+date: 2025-02-22T00:00:00.000Z
 description: AI is important
+contentType: article
+draft: false
 categories:
   - AI
+tags:
+  - Future Technology
+  - Artificial Intelligence
+  - Ethics
+  - Innovation
+mediaTypes:
+  - text
+  - image
 shareBlurbs:
   facebook: >-
     In the grand tapestry of humanity, AI stands as a luminous thread, weaving

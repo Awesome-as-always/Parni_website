@@ -710,13 +710,13 @@ a.block:before {
 }
 
 /* Base card styles */
-.post-card {
+.post-card, .folder-card {
   @apply relative flex flex-col w-full bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden;
   transition: all 0.2s ease-in-out;
   height: 100%;
 }
 
-.post-card:hover {
+.post-card:hover, .folder-card:hover {
   @apply border-blue-400 dark:border-blue-500;
   transform: translateY(-2px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);

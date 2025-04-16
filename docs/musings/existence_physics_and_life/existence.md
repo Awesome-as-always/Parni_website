@@ -1,16 +1,26 @@
 ---
 title: 'Information, Entropy, and AI: A Recursive Perspective'
+date: 2024-06-12T00:00:00.000Z
 description: >-
   Exploring the intersection of artificial intelligence, physics, and
   information theory through the lens of recursive systems and entropy.
+contentType: article
 draft: false
-date: 2024-06-12T00:00:00.000Z
 categories:
   - AI
   - Recursive
   - Physics
   - Entropy
   - Information
+tags:
+  - Information Theory
+  - Artificial Intelligence
+  - Thermodynamics
+  - Recursive Systems
+  - Consciousness
+mediaTypes:
+  - text
+  - image
 bullets:
   - >-
     Understanding the relationship between information theory and physical

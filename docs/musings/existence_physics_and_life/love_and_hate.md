@@ -5,13 +5,23 @@ description: >-
   An exploration of how love and hate function as interconnected forces shaping
   human relationships, examining their dual nature across multiple dimensions of
   connection.
-image: ./images/yin-yang.png
+contentType: article
+draft: false
 categories:
   - Philosophy
   - Psychology
   - Social Dynamics
   - Human Nature
-draft: false
+tags:
+  - Love
+  - Hate
+  - Human Connection
+  - Social Psychology
+  - Philosophy
+  - Relationships
+mediaTypes:
+  - text
+  - image
 shareBlurbs:
   twitter: >-
     🤔 Love and hate aren't opposites—they're two sides of the same coin,

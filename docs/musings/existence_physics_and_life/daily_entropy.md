@@ -1,13 +1,26 @@
 ---
 title: Daily Entropy
 date: 2024-11-10T00:00:00.000Z
-authors:
-  - ianderrington
 description: >-
   Entropy is a fundamental force that drives everything towards increasing
   disorder. Only energy keeps it in check. Thats why you're always trying to
   keep your room clean.
-image: ./images/office_entropy.jpeg
+contentType: article
+draft: false
+author: Ian Derrington
+categories:
+  - General
+  - Science
+  - Future
+tags:
+  - Entropy
+  - Organization
+  - Systems Thinking
+  - Complexity
+  - Physics
+mediaTypes:
+  - text
+  - image
 bullets:
   - >-
     Entropy is a fundamental force that drives systems towards increasing
@@ -15,10 +28,6 @@ bullets:
   - Simple systems become complex as more elements are added
   - Maintaining order requires conscious effort and energy
   - Understanding entropy helps explain everyday organizational challenges
-categories:
-  - General
-  - Science
-  - Future
 shareBlurbs:
   facebook: >-
     Why is it so easy for your desk to look messy? Things moved around and

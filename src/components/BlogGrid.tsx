@@ -1,12 +1,14 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Post } from '@/lib/content';
 import PostCard from '@/components/PostCard';
 import { TagInfo } from '@/lib/content/tags';
 import blogConfig from '@/lib/content/blog-config';
 import { DEFAULT_IMAGES } from '@/lib/constants';
+import Link from 'next/link';
+import Image from 'next/image';
 
 interface CoverImage {
   url: string;
@@ -23,7 +25,18 @@ interface BlogGridProps {
   loadMorePosts?: () => Promise<Post[]>;
 }
 
-export default function BlogGrid({
+// Add date formatting function
+const formatDate = (date: string | Date): string => {
+  if (!date) return '';
+  const d = new Date(date);
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+};
+
+const BlogGrid = memo(function BlogGrid({
   initialPosts,
   tags,
   onTagSelected,
@@ -31,66 +44,110 @@ export default function BlogGrid({
   hasMore = false,
   loadMorePosts
 }: BlogGridProps) {
-  const searchParams = useSearchParams()!;
+  const searchParams = useSearchParams();
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [loading, setLoading] = useState(false);
   const [sortField, setSortField] = useState<'date' | 'title'>('date');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
   const observerTarget = useRef(null);
+  const [searchTerm, setSearchTerm] = useState('');
   const [noMorePosts, setNoMorePosts] = useState(!hasMore);
   const [showAllTags, setShowAllTags] = useState(false);
   const [tagsExpanded, setTagsExpanded] = useState(false);
+  const [displayedPosts, setDisplayedPosts] = useState<Post[]>([]);
+  const loadMoreTriggerRef = useRef<HTMLDivElement>(null);
+  const observerRef = useRef<IntersectionObserver>();
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   // The number of tags to show when collapsed
   const VISIBLE_TAGS_COUNT = 10;
 
-  // Update search term when URL changes
+  // Initialize search term from URL
   useEffect(() => {
-    // Reset loading state when search term changes
-    setLoading(false);
-    setNoMorePosts(false);
+    const queryTerm = searchParams?.get('q');
+    if (queryTerm) {
+      setSearchTerm(queryTerm);
+    }
   }, [searchParams]);
 
-  // Memoize filtered and sorted posts
-  const filteredAndSortedPosts = useMemo(() => {
-    let result = [...posts];
+  // Sort posts based on current sort field and direction
+  const sortedPosts = React.useMemo(() => {
+    // Create a map to deduplicate posts by slug
+    const postMap = new Map<string, Post>();
+    posts.forEach(post => {
+      // Skip index posts that should be displayed as collections
+      if (post.isIndex || (post.childPosts && post.childPosts.length > 0)) {
+        return;
+      }
+      // Only keep the first occurrence of each slug
+      if (!postMap.has(post.slug)) {
+        postMap.set(post.slug, post);
+      }
+    });
+    
+    // Convert back to array and sort
+    return Array.from(postMap.values()).sort((a, b) => {
+      if (sortField === 'date') {
+        const dateA = new Date(a.metadata.date || '').getTime();
+        const dateB = new Date(b.metadata.date || '').getTime();
+        return sortDirection === 'asc' ? dateA - dateB : dateB - dateA;
+      } else {
+        const titleA = a.metadata.title.toLowerCase();
+        const titleB = b.metadata.title.toLowerCase();
+        return sortDirection === 'asc'
+          ? titleA.localeCompare(titleB)
+          : titleB.localeCompare(titleA);
+      }
+    });
+  }, [posts, sortField, sortDirection]);
 
-    // Filter by search term
-    const searchQuery = searchParams.get('q');
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
+  // Filter posts by search term
+  const filteredPosts = React.useMemo(() => {
+    let result = [...sortedPosts];
+
+    // Apply search filter
+    if (searchTerm) {
+      const searchLower = searchTerm.toLowerCase();
       result = result.filter(post => {
-        const titleMatch = (post.metadata.title || '').toLowerCase().includes(query);
-        const excerptMatch = (post.excerpt || '').toLowerCase().includes(query);
-        const contentMatch = (post.content || '').toLowerCase().includes(query);
-        const tagsMatch = post.metadata.tags?.some(tag => tag.toLowerCase().includes(query));
-        
-        return titleMatch || excerptMatch || contentMatch || tagsMatch;
+        const titleMatch = post.metadata.title?.toLowerCase().includes(searchLower);
+        const descriptionMatch = post.metadata.description?.toLowerCase().includes(searchLower);
+        const contentMatch = post.content?.toLowerCase().includes(searchLower);
+        const tagsMatch = post.metadata.tags?.some(tag => 
+          tag.toLowerCase().includes(searchLower)
+        );
+        return titleMatch || descriptionMatch || contentMatch || tagsMatch;
       });
     }
 
-    // Filter by selected tags if any
+    // Apply tag filters
     if (selectedTags.length > 0) {
-      result = result.filter(post => 
-        selectedTags.every(tag => post.metadata.tags?.includes(tag))
+      result = result.filter(post =>
+        selectedTags.every(tag =>
+          post.metadata.tags?.includes(tag)
+        )
       );
     }
 
-    // Sort posts
+    // Apply sorting
     result.sort((a, b) => {
+      let valueA, valueB;
       if (sortField === 'date') {
-        return sortDirection === 'asc'
-          ? new Date(a.metadata.date || '').getTime() - new Date(b.metadata.date || '').getTime()
-          : new Date(b.metadata.date || '').getTime() - new Date(a.metadata.date || '').getTime();
+        valueA = new Date(a.metadata.date || '').getTime();
+        valueB = new Date(b.metadata.date || '').getTime();
       } else {
-        return sortDirection === 'asc'
-          ? a.metadata.title?.toLowerCase()?.localeCompare(b.metadata.title?.toLowerCase() || '')
-          : (b.metadata.title?.toLowerCase() || '').localeCompare(a.metadata.title?.toLowerCase() || '');
+        valueA = a.metadata.title?.toLowerCase() || '';
+        valueB = b.metadata.title?.toLowerCase() || '';
+      }
+
+      if (sortDirection === 'asc') {
+        return valueA > valueB ? 1 : -1;
+      } else {
+        return valueA < valueB ? 1 : -1;
       }
     });
 
     return result;
-  }, [posts, searchParams, sortField, sortDirection, selectedTags]);
+  }, [sortedPosts, searchTerm, selectedTags, sortField, sortDirection]);
 
   // Ensure tags are unique by slug to avoid duplicate key errors
   const uniqueTags = React.useMemo(() => {
@@ -124,11 +181,12 @@ export default function BlogGrid({
 
   // Handle infinite scroll with Intersection Observer
   useEffect(() => {
-    if (!hasMore || !loadMorePosts || loading || noMorePosts) return;
-    
+    if (!loadMorePosts || !hasMore || noMorePosts) return;
+
     const observer = new IntersectionObserver(
       async (entries) => {
-        if (entries[0].isIntersecting && !loading) {
+        const target = entries[0];
+        if (target.isIntersecting && !loading) {
           setLoading(true);
           try {
             const newPosts = await loadMorePosts();
@@ -139,26 +197,26 @@ export default function BlogGrid({
             }
           } catch (error) {
             console.error('Error loading more posts:', error);
-            setNoMorePosts(true); // Prevent further attempts on error
           } finally {
             setLoading(false);
           }
         }
       },
-      { threshold: 0.1, rootMargin: '100px' }
+      { threshold: 0.1 }
     );
-    
-    const currentTarget = observerTarget.current;
+
+    const currentTarget = loadMoreRef.current;
     if (currentTarget) {
       observer.observe(currentTarget);
     }
-    
+
     return () => {
       if (currentTarget) {
-        observer.disconnect();
+        observer.unobserve(currentTarget);
       }
+      observer.disconnect();
     };
-  }, [hasMore, loadMorePosts, loading, noMorePosts]);
+  }, [loadMorePosts, hasMore, loading, noMorePosts]);
 
   const handleTagClick = useCallback((tagSlug: string) => {
     if (onTagSelected) {
@@ -166,7 +224,7 @@ export default function BlogGrid({
     }
   }, [onTagSelected]);
 
-  const handleSortChange = useCallback((field: 'date' | 'title') => {
+  const handleSort = useCallback((field: 'date' | 'title') => {
     if (sortField === field) {
       setSortDirection(prev => prev === 'asc' ? 'desc' : 'asc');
     } else {
@@ -179,31 +237,51 @@ export default function BlogGrid({
     setTagsExpanded(prev => !prev);
   }, []);
 
+  useEffect(() => {
+    if (filteredPosts.length > 0) {
+      setDisplayedPosts(filteredPosts);
+    }
+  }, [filteredPosts]);
+
   return (
     <div className="w-full">
-      {/* Controls: sort */}
-      <div className="mb-6 flex flex-col md:flex-row justify-between gap-4">
-        <div className="flex gap-2">
-          <button
-            onClick={() => handleSortChange('date')}
-            className={`px-3 py-1 text-sm rounded-lg ${
-              sortField === 'date'
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200'
-            }`}
-          >
-            Date {sortField === 'date' && (sortDirection === 'asc' ? '↑' : '↓')}
-          </button>
-          <button
-            onClick={() => handleSortChange('title')}
-            className={`px-3 py-1 text-sm rounded-lg ${
-              sortField === 'title'
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200'
-            }`}
-          >
-            Title {sortField === 'title' && (sortDirection === 'asc' ? '↑' : '↓')}
-          </button>
+      <div className="sticky top-[var(--header-height)] z-10 bg-background border-b border-border py-4 mb-8">
+        <div className="container flex flex-col sm:flex-row items-center gap-4">
+          <div className="relative flex-grow max-w-2xl w-full">
+            <input
+              type="text"
+              placeholder="Search posts..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full px-4 py-2 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary"
+              autoFocus={!!searchParams?.get('q')}
+            />
+            {searchTerm && (
+              <button
+                onClick={() => setSearchTerm('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => handleSort('date')}
+              className={`px-3 py-1.5 rounded-lg border border-border hover:bg-accent ${sortField === 'date' ? 'bg-accent' : ''}`}
+            >
+              Date {sortField === 'date' && (sortDirection === 'desc' ? '↓' : '↑')}
+            </button>
+            <button
+              onClick={() => handleSort('title')}
+              className={`px-3 py-1.5 rounded-lg border border-border hover:bg-accent ${sortField === 'title' ? 'bg-accent' : ''}`}
+            >
+              Title {sortField === 'title' && (sortDirection === 'desc' ? '↓' : '↑')}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -263,70 +341,55 @@ export default function BlogGrid({
         </div>
       )}
 
-      {/* Posts grid */}
-      {filteredAndSortedPosts.length > 0 ? (
-        <div className="grid justify-items-stretch gap-8 md:gap-10">
-          {filteredAndSortedPosts.map((post, index) => {
-            const imagePath = (() => {
-              // Get the section from the post's slug
-              const section = post.slug.split('/')[0];
-              
-              // Get the image path - check coverImage first, then fall back to image
-              const coverImage = typeof post.metadata.coverImage === 'string' 
-                ? { url: post.metadata.coverImage } 
-                : (post.metadata.coverImage as CoverImage | undefined);
-                
-              let imagePath = coverImage?.url || post.metadata.image || DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
-              
-              // Ensure image path is absolute
-              if (imagePath.startsWith('http')) {
-                return imagePath;
-              }
-              
-              // Handle relative paths starting with ./
-              if (imagePath.startsWith('./')) {
-                const slugParts = post.slug.split('/');
-                const parentDir = slugParts.slice(0, -1).join('/');
-                return `/${parentDir}/${imagePath.slice(2)}`;
-              }
-              
-              // Otherwise ensure it starts with / for public directory
-              return imagePath.startsWith('/') ? imagePath : `/${section}/${imagePath}`;
-            })();
-
-            return (
-              <div key={post.slug}>
-                <PostCard
-                  post={post}
-                  section="blog"
-                  showDate={true}
-                  imagePath={imagePath}
-                  priority={index === 0}
-                />
+      {/* Grid of posts */}
+      <div className="container">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-12 md:gap-14">
+          {displayedPosts.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/${post.sectionId}/${post.slug}`}
+              className="post-card"
+            >
+              <div className="image-container">
+                {post.metadata.coverImage && (
+                  <Image
+                    src={typeof post.metadata.coverImage === 'string' ? post.metadata.coverImage : post.metadata.coverImage.url}
+                    alt={typeof post.metadata.coverImage === 'string' ? '' : post.metadata.coverImage.alt || ''}
+                    fill
+                    className="object-cover"
+                  />
+                )}
               </div>
-            );
-          })}
+              <div className="content">
+                <div className="flex-1">
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                    {post.metadata.title}
+                  </h3>
+                  <p className="mt-3 text-base text-gray-500 dark:text-gray-400 line-clamp-3">
+                    {post.metadata.description || post.excerpt}
+                  </p>
+                </div>
+                <div className="mt-4">
+                  <div className="text-sm text-gray-500 dark:text-gray-400">
+                    {formatDate(post.metadata.date)} · {post.metadata.readingTime || '5 min read'}
+                  </div>
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
-      ) : (
-        <div className="text-center py-12 text-gray-500 dark:text-gray-400">
-          {searchParams?.get('q') ? 'No posts found matching your search.' : 'No posts found.'}
-        </div>
-      )}
 
-      {/* Loading indicator and observer target */}
-      {hasMore && !noMorePosts && (
-        <div ref={observerTarget} className="w-full py-8 text-center">
-          {loading ? (
-            <div className="flex justify-center items-center space-x-2">
-              <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
-              <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce delay-75"></div>
-              <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce delay-150"></div>
-            </div>
-          ) : (
-            <span className="text-gray-500 dark:text-gray-400">Scroll for more</span>
-          )}
-        </div>
-      )}
+        {/* Load more trigger */}
+        {!noMorePosts && (
+          <div ref={loadMoreRef} className="col-span-full flex justify-center py-8">
+            {loading ? (
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900 dark:border-white" />
+            ) : null}
+          </div>
+        )}
+      </div>
     </div>
   );
-} 
+});
+
+export default BlogGrid; 
