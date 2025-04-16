@@ -15,6 +15,20 @@ interface BreadcrumbProps {
   path: BreadcrumbItem[];
 }
 
+const truncateText = (text: string, maxLength: number) => {
+  if (!text) return '';
+  if (text.length <= maxLength) return text;
+  
+  // For very long texts, keep the start and end
+  if (maxLength > 30) {
+    const start = text.slice(0, Math.floor(maxLength/2));
+    const end = text.slice(text.length - Math.floor(maxLength/4));
+    return `${start}...${end}`;
+  }
+  
+  return `${text.slice(0, maxLength)}...`;
+};
+
 const Breadcrumb: React.FC<BreadcrumbProps> = ({ path }) => {
   // No need to use pathname here if path provides full info
   // const pathname = usePathname();
@@ -33,27 +47,39 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ path }) => {
           // Use a more robust key combining href/name and index
           const key = `${item.name || 'item'}-${index}`;
           const isLast = index === path.length - 1;
+          
+          // Different truncation lengths based on position and screen size
+          let displayName = item.name || '';
+          if (isLast) {
+            displayName = truncateText(displayName, 50); // Last item gets more space
+          } else {
+            displayName = truncateText(displayName, 20); // Other items are shorter
+          }
 
           return (
-            <li key={key} className="flex items-center">
+            <li key={key} className="flex items-center min-w-0">
               {index > 0 && (
-                <span className="mx-2 text-gray-400 dark:text-gray-500" aria-hidden="true">/</span>
+                <span className="mx-2 flex-shrink-0 text-gray-400 dark:text-gray-500" aria-hidden="true">/</span>
               )}
               {isLast || typeof item.href !== 'string' || !item.href ? (
                 // Render as text if it's the last item OR if href is not a valid, non-empty string
                 <span
-                  className={`${isLast ? 'text-gray-700 dark:text-gray-200 font-semibold' : ''} capitalize`}
+                  className={`${
+                    isLast ? 'text-gray-700 dark:text-gray-200 font-semibold' : ''
+                  } capitalize truncate`}
                   aria-current={isLast ? 'page' : undefined}
+                  title={item.name}
                 >
-                  {item.name || ''} {/* Ensure name is displayed */}
+                  {displayName}
                 </span>
               ) : (
                 // Render as a link only if it's not the last item AND href is a non-empty string
                 <Link
                   href={item.href} // We know item.href is a string here
-                  className="hover:text-gray-700 dark:hover:text-gray-300 capitalize"
+                  className="hover:text-gray-700 dark:hover:text-gray-300 capitalize truncate"
+                  title={item.name}
                 >
-                  {item.name || ''} {/* Ensure name is displayed */}
+                  {displayName}
                 </Link>
               )}
             </li>
