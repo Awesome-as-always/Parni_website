@@ -1,35 +1,30 @@
 ---
-title: The Tortoise and the Hare
-description: >-
-  A reimagined version of the classic fable that teaches children about the
-  value of persistence, patience, and steady effort
-date: '2025-04-08'
-author: Nursery Wisdom Collective
+title: "The Tortoise and the Hare"
+date: "2025-04-08"
+description: "A musical retelling of Aesop's classic fable about persistence and steady progress"
+draft: false
+contentType: "song"
+categories:
+  - "Education"
+  - "Life Lessons"
 tags:
-  - Fables
-  - Persistence
-  - Patience
-  - Effort
-  - Consistency
-  - Aesop's Fables
-coverImage: ./images/tortoise_and_hare.png
+  - "fables"
+  - "music"
+  - "persistence"
+  - "children"
+mediaTypes:
+  - "text"
+  - "audio"
+  - "image"
+coverImage:
+  url: "./images/tortoise_hare.jpeg"
+  alt: "Tortoise steadily walking while hare lounges"
+  caption: "Slow and steady wins the race"
 coverMedia:
-  - type: sound
-    soundType: soundcloud
-    url: >-
-      https://soundcloud.com/supernalfamily/little-tortoise-slow-and-steady?si=9990a5b9c02e48e098a1b5aa6fe8ceb8&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing
-    soundOptions:
-      autoPlay: false
-      hideRelated: true
-      showComments: false
-      showUser: true
-      showReposts: false
-      visual: true
-  - type: sound
-    soundType: soundcloud
-    url: >-
-      https://soundcloud.com/supernalfamily/combustion-cycles-have-four-stages?si=a2bc69fe5beb42e2becbd7f8f3ee36fb&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing
-    soundOptions:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/tortoise-and-hare"
+    options:
       autoPlay: false
       hideRelated: true
       showComments: false
@@ -37,10 +32,10 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - Classic fable reimagined with a focus on consistent effort
-  - Teaches the value of persistence over natural talent alone
-  - Promotes the importance of steady progress
-  - Illustrates how overconfidence can lead to failure
+  - "Learn about the value of persistence and steady effort"
+  - "Understand that overconfidence can lead to failure"
+  - "See how consistent work beats natural talent with laziness"
+  - "Discover the importance of focus and dedication"
 shareBlurbs:
   facebook: >-
     This reimagined version of 'The Tortoise and the Hare' teaches children not

@@ -1,22 +1,31 @@
 ---
+title: "Twinkle Twinkle Little Star"
+date: "2025-03-12"
+description: "Educational versions of Twinkle Twinkle Little Star teaching about stars, the moon, and the sun."
 draft: false
-date: 2025-03-12T21:41:16.176Z
-title: Twinkle Twinkle Little Star
-description: |
-  Educational versions of Twinkle Twinkle Little Star teaching about stars, the
-  moon, and the sun.
+contentType: "song"
+categories:
+  - "Education"
+  - "Science"
+  - "Astronomy"
+tags:
+  - "stars"
+  - "moon"
+  - "sun"
+  - "space"
+  - "astronomy"
+  - "education"
+mediaTypes:
+  - "text"
+  - "audio"
 coverImage:
-  url: ./images/twinkle_twinkle_little_star-3.png
-  alt: >-
-    A close-up view of a single twinkling star, with its core glowing brightly
-    and visible streams of fusing gas creating a beautiful, warm light, showing
-    how nuclear fusion powers a star's brilliance
-  caption: Generated illustration
+  url: "./images/twinkle_twinkle_little_star-3.png"
+  alt: "A close-up view of a single twinkling star, with its core glowing brightly and visible streams of fusing gas creating a beautiful, warm light, showing how nuclear fusion powers a star's brilliance"
+  caption: "Generated illustration"
 coverMedia:
-  - type: sound
-    soundType: soundcloud
-    url: >-
-      https://soundcloud.com/supernalfamily/twinkle-twinkle-little-star-enhanced?si=0bc4d42b4a144e1da9623f3b041a700d&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/twinkle-twinkle-little-star-enhanced?si=0bc4d42b4a144e1da9623f3b041a700d&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -24,10 +33,9 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
-  - type: sound
-    soundType: soundcloud
-    url: >-
-      https://soundcloud.com/supernalfamily/twinkle-twinkle-little-star-verse-1?si=bcd4f68ad2bc469ebcc4ec069793d75e&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/twinkle-twinkle-little-star-verse-1?si=bcd4f68ad2bc469ebcc4ec069793d75e&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -35,9 +43,13 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
+bullets:
+  - "Learn about nuclear fusion in stars"
+  - "Understand how the moon reflects sunlight"
+  - "Discover why we see the sun during day"
 hide:
-  - navigation
-  - toc
+  - "navigation"
+  - "toc"
 ---
 
 ## Twinkle Twinkle Little Star

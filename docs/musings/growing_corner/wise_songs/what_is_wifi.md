@@ -3,17 +3,19 @@ title: "What Is WiFi?"
 date: "2025-04-14"
 description: "A children's song explaining the invisible magic of WiFi and how it connects us to the internet and each other"
 draft: false
+contentType: "song"
 categories:
-  - "Wise Songs"
+  - "Education"
   - "Technology"
-  - "Children's Songs"
 tags:
-  - "wifi"
-  - "internet"
   - "technology"
-  - "connectivity"
-  - "educational"
+  - "music"
+  - "science"
   - "children"
+mediaTypes:
+  - "text"
+  - "audio"
+  - "image"
 coverImage:
   url: "./images/wifi.jpeg"
   alt: "WiFi waves connecting devices"
@@ -22,7 +24,7 @@ coverMedia:
   - type: "sound"
     soundType: "soundcloud"
     url: "https://soundcloud.com/supernalfamily/what-is-wifi"
-    soundOptions:
+    options:
       autoPlay: false
       hideRelated: true
       showComments: false

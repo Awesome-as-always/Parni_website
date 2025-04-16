@@ -1,39 +1,37 @@
 ---
-title: Mary Had a Little Lamb
-date: '2025-03-12'
-description: |
-  Scientific adaptations of Mary Had a Little Lamb teaching evolution and
-  genetic inheritance
+title: "Mary Had a Little Lamb"
+date: "2025-03-12"
+description: "Scientific adaptations of Mary Had a Little Lamb teaching evolution and genetic inheritance"
 draft: false
+contentType: "song"
 categories:
-  - Education
-  - Science
-  - Children's Learning
-  - Biology
+  - "Education"
+  - "Science"
+  - "Children's Learning"
+  - "Biology"
 tags:
-  - education
-  - nursery-rhymes
-  - science
-  - learning
-  - children
-  - stem
-  - biology
-  - evolution
-  - genetics
-bullets:
-  - Teaching evolution and genetic inheritance through familiar nursery rhymes
-  - Making natural selection concepts accessible to children
-  - Using repetitive verse to explain complex biological processes
+  - "education"
+  - "nursery-rhymes"
+  - "science"
+  - "learning"
+  - "children"
+  - "stem"
+  - "biology"
+  - "evolution"
+  - "genetics"
+mediaTypes:
+  - "text"
 coverImage:
-  url: ./images/mary_had_a_little_lamb-1.png
-  alt: >-
-    A simple illustration of a lamb with its genetic code visible as a glowing
-    pattern within its outline, showing how DNA instructions create and maintain
-    its distinctive features
-  caption: Generated illustration
+  url: "./images/mary_had_a_little_lamb-1.png"
+  alt: "A simple illustration of a lamb with its genetic code visible as a glowing pattern within its outline, showing how DNA instructions create and maintain its distinctive features"
+  caption: "Generated illustration"
+bullets:
+  - "Teaching evolution and genetic inheritance through familiar nursery rhymes"
+  - "Making natural selection concepts accessible to children"
+  - "Using repetitive verse to explain complex biological processes"
 hide:
-  - navigation
-  - toc
+  - "navigation"
+  - "toc"
 ---
 
 

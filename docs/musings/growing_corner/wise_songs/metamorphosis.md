@@ -1,6 +1,6 @@
 ---
-title: "Scutter to Flutter: A Butterfly's Journey"
-date: "2024-04-13"
+title: "Scutter to Flutter"
+date: "2025-04-13"
 description: "A musical journey through the amazing transformation of a butterfly, teaching children about metamorphosis and life cycles"
 draft: false
 contentType: "song"
@@ -20,9 +20,9 @@ coverImage:
   url: "./images/metamorphasis.jpeg"
   alt: "Beautiful stages of butterfly metamorphosis"
   caption: "The magical transformation from caterpillar to butterfly"
-mediaContent:
+coverMedia:
   - type: "sound"
-    platform: "soundcloud"
+    soundType: "soundcloud"
     url: "https://soundcloud.com/supernalfamily/metamorphasis"
     options:
       autoPlay: false

@@ -78,7 +78,7 @@ function FloatingShareButton({
     };
   }, []);
   
-  const shareContent = useCallback((e: React.MouseEvent, platform: string) => {
+  const shareContent = useCallback((e: React.MouseEvent, soundType: string) => {
     e.preventDefault();
     e.stopPropagation();
     

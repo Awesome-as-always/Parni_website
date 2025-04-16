@@ -3,18 +3,19 @@ title: "Ask, Ask, Little One"
 date: "2025-04-13"
 description: "A heartwarming song about the importance of curiosity, asking questions, and learning from those who inspire us to explore the world"
 draft: false
+contentType: "song"
 categories:
-  - "Wise Songs"
-  - "Learning"
-  - "Children's Songs"
+  - "Education"
+  - "Family"
 tags:
   - "curiosity"
-  - "questions"
+  - "music"
   - "learning"
-  - "family"
-  - "wonder"
-  - "educational"
   - "children"
+mediaTypes:
+  - "text"
+  - "audio"
+  - "image"
 coverImage:
   url: "./images/Ask_ask.jpeg"
   alt: "Child and parent exploring the wonders of the world"
@@ -23,7 +24,7 @@ coverMedia:
   - type: "sound"
     soundType: "soundcloud"
     url: "https://soundcloud.com/supernalfamily/ask-ask-little-one"
-    soundOptions:
+    options:
       autoPlay: false
       hideRelated: true
       showComments: false

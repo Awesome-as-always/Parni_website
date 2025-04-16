@@ -8,9 +8,9 @@ categories:
   - "Education"
   - "Nature"
 tags:
-  - "insects"
   - "biology"
   - "music"
+  - "insects"
   - "children"
 mediaTypes:
   - "text"
@@ -20,9 +20,9 @@ coverImage:
   url: "./images/beez.jpeg"
   alt: "Busy buzzing bee collecting pollen"
   caption: "A honey bee at work"
-mediaContent:
+coverMedia:
   - type: "sound"
-    platform: "soundcloud"
+    soundType: "soundcloud"
     url: "https://soundcloud.com/supernalfamily/busy-buzzy-bees"
     options:
       autoPlay: false

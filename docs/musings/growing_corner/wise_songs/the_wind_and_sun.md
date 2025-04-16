@@ -1,22 +1,41 @@
 ---
-title: 'The Wind and the Sun'
-description: >-
-  A reimagined version of the classic fable that teaches children about the
-  power of gentleness and kindness over force
-date: '2025-04-09'
-author: Nursery Wisdom Collective
+title: "The Wind and Sun"
+date: "2025-04-08"
+description: "A musical adaptation of Aesop's fable teaching children about the power of gentleness over force"
+draft: false
+contentType: "song"
+categories:
+  - "Education"
+  - "Life Lessons"
 tags:
-  - Fables
-  - Kindness
-  - Gentleness
-  - Persuasion
-  - Aesop's Fables
-coverImage: ./images/the_wind_and_sun.png
+  - "fables"
+  - "music"
+  - "kindness"
+  - "children"
+mediaTypes:
+  - "text"
+  - "audio"
+  - "image"
+coverImage:
+  url: "./images/wind_and_sun.jpeg"
+  alt: "The sun and wind having their contest"
+  caption: "Gentleness prevails over force"
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/wind-and-sun"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
 bullets:
-  - Classic fable reimagined with a focus on gentle persuasion
-  - Teaches the value of kindness over force
-  - Promotes the importance of gentle approaches
-  - Illustrates how warmth can accomplish what strength cannot
+  - "Learn how gentleness can be more effective than force"
+  - "Understand the power of positive influence"
+  - "See how different approaches can solve the same problem"
+  - "Discover the value of kindness over confrontation"
 shareBlurbs:
   facebook: >-
     This reimagined version of 'The Wind and the Sun' teaches children about how

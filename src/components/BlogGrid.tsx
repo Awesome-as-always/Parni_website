@@ -144,24 +144,14 @@ export default function BlogGrid({
           }
         }
       },
-      { 
-        root: null,
-        rootMargin: '100px',
-        threshold: 0.5
-      }
+      { threshold: 0.1 }
     );
     
-    const target = observerTarget.current;
-    if (target) {
-      observer.observe(target);
+    if (observerTarget.current) {
+      observer.observe(observerTarget.current);
     }
     
-    return () => {
-      if (target) {
-        observer.unobserve(target);
-      }
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, [hasMore, loadMorePosts, loading, noMorePosts]);
 
   const handleTagClick = useCallback((tagSlug: string) => {
@@ -335,11 +325,7 @@ export default function BlogGrid({
 
       {/* Loading indicator and observer target */}
       {hasMore && !noMorePosts && (
-        <div 
-          ref={observerTarget}
-          className="w-full py-8 text-center mt-8"
-          style={{ minHeight: '100px' }}
-        >
+        <div ref={observerTarget} className="w-full py-8 text-center">
           {loading ? (
             <div className="flex justify-center items-center space-x-2">
               <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
@@ -347,7 +333,7 @@ export default function BlogGrid({
               <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce delay-150"></div>
             </div>
           ) : (
-            <span className="text-gray-500 dark:text-gray-400">Loading more posts...</span>
+            <span className="text-gray-500 dark:text-gray-400">Scroll for more</span>
           )}
         </div>
       )}

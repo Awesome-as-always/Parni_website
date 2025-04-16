@@ -1,22 +1,29 @@
 ---
 title: 'Five Little Whys'
+date: '2025-04-13'
 description: >-
   A children's song that teaches the problem-solving technique of asking 'why'
   five times to discover root causes
-date: '2025-04-11'
-author: Nursery Wisdom Collective
+draft: false
+contentType: "song"
+categories:
+  - "Education"
+  - "Problem Solving"
 tags:
-  - Problem Solving
-  - Critical Thinking
-  - Root Cause Analysis
-  - Five Whys
-  - Learning Songs
+  - "critical-thinking"
+  - "music"
+  - "learning"
+  - "children"
+mediaTypes:
+  - "text"
+  - "audio"
+  - "image"
 coverImage: ./images/five_whys.jpeg
 coverMedia:
   - type: "sound"
     soundType: "soundcloud"
     url: "https://soundcloud.com/supernalfamily/five-little-whys-five-little"
-    soundOptions:
+    options:
       autoPlay: false
       hideRelated: true
       showComments: false
@@ -24,10 +31,10 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - Introduces the 'Five Whys' problem-solving technique in a fun, memorable way
-  - Teaches children to look beyond surface problems to find deeper causes
-  - Encourages critical thinking and analytical skills
-  - Uses a relatable example of a wet teddy bear to demonstrate the technique
+  - "Introduces the 'Five Whys' problem-solving technique in a fun, memorable way"
+  - "Teaches children to look beyond surface problems to find deeper causes"
+  - "Encourages critical thinking and analytical skills"
+  - "Uses a relatable example of a wet teddy bear to demonstrate the technique"
 shareBlurbs:
   facebook: >-
     Help your little ones develop problem-solving skills with this delightful
@@ -46,9 +53,6 @@ hide:
   - navigation
   - toc
 ---
-
-
-
 Five little whys, five little whys,
 Dig down deep to find what lies
 Beneath the surface, oh so shy,

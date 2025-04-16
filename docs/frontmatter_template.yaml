@@ -52,9 +52,9 @@ coverImage:
   remote_url: "" # Remote URL after media sync
 
 # Media Content
-mediaContent:        # Detailed media specifications
+coverMedia:        # Detailed media specifications
   - type: "sound"   # audio type
-    platform: "soundcloud"  # hosting platform
+    soundType: "soundcloud"  # hosting platform
     url: "https://soundcloud.com/your-audio"
     options:
       autoPlay: false
@@ -64,7 +64,7 @@ mediaContent:        # Detailed media specifications
       showReposts: false
       visual: true
   - type: "video"   # video type
-    platform: "youtube"
+    soundType: "youtube"
     url: "https://youtu.be/your-video-id"
     options:
       autoplay: false

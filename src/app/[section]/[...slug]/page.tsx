@@ -92,12 +92,14 @@ export default async function Page({ params }: PageProps) {
           getImagePath={resolveImagePath}
         />
       ) : (
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
-          <div className="mb-6">
+        <>
+          <div className="breadcrumb-container">
             <Breadcrumb path={breadcrumbPath} />
           </div>
-          <PostComponent post={post} />
-        </div>
+          <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
+            <PostComponent post={post} />
+          </div>
+        </>
       )}
       <FloatingShareButton
         title={post.metadata.title}

@@ -145,7 +145,6 @@
     flex-direction: column;
     position: relative;
     overflow-y: auto;
-    overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -374,16 +373,11 @@ main:has(.breadcrumb-container) {
 /* Container adjustments */
 .container {
   width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 1rem;
-  flex: 1;
-}
-
-@media (min-width: 768px) {
-  .container {
-    padding: 0 2rem;
-  }
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  overflow: visible;
 }
 
 /* Mobile-specific container adjustments */

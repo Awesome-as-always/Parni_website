@@ -1,32 +1,44 @@
 ---
+title: "Itsy Bitsy Spider"
+date: "2025-03-12"
+description: "An educational version of Itsy Bitsy Spider teaching about problem-solving, persistence, and critical thinking."
 draft: false
-date: 2025-03-12T21:41:16.176Z
-title: Itsy Bitsy Spider
-description: |
-  An educational version of Itsy Bitsy Spider teaching about problem-solving,
-  persistence, and critical thinking.
+contentType: "song"
+categories:
+  - "Education"
+  - "Problem Solving"
+  - "Critical Thinking"
+tags:
+  - "problem-solving"
+  - "persistence"
+  - "critical-thinking"
+  - "education"
+  - "nursery-rhymes"
+mediaTypes:
+  - "text"
+  - "audio"
 coverImage:
-  url: ./images/itsy_bitsy_spider-3.png
-  alt: >-
-    A determined spider using problem-solving tools and scientific methods to
-    overcome obstacles, with thought bubbles showing its step-by-step planning
-    process
-  caption: Generated illustration
+  url: "./images/itsy_bitsy_spider-3.png"
+  alt: "A determined spider using problem-solving tools and scientific methods to overcome obstacles, with thought bubbles showing its step-by-step planning process"
+  caption: "Generated illustration"
 coverMedia:
-  type: sound
-  soundType: soundcloud
-  url: >-
-    https://soundcloud.com/supernalfamily/the-smart-itsy-bitsy-spider-climbed-up-the-water?si=6e276aa119324309adc3b0f634ba0938&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing
-  soundOptions:
-    autoPlay: false
-    hideRelated: true
-    showComments: false
-    showUser: true
-    showReposts: false
-    visual: true
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/the-smart-itsy-bitsy-spider-climbed-up-the-water?si=6e276aa119324309adc3b0f634ba0938&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+    soundOptions:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
+bullets:
+  - "Learn problem-solving strategies"
+  - "Understand the value of persistence"
+  - "Practice critical thinking skills"
 hide:
-  - navigation
-  - toc
+  - "navigation"
+  - "toc"
 ---
 
 ## Itsy Bitsy Spider (v1)

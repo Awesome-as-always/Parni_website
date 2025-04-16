@@ -1,21 +1,44 @@
 ---
 title: "The Boy Who Cried Wolf"
-description: "A reimagined version of the classic fable that teaches both honesty and the importance of community safety systems"
 date: "2025-04-08"
-author: "Nursery Wisdom Collective"
+description: "A musical retelling of the classic fable about honesty and trust"
+draft: false
+contentType: "song"
+categories:
+  - "Education"
+  - "Life Lessons"
 tags:
-  - "Fables"
-  - "Safety"
-  - "Community"
-  - "Trust"
-  - "Systems Thinking"
-  - "Aesop's Fables"
-coverImage: "./images/crying_wolf.png"
+  - "fables"
+  - "music"
+  - "honesty"
+  - "children"
+mediaTypes:
+  - "text"
+  - "audio"
+  - "image"
+coverImage:
+  url: "./images/crying_wolf.jpeg"
+  alt: "A shepherd boy learning about trust"
+  caption: "The importance of being truthful"
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/crying-wolf"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
 bullets:
-  - "Classic fable reimagined with a modern safety perspective"
-  - "Teaches the value of honesty while acknowledging the need for verification"
-  - "Promotes community-based solutions to safety concerns"
-  - "Balances individual responsibility with collective action"
+  - "Learn about the importance of honesty and trust"
+  - "Understand the consequences of lying"
+  - "See how trust, once broken, is hard to rebuild"
+  - "Discover why truthfulness matters in relationships"
+hide:
+  - navigation
+  - toc
 shareBlurbs:
   facebook: "This reimagined version of 'The Boy Who Cried Wolf' teaches children not just about honesty, but also about creating effective community safety systems. A perfect bedtime story with practical wisdom!"
   twitter: "Beyond 'don't lie' - this modern take on The Boy Who Cried Wolf teaches kids about trust AND smart safety systems. #NurseryRhymes #ParentingWisdom"
