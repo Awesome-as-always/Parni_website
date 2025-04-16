@@ -36,15 +36,20 @@ hide:
 
 # Detection and Mapping of 5-methylcytosine
 
-## Overview
+![Detection and mapping](./images/detection_and_mapping.png)
+
+## Summary
 
 We demonstrated that the important epigenetic marker of DNA methylation is easily detectable with sequencing using the nanopore MspA. This breakthrough enables direct reading of epigenetic modifications without chemical conversion or amplification.
 
-## Key Findings
+## Authors
 
-- Direct detection of 5-methylcytosine modifications
-- Label-free epigenetic analysis
-- High-throughput methylation mapping capability
+Laszlo, A., Derrington, I.M., Brinkerhoff, H., Langford, K., Nova, I., Samson, J., Bartlett, J., Pavlenok, M., Gundlach, J.
+
+## Publication
+
+Published in [PNAS](http://www.ncbi.nlm.nih.gov/pubmed/24167255)  
+DOI: [10.1073/pnas.1310240110](https://doi.org/10.1073/pnas.1310240110)
 
 ## Technical Innovation
 
@@ -53,16 +58,16 @@ Our approach enabled:
 - Single-molecule resolution
 - Native DNA analysis without modification
 
+## Key Findings
+
+- Direct detection of 5-methylcytosine modifications
+- Label-free epigenetic analysis
+- High-throughput methylation mapping capability
+
 ## Impact
 
 This research advances:
 - Epigenetic studies
 - Cancer research
 - Developmental biology
-- Personalized medicine
-
-![Detection and mapping](./images/detection_and_mapping.png)
-
-## Related Publications
-
-Laszlo, A., Derrington, I.M., Brinkerhoff, H., Langford, K., Nova, I., Samson, J., Bartlett, J., Pavlenok, M., Gundlach, J. (2013). [Detection and mapping of 5-methylcytosine and 5-hydroxymethylcytosine with nanopore MspA](http://www.ncbi.nlm.nih.gov/pubmed/24167255). PNAS. doi: 10.1073/pnas.1310240110 
+- Personalized medicine 

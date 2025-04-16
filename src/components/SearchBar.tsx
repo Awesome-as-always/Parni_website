@@ -1,4 +1,7 @@
-import React from 'react';
+'use client';
+
+import React, { useState, useEffect, useRef } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Post } from '@/lib/content';
 import Link from 'next/link';
 import { getBlogUrl } from '@/lib/urlUtils';
@@ -10,20 +13,19 @@ interface SearchBarProps {
 }
 
 const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
-  const [isExpanded, setIsExpanded] = React.useState(false);
-  const [searchTerm, setSearchTerm] = React.useState('');
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = React.useState(false);
-  const searchRef = React.useRef<HTMLDivElement>(null);
-  const inputRef = React.useRef<HTMLInputElement>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [localSearchTerm, setLocalSearchTerm] = useState('');
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   // Handle keyboard shortcut
-  React.useEffect(() => {
-    const handleKeyPress = (event: KeyboardEvent) => {
-      if (
-        event.key === '/' && 
-        !['INPUT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName)
-      ) {
-        event.preventDefault();
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)) {
+        e.preventDefault();
         if (window.innerWidth >= 768) {
           setIsExpanded(true);
           inputRef.current?.focus();
@@ -31,23 +33,23 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
           setIsMobileSearchOpen(true);
         }
       }
-      if (event.key === 'Escape') {
+      if (e.key === 'Escape') {
         if (window.innerWidth >= 768) {
           setIsExpanded(false);
-          setSearchTerm('');
+          setLocalSearchTerm('');
         } else {
           setIsMobileSearchOpen(false);
-          setSearchTerm('');
+          setLocalSearchTerm('');
         }
       }
     };
 
-    document.addEventListener('keydown', handleKeyPress);
-    return () => document.removeEventListener('keydown', handleKeyPress);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   // Handle clicks outside search to collapse it
-  React.useEffect(() => {
+  useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
         setIsExpanded(false);
@@ -61,7 +63,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
   }, []);
 
   // Focus input when mobile search opens
-  React.useEffect(() => {
+  useEffect(() => {
     if (isMobileSearchOpen && inputRef.current) {
       inputRef.current.focus();
     }
@@ -69,8 +71,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
 
   // Search results with a limit
   const searchResults = React.useMemo(() => {
-    if (!searchTerm.trim()) return [];
-    const query = searchTerm.toLowerCase();
+    if (!localSearchTerm.trim()) return [];
+    const query = localSearchTerm.toLowerCase();
     return posts
       .filter(post => {
         const titleMatch = post.metadata.title.toLowerCase().includes(query);
@@ -81,7 +83,26 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
         return titleMatch || excerptMatch || contentMatch || tagsMatch;
       })
       .slice(0, 8); // Increased limit to 8 results
-  }, [posts, searchTerm]);
+  }, [posts, localSearchTerm]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!localSearchTerm.trim()) return;
+    
+    // Redirect to blog page with search query
+    router.push(`/blog?q=${encodeURIComponent(localSearchTerm.trim())}`);
+    setIsExpanded(false);
+    setLocalSearchTerm('');
+  };
+
+  // Initialize local search term from URL on mount
+  useEffect(() => {
+    const query = searchParams?.get('q');
+    if (query) {
+      setLocalSearchTerm(query);
+      setIsExpanded(true);
+    }
+  }, [searchParams]);
 
   // Mobile search button
   const mobileSearchButton = (
@@ -103,8 +124,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
             <input
               ref={inputRef}
               type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              value={localSearchTerm}
+              onChange={(e) => setLocalSearchTerm(e.target.value)}
               placeholder="Search..."
               className="w-full px-4 py-3 pl-10 rounded-lg
                 bg-gray-800
@@ -122,7 +143,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
           <button
             onClick={() => {
               setIsMobileSearchOpen(false);
-              setSearchTerm('');
+              setLocalSearchTerm('');
             }}
             className="ml-2 p-3 text-gray-300"
           >
@@ -143,7 +164,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
                     text-gray-100 hover:text-blue-300"
                   onClick={() => {
                     setIsMobileSearchOpen(false);
-                    setSearchTerm('');
+                    setLocalSearchTerm('');
                   }}
                 >
                   <h4 className="font-medium">{post.metadata.title}</h4>
@@ -155,7 +176,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
                 </Link>
               ))}
               <Link
-                href={`/blog/search?q=${encodeURIComponent(searchTerm)}`}
+                href={`/blog?q=${encodeURIComponent(localSearchTerm)}`}
                 className="block px-4 py-3 text-sm text-blue-300 
                   hover:bg-blue-500/10 font-medium text-center"
                 onClick={() => setIsMobileSearchOpen(false)}
@@ -164,7 +185,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
               </Link>
             </div>
           ) : (
-            searchTerm ? (
+            localSearchTerm ? (
               <div className="px-4 py-8 text-gray-400 text-center">
                 No results found
               </div>
@@ -183,79 +204,68 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
   return (
     <div className={`relative group ${className}`} ref={searchRef}>
       <div className={`flex items-center transition-all duration-200 ease-in-out ${isExpanded ? 'w-96' : 'w-10'}`}>
-        <input
-          ref={inputRef}
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          onFocus={() => setIsExpanded(true)}
-          placeholder="Search posts..."
-          className={`w-full pl-10 pr-4 py-2 text-sm rounded-full border transition-all duration-200 ease-in-out
-            ${isExpanded ? 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600' : 'bg-transparent border-transparent'}
-            focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-gray-200`}
-        />
-        <button
-          onClick={() => {
-            if (!isExpanded) {
-              setIsExpanded(true);
-              inputRef.current?.focus();
-            } else if (searchTerm) {
-              window.location.href = `/search?q=${encodeURIComponent(searchTerm)}`;
-            }
-          }}
-          className="absolute left-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-        >
-          <Search className="w-4 h-4" />
-        </button>
+        <form onSubmit={handleSubmit} className="relative flex-1">
+          <input
+            ref={inputRef}
+            type="text"
+            value={localSearchTerm}
+            onChange={(e) => setLocalSearchTerm(e.target.value)}
+            placeholder="Search..."
+            className={`w-full h-10 pl-10 pr-4 rounded-full
+              bg-gray-100 dark:bg-gray-800
+              border border-gray-200 dark:border-gray-700
+              text-gray-900 dark:text-gray-100
+              placeholder-gray-500 dark:placeholder-gray-400
+              focus:outline-none focus:ring-2 focus:ring-blue-500
+              transition-all duration-200
+              ${isExpanded ? 'opacity-100' : 'opacity-0 cursor-pointer'}`}
+          />
+          <Search
+            className={`absolute left-3 top-2.5 h-5 w-5
+              text-gray-500 dark:text-gray-400
+              transition-opacity duration-200
+              ${isExpanded ? 'opacity-100' : 'opacity-0'}`}
+          />
+        </form>
+        {!isExpanded && (
+          <button
+            onClick={() => setIsExpanded(true)}
+            className="absolute inset-0 flex items-center justify-center"
+            aria-label="Search"
+          >
+            <Search className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+          </button>
+        )}
       </div>
 
+      {/* Desktop search results dropdown */}
       {isExpanded && searchResults.length > 0 && (
-        <div className="absolute z-50 w-full mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 max-h-[calc(100vh-200px)] overflow-y-auto">
-          {searchResults.map((post) => (
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden z-50">
+          {searchResults.map(post => (
             <Link
               key={post.slug}
               href={getBlogUrl(post)}
-              className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700 last:border-0"
+              className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 border-b border-gray-200 dark:border-gray-700 last:border-0"
               onClick={() => {
-                setSearchTerm('');
                 setIsExpanded(false);
+                setLocalSearchTerm('');
               }}
             >
-              <div className="font-medium text-gray-900 dark:text-gray-100">{post.metadata.title}</div>
+              <h4 className="font-medium text-gray-900 dark:text-gray-100">{post.metadata.title}</h4>
               {post.excerpt && (
-                <div className="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
+                <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 mt-1">
                   {post.excerpt.replace(/<[^>]*>/g, '')}
-                </div>
-              )}
-              {post.metadata.tags && (
-                <div className="flex flex-wrap gap-2 mt-2">
-                  {post.metadata.tags.map(tag => (
-                    <span key={tag} className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                </p>
               )}
             </Link>
           ))}
-          {searchResults.length > 7 && (
-            <Link
-              href={`/search?q=${encodeURIComponent(searchTerm)}`}
-              className="block px-4 py-3 text-sm text-blue-500 hover:bg-gray-100 dark:hover:bg-gray-700 text-center font-medium"
-              onClick={() => {
-                setSearchTerm('');
-                setIsExpanded(false);
-              }}
-            >
-              View all results →
-            </Link>
-          )}
-        </div>
-      )}
-
-      {isExpanded && (
-        <div className="absolute right-3 top-2.5 text-xs text-gray-400">
-          Press &apos;/&apos; to search
+          <Link
+            href={`/blog?q=${encodeURIComponent(localSearchTerm)}`}
+            className="block px-4 py-3 text-sm text-blue-500 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 font-medium text-center"
+            onClick={() => setIsExpanded(false)}
+          >
+            See all results →
+          </Link>
         </div>
       )}
     </div>

@@ -17,7 +17,7 @@ mediaTypes:
   - "audio"
   - "image"
 coverImage:
-  url: "./images/wind_and_sun.jpeg"
+  url: "./images/the_wind_and_sun.png"
   alt: "The sun and wind having their contest"
   caption: "Gentleness prevails over force"
 coverMedia:

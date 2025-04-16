@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Post } from '@/lib/content';
 import PostCard from '@/components/PostCard';
 import { TagInfo } from '@/lib/content/tags';
@@ -30,12 +31,12 @@ export default function BlogGrid({
   hasMore = false,
   loadMorePosts
 }: BlogGridProps) {
+  const searchParams = useSearchParams()!;
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [loading, setLoading] = useState(false);
-  const [sortField, setSortField] = useState<'date' | 'title'>(blogConfig.defaultSort);
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>(blogConfig.defaultSortDirection);
+  const [sortField, setSortField] = useState<'date' | 'title'>('date');
+  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
   const observerTarget = useRef(null);
-  const [searchTerm, setSearchTerm] = useState('');
   const [noMorePosts, setNoMorePosts] = useState(!hasMore);
   const [showAllTags, setShowAllTags] = useState(false);
   const [tagsExpanded, setTagsExpanded] = useState(false);
@@ -43,54 +44,53 @@ export default function BlogGrid({
   // The number of tags to show when collapsed
   const VISIBLE_TAGS_COUNT = 10;
 
-  // Sort posts based on current sort field and direction
-  const sortedPosts = React.useMemo(() => {
-    // Create a map to deduplicate posts by slug
-    const postMap = new Map<string, Post>();
-    posts.forEach(post => {
-      // Skip index posts that should be displayed as collections
-      if (post.isIndex || (post.childPosts && post.childPosts.length > 0)) {
-        return;
-      }
-      // Only keep the first occurrence of each slug
-      if (!postMap.has(post.slug)) {
-        postMap.set(post.slug, post);
-      }
-    });
-    
-    // Convert back to array and sort
-    return Array.from(postMap.values()).sort((a, b) => {
-      if (sortField === 'date') {
-        const dateA = new Date(a.metadata.date || '').getTime();
-        const dateB = new Date(b.metadata.date || '').getTime();
-        return sortDirection === 'asc' ? dateA - dateB : dateB - dateA;
-      } else {
-        const titleA = a.metadata.title.toLowerCase();
-        const titleB = b.metadata.title.toLowerCase();
-        return sortDirection === 'asc'
-          ? titleA.localeCompare(titleB)
-          : titleB.localeCompare(titleA);
-      }
-    });
-  }, [posts, sortField, sortDirection]);
+  // Update search term when URL changes
+  useEffect(() => {
+    // Reset loading state when search term changes
+    setLoading(false);
+    setNoMorePosts(false);
+  }, [searchParams]);
 
-  // Filter posts by search term
-  const filteredPosts = React.useMemo(() => {
-    if (!searchTerm) {
-      return sortedPosts;
+  // Memoize filtered and sorted posts
+  const filteredAndSortedPosts = useMemo(() => {
+    let result = [...posts];
+
+    // Filter by search term
+    const searchQuery = searchParams.get('q');
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(post => {
+        const titleMatch = (post.metadata.title || '').toLowerCase().includes(query);
+        const excerptMatch = (post.excerpt || '').toLowerCase().includes(query);
+        const contentMatch = (post.content || '').toLowerCase().includes(query);
+        const tagsMatch = post.metadata.tags?.some(tag => tag.toLowerCase().includes(query));
+        
+        return titleMatch || excerptMatch || contentMatch || tagsMatch;
+      });
     }
-    
-    const term = searchTerm.toLowerCase();
-    return sortedPosts.filter(post => {
-      return (
-        post.metadata.title.toLowerCase().includes(term) ||
-        (post.metadata.description?.toLowerCase().includes(term)) ||
-        (post.excerpt.toLowerCase().includes(term)) ||
-        (post.metadata.tags?.some(tag => tag.toLowerCase().includes(term))) ||
-        (post.metadata.categories?.some(category => category.toLowerCase().includes(term)))
+
+    // Filter by selected tags if any
+    if (selectedTags.length > 0) {
+      result = result.filter(post => 
+        selectedTags.every(tag => post.metadata.tags?.includes(tag))
       );
+    }
+
+    // Sort posts
+    result.sort((a, b) => {
+      if (sortField === 'date') {
+        return sortDirection === 'asc'
+          ? new Date(a.metadata.date || '').getTime() - new Date(b.metadata.date || '').getTime()
+          : new Date(b.metadata.date || '').getTime() - new Date(a.metadata.date || '').getTime();
+      } else {
+        return sortDirection === 'asc'
+          ? a.metadata.title?.toLowerCase()?.localeCompare(b.metadata.title?.toLowerCase() || '')
+          : (b.metadata.title?.toLowerCase() || '').localeCompare(a.metadata.title?.toLowerCase() || '');
+      }
     });
-  }, [sortedPosts, searchTerm]);
+
+    return result;
+  }, [posts, searchParams, sortField, sortDirection, selectedTags]);
 
   // Ensure tags are unique by slug to avoid duplicate key errors
   const uniqueTags = React.useMemo(() => {
@@ -132,26 +132,32 @@ export default function BlogGrid({
           setLoading(true);
           try {
             const newPosts = await loadMorePosts();
-            if (newPosts.length === 0) {
+            if (!newPosts || newPosts.length === 0) {
               setNoMorePosts(true);
             } else {
               setPosts(prevPosts => [...prevPosts, ...newPosts]);
             }
           } catch (error) {
             console.error('Error loading more posts:', error);
+            setNoMorePosts(true); // Prevent further attempts on error
           } finally {
             setLoading(false);
           }
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1, rootMargin: '100px' }
     );
     
-    if (observerTarget.current) {
-      observer.observe(observerTarget.current);
+    const currentTarget = observerTarget.current;
+    if (currentTarget) {
+      observer.observe(currentTarget);
     }
     
-    return () => observer.disconnect();
+    return () => {
+      if (currentTarget) {
+        observer.disconnect();
+      }
+    };
   }, [hasMore, loadMorePosts, loading, noMorePosts]);
 
   const handleTagClick = useCallback((tagSlug: string) => {
@@ -159,10 +165,6 @@ export default function BlogGrid({
       onTagSelected(tagSlug);
     }
   }, [onTagSelected]);
-
-  const handleSearch = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(event.target.value);
-  }, []);
 
   const handleSortChange = useCallback((field: 'date' | 'title') => {
     if (sortField === field) {
@@ -179,20 +181,8 @@ export default function BlogGrid({
 
   return (
     <div className="w-full">
-      {/* Controls: search + sort */}
+      {/* Controls: sort */}
       <div className="mb-6 flex flex-col md:flex-row justify-between gap-4">
-        {blogConfig.enableSearch && (
-          <div className="relative w-full md:w-64">
-            <input
-              type="text"
-              placeholder="Search posts..."
-              className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-4 py-2 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              value={searchTerm}
-              onChange={handleSearch}
-            />
-          </div>
-        )}
-        
         <div className="flex gap-2">
           <button
             onClick={() => handleSortChange('date')}
@@ -274,9 +264,9 @@ export default function BlogGrid({
       )}
 
       {/* Posts grid */}
-      {filteredPosts.length > 0 ? (
+      {filteredAndSortedPosts.length > 0 ? (
         <div className="grid justify-items-stretch gap-8 md:gap-10">
-          {filteredPosts.map((post, index) => {
+          {filteredAndSortedPosts.map((post, index) => {
             const imagePath = (() => {
               // Get the section from the post's slug
               const section = post.slug.split('/')[0];
@@ -319,7 +309,7 @@ export default function BlogGrid({
         </div>
       ) : (
         <div className="text-center py-12 text-gray-500 dark:text-gray-400">
-          {searchTerm ? 'No posts found matching your search.' : 'No posts found.'}
+          {searchParams?.get('q') ? 'No posts found matching your search.' : 'No posts found.'}
         </div>
       )}
 

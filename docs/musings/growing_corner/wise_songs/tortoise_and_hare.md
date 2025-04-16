@@ -17,7 +17,7 @@ mediaTypes:
   - "audio"
   - "image"
 coverImage:
-  url: "./images/tortoise_hare.jpeg"
+  url: "./images/tortoise_and_hare.png"
   alt: "Tortoise steadily walking while hare lounges"
   caption: "Slow and steady wins the race"
 coverMedia:

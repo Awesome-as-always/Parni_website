@@ -36,15 +36,20 @@ hide:
 
 # Reading DNA with the MspA Nanopore
 
-## Overview
+![Reading DNA](./images/reading_dna.png)
+
+## Summary
 
 We achieved a significant milestone by demonstrating the first enzyme-controlled motion of DNA through a nanopore. This breakthrough directly showed the potential for high-throughput nanopore-sequencing.
 
-## Key Achievements
+## Authors
 
-- First demonstration of controlled DNA motion through nanopore
-- Enzyme-mediated DNA translocation
-- Proof of concept for high-throughput sequencing
+Manrao, E., Derrington, I.M., Laszlo, A., Langford, K., Hopper, M., Gilgren, N., Pavlenok, M., Niederweis, M., Gundlach, J.
+
+## Publication
+
+Published in [Nature Biotechnology](http://www.ncbi.nlm.nih.gov/pubmed/22446694)  
+DOI: [10.1038/nbt.2171](https://doi.org/10.1038/nbt.2171)
 
 ## Technical Innovation
 
@@ -53,6 +58,12 @@ Our research demonstrated:
 - Integration of enzyme mechanics with nanopore technology
 - Scalable approach to DNA sequencing
 
+## Key Findings
+
+- First demonstration of controlled DNA motion through nanopore
+- Enzyme-mediated DNA translocation
+- Proof of concept for high-throughput sequencing
+
 ## Impact
 
 This work has led to:
@@ -60,14 +71,7 @@ This work has led to:
 - Enhanced understanding of enzyme-DNA interactions
 - Foundation for commercial nanopore sequencing platforms
 
-![Reading DNA](./images/reading_dna.png)
-
-## Related Publications
-
-Manrao, E., Derrington, I.M., Laszlo, A., Langford, K., Hopper, M., Gilgren, N., Pavlenok, M., Niederweis, M., Gundlach, J. (2012). [Reading DNA with the MspA Nanopore and a Motor Enzyme](http://www.ncbi.nlm.nih.gov/pubmed/22446694). Nature Biotechnology. doi: 10.1038/nbt.2171
-
 ## Patents
 
-[Analyte Sequencing with Nanopores](https://patents.google.com/patent/US20130146457/de). United States Patent 9588079 (2011)
-
-Composition and Methods of Polynucleotide Sequencing. App. No. PCT/US/2015/0152495 (2014) 
+[Analyte Sequencing with Nanopores](https://patents.google.com/patent/US20130146457/de)  
+United States Patent 9588079 (2011) 
