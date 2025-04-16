@@ -145,6 +145,8 @@ export default function BlogGrid({
           } catch (error) {
             console.error('Error loading more posts:', error);
             setNoMorePosts(true);
+          } finally {
+            setLoading(false);
           }
         }
       },
