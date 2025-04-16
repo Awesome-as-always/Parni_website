@@ -1,14 +1,13 @@
 ---
 title: "Super Control"
 date: 2024-10-22
-description: "The consolidation of power through technological dominance and artificial superintelligence."
+description: "A cautionary tale about the consolidation of power through technological dominance and artificial intelligence."
 draft: false
 
 categories:
-  - "Fiction"
-  - "Power"
-  - "Science"
-  - "Physics"
+  - Fiction
+  - Technology
+  - Society
 
 author:
   name: "Ian Derrington"
@@ -18,26 +17,25 @@ author:
 coverImage:
   url: "./images/supreme_control.png"
   alt: "Visualization of technological control"
-  caption: "Artistic representation of supreme technological dominance"
+  caption: "Artistic representation of technological dominance"
 
 bullets:
-  - "Total control over planetary resources and space travel"
-  - "Dominance over technology, computation, and communication"
-  - "Neural interface control through artificial superintelligence"
-  - "The dangers of dismissing obvious threats as implausible"
+  - "Technology enables unprecedented control"
+  - "Power consolidation through AI"
+  - "The path to technological dystopia"
+  - "Overlooking obvious threats"
 
 shareBlurbs:
-  facebook: "What happens when one entity controls everything from planets to people's minds? 'Super Control' explores a chilling future where technological dominance and artificial superintelligence enable unprecedented power consolidation. This cautionary tale examines how the most obvious threats can seem implausible until they become reality. A reminder that the path to dystopia may be more straightforward than we imagine."
-  linkedin: "My short fiction piece 'Super Control' examines the dangers of unchecked technological power. It portrays a future where a combination of ruthless genius and artificial superintelligence has enabled control over nearly every aspect of human existence—from planetary resources to neural interfaces. The story highlights how obvious existential threats can be dismissed as implausible until they manifest, and raises important questions about the governance of emerging technologies. As we develop increasingly powerful AI systems and expand our technological reach, what safeguards are we implementing to prevent dangerous concentrations of power? #AIEthics #TechGovernance #FutureTechnology #SpeculativeFiction"
-  twitter: "When one entity controls planets, networks, electricity, robots, computation, and even human minds—what remains of freedom? 'Super Control' explores how the most obvious technological threats can seem implausible until they become reality. #AIRisk #TechDystopia"
+  facebook: "What happens when technology enables total control? 'Super Control' explores a future where technological dominance enables unprecedented power consolidation. A reminder that obvious threats can be overlooked until too late."
+  linkedin: "'Super Control' examines the dangers of unchecked technological power, where AI enables control over every aspect of human existence. What safeguards do we need as technology advances? #Technology #Society #Ethics"
+  twitter: "When technology enables total control, what remains of freedom? 'Super Control' explores how obvious threats become reality. #Technology #Society"
 
 tags:
-  - "AI"
-  - "Power"
-  - "Technology"
-  - "Control"
-  - "Dystopia"
-  - "Superintelligence"
+  - Technology
+  - Society
+  - Power
+  - AI
+  - Speculative
 ---
 
 He controlled everything... almost. He controlled planets —both Earth and Mars— and movement to and from space. He controlled movement on —and below— Earth. He controlled wireless frequencies. He controlled electricity. He controlled robots. He controlled computation. He controlled people's brains. 

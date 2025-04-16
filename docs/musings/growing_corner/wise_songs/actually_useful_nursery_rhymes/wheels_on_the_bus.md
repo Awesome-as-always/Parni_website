@@ -1,21 +1,31 @@
 ---
+title: "Wheels on the Bus"
+date: "2025-03-12"
+description: "An educational version of Wheels on the Bus teaching about atomic structure and laser physics."
 draft: false
-date: 2025-03-12T21:41:16.176Z
-title: Wheels on the Bus
-description: |
-  An educational version of Wheels on the Bus teaching about atomic structure
-  and laser physics.
+contentType: "song"
+categories:
+  - "Education"
+  - "Science"
+  - "Physics"
+tags:
+  - "atomic-physics"
+  - "mechanics"
+  - "education"
+  - "science"
+mediaTypes:
+  - "text"
 coverImage:
-  url: ./images/wheels_on_the_bus-1.png
-  alt: >-
-    A fantastical atomic 'bus' where protons and neutrons sit like cheerful
-    passengers, connected by glowing strong force 'seatbelts', while electron
-    clouds zoom around them like ethereal wheels, leaving quantum probability
-    trails in their wake
-  caption: Generated illustration
+  url: "./images/wheels_on_the_bus-1.png"
+  alt: "A fantastical atomic 'bus' where protons and neutrons sit like cheerful passengers, connected by glowing strong force 'seatbelts', while electron clouds zoom around them like ethereal wheels, leaving quantum probability trails in their wake"
+  caption: "Generated illustration"
+bullets:
+  - "Learn about atomic structure and particles"
+  - "Understand combustion engine mechanics"
+  - "Explore laser physics principles"
 hide:
-  - navigation
-  - toc
+  - "navigation"
+  - "toc"
 ---
 
 ## 'Wheels on the bus' but better

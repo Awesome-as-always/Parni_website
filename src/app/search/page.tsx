@@ -6,6 +6,7 @@ import { BlogContext } from '@/app/providers';
 import Link from 'next/link';
 import { Post } from '@/lib/content';
 import { Suspense } from 'react';
+import { getBlogUrl } from '@/lib/urlUtils';
 
 function SearchContent() {
   const { posts } = React.useContext(BlogContext);
@@ -99,7 +100,7 @@ function SearchContent() {
         <div className="grid gap-6">
           {searchResults.map((post) => (
             <article key={post.slug} className="border rounded-lg p-6 dark:border-gray-700">
-              <Link href={`/${post.slug}`} className="block hover:opacity-80">
+              <Link href={getBlogUrl(post)} className="block hover:opacity-80">
                 <h2 className="text-xl font-semibold mb-2">{post.metadata.title}</h2>
                 {post.metadata.description && (
                   <p className="text-gray-600 dark:text-gray-400 mb-2">{post.metadata.description}</p>

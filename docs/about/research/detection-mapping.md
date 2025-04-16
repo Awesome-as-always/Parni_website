@@ -1,34 +1,37 @@
 ---
 title: "Detection and Mapping of 5-methylcytosine"
-date: 2012-01-12
+date: "2012-01-12"
 description: "Demonstration of epigenetic DNA methylation detection using the nanopore MspA, advancing our understanding of epigenetic markers."
 draft: false
-
+contentType: "article"
 categories:
   - "Research"
   - "Science"
   - "Technology"
-
-author:
-  name: "Ian Derrington"
-  title: "Principal Data Scientist"
-  image: "/images/authors/i_logo.png"
-
-coverImage:
-  url: "./images/detection_and_mapping.png"
-  alt: "Detection and mapping of DNA methylation"
-  caption: "Visualization of methylation detection using MspA nanopore"
-
 tags:
   - "DNA Methylation"
   - "Epigenetics"
   - "Nanopore"
   - "MspA"
   - "Molecular Detection"
-
+mediaTypes:
+  - "text"
+  - "image"
+author:
+  name: "Ian Derrington"
+  title: "Principal Data Scientist"
+  image: "/images/authors/i_logo.png"
+coverImage:
+  url: "./images/detection_and_mapping.png"
+  alt: "Detection and mapping of DNA methylation"
+  caption: "Visualization of methylation detection using MspA nanopore"
+bullets:
+  - "Direct detection of 5-methylcytosine modifications"
+  - "Label-free epigenetic analysis"
+  - "High-throughput methylation mapping capability"
 hide:
-  - navigation
-  - breadcrumbs
+  - "navigation"
+  - "breadcrumbs"
 ---
 
 # Detection and Mapping of 5-methylcytosine

@@ -25,6 +25,9 @@ coverImage:
   url: ./images/index.png
   alt: Illustration for index
   caption: Generated illustration
+hide:
+  - "navigation"
+  - "breadcrumbs"
 ---
 
 If you'd like to get in touch, please fill out the form below:

@@ -2,7 +2,7 @@
 
 ## Search System Issues
 - [ ] Fix broken search-results page at `/search`
-- [ ] Fix the header for the
+- [ ] RSS feed
 - [ ] SEO optimizaion checks for the content
 - [ ] Make an image serving location with Supabase
 

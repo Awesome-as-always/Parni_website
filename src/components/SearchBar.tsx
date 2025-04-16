@@ -137,7 +137,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
               {searchResults.map(post => (
                 <Link
                   key={post.slug}
-                  href={`/${post.sectionId}/${post.slug}`}
+                  href={getBlogUrl(post)}
                   className="block px-4 py-3 hover:bg-blue-500/10 
                     border-b border-gray-700/50 last:border-0
                     text-gray-100 hover:text-blue-300"
@@ -214,7 +214,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
           {searchResults.map((post) => (
             <Link
               key={post.slug}
-              href={`/${post.sectionId}/${post.slug}`}
+              href={getBlogUrl(post)}
               className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700 last:border-0"
               onClick={() => {
                 setSearchTerm('');

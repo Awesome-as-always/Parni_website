@@ -1,34 +1,13 @@
 ---
 title: "Research"
-date: 2012-01-12
+date: "2012-01-12"
 description: "My journey in scientific research has centered around Nanopore DNA sequencing technology, contributing to fundamental developments in this 'DNA-scanner' technology."
 draft: false
-
+contentType: "article"
 categories:
   - "Research"
   - "Science"
   - "Technology"
-
-author:
-  name: "Ian Derrington"
-  title: "Principal Data Scientist"
-  image: "/images/authors/i_logo.png"
-
-coverImage:
-  url: "./images/nanopore_dawn.jpg"
-  alt: "Nanopore DNA Sequencing Technology"
-  caption: "Visualization of Nanopore DNA sequencing technology"
-
-bullets:
-  - "Pioneer in Nanopore DNA sequencing development"
-  - "Leading ML applications in DNA sequencing"
-  - "Published in Nature Biotech, PNAS, and other top journals"
-
-shareBlurbs:
-  facebook: "Explore my research journey in Nanopore DNA sequencing technology! As a pioneer in this field, I've developed methods achieving sub-angstrom precision in molecular measurements and applied machine learning to advance DNA sequencing. My work has been published in top journals like Nature Biotechnology and PNAS, establishing new approaches for genomic analysis."
-  linkedin: "My research career has focused on revolutionizing DNA sequencing through pioneering work on nanopore technology. I've developed innovative methods that achieve sub-angstrom precision in molecular measurements, enabling unprecedented insights into DNA structure and enzyme function. By applying advanced machine learning techniques to DNA sequencing challenges, I've helped establish new paradigms for high-throughput genomic analysis. My contributions have been recognized through publications in prestigious journals including Nature Biotechnology and PNAS, and have helped advance the field of genomics and molecular diagnostics. This research forms the foundation of my current work applying AI to healthcare and biotechnology challenges. #Genomics #NanoporeSequencing #BiotechInnovation #MolecularDiagnostics #AIinHealthcare"
-  twitter: "Pioneering Nanopore DNA sequencing with sub-angstrom precision and ML applications. Research published in Nature Biotech and PNAS that's revolutionizing genomic analysis. #Genomics #DNASequencing #BiotechInnovation"
-
 tags:
   - "DNA Sequencing"
   - "Nanopore"
@@ -36,15 +15,30 @@ tags:
   - "Genomics"
   - "Biotechnology"
   - "Research"
-
+mediaTypes:
+  - "text"
+  - "image"
+author:
+  name: "Ian Derrington"
+  title: "Principal Data Scientist"
+  image: "/images/authors/i_logo.png"
+coverImage:
+  url: "./images/nanopore_dawn.jpg"
+  alt: "Nanopore DNA Sequencing Technology"
+  caption: "Visualization of Nanopore DNA sequencing technology"
+bullets:
+  - "Pioneer in Nanopore DNA sequencing development"
+  - "Leading ML applications in DNA sequencing"
+  - "Published in Nature Biotech, PNAS, and other top journals"
+shareBlurbs:
+  facebook: "Explore my research journey in Nanopore DNA sequencing technology! As a pioneer in this field, I've developed methods achieving sub-angstrom precision in molecular measurements and applied machine learning to advance DNA sequencing. My work has been published in top journals like Nature Biotechnology and PNAS, establishing new approaches for genomic analysis."
+  linkedin: "My research career has focused on revolutionizing DNA sequencing through pioneering work on nanopore technology. I've developed innovative methods that achieve sub-angstrom precision in molecular measurements, enabling unprecedented insights into DNA structure and enzyme function. By applying advanced machine learning techniques to DNA sequencing challenges, I've helped establish new paradigms for high-throughput genomic analysis. My contributions have been recognized through publications in prestigious journals including Nature Biotechnology and PNAS, and have helped advance the field of genomics and molecular diagnostics. This research forms the foundation of my current work applying AI to healthcare and biotechnology challenges. #Genomics #NanoporeSequencing #BiotechInnovation #MolecularDiagnostics #AIinHealthcare"
+  twitter: "Pioneering Nanopore DNA sequencing with sub-angstrom precision and ML applications. Research published in Nature Biotech and PNAS that's revolutionizing genomic analysis. #Genomics #DNASequencing #BiotechInnovation"
 hide:
-  - navigation
-  - breadcrumbs
-
+  - "navigation"
+  - "breadcrumbs"
 show_bullets: true
 ---
-
-
 
 My research has revolutionized DNA sequencing through pioneering work on nanopore technology. I've developed methods that achieve sub-angstrom precision in molecular measurements, enabling unprecedented insights into DNA structure and enzyme function. My publications in top journals like Nature Biotechnology and PNAS have established new paradigms for high-throughput genomic analysis.
 

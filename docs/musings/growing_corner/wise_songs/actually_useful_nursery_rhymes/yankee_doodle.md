@@ -1,20 +1,29 @@
 ---
+title: "Yankee Doodle"
+date: "2025-03-12"
+description: "An educational version of Yankee Doodle teaching about the scientific method, critical thinking, and the process of discovery."
 draft: false
-date: 2025-03-12T21:41:16.176Z
-title: Yankee Doodle
-description: |
-  An educational version of Yankee Doodle teaching about the scientific method,
-  critical thinking, and the process of discovery.
+contentType: "song"
+categories:
+  - "Education"
+  - "Science"
+tags:
+  - "scientific-method"
+  - "critical-thinking"
+  - "education"
+mediaTypes:
+  - "text"
 coverImage:
-  url: ./images/yankee_doodle-2.png
-  alt: >-
-    A friendly classroom scene where glowing electric blue question marks
-    transform into emerald microscopes and test tubes, with white sparkles
-    showing the magic of discovery, all drawn in a playful storybook style
-  caption: Generated illustration
+  url: "./images/yankee_doodle-2.png"
+  alt: "A friendly classroom scene where glowing electric blue question marks transform into emerald microscopes and test tubes, with white sparkles showing the magic of discovery, all drawn in a playful storybook style"
+  caption: "Generated illustration"
+bullets:
+  - "Learn the scientific method"
+  - "Practice critical thinking"
+  - "Understand the process of discovery"
 hide:
-  - navigation
-  - toc
+  - "navigation"
+  - "toc"
 ---
 
 ### Scientific Method

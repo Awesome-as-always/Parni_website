@@ -1,21 +1,29 @@
 ---
+title: "Actually Useful Nursery Rhymes"
+date: "2025-03-12"
+description: "A collection of nursery rhymes that are _actually useful_ because they teach real concepts while maintaining the familiar rhythm and structure of classic children's songs."
 draft: false
-date: 2025-03-12T21:41:16.176Z
-title: Actually Useful Nursery Rhymes
-description: |
-  A collection of nursery rhymes that are _actually useful_ because they teach
-  real concepts while maintaining the familiar rhythm and structure of classic
-  children's songs.
+contentType: "article"
+categories:
+  - "Education"
+  - "Children's Learning"
+tags:
+  - "nursery-rhymes"
+  - "education"
+  - "learning"
+mediaTypes:
+  - "text"
 coverImage:
-  url: ./images/index-3.png
-  alt: >-
-    A vibrant collage showing children learning through nursery rhymes, with
-    scientific concepts like atoms, cells, and stars woven into traditional
-    nursery rhyme scenes
-  caption: Generated illustration
+  url: "./images/index-3.png"
+  alt: "A vibrant collage showing children learning through nursery rhymes, with scientific concepts like atoms, cells, and stars woven into traditional nursery rhyme scenes"
+  caption: "Generated illustration"
+bullets:
+  - "Educational adaptations of classic nursery rhymes"
+  - "Teaching real concepts through familiar songs"
+  - "Modern learning through traditional structures"
 hide:
-  - navigation
-  - toc
+  - "navigation"
+  - "toc"
 ---
 
 
