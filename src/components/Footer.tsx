@@ -10,7 +10,7 @@ const Footer = forwardRef<HTMLElement>((props, ref) => {
   const [isRssCopied, setIsRssCopied] = useState(false);
 
   const handleCopyFeed = async () => {
-    const feedUrl = `${config.site.url}/feed.xml`;
+    const feedUrl = `${config.site.url}/api/feed`;
     try {
       await navigator.clipboard.writeText(feedUrl);
       setIsRssCopied(true);
