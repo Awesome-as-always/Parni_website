@@ -10,7 +10,13 @@ const config = {
   author: {
     name: "Ian Derrington",
     email: "ianderrington@gmail.com",
-    link: "/about"
+    link: "/about",
+    social: {
+      twitter: "https://twitter.com/ianderrington",
+      github: "https://github.com/ianderrington",
+      bluesky: "https://bsky.app/profile/sentienti.bsky.social",
+      threads: "https://www.threads.net/@supernalai"
+    }
   },
   rss: {
     title: "Ian Derrington's Blog",
