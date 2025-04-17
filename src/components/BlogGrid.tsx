@@ -45,12 +45,12 @@ export default function BlogGrid({
 
   // Sort posts based on current sort field and direction
   const sortedPosts = React.useMemo(() => {
-    if (!Array.isArray(posts) || posts.length === 0) return [];
+    if (!Array.isArray(posts)) return [];
     
     // Create a map to deduplicate posts by slug
     const postMap = new Map<string, Post>();
     posts.forEach(post => {
-      if (!post?.slug) return; // Skip invalid posts
+      if (!post?.slug || !post?.metadata) return; // Skip invalid posts
       
       // Skip index posts that should be displayed as collections
       if (post.isIndex || (post.childPosts && post.childPosts.length > 0)) {
@@ -64,13 +64,15 @@ export default function BlogGrid({
     
     // Convert back to array and sort
     return Array.from(postMap.values()).sort((a, b) => {
+      if (!a?.metadata || !b?.metadata) return 0;
+      
       if (sortField === 'date') {
-        const dateA = new Date(a?.metadata?.date || '').getTime();
-        const dateB = new Date(b?.metadata?.date || '').getTime();
+        const dateA = new Date(a.metadata.date || '').getTime();
+        const dateB = new Date(b.metadata.date || '').getTime();
         return sortDirection === 'asc' ? dateA - dateB : dateB - dateA;
       } else {
-        const titleA = (a?.metadata?.title || '').toLowerCase();
-        const titleB = (b?.metadata?.title || '').toLowerCase();
+        const titleA = (a.metadata.title || '').toLowerCase();
+        const titleB = (b.metadata.title || '').toLowerCase();
         return sortDirection === 'asc'
           ? titleA.localeCompare(titleB)
           : titleB.localeCompare(titleA);

@@ -17,23 +17,29 @@ export default function BlogGridClient({
   tags,
   hasMoreInitial
 }: BlogGridClientProps) {
+  // Initialize with empty arrays to prevent hydration issues
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(hasMoreInitial);
+  const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [currentPosts, setCurrentPosts] = useState<Post[]>(initialPosts);
+  const [currentPosts, setCurrentPosts] = useState<Post[]>([]);
   const [isMounted, setIsMounted] = useState(false);
 
+  // Set initial data after mount to prevent hydration mismatch
   useEffect(() => {
     setIsMounted(true);
-  }, []);
+    setCurrentPosts(initialPosts || []);
+    setHasMore(hasMoreInitial);
+  }, [initialPosts, hasMoreInitial]);
 
   const handleTagSelected = useCallback((tag: string) => {
+    if (!isMounted) return;
+    
     if (tag === 'clear-all') {
       setSelectedTags([]);
       setPage(1);
       setHasMore(hasMoreInitial);
-      setCurrentPosts(initialPosts);
+      setCurrentPosts(initialPosts || []);
       return;
     }
     
@@ -44,12 +50,12 @@ export default function BlogGridClient({
         : [...prev, tag];
     });
     setPage(1);
-  }, [hasMoreInitial, initialPosts]);
+  }, [hasMoreInitial, initialPosts, isMounted]);
 
   const loadMorePosts = useCallback(async () => {
+    if (!isMounted || isLoading) return [];
+    
     try {
-      if (isLoading) return [];
-      
       setIsLoading(true);
       const nextPage = page + 1;
       const queryParams = new URLSearchParams({
@@ -73,23 +79,22 @@ export default function BlogGridClient({
       setPage(nextPage);
       setHasMore(data.pagination.hasMore);
       
-      return data.posts;
+      return data.posts || [];
     } catch (error) {
       console.error('Error loading more posts:', error);
       return [];
     } finally {
       setIsLoading(false);
     }
-  }, [page, selectedTags, isLoading]);
+  }, [page, selectedTags, isLoading, isMounted]);
 
   // This effect fetches filtered posts when tags change
   useEffect(() => {
-    // Skip if not mounted yet (prevent SSR issues)
     if (!isMounted) return;
     
     // Skip unnecessary fetches for empty tag selections
     if (selectedTags.length === 0) {
-      setCurrentPosts(initialPosts);
+      setCurrentPosts(initialPosts || []);
       setHasMore(hasMoreInitial);
       setPage(1);
       return;
@@ -115,12 +120,13 @@ export default function BlogGridClient({
         }
         
         const data = await response.json();
-        setCurrentPosts(data.posts);
+        setCurrentPosts(data.posts || []);
         setHasMore(data.pagination.hasMore);
         setPage(1);
       } catch (error) {
         console.error('Error fetching posts for tags:', error);
-        // On error, just keep showing what we had
+        // On error, keep showing what we had
+        setCurrentPosts(initialPosts || []);
       } finally {
         setIsLoading(false);
       }
@@ -129,10 +135,23 @@ export default function BlogGridClient({
     return () => clearTimeout(timer);
   }, [selectedTags, initialPosts, hasMoreInitial, isMounted]);
 
+  // Don't render anything until mounted to prevent hydration issues
+  if (!isMounted) {
+    return (
+      <div className="w-full h-96 flex items-center justify-center">
+        <div className="animate-pulse flex space-x-4">
+          <div className="h-3 w-3 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+          <div className="h-3 w-3 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+          <div className="h-3 w-3 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <BlogGrid
       initialPosts={currentPosts}
-      tags={tags}
+      tags={tags || []}
       onTagSelected={handleTagSelected}
       selectedTags={selectedTags}
       hasMore={hasMore}
