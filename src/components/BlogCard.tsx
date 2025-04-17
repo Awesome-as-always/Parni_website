@@ -16,7 +16,7 @@ export default function BlogCard({ post, compact = false, showDate = true }: Blo
   const [isHovering, setIsHovering] = useState(false);
   
   // Construct URL from post slug
-  const url = `/${post.slug}`;
+  const url = `${typeof window !== 'undefined' ? window.location.origin : ''}/${post.slug}`;
 
   return (
     <div className="card-wrapper">
@@ -51,6 +51,7 @@ export default function BlogCard({ post, compact = false, showDate = true }: Blo
             tags={post.tags}
             shareBlurbs={post.shareBlurbs}
             isCompact={true}
+            url={url}
           />
         </div>
       </div>

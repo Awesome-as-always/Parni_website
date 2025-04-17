@@ -32,6 +32,7 @@ export default function FolderCard({ item, section, defaultImage }: FolderCardPr
   
   const postCount = item.posts.length;
   const folderExcerpt = item.indexPost?.excerpt || item.indexPost?.metadata.description;
+  const url = `${typeof window !== 'undefined' ? window.location.origin : ''}/${item.fullSlug}`;
   
   // Get image path from coverImage first, then fall back to image
   const coverImage = item.indexPost?.metadata.coverImage;
@@ -105,6 +106,7 @@ export default function FolderCard({ item, section, defaultImage }: FolderCardPr
           tags={item.indexPost?.metadata.tags}
           isCircular={true}
           isCompact={true}
+          url={url}
         />
       </div>
     </div>

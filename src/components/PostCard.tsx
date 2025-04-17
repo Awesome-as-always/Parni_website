@@ -32,6 +32,7 @@ export default function PostCard({ post, section, showDate = true, imagePath, pr
   }) : null;
 
   const showTags = section === 'blog' && tags && tags.length > 0;
+  const url = `${typeof window !== 'undefined' ? window.location.origin : ''}/${post.slug}`;
 
   return (
     <div className="post-card group">
@@ -73,6 +74,7 @@ export default function PostCard({ post, section, showDate = true, imagePath, pr
           tags={showTags ? tags : undefined}
           isCircular={true}
           isCompact={true}
+          url={url}
         />
       </div>
     </div>

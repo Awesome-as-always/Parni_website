@@ -25,6 +25,7 @@ export interface SocialShareProps {
   isAlwaysVisible?: boolean;
   isCircular?: boolean;
   isCompact?: boolean;
+  url?: string;
 }
 
 type SharePlatformName = 'twitter' | 'facebook' | 'linkedin' | 'whatsapp' | 'threads' | 'bluesky' | 'copyLink' | 'medium' | 'substack';
@@ -46,7 +47,8 @@ const SocialShare = ({
   shareBlurbs = {},
   isAlwaysVisible = false,
   isCircular = true,
-  isCompact = false
+  isCompact = false,
+  url
 }: SocialShareProps) => {
   const [currentUrl, setCurrentUrl] = useState<string>('');
   const [showTooltip, setShowTooltip] = useState(false);
@@ -76,7 +78,7 @@ const SocialShare = ({
     }
 
     // Set the URL and check mobile state
-    setCurrentUrl(window.location.href);
+    setCurrentUrl(url || window.location.href);
     setIsMobile(window.innerWidth < 768);
     
     // Listen for window resize to update mobile state
@@ -113,7 +115,14 @@ const SocialShare = ({
       document.removeEventListener('keydown', handleKeyDown as any);
       document.removeEventListener('keyup', handleKeyUp as any);
     };
-  }, [isMac]);
+  }, [isMac, url]);
+
+  // Update currentUrl when url prop changes
+  useEffect(() => {
+    if (url) {
+      setCurrentUrl(url);
+    }
+  }, [url]);
 
   useEffect(() => {
     // Update menu position when shown
