@@ -1,17 +1,24 @@
-export const siteConfig = {
-    name: 'Next.js GitHub Markdown Blog',
-    description: 'A modern blog platform powered by Next.js and GitHub Markdown',
-    url: 'https://your-domain.com',
-    ogImage: 'https://your-domain.com/og.jpg',
-    links: {
-      github: 'https://github.com/yourusername/your-repo',
-      twitter: 'https://twitter.com/yourusername',
-    },
-    postsPerPage: 10,
-    defaultAuthor: {
-      name: 'Anonymous',
-      image: '/images/default-avatar.jpg',
-      bio: 'A mysterious writer',
-    },
-  };
+const config = {
+  site: {
+    title: "Ian Derrington",
+    description: "Personal blog and research insights",
+    url: "https://ian.ceo",
+    language: "en",
+    favicon: "/favicon.ico",
+    copyright: "All rights reserved"
+  },
+  author: {
+    name: "Ian Derrington",
+    email: "ianderrington@gmail.com",
+    link: "/about"
+  },
+  rss: {
+    title: "Ian Derrington's Blog",
+    description: "Latest posts from Ian Derrington on research, technology, and insights",
+    categories: ["Technology", "Research", "Science"],
+    ttl: 60
+  }
+} as const;
+
+export default config;
   

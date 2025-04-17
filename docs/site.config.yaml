@@ -1,0 +1,21 @@
+site:
+  title: "Ian Derrington"
+  description: "Personal blog and research insights"
+  url: "https://ian.ceo"
+  language: "en"
+  favicon: "/favicon.ico"
+  copyright: "All rights reserved"
+
+author:
+  name: "Ian Derrington"
+  email: "ianderrington@gmail.com"
+  link: "/about"
+
+rss:
+  title: "Ian Derrington's Blog"
+  description: "Latest posts from Ian Derrington on research, technology, and insights"
+  categories:
+    - Technology
+    - Research
+    - Science
+  ttl: 60 # Time to live in minutes 

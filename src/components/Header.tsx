@@ -93,7 +93,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
             })}
           </nav>
           
-          {/* Search and Theme Toggle */}
+          {/* Search, Theme Toggle */}
           <div className="hidden md:flex items-center space-x-4">
             <SearchBar posts={posts || []} />
             <ThemeToggle />

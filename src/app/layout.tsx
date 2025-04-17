@@ -5,8 +5,20 @@ import { Providers } from '@/app/providers';
 import { getCachedSections } from '@/lib/content';
 import { getRootPagesConfig } from '@/lib/content/pages-config';
 import PageLayout from '@/components/PageLayout';
+import { Metadata } from 'next';
+import { siteConfig } from '@/config/site';
 
 const inter = Inter({ subsets: ['latin'] });
+
+export const metadata: Metadata = {
+  alternates: {
+    types: {
+      'application/rss+xml': '/api/feed',
+      'application/atom+xml': '/api/feed?format=atom',
+      'application/json': '/api/feed?format=json',
+    },
+  },
+};
 
 export default async function RootLayout({
   children,
