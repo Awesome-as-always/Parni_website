@@ -46,11 +46,11 @@ export default function MediaImage({
         onLoad={handleLoad}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
       />
-      {caption && (
+      {/* {caption && (
         <div className="mt-2 text-sm text-gray-600 dark:text-gray-400 italic">
           {caption}
         </div>
-      )}
+      )} */}
     </div>
   );
 } 
