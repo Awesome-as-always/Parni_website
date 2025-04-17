@@ -45,9 +45,13 @@ export default function BlogGrid({
 
   // Sort posts based on current sort field and direction
   const sortedPosts = React.useMemo(() => {
+    if (!Array.isArray(posts) || posts.length === 0) return [];
+    
     // Create a map to deduplicate posts by slug
     const postMap = new Map<string, Post>();
     posts.forEach(post => {
+      if (!post?.slug) return; // Skip invalid posts
+      
       // Skip index posts that should be displayed as collections
       if (post.isIndex || (post.childPosts && post.childPosts.length > 0)) {
         return;
@@ -61,12 +65,12 @@ export default function BlogGrid({
     // Convert back to array and sort
     return Array.from(postMap.values()).sort((a, b) => {
       if (sortField === 'date') {
-        const dateA = new Date(a.metadata.date || '').getTime();
-        const dateB = new Date(b.metadata.date || '').getTime();
+        const dateA = new Date(a?.metadata?.date || '').getTime();
+        const dateB = new Date(b?.metadata?.date || '').getTime();
         return sortDirection === 'asc' ? dateA - dateB : dateB - dateA;
       } else {
-        const titleA = a.metadata.title.toLowerCase();
-        const titleB = b.metadata.title.toLowerCase();
+        const titleA = (a?.metadata?.title || '').toLowerCase();
+        const titleB = (b?.metadata?.title || '').toLowerCase();
         return sortDirection === 'asc'
           ? titleA.localeCompare(titleB)
           : titleB.localeCompare(titleA);
@@ -76,29 +80,33 @@ export default function BlogGrid({
 
   // Filter posts by search term
   const filteredPosts = React.useMemo(() => {
-    if (!searchTerm) {
+    if (!searchTerm || !Array.isArray(sortedPosts)) {
       return sortedPosts;
     }
     
     const term = searchTerm.toLowerCase();
     return sortedPosts.filter(post => {
+      if (!post?.metadata) return false;
+      
       return (
-        post.metadata.title.toLowerCase().includes(term) ||
-        (post.metadata.description?.toLowerCase().includes(term)) ||
-        (post.excerpt.toLowerCase().includes(term)) ||
-        (post.metadata.tags?.some(tag => tag.toLowerCase().includes(term))) ||
-        (post.metadata.categories?.some(category => category.toLowerCase().includes(term)))
+        (post.metadata.title || '').toLowerCase().includes(term) ||
+        (post.metadata.description || '').toLowerCase().includes(term) ||
+        (post.excerpt || '').toLowerCase().includes(term) ||
+        (Array.isArray(post.metadata.tags) && post.metadata.tags.some(tag => (tag || '').toLowerCase().includes(term))) ||
+        (Array.isArray(post.metadata.categories) && post.metadata.categories.some(category => (category || '').toLowerCase().includes(term)))
       );
     });
   }, [sortedPosts, searchTerm]);
 
   // Ensure tags are unique by slug to avoid duplicate key errors
   const uniqueTags = React.useMemo(() => {
-    if (!tags) return [];
+    if (!Array.isArray(tags)) return [];
     
     // Create a map to deduplicate by slug
     const tagMap = new Map<string, TagInfo>();
     tags.forEach(tag => {
+      if (!tag?.slug) return; // Skip invalid tags
+      
       if (!tagMap.has(tag.slug)) {
         tagMap.set(tag.slug, tag);
       } else {
@@ -116,6 +124,7 @@ export default function BlogGrid({
 
   // Get visible tags based on expanded state
   const visibleTags = React.useMemo(() => {
+    if (!Array.isArray(uniqueTags)) return [];
     if (tagsExpanded || uniqueTags.length <= VISIBLE_TAGS_COUNT) {
       return uniqueTags;
     }
@@ -137,8 +146,9 @@ export default function BlogGrid({
             } else {
               // Deduplicate posts when adding new ones
               setPosts(prevPosts => {
-                const existingSlugs = new Set(prevPosts.map(p => p.slug));
-                const uniqueNewPosts = newPosts.filter(post => !existingSlugs.has(post.slug));
+                if (!Array.isArray(prevPosts) || !Array.isArray(newPosts)) return prevPosts;
+                const existingSlugs = new Set(prevPosts.map(p => p?.slug).filter(Boolean));
+                const uniqueNewPosts = newPosts.filter(post => post?.slug && !existingSlugs.has(post.slug));
                 return [...prevPosts, ...uniqueNewPosts];
               });
             }
@@ -150,7 +160,10 @@ export default function BlogGrid({
           }
         }
       },
-      { threshold: 0.1 }
+      { 
+        threshold: 0.1,
+        rootMargin: '100px'
+      }
     );
     
     const currentTarget = observerTarget.current;
@@ -165,6 +178,25 @@ export default function BlogGrid({
       observer.disconnect();
     };
   }, [hasMore, loadMorePosts, loading, noMorePosts]);
+
+  // Add passive scroll event listener
+  useEffect(() => {
+    const options: AddEventListenerOptions = {
+      passive: true
+    };
+
+    const noop = () => {};
+
+    window.addEventListener('scroll', noop, options);
+    window.addEventListener('touchstart', noop, options);
+    window.addEventListener('touchmove', noop, options);
+
+    return () => {
+      window.removeEventListener('scroll', noop, options);
+      window.removeEventListener('touchstart', noop, options);
+      window.removeEventListener('touchmove', noop, options);
+    };
+  }, []);
 
   // Reset posts when initialPosts changes
   useEffect(() => {

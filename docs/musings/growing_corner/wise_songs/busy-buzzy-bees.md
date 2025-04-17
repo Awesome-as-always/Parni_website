@@ -31,6 +31,16 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/busy-buzzy-bees-short"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
 bullets:
   - "Learn about bee anatomy: six legs, four wings, and five eyes"
   - "Discover how bees work together in their hexagon hive"
@@ -47,7 +57,7 @@ Five eyes to see with, body striped with gold,
 Busy buzzy bees are wonders to behold!
 
 Insect, insect, flying all around,
-Collecting golden pollen that they've found!
+Collecting flower pollen that they've found!
 Insect, insect, tiny but so strong,
 Working as a team all the day long!
 
@@ -55,6 +65,11 @@ Hive, hive, hexagon home,
 Where the busy bees will roam!
 Hive, hive, built with beeswax neat,
 Where the queen and workers meet!
+
+Busy buzzy bees, busy buzzy bees,
+Six legs, four wings, busy buzzy bees!
+Five eyes to see with, body striped with gold,
+Busy buzzy bees are wonders to behold!
 
 Honey, honey, sticky and sweet,
 Made from flower nectar, what a treat!
