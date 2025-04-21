@@ -24,7 +24,7 @@ const Footer = forwardRef<HTMLElement>((props, ref) => {
 
   return (
     <footer ref={ref} className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
-      <div className="container mx-auto px-4 py-12">
+      <div className="w-full px-4 py-12">
         <div className="flex flex-col items-center space-y-6">
           <div className="flex items-center justify-center space-x-6 pt-4">
             {/* Twitter/X */}

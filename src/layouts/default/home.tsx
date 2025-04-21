@@ -26,14 +26,14 @@ export default function HomePage({
   ctaProps = {},
 }: HomePageProps) {
   return (
-    <div className={`min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800 ${className}`}>
+    <div className={`min-h-screen w-screen bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800 ${className}`}>
       {/* Hero Section */}
-      <div className="relative overflow-hidden">
+      <div className="relative w-full overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-50 dark:from-gray-800 dark:to-gray-900 opacity-90" />
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="relative pt-0 pb-20 lg:pb-28">
             <CustomHero {...heroProps} />
           </div>
         </div>
@@ -41,8 +41,8 @@ export default function HomePage({
 
       {/* Features Section - Only render if CustomFeatures is provided */}
       {CustomFeatures && (
-        <div className="py-20 bg-gray-50 dark:bg-gray-900">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="py-20 w-full bg-gray-50 dark:bg-gray-900">
+          <div className="w-full px-4 sm:px-6 lg:px-8">
             <CustomFeatures {...featuresProps} />
           </div>
         </div>
@@ -50,8 +50,8 @@ export default function HomePage({
 
       {/* CTA Section - Only render if CustomCTA is provided */}
       {CustomCTA && (
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-800 dark:to-blue-900">
-          <div className="max-w-3xl mx-auto text-center py-16 px-4 sm:py-20 sm:px-6 lg:px-8">
+        <div className="w-full bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-800 dark:to-blue-900">
+          <div className="w-full text-center py-16 px-4 sm:py-20 sm:px-6 lg:px-8">
             <CustomCTA {...ctaProps} />
           </div>
         </div>

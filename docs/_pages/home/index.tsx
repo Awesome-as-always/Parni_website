@@ -57,13 +57,13 @@ const FeaturedPosts = ({ posts, title, description }: { posts: Post[]; title: st
   const currentPost = posts[currentIndex];
 
   return (
-    <section className="py-16 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
+    <section className="py-12 bg-gray-50 w-screen">
+      <div className="container w-full px-4 md:px-8 lg:px-12">
+        <div className="text-center mb-10">
           <h2 className="text-4xl font-bold mb-4">{title}</h2>
           <p className="text-gray-600">{description}</p>
         </div>
-        <div className="max-w-4xl mx-auto">
+        <div className="w-full mx-auto">
           <motion.div
             key={currentPost.slug}
             initial={{ opacity: 0, y: 20 }}
@@ -76,7 +76,7 @@ const FeaturedPosts = ({ posts, title, description }: { posts: Post[]; title: st
               <div className="md:flex-shrink-0">
                 {currentPost.metadata.coverImage && (
                   <img
-                    className="h-48 w-full object-cover md:w-48"
+                    className="h-64 w-full object-cover md:w-64"
                     src={typeof currentPost.metadata.coverImage === 'string' 
                       ? currentPost.metadata.coverImage 
                       : currentPost.metadata.coverImage.url}
@@ -86,7 +86,7 @@ const FeaturedPosts = ({ posts, title, description }: { posts: Post[]; title: st
                   />
                 )}
               </div>
-              <div className="p-8">
+              <div className="p-8 w-full">
                 <div className="uppercase tracking-wide text-sm text-indigo-500 font-semibold">
                   {currentPost.metadata.categories?.[0] || 'Blog'}
                 </div>
@@ -136,16 +136,16 @@ const FeaturedPosts = ({ posts, title, description }: { posts: Post[]; title: st
 
 // Features Grid
 const Features = ({ title, description, items }: { title: string; description: string; items: any[] }) => (
-  <div className="text-center mb-12">
+  <div className="w-full text-center">
     <h2 className="text-3xl font-bold mb-2 text-gray-900 dark:text-gray-100">{title}</h2>
-    <p className="text-gray-600 dark:text-gray-400 mb-8">{description}</p>
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <p className="text-gray-600 dark:text-gray-400 mb-10">{description}</p>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
       {items.map((feature, index) => {
         const Icon = IconComponents[feature.icon as keyof typeof IconComponents] || IconComponents.lightbulb;
         return (
           <div
             key={index}
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow"
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow h-full"
           >
             <div className="text-blue-600 dark:text-blue-400 mb-4">
               <Icon />
@@ -216,17 +216,17 @@ export default async function HomePage() {
   const featuredPosts = [...pinnedPosts, ...recentPosts];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen w-screen overflow-x-hidden bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 m-0 p-0">
       {/* Hero Section */}
-      <div className="relative min-h-screen flex items-center justify-center">
+      <div className="relative w-full min-h-screen flex items-center justify-center mt-[-100px] pt-[64px]">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white dark:to-gray-900 z-10" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          className="relative z-20 text-center px-4 max-w-4xl mx-auto"
+          className="relative z-20 text-center px-4 sm:px-6 w-full"
         >
-          <h1 className="text-6xl md:text-8xl font-black mb-6">
+          <h1 className="text-6xl md:text-7xl lg:text-8xl font-black mb-6">
             <span className="block bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">
               {content.hero.title.split(' ')[0]}
             </span>
@@ -234,7 +234,7 @@ export default async function HomePage() {
               {content.hero.title.split(' ')[1]}
             </span>
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-gray-700 dark:text-gray-300">
+          <p className="text-xl md:text-2xl mb-8 text-gray-700 dark:text-gray-300 max-w-4xl mx-auto">
             {content.hero.subtitle}
           </p>
           <Link
@@ -242,7 +242,34 @@ export default async function HomePage() {
             className="inline-block px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600"
           >
             {content.hero.cta.text} →
-                </Link>
+          </Link>
+        </motion.div>
+        
+        {/* Scroll Indicator */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1, duration: 1 }}
+          className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20 flex flex-col items-center"
+        >
+          <motion.p
+            animate={{ opacity: [0.7, 1, 0.7] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="text-white text-sm mb-2 font-medium"
+          >
+            Scroll to explore
+          </motion.p>
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="w-8 h-12 rounded-full border-2 border-white/50 flex items-start justify-center p-1"
+          >
+            <motion.div
+              animate={{ y: [0, 15, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-2 h-3 bg-white/70 rounded-full"
+            />
+          </motion.div>
         </motion.div>
       </div>
 
@@ -254,8 +281,8 @@ export default async function HomePage() {
       />
 
       {/* Features Section */}
-      <div className="relative z-10 bg-gray-50 dark:bg-gray-900 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-screen bg-gray-50 dark:bg-gray-900 py-20">
+        <div className="w-full px-4 md:px-8 lg:px-16 xl:px-24">
           <Features 
             title={content.features.title}
             description={content.features.description}
@@ -265,17 +292,17 @@ export default async function HomePage() {
       </div>
 
       {/* CTA Section */}
-      <div className="relative z-10 bg-white dark:bg-gray-800 py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-gray-100">
+      <div className="relative z-10 w-screen bg-white dark:bg-gray-800 py-20">
+        <div className="w-full px-4 md:px-8 lg:px-16 xl:px-24 text-center">
+          <h2 className="text-4xl font-bold mb-6 text-gray-900 dark:text-gray-100">
             {content.cta.title}
           </h2>
-          <p className="text-xl mb-8 text-gray-600 dark:text-gray-400">
+          <p className="text-xl mb-10 text-gray-600 dark:text-gray-400 max-w-4xl mx-auto">
             {content.cta.description}
           </p>
           <Link
             href={content.cta.button.link}
-            className="inline-block px-8 py-4 text-lg font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600"
+            className="inline-block px-10 py-5 text-lg font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-colors dark:bg-blue-500 dark:hover:bg-blue-600"
           >
             {content.cta.button.text} →
           </Link>

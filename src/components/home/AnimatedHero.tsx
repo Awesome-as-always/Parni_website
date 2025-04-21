@@ -207,13 +207,13 @@ const AnimatedHero = ({ title, description, cta }: AnimatedHeroProps) => {
   return (
     <div className="relative w-full">
       {/* Hero Section */}
-      <div className="relative h-screen w-full overflow-hidden">
+      <div className="relative h-screen w-full overflow-hidden mt-[-100px] pt-[64px]">
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/40 z-[1]" />
         <PlasmaField />
 
         {/* Hero Content */}
         <div className="absolute inset-0 z-[2] flex items-center justify-center">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-6 lg:px-8">
             <div className="text-center welcome-text">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -230,7 +230,7 @@ const AnimatedHero = ({ title, description, cta }: AnimatedHeroProps) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-                className="mt-6 text-lg sm:text-xl md:text-2xl text-white/90 font-medium max-w-3xl mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+                className="mt-6 text-lg sm:text-xl md:text-2xl text-white/90 font-medium mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
               >
                 {description}
               </motion.p>
@@ -248,14 +248,8 @@ const AnimatedHero = ({ title, description, cta }: AnimatedHeroProps) => {
                   >
                     <span className="relative text-white/90 group-hover:text-white flex items-center">
                       {cta.text}
-                      <svg 
-                        className="ml-2 w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        fill="none" 
-                        viewBox="0 0 24 24" 
-                        stroke="currentColor"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      <svg className="ml-2 h-5 w-5 transform group-hover:translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                     </span>
                   </Link>
@@ -270,17 +264,24 @@ const AnimatedHero = ({ title, description, cta }: AnimatedHeroProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-[2]"
+          className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-[2] flex flex-col items-center"
         >
+          <motion.p
+            animate={{ opacity: [0.7, 1, 0.7] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="text-white text-sm mb-2 font-medium"
+          >
+            Scroll to explore
+          </motion.p>
           <motion.div
             animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="w-6 h-10 rounded-full border-2 border-white/30 flex items-start justify-center p-1"
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="w-8 h-12 rounded-full border-2 border-white/50 flex items-start justify-center p-1"
           >
             <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="w-1.5 h-3 bg-white/50 rounded-full"
+              animate={{ y: [0, 15, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+              className="w-2 h-3 bg-white/70 rounded-full"
             />
           </motion.div>
         </motion.div>
