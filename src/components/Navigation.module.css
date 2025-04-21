@@ -136,11 +136,18 @@
 @media (max-width: 767px) {
   .navigation-container {
     position: fixed;
-    left: 1rem;
-    right: 1rem;
+    left: 0.5rem;
+    right: 0.5rem;
     bottom: 1rem;
     top: auto;
     width: auto;
+    z-index: 999;
+  }
+  
+  .nav-button {
+    position: relative;
+    right: 0;
+    margin-left: auto;
   }
   
   .nav-panel {
@@ -149,10 +156,16 @@
     left: 0;
     right: 0;
     bottom: 5rem;
-    width: auto;
+    width: calc(100% - 2rem);
     margin: 0 1rem;
     max-height: 80vh;
     transform: translateY(20px);
+  }
+
+  .nav-button.active {
+    position: absolute;
+    right: 1rem;
+    top: 0.75rem;
   }
 
   .nav-button.active + .nav-panel {

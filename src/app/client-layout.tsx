@@ -31,10 +31,35 @@ function ClientLayoutContent({
     };
   }, [pathname, searchParams]); // Re-run when route changes
   
+  // Add effect to fix mobile viewport issues
+  useEffect(() => {
+    const metaViewport = document.querySelector('meta[name="viewport"]');
+    if (!metaViewport) {
+      const meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+      document.head.appendChild(meta);
+    } else {
+      metaViewport.setAttribute('content', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
+    }
+
+    // Fix for iOS height issues
+    const setVH = () => {
+      const vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${vh}px`);
+    };
+
+    setVH();
+    window.addEventListener('resize', setVH);
+    return () => window.removeEventListener('resize', setVH);
+  }, []);
+  
   return (
     <Providers>
       <MobileNavWrapper>
-        {children}
+        <div className="w-full max-w-full overflow-x-hidden">
+          {children}
+        </div>
       </MobileNavWrapper>
     </Providers>
   );

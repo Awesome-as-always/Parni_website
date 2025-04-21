@@ -30,11 +30,11 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
   const headerClass = hasMounted && !isVisible ? 'slide-up' : '';
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
-      <div className={`header-wrapper sticky top-0 z-40 ${headerClass}`}>
+    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 w-full max-w-full overflow-x-hidden">
+      <div className={`header-wrapper sticky top-0 z-40 w-full ${headerClass}`}>
         <Header sections={sections} />
       </div>
-      <main className="flex-grow">
+      <main className="flex-grow w-full flex flex-col items-center">
         {children}
       </main>
       <Footer ref={footerRef} />

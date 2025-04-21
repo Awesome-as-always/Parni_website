@@ -180,7 +180,7 @@ footer {
   background: var(--background);
 }
 
-/* Mobile menu styles */
+/* Mobile menu styles with custom viewport height */
 .mobile-menu {
   position: fixed;
   top: 64px; /* height of header */
@@ -190,8 +190,12 @@ footer {
   background-color: white;
   transform: translateX(100%);
   transition: transform 0.3s ease-in-out;
-  z-index: 50;
+  z-index: 1000; /* Higher z-index to ensure visibility */
   overflow-y: auto;
+  width: 100%; /* Ensure full width */
+  max-width: 100vw;
+  height: calc(100vh - 64px);
+  height: calc(var(--vh, 1vh) * 100 - 64px); /* Use custom viewport height */
 }
 
 .dark .mobile-menu {
@@ -202,6 +206,7 @@ footer {
   transform: translateX(0);
 }
 
+/* Mobile menu overlay */
 .mobile-menu-overlay {
   position: fixed;
   top: 64px;
@@ -212,7 +217,7 @@ footer {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease-in-out;
-  z-index: 40;
+  z-index: 999;
 }
 
 .mobile-menu-overlay.active {
@@ -383,12 +388,23 @@ main:has(.breadcrumb-container) {
 /* Mobile-specific container adjustments */
 @media (max-width: 768px) {
   .container {
-    padding-bottom: 2rem; /* Ensure content doesn't touch footer */
+    width: 100%;
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
-
-  /* Adjust spacing for bottom navigation */
+  
   main {
-    padding-bottom: var(--bottom-nav-height, 4rem);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  
+  /* Fix for mobile body width */
+  html, body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
   }
 }
 
@@ -1915,4 +1931,352 @@ body.menu-open {
     box-shadow: 0 0 5px rgba(96, 165, 250, 0.5),
                 0 0 10px rgba(96, 165, 250, 0.3);
   }
+}
+
+/* Ensure proper spacing and layout for mobile menu content */
+.mobile-menu .px-4.py-6 {
+  padding-bottom: 6rem; /* Add extra padding at the bottom for scrolling */
+}
+
+/* QR code styling */
+.mobile-menu .bg-white.p-2 {
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark .mobile-menu .bg-white.p-2 {
+  background-color: white !important; /* Force white background for QR code even in dark mode */
+}
+
+/* Mobile menu layout improvements */
+@media (max-width: 768px) {
+  .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: env(safe-area-inset-bottom, 2rem);
+  }
+  
+  .mobile-menu .px-4.py-6 {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* QR Code Modal */
+.mobile-qr-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1500; /* Increase z-index to ensure it's above everything */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; /* Add pointer-events none when hidden */
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  overflow: hidden;
+  padding: 0; /* Ensure no padding causes offset */
+  margin: 0; /* Ensure no margin causes offset */
+  box-sizing: border-box; /* Ensure padding doesn't affect width */
+}
+
+.mobile-qr-popup.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; /* Enable pointer events when active */
+}
+
+.mobile-qr-popup .qr-content {
+  background-color: #1e1e1e;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 320px; /* Fixed width */
+  max-width: 85%; /* Constrained on small screens */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: modalFadeIn 0.3s ease-out;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box; /* Ensure padding doesn't affect width */
+  left: 0; /* Reset any left positioning */
+  right: 0; /* Reset any right positioning */
+  transform: none; /* Reset any transforms */
+  overflow: hidden; /* Prevent overflow causing scrollbars */
+}
+
+@keyframes modalFadeIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.mobile-qr-popup .qr-close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.mobile-qr-popup .qr-close-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mobile-qr-popup h3 {
+  margin-bottom: 1.5rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.mobile-qr-popup .qr-container {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  margin: 0 0 1rem 0; /* Explicit margin to avoid any layout shifts */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  width: auto; /* Let content determine width */
+  max-width: 100%; /* Prevent overflow */
+  box-sizing: border-box; /* Ensure padding doesn't affect width */
+  overflow: hidden; /* Prevent content overflow */
+  line-height: 0; /* Prevent unexpected spacing */
+}
+
+.mobile-qr-popup .qr-content {
+  background-color: #1e1e1e;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 320px; /* Fixed width */
+  max-width: 85%; /* Constrained on small screens */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: modalFadeIn 0.3s ease-out;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box; /* Ensure padding doesn't affect width */
+  left: 0; /* Reset any left positioning */
+  right: 0; /* Reset any right positioning */
+  transform: none; /* Reset any transforms */
+  overflow: hidden; /* Prevent overflow causing scrollbars */
+}
+
+.mobile-qr-popup .shared-url {
+  color: #bbb;
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  word-break: break-word;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+/* Fix mobile search popup using the same principles */
+.mobile-search-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500; /* Increase z-index to match QR popup */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; /* Add pointer-events none when hidden */
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  overflow: hidden;
+  padding: 0; /* Ensure no padding causes offset */
+  margin: 0; /* Ensure no margin causes offset */
+  box-sizing: border-box; /* Ensure padding doesn't affect width */
+}
+
+.mobile-search-popup.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; /* Enable pointer events when active */
+}
+
+.mobile-search-popup .qr-content {
+  background-color: rgb(17, 24, 39);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  width: 400px;
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  margin: 0 auto; /* Ensure center alignment */
+  box-sizing: border-box; /* Ensure padding doesn't affect width */
+  left: 0; /* Reset any left positioning */
+  right: 0; /* Reset any right positioning */
+  transform: none; /* Reset any transforms */
+  overflow: hidden; /* Prevent overflow causing scrollbars */
+}
+
+/* Fix for main container spacing */
+.min-h-screen {
+  min-height: 100vh;
+  min-height: calc(var(--vh, 1vh) * 100);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fix welcome text centering on homepage */
+.welcome-text {
+  text-align: center;
+  margin: 0 auto;
+  max-width: 90%;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  /* Ensure properly aligned mobile layout */
+  main {
+    padding-left: 0;
+    padding-right: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Center content on mobile */
+  .container {
+    width: 100%;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Ensure no excessive spacing */
+  body, html {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Search popup styling */
+.mobile-search-popup .qr-content {
+  width: 90%;
+  max-width: 400px;
+}
+
+/* Ensure modals can be dismissed with keyboard focus */
+.mobile-qr-popup .qr-close-button:focus,
+.mobile-search-popup .qr-close-button:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Darken background to ensure modal is prominent */
+.mobile-qr-popup::before,
+.mobile-search-popup::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  z-index: -1;
+}
+
+/* Fix modal scrolling on mobile */
+body:has(.mobile-qr-popup.active),
+body:has(.mobile-search-popup.active) {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* Make search modal more usable on mobile */
+@media (max-width: 640px) {
+  .mobile-qr-popup .qr-content,
+  .mobile-search-popup .qr-content {
+    margin: 0 auto;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  
+  /* Ensure modals are properly centered and sized on small screens */
+  .mobile-qr-popup,
+  .mobile-search-popup {
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+}
+
+/* Fix modal position on all devices */
+.mobile-qr-popup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  left: 0;
+  top: 0;
+}
+
+/* Make sure the close button stands out more */
+.qr-close-button {
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
+  opacity: 0.9;
+  z-index: 10;
+}
+
+.qr-close-button:hover,
+.qr-close-button:focus {
+  opacity: 1;
+}
+
+/* Title styling */
+.mobile-qr-popup h3 {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.01em;
 } 

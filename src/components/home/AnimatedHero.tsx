@@ -213,15 +213,15 @@ const AnimatedHero = ({ title, description, cta }: AnimatedHeroProps) => {
 
         {/* Hero Content */}
         <div className="absolute inset-0 z-[2] flex items-center justify-center">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16">
-            <div className="text-center">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center welcome-text">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, ease: "easeOut" }}
                 className="relative"
               >
-                <div className="text-6xl sm:text-7xl md:text-8xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/80 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                <div className="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/80 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
                   {title}
                 </div>
               </motion.div>
@@ -230,7 +230,7 @@ const AnimatedHero = ({ title, description, cta }: AnimatedHeroProps) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-                className="mt-6 text-xl sm:text-2xl md:text-3xl text-white/90 font-medium max-w-3xl mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+                className="mt-6 text-lg sm:text-xl md:text-2xl text-white/90 font-medium max-w-3xl mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
               >
                 {description}
               </motion.p>
@@ -244,17 +244,19 @@ const AnimatedHero = ({ title, description, cta }: AnimatedHeroProps) => {
                 >
                   <Link
                     href={cta.link}
-                    className="group relative inline-flex items-center justify-center px-8 py-4 text-xl font-medium overflow-hidden rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 transition-all duration-500 border border-white/20 hover:border-white/40 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]"
+                    className="group relative inline-flex items-center justify-center px-8 py-3 text-lg font-medium overflow-hidden rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 transition-all duration-500 border border-white/20 hover:border-white/40 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]"
                   >
                     <span className="relative text-white/90 group-hover:text-white flex items-center">
                       {cta.text}
-                      <motion.span
-                        className="ml-2 opacity-70 group-hover:opacity-100"
-                        animate={{ x: [0, 5, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity }}
+                      <svg 
+                        className="ml-2 w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" 
+                        xmlns="http://www.w3.org/2000/svg" 
+                        fill="none" 
+                        viewBox="0 0 24 24" 
+                        stroke="currentColor"
                       >
-                        →
-                      </motion.span>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
                     </span>
                   </Link>
                 </motion.div>

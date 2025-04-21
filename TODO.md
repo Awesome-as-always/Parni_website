@@ -1,8 +1,9 @@
 # Critical Issues
 
 ## Search System Issues
-- [x] Fix broken search-results page at `/search`
-- [ ] RSS feed
+- [x] RSS feed
+- [ ] Fox Homepage
+- [ ] Fix optimization s
 - [ ] SEO optimizaion checks for the content
 - [ ] Make an image serving location with Supabase
 
