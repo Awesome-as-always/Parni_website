@@ -35,12 +35,12 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
   // Get current section from pathname
   const currentSection = pathname?.split('/')[1];
 
-  // Set current URL
+  // Set current URL - update whenever pathname changes
   useEffect(() => {
     if (typeof window !== 'undefined') {
       setCurrentUrl(window.location.href);
     }
-  }, []);
+  }, [pathname]); // Add pathname dependency so URL updates on navigation
 
   // Close menu when route changes AND NOTIFY PARENT
   React.useEffect(() => {
@@ -111,6 +111,18 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
   const QRCodeModal = () => {
     if (!showQRCode) return null;
     
+    // Get page title from document or fallback to derived title from URL
+    const getPageTitle = () => {
+      if (typeof document !== 'undefined' && document.title) {
+        return document.title;
+      }
+      // Extract title from pathname as fallback
+      const path = pathname || '';
+      if (path === '/') return 'Home';
+      const segment = path.split('/').pop() || '';
+      return segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' ');
+    };
+    
     return (
       <div 
         className="mobile-qr-popup active" 
@@ -145,7 +157,10 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
                 />
               </div>
               <div className="shared-url">
-                {typeof document !== 'undefined' ? document.title : 'Current page'}
+                {getPageTitle()}
+              </div>
+              <div className="shared-url" style={{ fontSize: '0.75rem', opacity: 0.7 }}>
+                {currentUrl}
               </div>
             </>
           )}

@@ -2090,6 +2090,22 @@ body.menu-open {
   overflow: hidden; /* Prevent overflow causing scrollbars */
 }
 
+.mobile-qr-popup .qr-container {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  margin: 0 0 1rem 0; /* Explicit margin to avoid any layout shifts */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  width: auto; /* Let content determine width */
+  max-width: 100%; /* Prevent overflow */
+  box-sizing: border-box; /* Ensure padding doesn't affect width */
+  overflow: hidden; /* Prevent content overflow */
+  line-height: 0; /* Prevent unexpected spacing */
+}
+
 .mobile-qr-popup .shared-url {
   color: #bbb;
   font-size: 0.9rem;
