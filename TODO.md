@@ -3,7 +3,11 @@
 ## Search System Issues
 - [x] RSS feed
 - [ ] Fox Homepage
-- [ ] Fix optimization s
+- [ ] Finalize content already present. 
+- [ ] Get to sharing. 
+- [ ] Get diagrams working again .
+
+- [ ] Fix optimization / graph share
 - [ ] SEO optimizaion checks for the content
 - [ ] Make an image serving location with Supabase
 

@@ -16,10 +16,22 @@ tags:
   - "science"
 mediaTypes:
   - "text"
+  - "audio"
 coverImage:
   url: "./images/wheels_on_the_bus-1.png"
   alt: "A fantastical atomic 'bus' where protons and neutrons sit like cheerful passengers, connected by glowing strong force 'seatbelts', while electron clouds zoom around them like ethereal wheels, leaving quantum probability trails in their wake"
   caption: "Generated illustration"
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/combustion-cycles-easy-version"
+    soundOptions:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
 bullets:
   - "Learn about the four-stroke combustion cycle"
   - "Understand combustion engine mechanics"
