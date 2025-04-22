@@ -1,7 +1,7 @@
 ---
-title: "Three Blind Mice"
+title: "DNA & Genetics"
 date: "2025-03-12"
-description: "Scientific adaptations of Three Blind Mice teaching DNA structure and genetics"
+description: "An educational song teaching about DNA structure and genetic principles using the rhythm of 'Three Blind Mice'."
 draft: false
 contentType: "song"
 categories:

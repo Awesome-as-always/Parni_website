@@ -1,7 +1,7 @@
 ---
-title: "Little Miss Muffet"
+title: "Cellular Respiration"
 date: "2025-03-12"
-description: "Scientific adaptations of Little Miss Muffet teaching cellular respiration and healthy eating habits"
+description: "Educational songs teaching about cellular respiration and healthy eating habits using the rhythm of 'Little Miss Muffet'."
 draft: false
 contentType: "song"
 categories:

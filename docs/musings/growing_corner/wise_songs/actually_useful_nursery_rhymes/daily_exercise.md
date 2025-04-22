@@ -1,5 +1,5 @@
 ---
-title: "Jack Be Nimble: Daily Exercise"
+title: "Daily Exercise"
 date: "2023-09-15"
 description: "A modern take on the classic nursery rhyme that emphasizes the importance of daily physical activity for children's health and wellbeing."
 draft: false

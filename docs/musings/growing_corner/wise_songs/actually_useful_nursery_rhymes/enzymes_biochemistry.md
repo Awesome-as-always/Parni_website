@@ -1,7 +1,7 @@
 ---
-title: "Pat-a-Cake"
+title: "Enzymes & Biochemistry"
 date: "2025-03-12"
-description: "Scientific adaptations of Pat-a-Cake teaching biochemistry and enzyme function"
+description: "An educational song teaching about enzyme function and biochemical reactions using the rhythm of 'Pat-a-Cake'."
 draft: false
 contentType: "song"
 categories:

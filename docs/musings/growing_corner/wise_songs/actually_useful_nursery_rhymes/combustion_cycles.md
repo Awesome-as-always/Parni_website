@@ -1,16 +1,17 @@
 ---
-title: "Wheels on the Bus"
+title: "Combustion Cycles"
 date: "2025-03-12"
-description: "An educational version of Wheels on the Bus teaching about atomic structure and laser physics."
+description: "An educational song teaching about combustion engine mechanics and the four-stroke cycle using the rhythm of 'Wheels on the Bus'."
 draft: false
 contentType: "song"
 categories:
   - "Education"
   - "Science"
+  - "Engineering"
   - "Physics"
 tags:
-  - "atomic-physics"
   - "mechanics"
+  - "combustion-engines"
   - "education"
   - "science"
 mediaTypes:
@@ -20,29 +21,15 @@ coverImage:
   alt: "A fantastical atomic 'bus' where protons and neutrons sit like cheerful passengers, connected by glowing strong force 'seatbelts', while electron clouds zoom around them like ethereal wheels, leaving quantum probability trails in their wake"
   caption: "Generated illustration"
 bullets:
-  - "Learn about atomic structure and particles"
+  - "Learn about the four-stroke combustion cycle"
   - "Understand combustion engine mechanics"
-  - "Explore laser physics principles"
+  - "Explore how engines convert energy to motion"
 hide:
   - "navigation"
   - "toc"
 ---
 
 ## 'Wheels on the bus' but better
-
-### Atomic physics 
-Protons and neutrons are tighty bound
-tightly bound
-tightly bound
-Protons and neutrons are tighty bound
-In the atomic Nucleus
-
-Electrons in their orbit go up and down 
-up and down
-up and down
-Electrons in their orbit go up and down 
-When they're in a laser
-
 
 ### Combustion Vehicles v1
 
@@ -172,4 +159,4 @@ Combustion car engines work like that,
 work like that,
 work like that.
 combustion car engines work like that
-To move vehicles
+To move vehicles 

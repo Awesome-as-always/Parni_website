@@ -1,7 +1,7 @@
 ---
-title: "I'm a Little Teapot"
+title: "Cell Biology"
 date: "2025-03-12"
-description: "Scientific adaptations of I'm a Little Teapot teaching various concepts about cell biology"
+description: "An educational song teaching about cell structure and function using the rhythm of 'I'm a Little Teapot'."
 draft: false
 contentType: "song"
 categories:

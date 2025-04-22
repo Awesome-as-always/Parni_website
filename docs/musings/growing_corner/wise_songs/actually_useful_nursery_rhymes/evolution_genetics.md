@@ -1,7 +1,7 @@
 ---
-title: "Mary Had a Little Lamb"
+title: "Evolution & Genetics"
 date: "2025-03-12"
-description: "Scientific adaptations of Mary Had a Little Lamb teaching evolution and genetic inheritance"
+description: "Educational songs teaching about evolution and genetic inheritance using the rhythm of 'Mary Had a Little Lamb'."
 draft: false
 contentType: "song"
 categories:
