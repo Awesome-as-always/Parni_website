@@ -78,7 +78,7 @@ function FloatingShareButton({
     };
   }, []);
   
-  const shareContent = useCallback((e: React.MouseEvent, soundType: string) => {
+  const shareContent = useCallback((e: React.MouseEvent, platform: string) => {
     e.preventDefault();
     e.stopPropagation();
     
@@ -135,7 +135,7 @@ function FloatingShareButton({
       ref={buttonRef}
       onMouseLeave={() => {
         if (window.matchMedia('(hover: hover)').matches) {
-          setIsOpen(false);
+          setTimeout(() => setIsOpen(false), 200); // Increase delay for better UX
         }
       }}
       className={`
@@ -156,13 +156,15 @@ function FloatingShareButton({
       <div 
         className={`
           absolute bottom-full right-0 mb-2 dark:bg-gray-800/90 bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl
-          flex flex-col gap-2 p-3
+          flex flex-col gap-2 p-3 pb-4 pt-4
           transform transition-all duration-300 ease-in-out origin-bottom-right
-          opacity-0 scale-95 pointer-events-none
+          ${isOpen ? 'opacity-100 scale-100 pointer-events-auto' : 'opacity-0 scale-95 pointer-events-none'}
           md:group-hover:opacity-100 md:group-hover:scale-100 md:group-hover:pointer-events-auto
-          ${isOpen ? 'opacity-100 scale-100 pointer-events-auto' : ''}
         `}
       >
+        {/* Invisible extender div to improve hover target area */}
+        <div className="absolute inset-0 -bottom-4 -top-2 -left-2 -right-2" />
+
         <button 
           onClick={(e) => shareContent(e, 'copy')}
           className="flex items-center justify-center w-12 h-12 rounded-full dark:bg-gray-700/80 bg-gray-200/80 dark:text-white text-gray-800 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
@@ -210,13 +212,19 @@ function FloatingShareButton({
         >
           <TbBrandThreads className="w-5 h-5" />
         </button>
+        
+        <button 
+          onClick={(e) => shareContent(e, 'bluesky')}
+          className="flex items-center justify-center w-12 h-12 rounded-full bg-[#0285FF] text-white hover:opacity-90 transition-opacity"
+          title="Share on Bluesky"
+        >
+          <SiBluesky className="w-5 h-5" />
+        </button>
       </div>
       
       <button
         onClick={() => {
-          if (window.matchMedia('(hover: none)').matches || isOpen) {
-            setIsOpen(!isOpen);
-          }
+          setIsOpen(!isOpen);
         }}
         onMouseEnter={() => {
           if (window.matchMedia('(hover: hover)').matches) {
