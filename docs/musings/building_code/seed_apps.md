@@ -19,7 +19,7 @@ mediaTypes:
   - "text"
   - "image"
 coverImage:
-  url: "./images/seed_apps_cover.png"
+  url: "./images/seed_apps-1.png"
   alt: "A digital garden with sprouting app icons and AI tendrils nurturing their growth, representing how seed apps provide fertile ground for business innovation"
   caption: "AI-nurtured app ecosystem"
 bullets:

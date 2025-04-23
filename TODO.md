@@ -6,10 +6,13 @@
 - [ ] Finalize content already present. 
 - [ ] Get to sharing. 
 - [ ] Get diagrams working again .
-
 - [ ] Fix optimization / graph share
 - [ ] SEO optimizaion checks for the content
 - [ ] Make an image serving location with Supabase
+- [ ] IDEMpotent URL for content to map it properly
+
+- MAYBE
+For content that has music 'media' can you add an easy 'play' button that will just play on the collection/folder card there instead of loading it? Maybe this would open a 'popup' that goes to the top for the things like 'soundcloud' that are displayed. 
 
 
 - [ ] Fix search result quality and relevance

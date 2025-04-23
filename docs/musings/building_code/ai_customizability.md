@@ -17,7 +17,7 @@ tags:
 mediaTypes:
   - "text"
 coverImage:
-  url: "./images/ai_customizability_cover.png"
+  url: "./images/index-2.png"
   alt: "A visual comparison of different technology stacks with varying levels of AI integration capabilities, showing a spectrum from rigid to highly customizable architectures"
   caption: "The AI customizability spectrum"
 bullets:

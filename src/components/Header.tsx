@@ -228,23 +228,9 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
               })}
             </nav>
             
-            {/* Desktop: Search, Theme Toggle */}
-            <div className="hidden md:flex items-center space-x-4">
-              <SearchBar posts={posts || []} />
-              <ThemeToggle />
-            </div>
-
-            {/* Mobile navigation */}
-            <div className="md:hidden flex items-center justify-between space-x-4 ml-auto">
-              <button
-                type="button"
-                onClick={handleSearchClick}
-                className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
-                aria-label="Search posts"
-              >
-                <Search size={20} />
-              </button>
-              
+            {/* Desktop controls */}
+            <div className="flex items-center space-x-4">
+              {/* QR code button - always visible */}
               <button
                 type="button"
                 onClick={handleQRCodeClick}
@@ -254,14 +240,32 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
                 <QrCode size={20} />
               </button>
               
-              <button
-                type="button"
-                onClick={handleMenuButtonClick}
-                className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
-                aria-expanded={isOpen}
-              >
-                {isOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
+              {/* Desktop-only controls */}
+              <div className="hidden md:flex items-center space-x-4">
+                <SearchBar posts={posts || []} />
+                <ThemeToggle />
+              </div>
+
+              {/* Mobile-only controls */}
+              <div className="md:hidden flex items-center space-x-4">
+                <button
+                  type="button"
+                  onClick={handleSearchClick}
+                  className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
+                  aria-label="Search posts"
+                >
+                  <Search size={20} />
+                </button>
+                
+                <button
+                  type="button"
+                  onClick={handleMenuButtonClick}
+                  className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
+                  aria-expanded={isOpen}
+                >
+                  {isOpen ? <X size={20} /> : <Menu size={20} />}
+                </button>
+              </div>
             </div>
           </div>
         </div>

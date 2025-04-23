@@ -124,6 +124,62 @@ const nextConfig = {
 
 4. Add the required environment variables mentioned above.
 
+## 🖼️ Image Generation
+
+This project includes an AI-powered image generation utility that can automatically create images based on your Markdown file's alt text descriptions.
+
+### Setup for Image Generation
+
+1. Create a `.env.local` file (if you haven't already) and add your Gemini API key:
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+2. Create style guide files (optional):
+   - Global style guide: `docs/global_image_style.txt`
+   - Local style guide for specific directories: `docs/your-section/images/image_style.txt`
+
+### Using Image Generation
+
+You can generate images in several ways:
+
+1. Generate images for a single Markdown file:
+```bash
+npx ts-node src/utils/imageGeneration.ts markdown path/to/your/file.md
+```
+
+2. Generate images for all Markdown files in a directory:
+```bash
+npx ts-node src/utils/imageGeneration.ts markdown path/to/your/directory
+```
+
+3. Run a dry run to see what images would be generated without actually creating them:
+```bash
+npx ts-node src/utils/imageGeneration.ts markdown path/to/your/directory --dry-run
+```
+
+### Image Generation Format
+
+To generate images, ensure your Markdown files include the `coverImage` section in the frontmatter:
+
+```markdown
+---
+title: "Your Post Title"
+# ... other frontmatter properties
+coverImage:
+  url: "./images/your-image-name.png"  # Relative path where the image will be saved
+  alt: "A detailed description of what the image should contain" # This is used to generate the image
+  caption: "Generated illustration"
+---
+```
+
+The image generation utility will:
+1. Look for Markdown files with coverImage sections
+2. Check if the specified image already exists
+3. If not, use the alt text as a prompt to generate the image via Gemini API
+4. Save the generated image to the specified path
+5. Generate multiple variations by default (configurable)
+
 ## 📝 Documentation Format
 
 Create your documentation as Markdown files in your repository's `docs` directory. Here's a complete example showing all supported features:
