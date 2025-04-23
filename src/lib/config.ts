@@ -1,3 +1,7 @@
+'use client';
+
+// Client-side config - hardcoded defaults
+// This prevents 'fs' module errors in the browser
 const config = {
   site: {
     title: "Ian Derrington",

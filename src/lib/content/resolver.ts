@@ -138,8 +138,21 @@ export const loadConfig = cache(() => {
   }
 
   try {
+    // First try specific config path
     const configPath = join(process.cwd(), 'docs', '_pages', 'config.yaml');
-    const configContent = readFileSync(configPath, 'utf8');
+    // Then try site.config.yaml in docs root
+    const siteConfigPath = join(process.cwd(), 'docs', 'site.config.yaml');
+    
+    let configContent = null;
+    
+    if (existsSync(configPath)) {
+      configContent = readFileSync(configPath, 'utf8');
+    } else if (existsSync(siteConfigPath)) {
+      configContent = readFileSync(siteConfigPath, 'utf8');
+    } else {
+      throw new Error('No configuration file found');
+    }
+    
     const loadedConfig = yaml.load(configContent) as Partial<SiteConfig>;
     
     runtimeConfig = {
@@ -175,10 +188,24 @@ export const loadConfig = cache(() => {
 // Load page content - only used in server components
 export const loadPageContent = cache((pageName: string) => {
   try {
-    const contentPath = join(process.cwd(), 'docs', '_pages', pageName, 'content.yaml');
-    if (!existsSync(contentPath)) {
+    // First try the _pages directory
+    const pagesPath = join(process.cwd(), 'docs', '_pages', pageName, 'content.yaml');
+    
+    // Then try directly in the docs directory
+    const directPath = join(process.cwd(), 'docs', pageName, 'content.yaml');
+    
+    // Check which one exists
+    let contentPath = null;
+    if (existsSync(pagesPath)) {
+      contentPath = pagesPath;
+    } else if (existsSync(directPath)) {
+      contentPath = directPath;
+    }
+    
+    if (!contentPath) {
       return null;
     }
+    
     const content = readFileSync(contentPath, 'utf8');
     return yaml.load(content);
   } catch (e) {

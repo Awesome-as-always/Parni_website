@@ -1,48 +1,18 @@
 import { Metadata } from 'next';
-import { loadConfig, loadPageContent } from '@/lib/content/resolver';
 import dynamic from 'next/dynamic';
 import DefaultHomeLayout from '@/layouts/default/home';
 import Features from '@/components/home/Features';
 import Link from 'next/link';
 import SafeHTML from '@/components/SafeHTML';
 import { markdownToHtml } from '@/lib/content/markdown';
+import { loadSiteConfig } from '@/lib/server/config';
+import { loadHomeContent, HomePageContent } from '@/lib/server/content';
 
 const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
 
-interface HomePageContent {
-  title: string;
-  description: string;
-  hero: {
-    title: string;
-    subtitle: string;
-    cta: {
-      text: string;
-      link: string;
-    };
-  };
-  features: {
-    title: string;
-    description: string;
-    items: Array<{
-      title: string;
-      description: string;
-      icon: string;
-    }>;
-  };
-  cta: {
-    title: string;
-    description: string;
-    button: {
-      text: string;
-      link: string;
-    };
-  };
-  content: string;
-}
-
 // Generate metadata from config
 export async function generateMetadata(): Promise<Metadata> {
-  const config = loadConfig();
+  const config = loadSiteConfig();
   const { site } = config;
 
   return {
@@ -57,81 +27,47 @@ export async function generateMetadata(): Promise<Metadata> {
       description: site.description,
       url: '/',
       siteName: site.title,
+      // Use default OG image if necessary
       images: [
         {
-          url: site.images.og,
+          url: '/images/og-image.jpg', // Default fallback
           width: 1200,
           height: 630,
           alt: site.title,
         },
       ],
-      locale: site.social.openGraph.locale,
-      type: site.social.openGraph.type,
+      locale: 'en_US',
+      type: 'website',
     },
     twitter: {
-      card: site.social.twitter.card,
+      card: 'summary_large_image',
       title: site.title,
       description: site.description,
-      images: [site.images.twitter],
+      // Use default Twitter image if necessary
+      images: ['/images/twitter-image.jpg'],
     },
   };
 }
 
 export default async function Home() {
-  // Load the home page content using the resolver
-  let content = await loadPageContent('home') as HomePageContent;
+  // Load the home page content using the server loader
+  const content = loadHomeContent();
   
   if (!content) {
     console.error('Error: Home page content not found');
-    // Provide default content
-    content = {
-      title: 'Welcome to Ian Derrington\'s Space',
-      description: 'Exploring ideas at the intersection of technology, innovation, and human potential',
-      hero: {
-        title: 'Tomorrow\'s Innovations',
-        subtitle: 'Exploring ideas at the intersection of technology, innovation, and human potential',
-        cta: {
-          text: 'Get in Touch',
-          link: '/contact'
-        }
-      },
-      features: {
-        title: 'What I Do',
-        description: 'Areas of expertise and focus',
-        items: [
-          {
-            title: 'Research & Innovation',
-            description: 'Exploring breakthrough ideas and concepts at the frontier of technology and science',
-            icon: 'lightbulb'
-          },
-          {
-            title: 'Technical Writing',
-            description: 'Clear, concise explanations of complex technical concepts and emerging technologies',
-            icon: 'pen'
-          },
-          {
-            title: 'Projects & Code',
-            description: 'Open-source contributions and practical implementations of innovative ideas',
-            icon: 'code'
-          }
-        ]
-      },
-      cta: {
-        title: 'Let\'s Connect',
-        description: 'Interested in collaboration, speaking engagements, or just want to share ideas? Reach out today.',
-        button: {
-          text: 'Get in Touch',
-          link: '/contact'
-        }
-      },
-      content: 'Welcome to my digital garden - a space where ideas grow and evolve. Here, you\'ll find a collection of thoughts, research, and projects at the intersection of technology and human potential.'
-    };
+    throw new Error('Home page content not found. Please ensure docs/home/content.yaml exists.');
   }
 
   const html = await markdownToHtml(content.content || '');
 
   // Create components for the home page
-  const CustomFeatures = () => <Features features={content.features?.items || []} />;
+  const CustomFeatures = () => (
+    <Features 
+      features={content.features?.items || []} 
+      title={content.features?.title}
+      description={content.features?.description}
+    />
+  );
   
   const CustomCTA = () => (
     <div className="relative overflow-hidden">
@@ -178,9 +114,9 @@ export default async function Home() {
       features={CustomFeatures}
       cta={CustomCTA}
       heroProps={{
-        title: content.title,
-        description: content.description,
-        cta: content.cta?.button
+        title: content.hero?.title || content.title,
+        description: content.hero?.subtitle || content.description,
+        cta: content.hero?.cta || content.cta?.button
       }}
     />
   );
