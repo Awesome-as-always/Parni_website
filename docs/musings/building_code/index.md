@@ -1,7 +1,7 @@
 ---
-title: "Building Code: Modern Development Approaches"
+title: "Building Code with AI"
 date: "2024-06-20"
-description: "Exploring modern software development approaches, from seed apps to AI customizability, that enable efficient and intelligent application building."
+description: "Exploring modern software development approaches, from seed apps that enable AI customizability, that enable efficient and intelligent application building."
 draft: false
 contentType: "article"
 categories:

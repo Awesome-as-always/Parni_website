@@ -69,14 +69,18 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className }) => {
 
   // Search results with a limit
   const searchResults = React.useMemo(() => {
-    if (!searchTerm.trim()) return [];
+    if (!searchTerm.trim() || !Array.isArray(posts)) return [];
+    
     const query = searchTerm.toLowerCase();
     return posts
       .filter(post => {
-        const titleMatch = post.metadata.title.toLowerCase().includes(query);
+        if (!post || !post.metadata) return false;
+        
+        const titleMatch = post.metadata.title?.toLowerCase().includes(query);
         const excerptMatch = post.excerpt?.toLowerCase().includes(query);
         const contentMatch = post.content?.toLowerCase().includes(query);
-        const tagsMatch = post.metadata.tags?.some(tag => tag.toLowerCase().includes(query));
+        const tagsMatch = Array.isArray(post.metadata.tags) && 
+          post.metadata.tags.some(tag => tag?.toLowerCase().includes(query));
         
         return titleMatch || excerptMatch || contentMatch || tagsMatch;
       })

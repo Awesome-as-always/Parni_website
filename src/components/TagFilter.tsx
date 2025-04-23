@@ -18,11 +18,15 @@ const TagFilter: React.FC<TagFilterProps> = ({
 }) => {
   // Extract all unique tags from posts
   const allTags = React.useMemo(() => {
+    if (!Array.isArray(posts)) return [];
+    
     const tagSet = new Set<string>();
     
     posts.forEach(post => {
-      if (post.tags && Array.isArray(post.tags)) {
-        post.tags.forEach(tag => tagSet.add(tag));
+      if (post?.tags && Array.isArray(post.tags)) {
+        post.tags.forEach(tag => {
+          if (tag) tagSet.add(tag);
+        });
       }
     });
     
@@ -31,12 +35,14 @@ const TagFilter: React.FC<TagFilterProps> = ({
   
   // Count posts for each tag
   const tagCounts = React.useMemo(() => {
+    if (!Array.isArray(posts)) return {};
+    
     const counts: Record<string, number> = {};
     
     posts.forEach(post => {
-      if (post.tags && Array.isArray(post.tags)) {
+      if (post?.tags && Array.isArray(post.tags)) {
         post.tags.forEach(tag => {
-          counts[tag] = (counts[tag] || 0) + 1;
+          if (tag) counts[tag] = (counts[tag] || 0) + 1;
         });
       }
     });
@@ -46,10 +52,12 @@ const TagFilter: React.FC<TagFilterProps> = ({
   
   // Extract all unique sections from posts
   const allSections = React.useMemo(() => {
+    if (!Array.isArray(posts)) return [];
+    
     const sectionSet = new Set<string>();
     
     posts.forEach(post => {
-      if (post.sectionName) {
+      if (post?.sectionName) {
         sectionSet.add(post.sectionName);
       }
     });
@@ -59,10 +67,12 @@ const TagFilter: React.FC<TagFilterProps> = ({
   
   // Count posts for each section
   const sectionCounts = React.useMemo(() => {
+    if (!Array.isArray(posts)) return {};
+    
     const counts: Record<string, number> = {};
     
     posts.forEach(post => {
-      if (post.sectionName) {
+      if (post?.sectionName) {
         counts[post.sectionName] = (counts[post.sectionName] || 0) + 1;
       }
     });

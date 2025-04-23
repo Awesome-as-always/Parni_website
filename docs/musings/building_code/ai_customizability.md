@@ -20,6 +20,13 @@ coverImage:
   url: "./images/index-2.png"
   alt: "A visual comparison of different technology stacks with varying levels of AI integration capabilities, showing a spectrum from rigid to highly customizable architectures"
   caption: "The AI customizability spectrum"
+shareBlurbs:
+  twitter: "Is your tech stack limiting your AI potential? Learn why AI customizability should be your top criterion when selecting development platforms and tools. #AIStrategy #TechSelection"
+  facebook: "The technology platforms you choose today will determine your AI capabilities tomorrow. Many businesses are discovering too late that their tech stack is limiting their ability to leverage AI for competitive advantage. Have you evaluated your platforms for AI customizability?"
+  linkedin: "AI customizability has emerged as the critical factor in technology selection that most organizations overlook. As AI continues transforming business capabilities, successful companies won't be those who selected platforms with the best features today—they'll be those who chose technologies allowing continuous AI evolution. Is your tech stack ready? Learn the four dimensions of AI customizability every CTO should evaluate."
+  instagram: "The hidden factor that determines if your business can truly leverage AI 🧠💡 Is your tech stack holding you back? Learn why AI customizability matters more than features.
+
+#AIStrategy #TechSelection #DigitalTransformation #BusinessTech #AIIntegration #TechDecisions #FutureOfWork"
 bullets:
   - "Understand how AI customizability impacts long-term business potential"
   - "Learn how to evaluate platforms based on their AI integration capabilities"
