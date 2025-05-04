@@ -40,19 +40,30 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ path }) => {
     return null; // Don't render if no path items are provided
   }
 
+  // Determine which items to show
+  const itemsToShow = path.length <= 2 ? path : [
+    // Ellipsis placeholder for hidden items (only if more than 2 items)
+    { name: '...', href: undefined },
+    // Penultimate item (second to last)
+    path[path.length - 2],
+    // Last item (current page)
+    path[path.length - 1]
+  ];
+
   return (
     <nav aria-label="Breadcrumb" className="breadcrumb-nav text-sm font-medium text-gray-500 dark:text-gray-400">
       <ol className="list-none p-0 inline-flex space-x-2 flex-wrap"> {/* Added flex-wrap for responsiveness */}
-        {path.map((item, index) => {
+        {itemsToShow.map((item, index) => {
           // Use a more robust key combining href/name and index
           const key = `${item.name || 'item'}-${index}`;
-          const isLast = index === path.length - 1;
+          const isLast = index === itemsToShow.length - 1;
+          const isEllipsis = item.name === '...';
           
           // Different truncation lengths based on position and screen size
           let displayName = item.name || '';
           if (isLast) {
             displayName = truncateText(displayName, 50); // Last item gets more space
-          } else {
+          } else if (!isEllipsis) {
             displayName = truncateText(displayName, 20); // Other items are shorter
           }
 
@@ -61,14 +72,14 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ path }) => {
               {index > 0 && (
                 <span className="mx-2 flex-shrink-0 text-gray-400 dark:text-gray-500" aria-hidden="true">/</span>
               )}
-              {isLast || typeof item.href !== 'string' || !item.href ? (
+              {isLast || isEllipsis || typeof item.href !== 'string' || !item.href ? (
                 // Render as text if it's the last item OR if href is not a valid, non-empty string
                 <span
                   className={`${
                     isLast ? 'text-gray-700 dark:text-gray-200 font-semibold' : ''
-                  } capitalize truncate`}
+                  } ${isEllipsis ? 'text-gray-500 dark:text-gray-500' : 'capitalize'} truncate`}
                   aria-current={isLast ? 'page' : undefined}
-                  title={item.name}
+                  title={isEllipsis ? 'Hidden path items' : item.name}
                 >
                   {displayName}
                 </span>

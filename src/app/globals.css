@@ -349,6 +349,49 @@ main:has(.breadcrumb-container) {
   padding-top: 0;
 }
 
+/* Mobile-specific breadcrumb adjustments */
+@media (max-width: 768px) {
+  .breadcrumb-container {
+    padding: 0.75rem 0 0.5rem; /* Nudge lower */
+    margin-top: 0.25rem; /* Add a bit more space at the top */
+  }
+  
+  .breadcrumb-nav {
+    padding: 0 0.75rem;
+  }
+  
+  /* Make post titles smaller on mobile */
+  h1.text-3xl, h1.text-4xl {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  /* Adjust spacing below title */
+  h1.text-3xl + div, h1.text-4xl + div {
+    margin-top: 0.5rem !important;
+  }
+  
+  /* Make post card titles smaller on mobile */
+  .post-card .title {
+    font-size: 1.1rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  .post-card-title, .folder-card-title {
+    font-size: 1.1rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  /* Reduce white space in cards */
+  .post-card .content {
+    padding: 0.75rem !important;
+  }
+  
+  .post-card-content, .folder-card-content {
+    padding: 0.75rem !important;
+  }
+}
+
 /* Share button styles */
 .share-button-container {
   position: fixed;
