@@ -2308,4 +2308,33 @@ body:has(.mobile-search-popup.active) {
 .mobile-qr-popup h3 {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   letter-spacing: 0.01em;
+}
+
+/* Search modal content styling */
+.search-modal-content {
+  background-color: rgb(17, 24, 39);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0 auto;
+  margin-top: 4rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  height: calc(100vh - 8rem);
+  max-height: 600px;
+}
+
+@media (max-width: 640px) {
+  .search-modal-content {
+    width: 95%;
+    margin-top: 2rem;
+    height: calc(100vh - 4rem);
+    padding: 12px;
+    border-radius: 12px;
+  }
 } 

@@ -97,6 +97,30 @@ const MobileNavWrapper: React.FC<MobileNavWrapperProps> = ({ children }) => {
     };
   }, [pathname, isBlogPost]); // Re-setup when pathname changes
 
+  // Add padding to body when nav is fixed
+  useEffect(() => {
+    const addPadding = () => {
+      if (isHeaderVisible && isBlogPost) {
+        document.body.style.paddingBottom = '70px';
+        clientLogger.debug('Added padding to body for mobile nav');
+      } else {
+        document.body.style.paddingBottom = '0';
+        clientLogger.debug('Removed padding from body');
+      }
+    };
+
+    addPadding();
+
+    // Also update padding on window resize to handle orientation changes
+    window.addEventListener('resize', addPadding);
+
+    return () => {
+      document.body.style.paddingBottom = '0';
+      window.removeEventListener('resize', addPadding);
+      clientLogger.debug('Cleaned up padding and resize listener');
+    };
+  }, [isHeaderVisible, isBlogPost]);
+
   const handleMenuClick = () => {
     // Dispatch a custom event that BlogNav can listen for
     const event = new CustomEvent('toggle-chapter-index');

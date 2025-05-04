@@ -23,7 +23,7 @@ coverImage:
 coverMedia:
   - type: "sound"
     soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/tortoise-and-hare"
+    url: "https://soundcloud.com/supernalfamily/little-tortoise-slow-and-steady"
     options:
       autoPlay: false
       hideRelated: true
@@ -87,6 +87,3 @@ That's how tortoise finds his way.
 Slow and steady wins the race,
 Hurrying won't keep the pace!
 
----
-
-*Note: For a simpler version of the combustion cycle explanation, check out our [easy version](https://soundcloud.com/supernalfamily/combustion-cycles-easy-version?si=85d0c81f437b46a3807b3d866d354613&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing)*

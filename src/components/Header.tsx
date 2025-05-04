@@ -179,18 +179,14 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
         onClick={() => setShowSearch(false)}
       >
         <div 
-          className="qr-content"
+          className="search-modal-content"
           onClick={(e) => e.stopPropagation()}
         >
-          <button 
-            className="qr-close-button"
-            onClick={() => setShowSearch(false)}
-            aria-label="Close search"
-          >
-            <X size={20} strokeWidth={2.5} />
-          </button>
-          <h3 className="text-lg font-medium text-white">Search</h3>
-          <SearchBar posts={posts || []} />
+          <SearchBar 
+            posts={posts || []} 
+            isMobile={true}
+            onClose={() => setShowSearch(false)}
+          />
         </div>
       </div>
     );
@@ -252,18 +248,22 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
                   type="button"
                   onClick={handleSearchClick}
                   className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
-                  aria-label="Search posts"
+                  aria-label="Search"
                 >
                   <Search size={20} />
                 </button>
-                
+                <ThemeToggle />
                 <button
-                  type="button"
                   onClick={handleMenuButtonClick}
-                  className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
+                  className="p-2 rounded-md text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                  aria-label="Toggle mobile menu"
                   aria-expanded={isOpen}
                 >
-                  {isOpen ? <X size={20} /> : <Menu size={20} />}
+                  {isOpen ? (
+                    <X size={24} />
+                  ) : (
+                    <Menu size={24} />
+                  )}
                 </button>
               </div>
             </div>

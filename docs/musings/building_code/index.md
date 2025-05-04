@@ -29,7 +29,4 @@ hide:
 ---
 
 
-
----
-
-*Browse the articles in this section to dive deeper into specific approaches and considerations.* 
+*The articles in this section to dive deeper into specific approaches and considerations.* 

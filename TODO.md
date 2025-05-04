@@ -3,6 +3,7 @@
 ## Search System Issues
 - [x] RSS feed
 - [ ] Fox Homepage
+- [ ] Pre-recorded readings 
 - [ ] Finalize content already present. 
 - [ ] Get to sharing. 
 - [ ] Get diagrams working again .
@@ -15,17 +16,29 @@
 For content that has music 'media' can you add an easy 'play' button that will just play on the collection/folder card there instead of loading it? Maybe this would open a 'popup' that goes to the top for the things like 'soundcloud' that are displayed. 
 
 
-- [ ] Fix search result quality and relevance
-- [ ] Ensure search works across all sections
+- [x] Fix search result quality and relevance
+  - [x] Improved search algorithm with scoring system
+  - [x] Added better handling of partial word matches
+  - [x] Consistent search behavior between search bar and search page
+  - [x] Added proper Enter key handling for search
+  - [x] Ensured "See all results" always appears in dropdown
+  - [x] Made search algorithms consistent between dropdown and page
+- [x] Ensure search works across all sections
 - [ ] Add proper search result highlighting
-- [ ] Fix mobile search experience
-- [ ] Evaluat emobile 
+- [x] Fix mobile search experience
+- [x] Evaluate mobile search improvements
 
-# Build Issues Fixed
-- [ ] Front page
-- [ ] Share front matter appropriately
-- [ ] Validate link referencing
-- [ ] IMPROVE HIGH LEVEL CONTENT
+## Mobile Improvements
+- [x] Fix mobile search experience
+  - [x] Replaced "esc to close" keyboard hint with a proper close button
+  - [x] Improved touch-friendly interaction for search modal
+- [ ] Improve mobile navigation menu animation and transitions
+- [ ] Optimize image loading and sizing on mobile
+- [ ] Add better touch interaction for mobile carousels/sliders
+- [ ] Implement mobile-specific layouts for complex pages
+- [x] Fix mobile bottom navigation spacing and alignment
+- [ ] Ensure consistent typography scaling on small screens
+- [x] Add proper viewport handling for iOS address bar
 
 ---
 
@@ -34,7 +47,7 @@ For content that has music 'media' can you add an easy 'play' button that will j
 Add to todo: TTS rendering system that puts information in a manner that can be hosted/shared. 
 
 ## High Priority Tasks
-- [ ] Fix the contact site (WTF THIS GOT BROKEN?)
+
 - [ ] Social sharing integration:
   - [ ] Fix visibility of share buttons:
     - [ ] Update to simple-style icons for better visual consistency: Make these night/day aware mode and black/white/grey versions

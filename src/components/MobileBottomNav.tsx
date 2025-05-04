@@ -85,11 +85,12 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   }, [isFixed]);
 
   return (
-    <div className="md:hidden fixed bottom-6 left-0 right-0 px-6 z-[9999] flex justify-between items-center transition-opacity duration-300 ease-in-out" style={{ opacity: isHeaderVisible ? 1 : 0 }}>
+    <div className={`md:hidden fixed bottom-0 left-0 right-0 z-[9999] flex justify-between items-center transition-all duration-300 ease-in-out ${isHeaderVisible ? 'opacity-100' : 'opacity-0'}`}>
+      <div className="flex justify-between items-center w-full px-6 py-4 bg-white/95 dark:bg-gray-800/95 border-t border-gray-200 dark:border-gray-700 backdrop-blur-sm">
       {/* Menu button - left side */}
       <button 
         onClick={onMenuClick}
-        className="p-3 rounded-full bg-white/90 dark:bg-gray-800/90 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 shadow-md transition-all duration-300"
+          className="p-3 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 shadow-sm transition-all duration-300"
         aria-label="Toggle chapter index"
       >
         <Menu size={22} />
@@ -98,11 +99,12 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       {/* Share button - right side */}
       <button 
         onClick={onShareClick}
-        className="p-3 rounded-full bg-white/90 dark:bg-gray-800/90 text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 shadow-md transition-all duration-300"
+          className="p-3 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 shadow-sm transition-all duration-300"
         aria-label="Share this post"
       >
         <Share size={22} />
       </button>
+      </div>
     </div>
   );
 };

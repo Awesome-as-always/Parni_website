@@ -12,6 +12,7 @@ export async function GET(request: NextRequest) {
     const page = parseInt(url.searchParams.get('page') || '1');
     const limit = parseInt(url.searchParams.get('limit') || blogConfig.postsPerPage.toString());
     const tags = url.searchParams.getAll('tags');
+    const searchQuery = url.searchParams.get('search') || '';
     
     // Get all posts
     const allPosts = await getCachedAllContent();
@@ -35,7 +36,6 @@ export async function GET(request: NextRequest) {
     
     // Filter out empty posts and index posts
     filteredPosts = filteredPosts.filter(post => 
-      !post.isIndex && 
       post.html && 
       post.html.length > 0
     );
@@ -48,12 +48,41 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Sort posts by date (newest first)
-    filteredPosts = filteredPosts.sort((a, b) => {
-      const dateA = new Date(a.metadata.date || '').getTime();
-      const dateB = new Date(b.metadata.date || '').getTime();
-      return dateB - dateA;
-    });
+    // Search functionality
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      
+      console.log(`API: Searching through ${filteredPosts.length} posts for: "${query}"`);
+      
+      // Simple search strategy that prioritizes finding matches over ranking them
+      filteredPosts = filteredPosts.filter(post => {
+        if (!post || !post.metadata) return false;
+        
+        const title = (post.metadata.title || '').toLowerCase();
+        const description = (post.metadata.description || '').toLowerCase();
+        const content = (post.content || '').toLowerCase();
+        const excerpt = (post.excerpt || '').toLowerCase();
+        const tags = Array.isArray(post.metadata.tags) 
+          ? post.metadata.tags.map((tag: string) => (tag || '').toLowerCase()).join(' ')
+          : '';
+          
+        // Check for matches anywhere in post data
+        return (
+          title.includes(query) ||
+          description.includes(query) ||
+          content.includes(query) ||
+          excerpt.includes(query) ||
+          tags.includes(query)
+        );
+      });
+    } else {
+      // If not searching, just sort posts by date (newest first)
+      filteredPosts = filteredPosts.sort((a, b) => {
+        const dateA = new Date(a.metadata.date || '').getTime();
+        const dateB = new Date(b.metadata.date || '').getTime();
+        return dateB - dateA;
+      });
+    }
 
     // Calculate pagination
     const startIndex = (page - 1) * limit;

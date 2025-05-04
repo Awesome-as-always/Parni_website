@@ -21,8 +21,10 @@ function PostsLoader({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     async function loadPosts() {
       try {
-        const response = await fetch('/api/blog/posts');
+        console.log('PostsLoader: Fetching posts from API...');
+        const response = await fetch('/api/blog/posts?limit=500'); // Increase limit to get more posts
         const data = await response.json();
+        console.log(`PostsLoader: Loaded ${data.posts.length} posts from API`);
         setPosts(data.posts);
       } catch (error) {
         console.error('Error loading posts:', error);
