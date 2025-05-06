@@ -106,7 +106,7 @@ Believe it or not, Artificial General Intelligence, or AGI, has been around for 
 
 How is that possible?
 
-Well, let's consider Artificial Intelligence to be any system capable of evaluating information and performing tasks that usually require human intelligence. Generally, AI is considered implemented computer-based software. But AI need not be limited to computer-based software—it can be found in systems of human interactions that themselves are discretely enabled by human intelligence. 
+Well, let's consider Artificial Intelligence to be any system capable of evaluating information and performing tasks that usually require human intelligence. Generally, AI is considered implemented computer-based software. But AI need not be limited to computer-based software-it can be found in systems of human interactions that themselves are discretely enabled by human intelligence. 
 
 *AGI has been around for a while?*
 
@@ -131,7 +131,7 @@ Unlike standard conceptions of AGI that envision a singular, all-encompassing co
 1. **Collective Multi-domain Cognition**: The integration of both human expertise and AI capabilities across a multitude of specific and generalized domains. This collective approach leverages the strengths of both humans and AI to solve complex problems more effectively than either could alone.
 2. **Adaptive Learning and emergence at scale**: Continuous evolution through the integration of vast amounts of data and experiences. DGI systems learn and adapt in based on what they are aware of. They can refining their capabilities and insights as new information becomes available extending beyond the capacity of individual AI and human contributors. The interactions within a DGI system can lead to novel solutions and innovative behaviors that were not originally anticipated.
 3. **Diffused embodiment and compartmentalization:** DGI is supported by physically-based elements including the people, the structures, mechanical, electrical, computational, information, communication, ... etc. systems.  It may be that individualized DSI can work in coordinated unison to enhance net value creation and exchange. 
-4. **Individualized:** DGI can be considered generally bounded within a single 'entity' such as an organization, government, or sometimes sub-agency therein. Their boundaries are determined — and influenced — by information exchange, economics, law, property, and the use of power to manipulate any of those both internally and externally. 
+4. **Individualized:** DGI can be considered generally bounded within a single 'entity' such as an organization, government, or sometimes sub-agency therein. Their boundaries are determined - and influenced - by information exchange, economics, law, property, and the use of power to manipulate any of those both internally and externally. 
 5. **Collaborative and competitive**: Collaborating with other DSI-level organizations in non-zero-sum manners enables enhanced value and competitiveness. Through collaboration, DGI systems can achieve outcomes that benefit all parties involved, fostering a cooperative ecosystem. Competing against other DGI systems drives innovation and efficiency. Competitive dynamics ensure that DGI systems continually strive to improve, pushing the boundaries of what is possible.
 
 While DGI in quality organizations focus on market adaption and self-improvement, they have often been limited by the ability to understand and integrate volumes of information into self-improvement. In reality, organizations' products and bureaucratic systems tend to degrade, and become '[en-shitified](https://en.wikipedia.org/wiki/Enshittification).' Due to the cost of complexity maintenance and networked communication, such degradation is nearly expected due to both competitive and entropic forces. The DGI that we have right now is certainly far from ideal. 
@@ -140,9 +140,9 @@ While DGI in quality organizations focus on market adaption and self-improvement
 
 The ability to massively process and generate information with computer hardware and software allows DGI to evolve into to Digital Super Intelligence, DSI. The more complete transition from DGI to DSI will yield profound results.
 
-For decades, we have seen how algorithmic evaluation of data relevant to organizations enables them to grow, adapt, and shape our socio-technological society. As proclaimed by many, we are at the beginning of the Industrial AI revolution, where Generative AI is enabling — and disrupting — the ability for both individuals and organizations to evaluate and create important information. 
+For decades, we have seen how algorithmic evaluation of data relevant to organizations enables them to grow, adapt, and shape our socio-technological society. As proclaimed by many, we are at the beginning of the Industrial AI revolution, where Generative AI is enabling - and disrupting - the ability for both individuals and organizations to evaluate and create important information. 
 
-DSI will fuse people, software algorithms, and associated systems to produce value extremely efficiently. By automating the gathering and evaluation of relevant information and the ability to dynamically write code and content with computational GenAI, DSI will accelerate the ability for organizations—and people—to do more with higher quality.
+DSI will fuse people, software algorithms, and associated systems to produce value extremely efficiently. By automating the gathering and evaluation of relevant information and the ability to dynamically write code and content with computational GenAI, DSI will accelerate the ability for organizations-and people-to do more with higher quality.
 
 This is why DSI that uses recurrence, such as building systems to improve and build their systems, especially enabled by computations from  GenAI, will be *the foundational organizations* for the future. 
 
@@ -166,11 +166,11 @@ There are many ways in which AGI might fail our future. Such failures happen qui
 
 Fast failure modes include common sci-fi tropes of AGI gaining nuclear launch codes,  creating genetically engineered strains of virus or bacteria that science and society cannot combat, or even virus-like ASI that inseparably infect computer systems that support human life. These are important modes that we *must* take seriously. However, because of the complexity and challenge of these to occur systemically and completely, we will more readily have more insipid failure modes due to slow takeoff. 
 
-Slow failure modes might generally involve a gradual series of steps that allow ASI/DSI to infect all essential systems, eliminating humanity's ability to direct our own fate. At such a point, the systems could be considered a singleton DSI with no effective competition—a 'monopolistic AI,' where humanity has no agency. How could this happen? 
+Slow failure modes might generally involve a gradual series of steps that allow ASI/DSI to infect all essential systems, eliminating humanity's ability to direct our own fate. At such a point, the systems could be considered a singleton DSI with no effective competition-a 'monopolistic AI,' where humanity has no agency. How could this happen? 
 
 ### Fabricated and individualized "realities"
 
-We are best able to progress as a people when we have a more coherent understanding of reality—what was, what is, and what might be. GenAI is already changing our ability to see true reality. Through DeepFakes, and fabricated content, even if a small portion of our time goes to believing unreal things are real, our awareness of reality, and our ability to change it, will diminish. 
+We are best able to progress as a people when we have a more coherent understanding of reality-what was, what is, and what might be. GenAI is already changing our ability to see true reality. Through DeepFakes, and fabricated content, even if a small portion of our time goes to believing unreal things are real, our awareness of reality, and our ability to change it, will diminish. 
 
 While, we don't need to agree on everything all the time, but we do have to have grounding's in core realities that are essential to our survival. We get our local understanding of reality from what we see and hear ourselves. Still, most of our understanding passes from online sources, such as blogs, podcasts, short and long videos, news, and social media. Propaganda and human-led manipulation of all of these sources already distort our realities. The increased use of AI, AGI, DGI, and DSI will only make this worse. 
 
@@ -196,7 +196,7 @@ As we know quite clearly, present corporations and any associated DSI can be exc
 
 Given the upcoming transition from DSI to computational-DSI enabled by AGI/ASI, it seems essential to provide guardrails. Numerous field luminaries, such as Geoff Hinton and Max Tegmark, have expressed concern for our future, so we must take notice and plan to act.
 
-DGI acting within singular organizations already helps them to act internally and with external markets to ensure greater robustness. With financial and legal feedback mechanisms helping to — to a degree — ensure their net-positive value to society, help can help them to be robust. DSI would provide network-based governance to help manage the transition to ASI in a way that builds from present power systems and networks.
+DGI acting within singular organizations already helps them to act internally and with external markets to ensure greater robustness. With financial and legal feedback mechanisms helping to - to a degree - ensure their net-positive value to society, help can help them to be robust. DSI would provide network-based governance to help manage the transition to ASI in a way that builds from present power systems and networks.
 
 ### DSI, their integration, and compartmentalization
 

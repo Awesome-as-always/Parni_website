@@ -91,7 +91,7 @@ Its potential forever lost.
 
 ## Cost of Lost Creation 
 
-Last week, I solved a persistent problem that had plagued my team for months. The solution was elegant—simple, efficient, and robust. 
+Last week, I solved a persistent problem that had plagued my team for months. The solution was elegant-simple, efficient, and robust. 
 
 I never shared it. It sits in a forgotten document on my hard drive.
 
@@ -104,7 +104,7 @@ This happens millions of times a day across the world. People create things that
 - A designer creates beautiful visuals that remain forever in a private folder
 - A parent finds a clever way to help children learn responsibility but doesn't share it with other struggling parents
 
-Each instance is a light bulb shining in an empty room. The energy—our time, our creativity, our problem-solving—is spent, but nothing is illuminated beyond our own brief moment of creation.
+Each instance is a light bulb shining in an empty room. The energy-our time, our creativity, our problem-solving-is spent, but nothing is illuminated beyond our own brief moment of creation.
 
 The tragedy is magnified in our digital age, where sharing has never been easier, yet so much value remains locked away. Tools like AI make us even more productive creators, but often don't change our sharing habits.
 
@@ -121,7 +121,7 @@ We've become digital hoarders. Our hard drives, notes apps, and cloud storage ar
 
 Yet these creations remain trapped, like light in a closet.
 
-Think about your own digital and mental spaces. How many creations do you have that others might benefit from? The method you developed for tracking expenses, the framework you created for making decisions, the shortcut you discovered in Excel—what happens to them after their immediate use?
+Think about your own digital and mental spaces. How many creations do you have that others might benefit from? The method you developed for tracking expenses, the framework you created for making decisions, the shortcut you discovered in Excel-what happens to them after their immediate use?
 
 This problem exists across all domains of human creativity, from your kitchen to corporate boardrooms, from solo creators to large teams. AI tools may amplify our creative capabilities, but they don't automatically solve our sharing problem.
 
@@ -150,11 +150,11 @@ A middle manager developed an effective approach for handling team conflicts tha
 
 ### The Unused Medical Insight
 
-A nurse noticed a pattern in how certain patients responded to a common procedure and developed a small modification that improved comfort. She used it with her own patients but never proposed making it standard practice. Years later, a formal study "discovered" the same modification, and it became standard care—but how many patients suffered unnecessarily in the meantime?
+A nurse noticed a pattern in how certain patients responded to a common procedure and developed a small modification that improved comfort. She used it with her own patients but never proposed making it standard practice. Years later, a formal study "discovered" the same modification, and it became standard care-but how many patients suffered unnecessarily in the meantime?
 
 ### The Duplicate Work
 
-A software team spent weeks solving a complex integration problem. Later, they discovered another team in the same company had already solved it three months earlier. The solution sat in a private repository, unseen—a light bulb illuminating an empty room.
+A software team spent weeks solving a complex integration problem. Later, they discovered another team in the same company had already solved it three months earlier. The solution sat in a private repository, unseen-a light bulb illuminating an empty room.
 
 ### The Lost Educational Resource
 
@@ -174,7 +174,7 @@ When we create well, a virtuous cycle emerges:
 4. **Iterate**: We improve it based on real-world use
 5. **Learn**: Both the original creator and the community grow through this process
 
-When we break this cycle—especially at the sharing stage—we short-circuit the entire value creation process.
+When we break this cycle-especially at the sharing stage-we short-circuit the entire value creation process.
 
 ## Why We Keep Our Light Bulbs in Closets
 
@@ -250,7 +250,7 @@ The regular cadence makes sharing a habit rather than an afterthought.
 
 ### 3. Lower the Bar for "Good Enough"
 
-Perfect is the enemy of shared. Set a reasonable quality threshold, and when something passes it, share it—even with caveats about its limitations.
+Perfect is the enemy of shared. Set a reasonable quality threshold, and when something passes it, share it-even with caveats about its limitations.
 
 Example: "This is a draft approach I've been using. It needs refinement, but it might save you some time."
 
@@ -274,7 +274,7 @@ Share not just the final product, but how you got there:
 - What didn't work, and why?
 - What constraints shaped your solution?
 
-This meta-knowledge is often more valuable than the product itself because it helps others learn your thinking process. It's especially valuable when using advanced tools like AI—sharing effective prompt strategies can benefit many others.
+This meta-knowledge is often more valuable than the product itself because it helps others learn your thinking process. It's especially valuable when using advanced tools like AI-sharing effective prompt strategies can benefit many others.
 
 ### 6. Celebrate Those Who Share
 
@@ -318,11 +318,11 @@ When we create and share the results, we extend our impact far beyond what we co
 - A shared insight might evolve into something we never imagined
 - A problem solved publicly saves countless hours of duplicate effort
 
-The light bulb in the empty room eventually burns out, its energy wasted. But the light that illuminates many rooms, many minds, many possibilities—that light creates value that outlasts its original source.
+The light bulb in the empty room eventually burns out, its energy wasted. But the light that illuminates many rooms, many minds, many possibilities-that light creates value that outlasts its original source.
 
 In our increasingly complex and connected world, the difference between wasted potential and realized value often comes down to a simple decision: Are we a lightbulb in a closet? 
 
-Every time you create something valuable—whether through traditional means or with the help of new tools like AI—ask yourself: 
+Every time you create something valuable-whether through traditional means or with the help of new tools like AI-ask yourself: 
 
 > "Who else needs to see this?"
 

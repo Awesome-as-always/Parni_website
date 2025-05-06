@@ -36,7 +36,7 @@ Write this out planning that you can do
 
 Blog: The tech gods. Elon and Zuch 
 Blog: Extending physics to every day concepts. Misinformation pressure. 
-Blog: Emotion Bating: taking peoples time away from important things intentionally so that those who can focus and are not emotional are able to execute —> those who are psychotic aren’t emotional so they can execute more effectively. More rationally, though not always more humanely. 
+Blog: Emotion Bating: taking peoples time away from important things intentionally so that those who can focus and are not emotional are able to execute -> those who are psychotic aren’t emotional so they can execute more effectively. More rationally, though not always more humanely. 
 Blog: Principles - Entropy and order of operations sorting laundry 
 Blog; time value
 
@@ -51,7 +51,7 @@ Programming : If it fucked up, go back to where it last fucked up and start over
 
 * Stuff Breeds stuff
 * Social Takeover ( music) vs APp takeover US vs china etc…
-* Blog post Culture —> Applciations —> Phoen apps
+* Blog post Culture -> Applciations -> Phoen apps
 
 Science and research pollution to confused competition
 
@@ -82,11 +82,11 @@ Evolution of Open Source: How it will go from being ‘open’ and human to bein
 
 Blog: Entropy, potential entropy, entropy of things. 
 
-—> Socks and things. 
-—> 
+-> Socks and things. 
+-> 
 
 If its been said before, it it is important, repeat it. 
-—> Too much novelty is no longer novel. 
+-> Too much novelty is no longer novel. 
 
 Sometimes you just gotta say the obvious. 
 

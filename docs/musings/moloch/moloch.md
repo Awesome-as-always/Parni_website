@@ -67,11 +67,11 @@ tags:
   - resistance
 ---
 
-We are living in the Age of Moloch. Power is consolidating, centralizing, and wielding itself to cast aside anything that does not align with its will. This era marks a dramatic shift—where the old ideals of reality, democracy, freedom, and individualism are being eroded, making way for a new order of belief, autocracy, control, and destruction.
+We are living in the Age of Moloch. Power is consolidating, centralizing, and wielding itself to cast aside anything that does not align with its will. This era marks a dramatic shift-where the old ideals of reality, democracy, freedom, and individualism are being eroded, making way for a new order of belief, autocracy, control, and destruction.
 
 <!-- more -->
 
-Moloch is more than a myth; it is a description of an insatiable force—an abstract, almost cosmic power that demands sacrifice and perpetuates destruction to sustain itself. In our modern world, Moloch manifests in systems and entities that consume everything in their path in pursuit of a singular goal, often leading to self-destruction and despair. 
+Moloch is more than a myth; it is a description of an insatiable force-an abstract, almost cosmic power that demands sacrifice and perpetuates destruction to sustain itself. In our modern world, Moloch manifests in systems and entities that consume everything in their path in pursuit of a singular goal, often leading to self-destruction and despair. 
 
 ### Moloch Mythology
 
@@ -81,7 +81,7 @@ Throughout history and culture, Moloch has appeared in various forms:
   Traditionally, Moloch is depicted as an ancient deity to whom children were sacrificed, symbolizing an insatiable hunger for devotion and compliance. This image serves as a stark warning of the costs of unchecked power and blind obedience.
 
 - **Literature**  
-  Allen Ginsberg's *Howl* portrays Moloch as a monstrous entity representing capitalist, industrial, and bureaucratic systems—forces that devour human potential and happiness in pursuit of profit and control.
+  Allen Ginsberg's *Howl* portrays Moloch as a monstrous entity representing capitalist, industrial, and bureaucratic systems-forces that devour human potential and happiness in pursuit of profit and control.
 
 - **Philosophy and Game Theory**  
   In Scott Alexander's essay *Meditations on Moloch*, the concept is explored through the lens of competitive dynamics. The relentless "race to the bottom" scenarios illustrate how rational individual actions can lead to collective ruin, driven by the invisible hand of Moloch.
@@ -124,5 +124,5 @@ What are examples of battles that are not worth fighting? Some good examples can
 
 ---
 
-The Age of Moloch is upon us—but awareness can be our shield, and action our sword.
+The Age of Moloch is upon us-but awareness can be our shield, and action our sword.
 

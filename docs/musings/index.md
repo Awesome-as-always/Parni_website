@@ -23,7 +23,7 @@ shareBlurbs:
     thinking and offering new insights on the nature of reality and human
     experience.
   linkedin: >-
-    Delve into my collection of philosophical musings and thought experiments
+    See my collection of philosophical musings and thought experiments
     covering a wide range of topics including existence, physics, future
     technologies, market dynamics, and the challenges of AI. Each piece aims to
     provoke deeper thinking about our world and the complex systems that shape

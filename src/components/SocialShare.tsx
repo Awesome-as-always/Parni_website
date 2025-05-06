@@ -59,6 +59,7 @@ const SocialShare = ({
   const [isCtrlPressed, setIsCtrlPressed] = useState(false);
   const [isMac, setIsMac] = useState(false);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
+  const [hasNativeShare, setHasNativeShare] = useState(false);
   const shareButtonRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   
@@ -80,6 +81,9 @@ const SocialShare = ({
     // Set the URL and check mobile state
     setCurrentUrl(url || window.location.href);
     setIsMobile(window.innerWidth < 768);
+    
+    // Check if native sharing is available
+    setHasNativeShare(!!navigator.share);
     
     // Listen for window resize to update mobile state
     const handleResize = () => {
@@ -151,6 +155,22 @@ const SocialShare = ({
       setTooltipText(`Link copied!`);
       setShowTooltip(true);
       setTimeout(() => setShowTooltip(false), 2000);
+    }
+  };
+
+  // Handle native sharing via Web Share API
+  const handleNativeShare = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (navigator.share) {
+      navigator.share({
+        title: title,
+        text: description,
+        url: currentUrl,
+      }).catch((error) => {
+        console.log('Error sharing', error);
+      });
     }
   };
 
@@ -287,7 +307,7 @@ const SocialShare = ({
           zIndex: 999999
         }}
       >
-        {/* Add center button */}
+        {/* Add center button - Use native share API if available */}
         <div 
           style={{
             position: 'absolute',
@@ -298,21 +318,21 @@ const SocialShare = ({
           }}
         >
           <button
-            onClick={handleShareButtonClick}
+            onClick={hasNativeShare ? handleNativeShare : handleShareButtonClick}
             className={`
-              ${isCompact ? 'w-8 h-8' : 'w-10 h-10'} 
+              ${isCompact ? 'w-10 h-10' : 'w-12 h-12'} 
               rounded-full shadow-lg
               flex items-center justify-center
-              bg-white dark:bg-gray-800 
-              text-gray-700 dark:text-white 
+              ${hasNativeShare ? 'bg-blue-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white'}
               border border-gray-200 dark:border-gray-700
-              hover:bg-blue-50 dark:hover:bg-gray-700
+              hover:${hasNativeShare ? 'bg-blue-600' : 'bg-blue-50 dark:hover:bg-gray-700'}
               transition-all duration-300
-              animate-glow
+              animate-pulse
             `}
-            aria-label="Share content"
+            aria-label={hasNativeShare ? "Use browser share" : "Share content"}
+            title={hasNativeShare ? "Use browser share feature" : "Share content"}
           >
-            <FiShare2 className={isCompact ? "w-4 h-4" : "w-5 h-5"} />
+            <FiShare2 className={isCompact ? "w-5 h-5" : "w-6 h-6"} />
           </button>
         </div>
 
@@ -341,7 +361,7 @@ const SocialShare = ({
             </button>
           ) : (
             <a
-              href={platform.getShareUrl?.(currentUrl, title, description, tags)}
+              href={platform.getShareUrl ? platform.getShareUrl(currentUrl, title, description, tags) : '#'}
               target="_blank"
               rel="noopener noreferrer"
               className={`

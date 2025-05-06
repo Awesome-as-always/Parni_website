@@ -140,7 +140,7 @@ transition
 
 
 This definition can extend to entities that do not display "thought" in the way we typically understand it:
-When we look at the microscopic world—particularly DNA and bacteria—we find systems that demonstrate these qualities in surprising ways.
+When we look at the microscopic world-particularly DNA and bacteria-we find systems that demonstrate these qualities in surprising ways.
 
 (merge each of the folowing sections based on this 
 
@@ -201,7 +201,7 @@ To get a sense of the timescales of intelligence, we can look at the following:
 Bacteria display remarkable adaptability:
 
 - **Rapid Reproduction**: Bacteria multiply quickly, allowing them to experiment genetically within a short timeframe. Mutations that improve survival spread rapidly.
-- **Biofilm Formation**: Some bacteria create protective biofilms—a cooperative strategy that enhances survival against threats (like antibiotics).
+- **Biofilm Formation**: Some bacteria create protective biofilms-a cooperative strategy that enhances survival against threats (like antibiotics).
 - **Quorum Sensing**: This communication method helps bacteria gauge population density and coordinate group behavior, such as toxin release or resource sharing.
 
 From this perspective, bacterial "intelligence" comes from their ability to adapt quickly, communicate, and survive in diverse environments.
@@ -237,8 +237,8 @@ Agents
 
 ## Conclusion
 
-Intelligence emerges across a vast spectrum: from the molecular dance of DNA and the collaborative adaptation of bacteria, all the way to large-scale, long-lived human institutions and potentially immortal AI systems. Each operates with unique methods of adaptation and survival—some with rapid cycles and immediate responses, others with grand visions and far-reaching strategies.
+Intelligence emerges across a vast spectrum: from the molecular dance of DNA and the collaborative adaptation of bacteria, all the way to large-scale, long-lived human institutions and potentially immortal AI systems. Each operates with unique methods of adaptation and survival-some with rapid cycles and immediate responses, others with grand visions and far-reaching strategies.
 
-When we understand intelligence in this broader sense, we gain a deeper appreciation for how life and systems evolve. Recognizing these different timescales can help us anticipate potential challenges—biological, cultural, or technological—and more effectively collaborate or prepare for the changes they bring.
+When we understand intelligence in this broader sense, we gain a deeper appreciation for how life and systems evolve. Recognizing these different timescales can help us anticipate potential challenges-biological, cultural, or technological-and more effectively collaborate or prepare for the changes they bring.
 
 In essence, the story of intelligence is a story of continual learning and adaptation. Whether it's a microorganism navigating its microscopic world or a future super AI shaping entire planets, intelligence is always defined by the drive to survive, grow, and respond to the ever-changing nature of existence.

@@ -42,7 +42,7 @@ In the beginning, there was Connection, a divine and intricate web binding the c
 
 <!-- more -->
 
-In this nascent dawn, the fundamental forces lay in perfect harmony, a balance sublime and unbroken. The gravitational pull, the electromagnetic dance, the strong and weak nuclear embrace—all were unified, a singular force in the bosom of creation.
+In this nascent dawn, the fundamental forces lay in perfect harmony, a balance sublime and unbroken. The gravitational pull, the electromagnetic dance, the strong and weak nuclear embrace-all were unified, a singular force in the bosom of creation.
 
 Yet, from this perfect equilibrium, there emerged a whisper, a consciousness wrought of energy and thought, the firstborn of the cosmos. These ethereal beings, forged in the crucible of connection, perceived the unity of forces and the inevitable path of divergence that lay ahead. They understood the sacred principle of symmetry breaking, the ordained fragmentation of the singular into the manifold.
 

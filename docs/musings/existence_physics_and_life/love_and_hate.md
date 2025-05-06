@@ -24,12 +24,12 @@ mediaTypes:
   - image
 shareBlurbs:
   twitter: >-
-    🤔 Love and hate aren't opposites—they're two sides of the same coin,
+    🤔 Love and hate aren't opposites-they're two sides of the same coin,
     shaping everything from personal bonds to political movements. A deep dive
     into this fascinating paradox. #Philosophy #HumanNature #Psychology
   facebook: >-
     Have you ever noticed how the strongest bonds between people can create the
-    deepest divisions? This isn't a flaw—it's a fundamental pattern of human
+    deepest divisions? This isn't a flaw-it's a fundamental pattern of human
     nature.
 
     Like yin and yang, love and hate aren't opposites but complementary forces
@@ -46,7 +46,7 @@ shareBlurbs:
 
     Drawing parallels from physics to psychology, I reveal how these seemingly
     opposing forces actually reinforce each other, creating the complex
-    architecture of human bonds—from personal relationships to organizational
+    architecture of human bonds-from personal relationships to organizational
     dynamics.
 
     Key insights: • Love and hate are two facets of a single connecting force •
@@ -58,7 +58,7 @@ shareBlurbs:
 
     #Philosophy #Psychology #OrganizationalDynamics #HumanNature
   medium: >-
-    Love and hate aren't opposites—they're complementary forces that together
+    Love and hate aren't opposites-they're complementary forces that together
     create the architecture of human connection. This piece explores their
     fascinating interplay across personal relationships, political movements,
     and organizational structures, revealing surprising insights about human
@@ -70,7 +70,7 @@ shareBlurbs:
     movements. A philosophical exploration with practical implications.
   threads: >-
     🧵 Let's talk about a fascinating paradox: how love creates hate, and hate
-    creates love. It's not just philosophy—it's a pattern we see everywhere,
+    creates love. It's not just philosophy-it's a pattern we see everywhere,
     from friend groups to political movements. Here's why this matters... 1/7
   bluesky: >-
     Exploring the yin and yang of human connection: how love and hate work
@@ -87,28 +87,28 @@ coverImage:
   caption: Generated illustration
 ---
 
-The strongest bonds between people inevitably create the deepest divisions. This isn't a flaw in human nature—it's a fundamental pattern shaping everything from intimate relationships to political movements. Like magnetic forces that both attract and repel, love and hate together sculpt the architecture of human connection. Can we explore this phenomenon on a fundamental level, as one might a [Theory of Everything, like that of Wolfram?](https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/)
+The strongest bonds between people inevitably create the deepest divisions. This isn't a flaw in human nature-it's a fundamental pattern shaping everything from intimate relationships to political movements. Like magnetic forces that both attract and repel, love and hate together sculpt the architecture of human connection. Can we explore this phenomenon on a fundamental level, as one might a [Theory of Everything, like that of Wolfram?](https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/)
 
 <!-- more -->
 
 ## The Dual Force of Love and Hate
 
-Love and hate aren't merely opposites—they're two facets of a single force driving connection. Love draws us in, urging closeness, while hate pushes us away, establishing boundaries. Yet these drives don't exist in isolation; often, they reinforce each other in unexpected ways.
+Love and hate aren't merely opposites-they're two facets of a single force driving connection. Love draws us in, urging closeness, while hate pushes us away, establishing boundaries. Yet these drives don't exist in isolation; often, they reinforce each other in unexpected ways.
 
 ![A beautiful abstract visualization showing love and hate as intertwined forces, with warm and cool colors flowing and merging, creating a dynamic balance]()
 
-Consider connection as multidimensional. Just as we might adore someone's creativity while being frustrated by their disorganization, or respect a colleague's work ethic but dislike their communication style, our connections span various dimensions—emotional, intellectual, practical, moral, political—each pulling us closer in some ways while pushing us apart in others.
+Consider connection as multidimensional. Just as we might adore someone's creativity while being frustrated by their disorganization, or respect a colleague's work ethic but dislike their communication style, our connections span various dimensions-emotional, intellectual, practical, moral, political-each pulling us closer in some ways while pushing us apart in others.
 
-This complexity explains why relationships are rarely straightforward. A family member might share our values but clash with our lifestyle, or a close friend might align perfectly with our interests but hold opposing political views. These aren't contradictions—they're expressions of how connection naturally operates across dimensions.
+This complexity explains why relationships are rarely straightforward. A family member might share our values but clash with our lifestyle, or a close friend might align perfectly with our interests but hold opposing political views. These aren't contradictions-they're expressions of how connection naturally operates across dimensions.
 
-Each aspect of connection can involve active or passive forces. Active love, for instance, builds intentional bonds—like the fierce loyalty among activists. Passive love is the quiet comfort of long-standing connections, like the silence between old friends. Similarly, active hate creates intentional distance, while passive hate can be the natural drift that occurs when connections fade.
+Each aspect of connection can involve active or passive forces. Active love, for instance, builds intentional bonds-like the fierce loyalty among activists. Passive love is the quiet comfort of long-standing connections, like the silence between old friends. Similarly, active hate creates intentional distance, while passive hate can be the natural drift that occurs when connections fade.
 
 
 ![Dual nature of Love and Hate](./images/yin-yang.png)
 
 ## The Essence of Being: Existence as Connection
 
-To matter, something must exist; it must be able to influence connection. An entity that cannot love or hate, or create any relational shift, does not exist in any meaningful way. Therefore, existence and connection are intertwined—manifesting as love or hate, attraction or repulsion.
+To matter, something must exist; it must be able to influence connection. An entity that cannot love or hate, or create any relational shift, does not exist in any meaningful way. Therefore, existence and connection are intertwined-manifesting as love or hate, attraction or repulsion.
 
 This interplay of mutual forces explains why love and hate fuel each other in cyclical, constructive, and sometimes destructive patterns, echoing ancient philosophical dualities.
 
@@ -146,4 +146,4 @@ When it seems like society is hopelessly divided or opposition is tearing us apa
 
 ---
 
-By observing the interplay of love and hate in our own communities—whether political, professional, or personal—we can design systems that work with these forces, not against them.
+By observing the interplay of love and hate in our own communities-whether political, professional, or personal-we can design systems that work with these forces, not against them.

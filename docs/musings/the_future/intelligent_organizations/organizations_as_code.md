@@ -77,7 +77,7 @@ We can now create organizations 'as' code. When activities and processes are pro
 Like Infrastructure as Code, where infrastructure is created and managed by executable code,
 !!! quote "Organizations as Code creates organizations or organizations that are created and managed by executable code."
 
-Organizations as Code takes the essence of IaC—treating infrastructure as programmable code—and applies it to how we structure and operate companies. Built by, and enabled by [Gen AI](https://www.managen.ai), when 'organizations are code' complete automation of all organizational processes becomes possible.
+Organizations as Code takes the essence of IaC-treating infrastructure as programmable code-and applies it to how we structure and operate companies. Built by, and enabled by [Gen AI](https://www.managen.ai), when 'organizations are code' complete automation of all organizational processes becomes possible.
 
 Oac, Like IaC, can take the expression of an assembly of pipelines and API calls executed in particular orders to execute company processes. 
 

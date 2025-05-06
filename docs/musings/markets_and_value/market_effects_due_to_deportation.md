@@ -117,7 +117,7 @@ Net takeaway:
 1.2 Wage Pressures and Automation Push (Mixed Effects)
 
 - Higher wages in low- to mid-skill sectors can hurt smaller companies but also means larger corporations (with more cash reserves and economies of scale) may handle wage inflation better, potentially increasing their market share.
-- Automation & Robotics: Firms providing automation solutions—robotic food prep, warehousing robots, construction robotics—stand to benefit as companies look to reduce dependence on human labor.
+- Automation & Robotics: Firms providing automation solutions-robotic food prep, warehousing robots, construction robotics-stand to benefit as companies look to reduce dependence on human labor.
 
 Net takeaway:
 
@@ -133,7 +133,7 @@ Net takeaway:
 - Discount stores could see a direct hit if they serve predominantly low-income or migrant consumers.
 - Medium-term (6–12 months):
 - Consumer discretionary (e.g., dining out, personal services, apparel) can see a dip in growth if overall consumer demand declines.
-- However, if wages for remaining workers rise (due to labor scarcity), there could be some offsetting effect for mainstream retailers—but that typically takes time to filter through.
+- However, if wages for remaining workers rise (due to labor scarcity), there could be some offsetting effect for mainstream retailers-but that typically takes time to filter through.
 
 Net takeaway:
 
@@ -152,7 +152,7 @@ Net takeaway:
 Net takeaway:
 
 - Existing low-cost rental markets in migrant-heavy areas: Negative (increased vacancy).
-- Potential upside for rental prices in general if new supply is constrained—though that might take more than a year to play out in a meaningful way.
+- Potential upside for rental prices in general if new supply is constrained-though that might take more than a year to play out in a meaningful way.
 
 3. Sectors/Plays That Might Go Up (Short- to Medium-Term)
 
@@ -199,7 +199,7 @@ Keep in mind local dynamics matter greatly. A heavily migrant-dependent farm reg
 
 
 
-Below is an expanded Mermaid diagram illustrating the cascading effects of large-scale deportations on multiple sectors—especially in agriculture and food supply chains—over roughly the 0–12 month horizon. The diagram outlines two core "fewer" branches (fewer workers, fewer spenders) and highlights knock-on effects through supply chains and broader consumer behavior, including how farm-region disruptions can ripple nationwide.
+Below is an expanded Mermaid diagram illustrating the cascading effects of large-scale deportations on multiple sectors-especially in agriculture and food supply chains-over roughly the 0–12 month horizon. The diagram outlines two core "fewer" branches (fewer workers, fewer spenders) and highlights knock-on effects through supply chains and broader consumer behavior, including how farm-region disruptions can ripple nationwide.
 
 ```mermaid
 flowchart LR
@@ -299,7 +299,7 @@ Below is a more specific breakdown of potential winners/losers or neutral impact
         - Rental demand in migrant-heavy areas could drop, softening prices in lower-end or workforce housing.
         - Some local real estate markets may see a pickup in vacancies if large numbers of renters are deported.
         - Mid-term (6–12 months):
-        - If new construction slows significantly, housing supply could be constrained. In some markets, this could paradoxically support or even raise housing prices despite a smaller renter pool—particularly in mid- to upper-end segments.
+        - If new construction slows significantly, housing supply could be constrained. In some markets, this could paradoxically support or even raise housing prices despite a smaller renter pool-particularly in mid- to upper-end segments.
 
 3. Retail & Consumer Spending
     - Grocery & Consumer Staples:
@@ -307,7 +307,7 @@ Below is a more specific breakdown of potential winners/losers or neutral impact
         - Demand for staples typically remains robust, but lower-income consumers (including remaining migrants) feel the squeeze first.
     - Local & Discount Retail:
         - Suffer from fewer local spenders if migrant communities shrink.
-        - Could also get hurt by inflation in essentials—customers have less money for discretionary items.
+        - Could also get hurt by inflation in essentials-customers have less money for discretionary items.
         - Consumer Discretionary (Apparel, Electronics, Entertainment):
         - Indirectly negatively impacted by overall reduced consumer spending power and inflation in essentials.
         - Larger chains with nationwide or international reach might better weather regional downturns.
@@ -352,7 +352,7 @@ Bottom Line: Broader National Impact
 - Real Estate: Local disruptions from fewer renters can coincide with a slowdown in new construction if labor is scarce, leading to a complex patchwork of housing market outcomes.
 - Automation & Consolidation: Larger, well-capitalized firms in agriculture, construction, and retail can pivot faster, potentially widening the gap between big players and small businesses.
 
-Ultimately, the idea that "farm regions are diversified" can be misleading—food supply chains are deeply interconnected with nearly every segment of the economy. A shortfall or labor shock in agriculture reverberates nationwide through higher prices, altered consumer spending, and potential ripple effects on wages and inflation.
+Ultimately, the idea that "farm regions are diversified" can be misleading-food supply chains are deeply interconnected with nearly every segment of the economy. A shortfall or labor shock in agriculture reverberates nationwide through higher prices, altered consumer spending, and potential ripple effects on wages and inflation.
 
 ============
 

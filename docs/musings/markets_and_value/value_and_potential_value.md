@@ -51,7 +51,7 @@ shareBlurbs:
     3. The distinction between creating value and extracting it is crucial.
     Creating value means leaving the world with more potential for sustained
     existence than you found it. Extracting value means capturing existing value
-    without adding to it—or worse, reducing the total.
+    without adding to it-or worse, reducing the total.
 
     4. Existence precedes everything else. Without existence, there can be no
     value, no meaning, no experience. This suggests that preserving and
@@ -60,7 +60,7 @@ shareBlurbs:
 
     The ultimate challenge for individuals, organizations, and civilizations is
     simple but profound: create more value than you consume. This isn't just a
-    moral sentiment—it's the mathematical requirement for sustainable existence.
+    moral sentiment-it's the mathematical requirement for sustainable existence.
 
     What gives me hope is that once we view the world through this lens, many
     seemingly intractable problems become more solvable. Not easy, but at least
@@ -88,7 +88,7 @@ tags:
 
 I'm fascinated by how the laws of physics might secretly govern of more complex aspects of our daily existance to broader scale thigns like humanity and life itself. Our universe runs on time, energy, and matter, with entropy and causality changing things up. How do those come into play on the different scales? 
 
-What I've come to see is that both realms—the physical and the human—share a fundamental drive: persistence. From the way atoms cling to their electrons, changing state primarily when 'excited' to how we humans fight to preserve our cultures and lives, everything seems to be saying the same thing: "I want to keep existing."
+What I've come to see is that both realms-the physical and the human-share a fundamental drive: persistence. From the way atoms cling to their electrons, changing state primarily when 'excited' to how we humans fight to preserve our cultures and lives, everything seems to be saying the same thing: "I want to keep existing."
 
 ## The Basis of Value 🛠️
 
@@ -110,7 +110,7 @@ Take your computer. It can be used for a variety of purposes. You can use it to 
 
 Strip away all the complexity, and what does value actually mean? I'd argue it's simply this: something has value when it helps sustain existence. Not just immediate survival, but the rich, ongoing experiment of life itself.
 
-When I buy groceries, I'm not just exchanging paper for food—I'm trading for continued existence. When communities protect watersheds or pass down knowledge, they're investing in collective survival. Even art and music, seemingly "non-essential," feed the psychological existence that makes being human worthwhile.
+When I buy groceries, I'm not just exchanging paper for food-I'm trading for continued existence. When communities protect watersheds or pass down knowledge, they're investing in collective survival. Even art and music, seemingly "non-essential," feed the psychological existence that makes being human worthwhile.
 
 This isn't just philosophical navel-gazing. It changes how we should think about everything from personal spending to public policy.
 
@@ -130,7 +130,7 @@ I'm not anti-market-person. I'm impressed how markets (can) efficiently allocate
 
 Take Tesla and Twitter/X. One company focuses on sustainable energy for humanity's future; the other sells attention and controversy. Which represents more potential value for our collective existence? Yet market valuations have, at times, suggested Twitter/X was worth more.
 
-This isn't to dismiss profit—it's to recognize that markets measure only what can be captured privately in the near term. They're blind to value that's shared widely or realized far in the future. That's not a moral failing of markets; it's simply how they're designed.
+This isn't to dismiss profit-it's to recognize that markets measure only what can be captured privately in the near term. They're blind to value that's shared widely or realized far in the future. That's not a moral failing of markets; it's simply how they're designed.
 
 ## Value Creation vs. Value Extraction
 
@@ -138,7 +138,7 @@ The most important distinction might be between creating value and extracting it
 
 Creating value means leaving the world with more potential for sustained existence than you found it. Teaching someone to read creates value. Building infrastructure creates value. Developing medical treatments creates value.
 
-Extracting value means capturing existing value without adding to it—or worse, reducing the total. Monopolistic pricing extracts value. Polluting for profit extracts value. Misleading marketing extracts value.
+Extracting value means capturing existing value without adding to it-or worse, reducing the total. Monopolistic pricing extracts value. Polluting for profit extracts value. Misleading marketing extracts value.
 
 The tragedy is how often we reward extraction over creation.
 
@@ -150,33 +150,33 @@ This is practical. Preserving and expanding the sphere of conscious existence is
 
 What fascinates me is how this perspective cuts through so many false dichotomies. If continued existence is the fundamental value, then the supposed tensions between individual and collective, between short-term and long-term, largely dissolve. What truly serves one usually serves all.
 
-This concept deserves its own exploration in depth (as you suggested, a separate blog post), but the implications are profound: our measure of success—as individuals, organizations, and civilizations—should ultimately be whether we've expanded the possibility space for continued conscious existence.
+This concept deserves its own exploration in depth (as you suggested, a separate blog post), but the implications are profound: our measure of success-as individuals, organizations, and civilizations-should ultimately be whether we've expanded the possibility space for continued conscious existence.
 
 ## Creating Value Systems That Last
 
-Physics teaches us that entropy always increases—order naturally dissolves into disorder. Yet life itself represents a temporary reversal of this trend, creating islands of increasing complexity and order.
+Physics teaches us that entropy always increases-order naturally dissolves into disorder. Yet life itself represents a temporary reversal of this trend, creating islands of increasing complexity and order.
 
 Our human value systems face the same entropic pressures. Short-term thinking is easier than long-term planning. Consumption feels better than conservation. Individual benefit is more visible than collective good.
 
-The challenge isn't just creating value, but creating systems that continue generating value with minimal input—what I think of as "value flywheels." These might include:
+The challenge isn't just creating value, but creating systems that continue generating value with minimal input-what I think of as "value flywheels." These might include:
 
 - Educational institutions that produce both knowledge and knowledge-creators
 - Environmental protections that preserve regenerative ecological systems
 - Cultural traditions that provide both meaning and meaning-makers
 - Economic systems that reward true value creation over extraction
 
-These are the highest achievements of human civilization—not because they're profitable, but because they create conditions for ongoing flourishing.
+These are the highest achievements of human civilization-not because they're profitable, but because they create conditions for ongoing flourishing.
 
 ## The Ultimate Challenge: Create More Than You Consume
 
 If I could distill this entire essay into one imperative, it would be this: create more value than you consume.
 
-This isn't just a moral sentiment—it's the mathematical requirement for sustainable existence. Systems that consistently consume more value than they create eventually collapse. This is true for individuals, organizations, economies, and civilizations.
+This isn't just a moral sentiment-it's the mathematical requirement for sustainable existence. Systems that consistently consume more value than they create eventually collapse. This is true for individuals, organizations, economies, and civilizations.
 
 The good news is that humans are astonishingly good at value creation when properly motivated and organized. Our capacity for innovation, cooperation, and foresight gives us the potential to build systems that generate more value than they consume, potentially for eons to come.
 
 The question isn't whether we can create such systems, but whether we will choose to.
 
-What gives me hope is that once you view the world through this lens—seeing value as potential for continued existence—many of our seemingly intractable problems become more solvable. Not easy, but at least clear in principle.
+What gives me hope is that once you view the world through this lens-seeing value as potential for continued existence-many of our seemingly intractable problems become more solvable. Not easy, but at least clear in principle.
 
 And clarity about first principles is often where the most meaningful progress begins.

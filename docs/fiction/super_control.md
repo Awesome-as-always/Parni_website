@@ -38,7 +38,7 @@ tags:
   - Speculative
 ---
 
-He controlled everything... almost. He controlled planets —both Earth and Mars— and movement to and from space. He controlled movement on —and below— Earth. He controlled wireless frequencies. He controlled electricity. He controlled robots. He controlled computation. He controlled people's brains. 
+He controlled everything... almost. He controlled planets -both Earth and Mars- and movement to and from space. He controlled movement on -and below- Earth. He controlled wireless frequencies. He controlled electricity. He controlled robots. He controlled computation. He controlled people's brains. 
 
 <!-- more -->
 
@@ -46,7 +46,7 @@ Directly and indirectly, he could influence everything to enable his perspective
 
 His initial power came to be due to his ruthless genius. His supreme power came to be through his personal [GENASI](./genasi.md). It was the last and final thing he needed to secure nearly complete control of what was possible with the reality they started with. A GENeral Artificial Super Intelligence was used, asked, and answered the questions he needed to extend their power nearly wherever and whenever they calculated or wanted it.
 
-Their reach into the digital and into the physical controlled futures short and long. With it, he could accurately delay or deny at will. They prevented information from flowing or even, if required, denying something's —or someone's— existence. 
+Their reach into the digital and into the physical controlled futures short and long. With it, he could accurately delay or deny at will. They prevented information from flowing or even, if required, denying something's -or someone's- existence. 
 
 > Their greedy game of life was almost solved.
 
