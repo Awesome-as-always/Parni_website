@@ -1,0 +1,81 @@
+---
+title: "Voracious Precarious Meticulous Obstinate Venerable Zealous"
+date: 2024-06-10
+description: "A song to help you learn and remember advanced GRE vocabulary words through rhythm and rhyme."
+draft: false
+
+author:
+  name: "Lincoln Derrington"
+  title: "Educational Songwriter"
+  image: "/images/authors/lincoln_derrington.png"
+contentType: "song"
+categories:
+  - "GRE"
+  - "Vocabulary"
+  - "Songs"
+tags:
+  - "voracious"
+  - "precarious"
+  - "meticulous"
+  - "obstinate"
+  - "venerable"
+  - "zealous"
+  - "learning"
+  - "music"
+mediaTypes:
+  - "text"
+  - "audio"
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/word-wizards-voracious-precarious-meticulous-obstinate-venerable-zealous"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
+excerpt: "A fun song for learning GRE words: voracious, precarious, meticulous, obstinate, venerable, and zealous."
+customSlug: "word-wizards-second-set"
+featured: false
+weight: 2
+render_as: "default"
+
+---
+
+VORACIOUS is my appetite
+"So hungry all the day"
+VORACIOUS means I eat a lot
+"Can't keep that hunger away"
+
+PRECARIOUS is where I stand
+"Might fall at any time"
+PRECARIOUS means not so safe
+"Like walking a thin line"
+
+METICULOUS describes my work
+"So careful, that is me"
+METICULOUS means I take care
+"With great precision, see?"
+
+OBSTINATE is how I feel
+"Won't change my stubborn mind"
+OBSTINATE means I stand firm
+"The most stubborn you'll find"
+
+VENERABLE deserves respect
+"Been worthy for so long"
+VENERABLE means honored sage
+"Respected and so strong"
+
+ZEALOUS is how I pursue
+"With passion and with fire"
+ZEALOUS means I'm full of drive
+"With burning hot desire"
+
+These words we sing to learn today
+"Will make our minds expand"
+These words will help us understand
+"The world on which we stand world on which we stand"
+"The world on which we stand" 
