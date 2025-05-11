@@ -71,7 +71,7 @@ shareBlurbs:
     fascinating intersection of abstract computation and concrete
     thermodynamics. #AI #InformationTheory #Entropy
 coverImage:
-  url: ./images/existence.png
+  url: ./images/existence-1.png
   alt: Illustration for existence
   caption: Generated illustration
 ---

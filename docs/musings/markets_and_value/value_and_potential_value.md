@@ -11,7 +11,7 @@ categories:
   - Value Theory
 author: Ian Derrington
 coverImage:
-  url: ./images/value_and_potential_value.png
+  url: ./images/value_and_potential_value-2.png
   alt: Illustration for value_and_potential_value
   caption: Generated illustration
 bullets:

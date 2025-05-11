@@ -78,7 +78,7 @@ shareBlurbs:
     intelligence that ultimately matters? The kind that ensures survival.
     #Evolution #AI
 coverImage:
-  url: ./images/timescales_of_intelligence.png
+  url: ./images/timescales_of_intelligence-2.png
   alt: Illustration for timescales_of_intelligence
   caption: Generated illustration
 ---

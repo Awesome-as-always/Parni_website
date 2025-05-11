@@ -51,7 +51,7 @@ shareBlurbs:
     Murphy's Law, it's physics! Exploring the relationship between entropy,
     durability, and complexity. #SystemsThinking #Entropy
 coverImage:
-  url: ./images/entropy_durability_and_complexity.png
+  url: ./images/entropy_durability_and_complexity-2.png
   alt: Illustration for entropy_durability_and_complexity
   caption: Generated illustration
 ---

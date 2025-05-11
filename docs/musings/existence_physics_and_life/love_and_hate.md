@@ -82,7 +82,7 @@ shareBlurbs:
     human nature! Check it out if you're interested in understanding why strong
     bonds sometimes create strong divisions. 🤔
 coverImage:
-  url: ./images/love_and_hate.png
+  url: ./images/love_and_hate-3.png
   alt: Illustration for love_and_hate
   caption: Generated illustration
 ---

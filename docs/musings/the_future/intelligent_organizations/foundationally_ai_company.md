@@ -49,7 +49,7 @@ shareBlurbs:
     processes around AI capabilities. The future belongs to foundationally AI
     companies. #AICompany #FutureOfWork
 coverImage:
-  url: ./images/foundationally_ai_company.png
+  url: ./images/foundationally_ai_company-3.png
   alt: A crystalline organizational structure where electric blue AI systems form the core architecture, with emerald growth patterns emerging through transparent layers as data streams flow through neural pathways
   caption: Generated illustration
 ---

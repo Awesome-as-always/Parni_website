@@ -32,7 +32,7 @@ shareBlurbs:
     My projects aim to prevent entropy-driven information loss. #AI #Genomics
     #Information
 coverImage:
-  url: ./images/index.png
+  url: ./images/index-1.png
   alt: Illustration for index
   caption: Generated illustration
 ---

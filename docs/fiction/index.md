@@ -14,7 +14,7 @@ author:
   title: Writer & AI Researcher
   image: /images/authors/i_logo.png
 coverImage:
-  url: ./images/index.png
+  url: ./images/index-1.png
   alt: Illustration for index
   caption: Generated illustration
 bullets:

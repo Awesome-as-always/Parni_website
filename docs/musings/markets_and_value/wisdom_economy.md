@@ -15,7 +15,7 @@ categories:
   - Future
 author: Ian Derrington
 coverImage:
-  url: ./images/wisdom_economy.png
+  url: ./images/wisdom_economy-1.png
   alt: Illustration for wisdom_economy
   caption: Generated illustration
 bullets:

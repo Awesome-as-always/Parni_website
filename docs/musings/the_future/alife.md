@@ -28,7 +28,7 @@ shareBlurbs:
   twitter: >-
     What makes something alive? As we create digital life forms, the line between biological and artificial becomes increasingly blurred. #Alife #ArtificialLife #Evolution
 coverImage:
-  url: ./images/alife.png
+  url: ./images/alife-1.png
   alt: Artificial Life Forms
   caption: Visualization of digital life forms
 ---

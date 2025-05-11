@@ -9,7 +9,7 @@ categories:
   - Deportation
 author: Ian Derrington
 coverImage:
-  url: ./images/market_effects_due_to_deportation.png
+  url: ./images/market_effects_due_to_deportation-3.png
   alt: Illustration for market_effects_due_to_deportation
   caption: Generated illustration
 bullets:

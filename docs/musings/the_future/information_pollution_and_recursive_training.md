@@ -48,7 +48,7 @@ shareBlurbs:
     entropy in physics - without fresh information energy, models degrade into
     incoherence.
 coverImage:
-  url: ./images/information_pollution_and_recursive_training.png
+  url: ./images/information_pollution_and_recursive_training-2.png
   alt: Illustration for information_pollution_and_recursive_training
   caption: Generated illustration
 ---
