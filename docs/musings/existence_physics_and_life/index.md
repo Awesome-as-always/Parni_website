@@ -2,16 +2,15 @@
 title: Existence, Physics, and Life
 shareBlurbs:
   facebook: >-
-    How does physics connect to our everyday existence? I've been exploring the
-    fascinating intersection of physics, philosophy, and life in this collection
-    of essays.
+    How does physics connect to our everyday existence? This collection of essays examines the
+    fascinating intersection of physics, philosophy, and life.
 
     From entropy and information to the nature of existence itself, these
     musings examine how the fundamental laws of the universe shape our
     understanding of reality.
   linkedin: >-
-    I've been exploring the profound connections between physics, existence, and
-    the human experience in this collection of essays.
+    This collection of essays delves into the profound connections between physics, existence, and
+    the human experience.
 
     Physics provides us with a framework for understanding the fundamental
     nature of reality, but its implications extend far beyond equations and

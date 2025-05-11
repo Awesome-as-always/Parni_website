@@ -32,4 +32,4 @@ Traditional nursery rhymes, while beloved and memorable, often tell stories that
 
 ## Contribute
 
-This is a living collection. Contact us if you want to add some!
+This is a living collection. [Contact me](/contact) if you want to add some!

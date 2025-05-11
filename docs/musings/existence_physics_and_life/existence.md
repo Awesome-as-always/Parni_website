@@ -37,7 +37,7 @@ shareBlurbs:
     These questions have profound implications for how we understand both
     technology and the natural world.
   linkedin: >-
-    I've been exploring the intersection of artificial intelligence, physics,
+    This article examines the intersection of artificial intelligence, physics,
     and information theory through the lens of recursive systems and entropy.
 
     This exploration has led me to some fascinating questions about the

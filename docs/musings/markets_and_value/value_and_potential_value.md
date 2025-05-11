@@ -27,7 +27,7 @@ shareBlurbs:
     it's simply this: something has value when it helps sustain existence. Not
     just immediate survival, but the rich, ongoing experiment of life itself.
   linkedin: >-
-    I've been exploring the fundamental principles that connect physics and
+    This essay examines the fundamental principles that connect physics and
     human values, and I've come to believe they share a common foundation: the
     drive for persistence.
 

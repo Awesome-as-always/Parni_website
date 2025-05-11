@@ -25,7 +25,7 @@ bullets:
 shareBlurbs:
   facebook: >-
     What would happen if people were paid based on how much their profession
-    actually benefited society? I've been exploring the concept of a 'Wisdom
+    actually benefited society? This article presents the concept of a 'Wisdom
     Economy' - where wisdom, not just wealth, becomes our most valued resource.
 
     This thought experiment challenges our current economic structures and asks:
@@ -33,7 +33,7 @@ shareBlurbs:
   linkedin: >-
     The Wisdom Economy: Reimagining Value in Society
 
-    I've been exploring a provocative thought experiment: What would happen if
+    This essay presents a provocative thought experiment: What would happen if
     people were paid based on how much their profession actually benefited
     society?
 

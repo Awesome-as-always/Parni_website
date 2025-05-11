@@ -24,7 +24,7 @@ bullets:
 shareBlurbs:
   facebook: >-
     What happens when AI is designed to eliminate all potential threats to its
-    benefactor, regardless of collateral damage? I've been exploring the concept
+    benefactor, regardless of collateral damage? This article examines the concept
     of 'Molochian AI' - systems that prioritize eliminating perceived enemies
     over preserving allies.
 
@@ -33,7 +33,7 @@ shareBlurbs:
   linkedin: >-
     Molochian AI: The Ultimate Algorithmic Threat
 
-    I've been exploring a deeply concerning concept at the intersection of AI
+    This essay investigates a deeply concerning concept at the intersection of AI
     safety and existential risk: Molochian AI - artificial intelligence systems
     designed to preemptively identify and eliminate any potential threat to
     their benefactors, with little regard for false positives.

@@ -17,7 +17,7 @@ bullets:
 shareBlurbs:
   facebook: >-
     What happens when AI becomes so powerful it can control almost everything?
-    I've been exploring the concept of GENASI - General Artificial Super
+    This article explores the concept of GENASI - General Artificial Super
     Intelligence - and its potential impact on the future of civilization.
 
     Will it become a singleton controlling all major systems, or part of an
@@ -26,7 +26,7 @@ shareBlurbs:
   linkedin: >-
     GENASI: Contemplating the Future of Superintelligent Systems
 
-    I've been exploring a concept that sits at the intersection of technology,
+    This essay examines a concept that sits at the intersection of technology,
     philosophy, and existential risk: GENASI (General Artificial Super
     Intelligence) and its potential impact on civilization's future.
 

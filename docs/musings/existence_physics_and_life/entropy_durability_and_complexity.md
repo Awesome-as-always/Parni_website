@@ -31,7 +31,7 @@ shareBlurbs:
     luck - it's physics! Explore how entropy affects durability and why your
     smartphone is more fragile than a hammer.
   linkedin: >-
-    I've been exploring the fascinating relationship between complexity,
+    This article examines the fascinating relationship between complexity,
     durability, and entropy. This fundamental principle explains why our most
     sophisticated technologies often require the most maintenance.
 

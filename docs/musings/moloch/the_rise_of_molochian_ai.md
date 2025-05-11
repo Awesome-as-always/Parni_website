@@ -22,7 +22,7 @@ bullets:
 shareBlurbs:
   facebook: >-
     What happens when AI systems are designed to identify and eliminate anything
-    that could threaten their benefactors? I've been exploring the concept of
+    that could threaten their benefactors? This article examines the concept of
     'Molochian AI' - systems that embody the ancient idea of Moloch, a force
     that demands sacrifice and perpetuates destruction.
 
@@ -31,7 +31,7 @@ shareBlurbs:
   linkedin: >-
     The Rise of Molochian AI: When Algorithms Embrace Destruction
 
-    I've been exploring a deeply concerning concept in AI development: Molochian
+    This essay explores a deeply concerning concept in AI development: Molochian
     AI - systems designed to programmatically identify and eliminate anything
     that could potentially threaten their benefactors.
 

@@ -38,7 +38,7 @@ shareBlurbs:
     new, than to repair. It turns out there's important reasons behind why
     maintaining order feels like an uphill battle. That is because it is.
   linkedin: >-
-    I've been exploring the concept of entropy as it applies to our everyday
+    This article examines the concept of entropy as it applies to our everyday
     organizational challenges and systems design. This fundamental force of
     physics has profound implications for how we structure our work and lives.
 

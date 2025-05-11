@@ -29,4 +29,4 @@ All songs in this collection are available with audio recordings! You can listen
 
 ## Contribute
 
-This is a living collection. Contact us if you want to add some!
+This is a living collection. [Contact me](/contact) if you want to add some!

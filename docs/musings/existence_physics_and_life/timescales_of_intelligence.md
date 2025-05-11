@@ -38,7 +38,7 @@ shareBlurbs:
     life forms and systems evolve and adapt to survive. It's not just about
     human-like thinking!
   linkedin: >-
-    I've been exploring the concept of intelligence across different timescales,
+    This essay examines the concept of intelligence across different timescales,
     challenging our human-centric view of what it means to be 'intelligent.'
 
     When we define intelligence as the ability to remember, learn, adapt, and

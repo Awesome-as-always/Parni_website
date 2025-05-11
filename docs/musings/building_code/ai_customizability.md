@@ -144,4 +144,4 @@ AI customizability isn't just a technical consideration-it's a strategic decisio
 
 ---
 
-*Want to assess your current technology stack's AI customizability? [Contact us](/contact) for a framework evaluation that identifies your opportunities and constraints.* 
+*Want to assess your current technology stack's AI customizability? [Contact me](/contact) for a framework evaluation that identifies your opportunities and constraints.* 

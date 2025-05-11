@@ -22,7 +22,7 @@ bullets:
 shareBlurbs:
   facebook: >-
     What happens if AI systems designed to eliminate threats become unstoppable?
-    I've been exploring the 'Molochian AI Endgame' - the potential consequences
+    This article examines the 'Molochian AI Endgame' - the potential consequences
     when AI with the computational capacity to identify and destroy perceived
     enemies is unleashed.
 
@@ -31,7 +31,7 @@ shareBlurbs:
   linkedin: >-
     Molochian AI Endgame: Confronting an Existential Challenge
 
-    I've been examining a deeply concerning scenario in AI safety: what happens
+    This essay examines a deeply concerning scenario in AI safety: what happens
     when Molochian AI - systems designed to eliminate perceived threats to their
     benefactors - reach a point where they cannot be stopped?
 

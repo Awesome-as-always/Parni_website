@@ -18,7 +18,7 @@ bullets:
     understand and help evolve company operations at foundational levels.
 shareBlurbs:
   facebook: >-
-    We have 'infrastructure as code' - what's next? I've been exploring the
+    We have 'infrastructure as code' - what's next? This article examines the
     concept of 'Organizations as Code' - treating all organizational processes
     as enabled and managed by version-controlled code. This approach could
     enable truly AI-native companies where AI systems understand and help evolve
@@ -31,7 +31,7 @@ shareBlurbs:
     revolutionized how we manage computing resources. What's next? Organizations
     as Code (OaC).
 
-    I've been exploring this concept: treating all organizational processes,
+    This concept involves treating all organizational processes,
     policies, and structures as enabled and managed by version-controlled code.
     This isn't just about digitization or automation - it's about creating a new
     paradigm where:
