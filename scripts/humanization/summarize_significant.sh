@@ -53,7 +53,7 @@ sort -t'|' -k2,2nr "$OUTPUT_DIR/word_counts.txt" | head -10 | while IFS='|' read
     
     # Extract AI words for this file
     in_file=0
-
+    
     while IFS= read -r line; do
         if [[ "$line" == "$filepath" ]]; then
             in_file=1
@@ -73,9 +73,9 @@ sort -t'|' -k2,2nr "$OUTPUT_DIR/word_counts.txt" | head -10 | while IFS='|' read
             in_file=0
             break
         elif [[ $in_file -eq 1 && $line =~ ^docs/ ]]; then
-            # We've reached the next file
-            break
-        fi
+                # We've reached the next file
+                break
+            fi
     done < "$OUTPUT_DIR/to_humanize.txt"
     
     # Consolidate word counts (combine duplicates)

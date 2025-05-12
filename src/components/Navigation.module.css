@@ -1,15 +1,22 @@
 .navigation-container {
   position: fixed;
   left: calc(50% - 48rem); /* Position on left side of content */
-  top: calc(var(--header-height) + 5rem);
+  top: 1.5rem; /* Reduced from 5rem to position higher when header disappears */
+  transition: top 0.3s ease;
   z-index: 100;
   width: 20rem; /* Set fixed width for container */
 }
 
+/* Add a new class for when header is visible */
+.navigation-container-with-header {
+  top: calc(var(--header-height) + 1.5rem);
+}
+
 /* Default state - just the button */
 .nav-button {
-  position: relative;
-  right: -5rem;
+  position: absolute; /* Changed from relative to absolute for consistent positioning */
+  right: 1rem; /* Maintain same position in all states */
+  top: 0.75rem; /* Keep consistent with active state */
   
   background-color: white;
   border: 1px solid rgba(0, 0, 0, 0.1);
@@ -97,6 +104,9 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   background-color: white;
   font-weight: 500;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 
 :global(.dark) .nav-panel-header {
@@ -106,8 +116,36 @@
 
 .nav-panel-content {
   overflow-y: auto;
-  max-height: calc(100vh - var(--header-height) - 5rem);
+  max-height: calc(100vh - 8rem); /* Adjusted to be more consistent */
   padding: 1rem;
+  scroll-behavior: smooth; /* Ensure smooth scrolling within TOC */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.nav-panel-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nav-panel-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav-panel-content::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+:global(.dark) .nav-panel-content::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Floating nav specific styles */
+.floatingNav {
+  position: sticky;
+  top: 1.5rem; /* Adjusted to match navigation-container */
+  transition: opacity 0.3s ease, top 0.3s ease;
+  z-index: 50;
 }
 
 /* Larger screens */
@@ -145,8 +183,10 @@
   }
   
   .nav-button {
-    position: relative;
+    position: absolute;
     right: 0;
+    top: auto;
+    bottom: 0;
     margin-left: auto;
   }
   

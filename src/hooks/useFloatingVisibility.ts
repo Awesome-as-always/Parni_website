@@ -10,6 +10,7 @@ interface UseFloatingVisibilityOptions {
   footerBuffer?: number;
   behavior?: VisibilityBehavior;
   footerRef?: RefObject<HTMLElement>;
+  alwaysVisible?: boolean;
 }
 
 export function useFloatingVisibility({
@@ -19,6 +20,7 @@ export function useFloatingVisibility({
   footerBuffer = 50,
   behavior = 'fade',
   footerRef,
+  alwaysVisible = false,
 }: UseFloatingVisibilityOptions = {}) {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
@@ -29,41 +31,40 @@ export function useFloatingVisibility({
     if (typeof window === 'undefined') return;
 
     const handleScroll = scrollThrottle(() => {
+      if (alwaysVisible) {
+        setIsVisible(true);
+        return;
+      }
+
       const currentScroll = window.scrollY;
       const scrollingDown = currentScroll > lastScrollY.current;
       const isAtTop = currentScroll < scrollThreshold;
       const isAtBottom = Math.ceil(window.innerHeight + currentScroll) >= (document.documentElement.scrollHeight - bottomOffset);
       
-      // Check footer overlap
       let isOverlappingFooter = false;
       if (footerRef?.current) {
         const footerRect = footerRef.current.getBoundingClientRect();
         const viewportHeight = window.innerHeight;
-        const controlsHeight = 64; // Height of controls (4rem)
+        const controlsHeight = 64;
         const footerTop = footerRect.top;
         const controlsBottom = viewportHeight - controlsHeight;
         isOverlappingFooter = footerTop <= (controlsBottom + footerBuffer);
       }
 
-      // Update scroll direction
       if (scrollingDown !== (scrollDirectionRef.current === 'down')) {
         scrollDirectionRef.current = scrollingDown ? 'down' : 'up';
       }
 
-      // Determine visibility
       const shouldBeVisible = 
         isAtTop || 
         isAtBottom || 
         !scrollingDown || 
         isOverlappingFooter;
 
-      // Only update if visibility actually changes
       setIsVisible(shouldBeVisible);
       
-      // Update last scroll position
       lastScrollY.current = currentScroll;
 
-      // Handle mobile timeout
       if (window.matchMedia('(max-width: 768px)').matches && mobileTimeout > 0) {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
         if (shouldBeVisible) {
@@ -77,7 +78,6 @@ export function useFloatingVisibility({
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
 
-    // Initial check
     handleScroll();
 
     return () => {
@@ -85,7 +85,7 @@ export function useFloatingVisibility({
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer, footerRef]);
+  }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer, footerRef, alwaysVisible]);
 
   return {
     isVisible,

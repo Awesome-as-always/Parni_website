@@ -28,37 +28,37 @@ if [ -f "$AI_WORDS_FILE" ]; then
 else
   # Comprehensive list of AI words to search for (fallback if file doesn't exist)
   echo "Using hardcoded AI words list..."
-  AI_WORDS=(
-    # Original list from humanization.md
-    "Unveil" "Leverage" "Constantly" "Testament" "Tapestry" "Beacon" "Labyrinth" 
-    "In Conclusion" "Resonates with" "Resonate" "Captivate" "Symphony" "Unleash" 
-    "Explore" "Delve" "harnessing" "revolutionize" "juncture" "cusp" "Hurdles" 
-    "Bustling" "Harnessing" "Unveiling the power" "Realm" "Depicted" "Demystify" 
-    "Insurmountable" "New Era" "Poised" "Unravel" "Entanglement" "Unprecedented" 
-    "Eerie connection" "unliving" "Enrich" "Multifaceted" "Elevate" "Discover" 
-    "Supercharge" "Unlock" "Tailored" "Elegant" "Dive" "Ever-evolving" "pride" 
-    "Meticulously" "Grappling" "Weighing" "Picture" "Architect" "Adventure" 
-    "Journey" "Embark" "Navigate" "Navigation" "dazzle" "Enlighten" "Esteemed" 
-    "Shed light" "Firstly" "Moreover" "Crucial" "To consider" 
-    "It is important to consider" "There are a few considerations" "Ensure" 
-    "Furthermore" "Vital" "It's essential to" "Game changer" "However" 
-    "It's important to note that" "It's worth mentioning that" "Let's uncover" 
-    "Due to the fact that" "It's important to bear in mind" 
-    "Treasure trove" "Secret weapon" "Tailor"
-    
-    # New additions
-    "At the heart of" "In essence" "Facilitating" "Intrinsic" "Integral" "Core" 
-    "Facet" "Nuance" "Culmination" "Manifestation" "Inherent" "Confluence" 
-    "Underlying" "Intricacies" "Epitomize" "Embodiment" "Iteration" "Synthesize" 
-    "Amplify" "Impetus" "Catalyst" "Synergy" "Cohesive" "Paradigm" "Dynamics" 
-    "Implications" "Prerequisite" "Fusion" "Holistic" "Quintessential" "Cohesion" 
-    "Symbiosis" "Integration" "Encompass" "Emanate" "Illuminate" "Reverberate" 
-    "Augment" "Infuse" "Extrapolate" "Embody" "Unify" "Inflection" "Instigate" 
-    "Envisage" "Elucidate" "Substantiate" "Catalyze" "Resilience" "Evoke" 
-    "Pinnacle" "Evolve" "Digital Bazaar" "Centerpiece" "Subtlety" "Immanent" 
-    "Exemplify" "Blend" "Comprehensive" "Archetypal" "Unity" "Harmony" 
-    "Conceptualize" "Reinforce" "Mosaic" "Catering"
-  )
+AI_WORDS=(
+  # Original list from humanization.md
+  "Unveil" "Leverage" "Constantly" "Testament" "Tapestry" "Beacon" "Labyrinth" 
+  "In Conclusion" "Resonates with" "Resonate" "Captivate" "Symphony" "Unleash" 
+  "Explore" "Delve" "harnessing" "revolutionize" "juncture" "cusp" "Hurdles" 
+  "Bustling" "Harnessing" "Unveiling the power" "Realm" "Depicted" "Demystify" 
+  "Insurmountable" "New Era" "Poised" "Unravel" "Entanglement" "Unprecedented" 
+  "Eerie connection" "unliving" "Enrich" "Multifaceted" "Elevate" "Discover" 
+  "Supercharge" "Unlock" "Tailored" "Elegant" "Dive" "Ever-evolving" "pride" 
+  "Meticulously" "Grappling" "Weighing" "Picture" "Architect" "Adventure" 
+  "Journey" "Embark" "Navigate" "Navigation" "dazzle" "Enlighten" "Esteemed" 
+  "Shed light" "Firstly" "Moreover" "Crucial" "To consider" 
+  "It is important to consider" "There are a few considerations" "Ensure" 
+  "Furthermore" "Vital" "It's essential to" "Game changer" "However" 
+  "It's important to note that" "It's worth mentioning that" "Let's uncover" 
+  "Due to the fact that" "It's important to bear in mind" 
+  "Treasure trove" "Secret weapon" "Tailor"
+  
+  # New additions
+  "At the heart of" "In essence" "Facilitating" "Intrinsic" "Integral" "Core" 
+  "Facet" "Nuance" "Culmination" "Manifestation" "Inherent" "Confluence" 
+  "Underlying" "Intricacies" "Epitomize" "Embodiment" "Iteration" "Synthesize" 
+  "Amplify" "Impetus" "Catalyst" "Synergy" "Cohesive" "Paradigm" "Dynamics" 
+  "Implications" "Prerequisite" "Fusion" "Holistic" "Quintessential" "Cohesion" 
+  "Symbiosis" "Integration" "Encompass" "Emanate" "Illuminate" "Reverberate" 
+  "Augment" "Infuse" "Extrapolate" "Embody" "Unify" "Inflection" "Instigate" 
+  "Envisage" "Elucidate" "Substantiate" "Catalyze" "Resilience" "Evoke" 
+  "Pinnacle" "Evolve" "Digital Bazaar" "Centerpiece" "Subtlety" "Immanent" 
+  "Exemplify" "Blend" "Comprehensive" "Archetypal" "Unity" "Harmony" 
+  "Conceptualize" "Reinforce" "Mosaic" "Catering"
+)
 fi
 
 # Find all markdown files

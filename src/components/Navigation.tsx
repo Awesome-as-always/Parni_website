@@ -8,13 +8,15 @@ interface NavigationProps {
   isOpen?: boolean;
   onToggle?: () => void;
   children?: React.ReactNode;
+  headerVisible?: boolean;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
   type,
   isOpen = false,
   onToggle,
-  children
+  children,
+  headerVisible = true
 }) => {
   const [localIsOpen, setLocalIsOpen] = useState(isOpen);
   const isControlled = typeof onToggle === 'function';
@@ -63,7 +65,10 @@ export const Navigation: React.FC<NavigationProps> = ({
   const currentIsOpen = isControlled ? isOpen : localIsOpen;
   
   return (
-    <div className={styles['navigation-container']} ref={navRef}>
+    <div 
+      className={`${styles['navigation-container']} ${headerVisible ? styles['navigation-container-with-header'] : ''}`} 
+      ref={navRef}
+    >
       <button
         onClick={handleToggle}
         className={`${styles['nav-button']} ${currentIsOpen ? styles.active : ''}`}

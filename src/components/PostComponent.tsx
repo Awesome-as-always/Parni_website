@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { formatDate } from '@/lib/utils/dates';
 import { Post } from '@/lib/content';
@@ -59,10 +59,31 @@ function getImagePath(imagePath: string | undefined, section: string, slugSegmen
 
 export default function PostComponent({ post }: PostComponentProps) {
   const [tocOpen, setTocOpen] = useState(false);
+  const [headerVisible, setHeaderVisible] = useState(true);
+  const tocRef = useRef<HTMLDivElement>(null);
+  
+  // Track scroll position to detect when header is shown/hidden
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      // Assuming header disappears after scrolling past 100px
+      const isHeaderVisible = scrollY < 100;
+      setHeaderVisible(isHeaderVisible);
+    };
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Initial check
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   const { isVisible } = useFloatingVisibility({ 
     scrollThreshold: 100,
     mobileTimeout: 0,
-    behavior: 'fade'
+    behavior: 'fade',
+    alwaysVisible: true
   });
 
   const handleTocLinkClick = () => {
@@ -209,11 +230,15 @@ export default function PostComponent({ post }: PostComponentProps) {
     <div className="post-container">
       {/* Navigation Component for TOC */}
       {shouldShowToc && (
-        <div className={`${styles.floatingNav} ${isVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
+        <div 
+          ref={tocRef}
+          className={`${styles.floatingNav} ${isVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
+        >
           <Navigation
             type="toc"
             isOpen={tocOpen}
             onToggle={() => setTocOpen(!tocOpen)}
+            headerVisible={headerVisible}
           >
             <div className="flex flex-col h-full">
               <div className={styles['nav-panel-header']}>
