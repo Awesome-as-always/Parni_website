@@ -83,7 +83,7 @@ coverImage:
   caption: Generated illustration
 ---
 
-# Intelligence at Different Timescales
+
 
 Intelligence human-centri. It is considered in primarily in terms of humans, increasingly animals, and soon in terms if Artificial Intelligence. When examined, that intelligence can manifest in a variety of life forms and even in non-living processes that adapt to new conditions. With this broadened perspective, we can see that intelligence operates on vastly different timescales, driven by the survival and growth imperatives of each system.
 

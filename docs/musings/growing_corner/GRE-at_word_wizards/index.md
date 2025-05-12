@@ -43,18 +43,3 @@ render_as: "default"
 
 ---
 
-Welcome to GRE-at Word Wizards! Here you'll find catchy songs to help you remember and enjoy GRE vocabulary words. Listen, sing along, and grow your word power!
-
-## Available Songs
-
-1. [Verbose Pensive Jubilant Tenacious Sagacious Gregarious](./great_word_wizards)
-2. [Voracious Precarious Meticulous Obstinate Venerable Zealous](./voracious_precarious_meticulous_obstinate_venerable_zealous)
-3. [Ephemeral Audacious Fastidious Capricious Enigmatic Perspicacious](./ephemeral_audacious_fastidious_capricious_enigmatic_perspicacious)
-
-Each song features:
-- Clear definitions and example sentences
-- Memorable rhymes and rhythms
-- Real-world usage examples
-- SoundCloud audio integration
-
-Learn these challenging words through the power of music and rhyme!

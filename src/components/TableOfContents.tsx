@@ -26,16 +26,71 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
 
     try {
       const doc = new DOMParser().parseFromString(content, 'text/html');
+      
+      // Get all headings
       const headingElements = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+      // Get all standalone anchors (not inside headings)
+      const anchorElements = doc.querySelectorAll('a[id]');
       
-      const newHeadings = Array.from(headingElements).map((heading) => ({
-        id: heading.id,
-        text: heading.textContent || '',
-        level: parseInt(heading.tagName[1])
-      }));
+      // Process heading elements
+      const newHeadings = Array.from(headingElements).map((heading) => {
+        // Clean any user-content- prefixes from IDs
+        const headingId = heading.id.replace(/^user-content-/, '');
+        
+        return {
+          id: headingId,
+          text: heading.textContent || '',
+          level: parseInt(heading.tagName[1])
+        };
+      });
       
-      setHeadings(newHeadings);
+      // Add any standalone anchors that might be used for navigation
+      Array.from(anchorElements).forEach((anchor) => {
+        // Skip anchors that are children of headings (already processed)
+        if (anchor.parentElement?.tagName.match(/^H[1-6]$/)) {
+          return;
+        }
+        
+        // Clean any user-content- prefixes from anchor IDs
+        const anchorId = anchor.id.replace(/^user-content-/, '');
+        
+        // Find the next heading element after this anchor
+        let nextHeading = anchor.nextElementSibling;
+        while (nextHeading && !nextHeading.tagName.match(/^H[1-6]$/)) {
+          nextHeading = nextHeading.nextElementSibling;
+        }
+        
+        if (nextHeading && nextHeading.tagName.match(/^H[1-6]$/)) {
+          const headingText = nextHeading.textContent || '';
+          const level = parseInt(nextHeading.tagName[1]);
+          
+          // Check if this heading already exists in our list with a different ID
+          const existingIndex = newHeadings.findIndex(
+            h => h.text === headingText && h.level === level
+          );
+          
+          if (existingIndex >= 0) {
+            // If the heading exists but has a different ID, update it
+            // This happens when anchor is separate from heading
+            if (!nextHeading.id && anchor.id) {
+              newHeadings[existingIndex].id = anchorId;
+            }
+          } else {
+            // If heading isn't in our list, add it with this anchor ID
+            newHeadings.push({
+              id: anchorId,
+              text: headingText,
+              level: level
+            });
+          }
+        }
+      });
+      
+      // Filter out any headings without IDs and sort by their position in the document
+      const filteredHeadings = newHeadings.filter(heading => heading.id.length > 0);
+      setHeadings(filteredHeadings);
     } catch (error) {
+      console.error('Error processing table of contents:', error);
       setHeadings([]);
     }
   }, [content]);
@@ -48,7 +103,9 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
       (entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
+            // Clean any user-content- prefix
+            const id = entry.target.id.replace(/^user-content-/, '');
+            setActiveId(id);
           }
         });
       },
@@ -56,7 +113,12 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
     );
 
     headings.forEach(heading => {
-      const element = document.getElementById(heading.id);
+      // Try both with and without user-content- prefix
+      let element = document.getElementById(heading.id);
+      if (!element) {
+        // If not found, try with user-content- prefix
+        element = document.getElementById(`user-content-${heading.id}`);
+      }
       if (element) observer.observe(element);
     });
 
@@ -71,7 +133,13 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ content, onLinkClick 
 
   const scrollToHeading = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const element = document.getElementById(id);
+    
+    // Try to find element with and without user-content- prefix
+    let element = document.getElementById(id);
+    if (!element) {
+      element = document.getElementById(`user-content-${id}`);
+    }
+    
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
       window.history.pushState({}, '', `#${id}`);

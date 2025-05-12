@@ -14,26 +14,35 @@ import { StoryConfig } from '@/types/story-config';
 import { visit } from 'unist-util-visit';
 import { z } from 'zod';
 import { MediaConfig } from '@/lib/types/media';
+import { Node } from 'unist';
 
-// Add Author interface
-interface Author {
+// Define types for heading nodes and text nodes
+interface HeadingNode extends Node {
+  type: 'element';
+  tagName: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  properties: {
+    id?: string;
+    className?: string[];
+  };
+  children: Array<TextNode | Node>;
+}
+
+interface TextNode extends Node {
+  type: 'text';
+  value: string;
+}
+
+export interface Author {
   name: string;
   title?: string;
   image?: string;
-  bio?: string;
 }
-
-export type ChatSegmentType = 
-  | 'warning'    // Any warning or alert message
-  | 'narrative'  // Story narrative
-  | 'dialogue'   // Character dialogue
-  | 'system'     // System messages
-  | 'header';    // Section headers
 
 export interface PostMetadata {
   title: string;
   date: string;
   description?: string;
+  subheader?: string; // Add subheader field
   categories?: string[];
   tags?: string[];
   draft?: boolean;
@@ -82,122 +91,116 @@ export interface PostMetadata {
   chatSegments?: ChatSegment[];
 }
 
-/**
- * Parse frontmatter from markdown content
- * @param content The markdown content to parse
- * @returns The parsed frontmatter and content
- */
 export function parseFrontmatter(content: string): {
   metadata: PostMetadata;
   content: string;
+  excerpt: string;
 } {
   try {
-    const { data, content: markdownContent } = matter(content);
-    
-    // Handle coverImage conversion
-    let coverImage = data.coverImage;
-    if (coverImage && typeof coverImage === 'object') {
-      if (coverImage.url) {
-        // New format - keep as is
-        coverImage = {
-          url: coverImage.url,
-          alt: coverImage.alt || '',
-          caption: coverImage.caption || ''
-        };
-      } else if (coverImage.path) {
-        // Legacy format - convert path to url
-        coverImage = {
-          url: coverImage.path,
-          alt: coverImage.alt || '',
-          caption: coverImage.caption || ''
-        };
-      } else {
-        // If we can't determine the format, try to extract a string
-        coverImage = Object.values(coverImage)[0] || '';
+    const { data, content: markdownContent, excerpt } = matter(content, {
+      excerpt: true,
+      excerpt_separator: '<!-- excerpt -->',
+    });
+
+    // Validate metadata fields that can be strings from YAML and convert them to arrays if needed
+    const processMetadataArray = (field: unknown): string[] => {
+      if (Array.isArray(field)) {
+        return field;
+      } else if (typeof field === 'string') {
+        return field.split(',').map((s) => s.trim());
       }
+      return [];
+    };
+
+    // Process specific fields that might be strings but need to be arrays
+    if (data.categories && !Array.isArray(data.categories)) {
+      data.categories = processMetadataArray(data.categories);
     }
-    
-    // Ensure required fields have default values
-    const metadata: PostMetadata = {
-      title: data.title || 'Untitled',
-      date: data.date || new Date().toISOString().split('T')[0],
-      description: data.description || '',
-      categories: Array.isArray(data.categories) ? data.categories : 
-                 data.categories ? [data.categories] : [],
-      tags: Array.isArray(data.tags) ? data.tags : 
-           data.tags ? [data.tags] : [],
-      draft: data.draft || false,
-      image: data.image || '',
-      shareBlurbs: data.shareBlurbs || {},
-      author: data.author || 'Ian Derrington',
-      authors: data.authors || data.author || 'Ian Derrington',
-      authorUrl: data.authorUrl || '/about',
-      authorImage: data.authorImage || '',
-      authorBio: data.authorBio || '',
-      coverImage: coverImage || '',
-      coverMedia: data.coverMedia || undefined,
-      bullets: Array.isArray(data.bullets) ? data.bullets : [],
-      key_points: Array.isArray(data.key_points) ? data.key_points : [],
-      show_bullets: data.show_bullets || false,
-      hide: Array.isArray(data.hide) ? data.hide : [],
-      displayStyle: data.displayStyle || 'default',
-      render_as: data.render_as === 'chat' ? 'chat' : 'normal',
-      storyConfig: data.storyConfig || {},
-      features: Array.isArray(data.features) ? data.features : [],
-      cta: data.cta || {},
-      breadcrumbs: data.breadcrumbs || false,
-    };
-    
-    return { metadata, content: markdownContent };
-  } catch (error) {
-    logger.error(`Error parsing frontmatter: ${error}`);
+    if (data.tags && !Array.isArray(data.tags)) {
+      data.tags = processMetadataArray(data.tags);
+    }
+    if (data.hide && !Array.isArray(data.hide)) {
+      data.hide = processMetadataArray(data.hide);
+    }
+    if (data.features && !Array.isArray(data.features)) {
+      data.features = processMetadataArray(data.features);
+    }
+
+    // If bullets are provided as a string, convert to array
+    if (data.bullets && typeof data.bullets === 'string') {
+      data.bullets = data.bullets.split('\n').map((s: string) => s.trim());
+    }
+
+    // If key_points are provided as a string, convert to array
+    if (data.key_points && typeof data.key_points === 'string') {
+      data.key_points = data.key_points.split('\n').map((s: string) => s.trim());
+    }
+
+    const metadata = data as PostMetadata;
     return {
-      metadata: {
-        title: 'Error',
-        date: new Date().toISOString().split('T')[0],
-      },
-      content: 'Error parsing frontmatter',
+      metadata,
+      content: markdownContent,
+      excerpt: excerpt || '',
     };
+  } catch (error) {
+    logger.error('Error parsing front matter:', error);
+    throw error;
   }
 }
 
-// Add warning type handling
-const warningTypes = ['default', 'ferromagnetic', 'hazard', 'neural'] as const;
-type WarningType = typeof warningTypes[number];
-
-function isValidWarningType(type: string): type is WarningType {
-  return warningTypes.includes(type as WarningType);
-}
-
-/**
- * Process blockquotes with warning styles from frontmatter
- */
-function remarkProcessWarnings() {
-  return (tree: any, file: any) => {
-    visit(tree, 'blockquote', (node: any) => {
-      // Check if there's a paragraph as the first child
-      const firstChild = node.children[0];
-      if (firstChild?.type === 'paragraph' && firstChild.children[0]?.type === 'text') {
-        const text = firstChild.children[0].value;
-        
-        // Check for warning style syntax [!warning-type]
-        const match = text.match(/^\[!(.*?)\]/);
-        if (match) {
-          const type = match[1].toLowerCase();
-          if (isValidWarningType(type)) {
-            // Remove the [!type] prefix from the text
-            firstChild.children[0].value = text.replace(/^\[!.*?\]\s*/, '');
+// Custom plugin to process heading IDs
+const remarkProcessHeadingIds = () => {
+  return (tree: Node) => {
+    visit(tree, node => {
+      // Type guard for heading nodes
+      if (
+        node.type === 'heading' && 
+        'children' in node && 
+        Array.isArray(node.children) && 
+        node.children.length > 0
+      ) {
+        const lastChild = node.children[node.children.length - 1];
+        if (lastChild && 'value' in lastChild) {
+          const match = lastChild.value.match(/\s+\{#([a-zA-Z0-9_-]+)\}$/);
+          if (match) {
+            // Remove the {#id} from the text
+            lastChild.value = lastChild.value.replace(/\s+\{#([a-zA-Z0-9_-]+)\}$/, '');
             
-            // Add warning type to blockquote data
-            node.data = node.data || {};
-            node.data.hProperties = node.data.hProperties || {};
-            node.data.hProperties['data-warning-type'] = type;
+            // Set the ID on the heading node
+            if (!('data' in node)) {
+              (node as any).data = {};
+            } else if (!node.data) {
+              node.data = {};
+            }
+            
+            const data = (node as any).data;
+            data.hProperties = data.hProperties || {};
+            data.hProperties.id = match[1];
           }
         }
       }
     });
   };
-}
+};
+
+// Custom rehype plugin to ensure IDs don't have user-content- prefixes
+const rehypeCleanIds = () => {
+  return (tree: Node) => {
+    visit(tree, node => {
+      // Type guard for element nodes with ID properties
+      if (
+        node.type === 'element' && 
+        'properties' in node && 
+        node.properties && 
+        'id' in node.properties && 
+        typeof node.properties.id === 'string'
+      ) {
+        // Remove user-content- prefix from all IDs
+        node.properties.id = node.properties.id.replace(/^user-content-/, '');
+      }
+    });
+  };
+};
 
 /**
  * Convert markdown to HTML
@@ -207,12 +210,15 @@ function remarkProcessWarnings() {
  */
 export async function markdownToHtml(content: string, filePath?: string): Promise<string> {
   try {
-    const result = await unified()
+    // Process custom ID syntax in markdown headers: ## Header {#custom-id}
+    const processor = unified()
       .use(remarkParse)
       .use(remarkGfm)
+      .use(remarkProcessHeadingIds) // Process custom heading IDs
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
-      .use(rehypeSlug)
+      .use(rehypeSlug) // Add IDs to headings that don't have them
+      .use(rehypeCleanIds) // Clean up IDs to remove user-content- prefixes
       .use(rehypeSanitize, {
         ...defaultSchema,
         tagNames: [
@@ -241,6 +247,17 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
             ...(defaultSchema.attributes?.span || []),
             ['className']
           ],
+          'h1,h2,h3,h4,h5,h6': [
+            ...(defaultSchema.attributes?.['h1,h2,h3,h4,h5,h6'] || []),
+            'id'
+          ],
+          a: [
+            ...(defaultSchema.attributes?.a || []),
+            'id',
+            'href',
+            'target',
+            'rel'
+          ],
           script: [
             'src',
             'type',
@@ -250,14 +267,123 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
           ]
         }
       })
-      .use(rehypeStringify)
-      .process(content);
+      .use(rehypeStringify);
 
-    const html = result.toString();
+    const result = await processor.process(content);
+    
+    let html = result.toString();
+    
+    // Add explicit anchors for any remaining {#id} patterns
+    html = html.replace(/<(h[1-6])([^>]*)>\s*(.*?)\s*\{#([a-zA-Z0-9_-]+)\}\s*<\/\1>/g, '<$1$2 id="$4">$3</$1>');
+    
+    // Add standalone anchors for manually specified anchors not attached to headings
+    html = html.replace(/\{#([a-zA-Z0-9_-]+)\}/g, '<a id="$1"></a>');
+    
+    // Final cleanup to ensure IDs don't have user-content- prefixes
+    html = html.replace(/id="user-content-([^"]+)"/g, 'id="$1"');
+    
     return html;
   } catch (error) {
-    return `<div class="error">Error converting markdown to HTML</div>`;
+    return `<div class="error">Error converting markdown to HTML: ${error instanceof Error ? error.message : String(error)}</div>`;
   }
+}
+
+export function getMediaConfigFromFrontmatter(mediaString: string | Record<string, unknown>): MediaConfig | null {
+  try {
+    const mediaConfigSchema = z.object({
+      type: z.union([z.literal('image'), z.literal('video'), z.literal('embed')]),
+      url: z.string(),
+      alt: z.string().optional(),
+      caption: z.string().optional(),
+      attributes: z.record(z.string(), z.any()).optional(),
+    });
+
+    // If mediaString is already an object, validate it
+    if (typeof mediaString === 'object') {
+      const result = mediaConfigSchema.safeParse(mediaString);
+      if (result.success) {
+        return result.data as MediaConfig;
+      } else {
+        logger.error('Invalid media config object:', result.error);
+        return null;
+      }
+    }
+
+    // If mediaString is a string, parse it as JSON and validate
+    try {
+      const mediaObject = JSON.parse(mediaString);
+      const result = mediaConfigSchema.safeParse(mediaObject);
+      if (result.success) {
+        return result.data as MediaConfig;
+      } else {
+        logger.error('Invalid media config JSON:', result.error);
+        return null;
+      }
+    } catch (error) {
+      // If parsing fails, treat it as a simple image URL
+      return {
+        type: 'image',
+        url: mediaString,
+      };
+    }
+  } catch (error) {
+    logger.error('Error processing media config:', error);
+    return null;
+  }
+}
+
+// Add warning type handling
+const warningTypes = ['default', 'ferromagnetic', 'hazard', 'neural'] as const;
+type WarningType = typeof warningTypes[number];
+
+function isValidWarningType(type: string): type is WarningType {
+  return warningTypes.includes(type as WarningType);
+}
+
+/**
+ * Process blockquotes with warning styles from frontmatter
+ */
+function remarkProcessWarnings() {
+  return (tree: any) => {
+    visit(tree, node => {
+      // Check if node is a blockquote
+      if (
+        node.type === 'blockquote' && 
+        'children' in node && 
+        Array.isArray(node.children) && 
+        node.children.length > 0
+      ) {
+        // Check if there's a paragraph as the first child
+        const firstChild = node.children[0];
+        if (
+          firstChild && 
+          firstChild.type === 'paragraph' && 
+          'children' in firstChild && 
+          Array.isArray(firstChild.children) && 
+          firstChild.children.length > 0 && 
+          firstChild.children[0].type === 'text' && 
+          'value' in firstChild.children[0]
+        ) {
+          const text = firstChild.children[0].value;
+          
+          // Check for warning style syntax [!warning-type]
+          const match = text.match(/^\[!(.*?)\]/);
+          if (match) {
+            const type = match[1].toLowerCase();
+            if (isValidWarningType(type)) {
+              // Remove the [!type] prefix from the text
+              firstChild.children[0].value = text.replace(/^\[!.*?\]\s*/, '');
+              
+              // Add warning type to blockquote data
+              node.data = node.data || {};
+              node.data.hProperties = node.data.hProperties || {};
+              node.data.hProperties['data-warning-type'] = type;
+            }
+          }
+        }
+      }
+    });
+  };
 }
 
 /**

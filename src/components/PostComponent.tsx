@@ -70,6 +70,68 @@ export default function PostComponent({ post }: PostComponentProps) {
       setTocOpen(false);
     }
   };
+  
+  // Handle scrolling to anchor IDs on initial page load
+  useEffect(() => {
+    // Handle initial page load anchor navigation
+    const handleInitialAnchor = () => {
+      if (typeof window === 'undefined') return;
+      
+      // Get the hash from the URL (without the # symbol)
+      const hash = window.location.hash.replace('#', '');
+      
+      if (hash) {
+        // Small delay to ensure the DOM is fully loaded
+        setTimeout(() => {
+          // Try both with and without user-content- prefix
+          let element = document.getElementById(hash);
+          if (!element) {
+            element = document.getElementById(`user-content-${hash}`);
+          }
+          
+          if (element) {
+            // Scroll to the element
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      }
+    };
+    
+    // Handle anchor link clicks within the component
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'A' && target.getAttribute('href')?.startsWith('#')) {
+        e.preventDefault();
+        
+        const hash = target.getAttribute('href')?.substring(1);
+        if (hash) {
+          // Try both with and without user-content- prefix
+          let element = document.getElementById(hash);
+          if (!element) {
+            element = document.getElementById(`user-content-${hash}`);
+          }
+          
+          if (element) {
+            // Scroll to the element
+            element.scrollIntoView({ behavior: 'smooth' });
+            // Update the URL without causing a page reload
+            window.history.pushState(null, '', `#${hash}`);
+          }
+        }
+      }
+    };
+    
+    // Run the initial anchor handler
+    handleInitialAnchor();
+    
+    // Add click event listener for anchor links
+    document.addEventListener('click', handleAnchorClick);
+    
+    // Clean up
+    return () => {
+      document.removeEventListener('click', handleAnchorClick);
+    };
+  }, []);
 
   const section = post.slug.split('/')[0];
   const slugSegments = post.slug.split('/');
@@ -173,6 +235,12 @@ export default function PostComponent({ post }: PostComponentProps) {
           <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
             {post.metadata.title}
           </h1>
+          
+          {post.metadata.subheader && (
+            <h2 className="text-xl sm:text-2xl font-medium mb-6 text-gray-700 dark:text-gray-300 italic">
+              {post.metadata.subheader}
+            </h2>
+          )}
           
           <div className="text-sm text-gray-600 dark:text-gray-300">
             <div className="mb-1">

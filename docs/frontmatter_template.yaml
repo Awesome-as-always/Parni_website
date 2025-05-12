@@ -4,6 +4,7 @@
 
 # [Required] Basic Post Information
 title: "Your Title Here" # [Required] The main title of your blog post
+subheader: "Your Subtitle Here" # Optional subtitle or tagline that appears below the main title
 date: 2024-01-01      # [Required] Publication date
 description: "A concise description of your content" # [Required] Used for SEO and previews
 draft: false           # [Required] Set to true to prevent publication

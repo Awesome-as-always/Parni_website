@@ -1,6 +1,6 @@
 # Content Humanization Guide
 
-This guide provides quick tips for making content more natural and human-sounding.
+This guide gives you quick tips for making content sound more natural and human.
 
 ## What To Look For
 
@@ -28,27 +28,27 @@ When editing content, watch for these common AI-sounding words and patterns:
 
 ## When To Replace (And When Not To)
 
-**Consider context before replacing words:**
+**Think about context before replacing words:**
 
-1. **Keep technical terms** that are appropriate in technical articles
-2. **Keep thematic language** in creative fiction when it supports the narrative
+1. **Keep technical terms** that fit well in technical articles
+2. **Keep thematic language** in creative fiction when it helps the story
 3. **Keep specialized terminology** in academic or professional contexts when it's the standard
 
-For example, words like "Fusion" in an article about nuclear fusion, or "Integration" in a technical post about software integration, may be perfectly appropriate.
+For example, words like "Fusion" in an article about nuclear fusion, or "Integration" in a technical post about software integration, may be just right.
 
 **Focus on replacing words when:**
 1. They make the text hard to understand
-2. They sound pretentious or unnecessarily complex
-3. They're used multiple times in close proximity
-4. A simpler alternative would make the content more accessible
+2. They sound showy or needlessly complex
+3. They're used too many times close together
+4. A simpler word would make the content easier to read
 
 ## How To Humanize
 
-1. **Read sentences out loud** - If it sounds awkward or unnatural, rewrite it
+1. **Read sentences out loud** - If it sounds awkward, rewrite it
 2. **Use contractions** - "I'm", "you're", "don't" sound more natural than "I am", "you are", "do not"
 3. **Shorten sentences** - Break long sentences into shorter ones
-4. **Use simple words** - If a grade schooler wouldn't understand it, try finding a simpler alternative
-5. **Add personal touches** - Include your own experiences or viewpoints where appropriate
+4. **Use simple words** - If a second grader wouldn't get it, find a simpler option
+5. **Add personal touches** - Include your own experiences or viewpoints where it makes sense
 
 ## Word Replacement Examples
 
@@ -62,6 +62,6 @@ Improved: "The simple design shows the new way of thinking that's helping create
 
 ## For More Details
 
-For a complete list of terms to watch for and their replacements, see the main [replacements.md](./reference/replacements.md) file.
+For a full list of terms to watch for and their replacements, see the main [replacements.md](./reference/replacements.md) file.
 
-To check which files need the most work, see [to_humanize_priority.md](./output/to_humanize_priority.md). 
+To see which files need the most work, check [to_humanize_priority.md](./output/to_humanize_priority.md). 
