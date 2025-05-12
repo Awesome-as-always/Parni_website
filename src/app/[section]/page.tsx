@@ -200,6 +200,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
         description={indexPost?.metadata?.description || ''}
         tags={indexPost?.metadata?.tags || []}
         shareBlurbs={indexPost?.metadata?.shareBlurbs || {}}
+        isAlwaysVisible={false}
       />
     </>
   );

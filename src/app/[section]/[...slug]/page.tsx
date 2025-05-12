@@ -106,6 +106,7 @@ export default async function Page({ params }: PageProps) {
         description={post.metadata.description || post.excerpt || ''}
         tags={post.metadata.tags || []}
         shareBlurbs={post.metadata.shareBlurbs}
+        isAlwaysVisible={false}
       />
     </>
   );

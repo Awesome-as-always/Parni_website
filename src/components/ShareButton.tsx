@@ -10,13 +10,17 @@ interface ShareButtonProps {
     facebook?: string;
     linkedin?: string;
   };
+  isCompact?: boolean;
+  isAlwaysVisible?: boolean;
 }
 
 const ShareButton: React.FC<ShareButtonProps> = ({ 
   title,
   description = '',
   tags = [],
-  shareBlurbs = {}
+  shareBlurbs = {},
+  isCompact = false,
+  isAlwaysVisible = false
 }) => {
   return (
     <FloatingShareButton
@@ -24,6 +28,8 @@ const ShareButton: React.FC<ShareButtonProps> = ({
       description={description}
       tags={tags}
       shareBlurbs={shareBlurbs}
+      isCompact={isCompact}
+      isAlwaysVisible={isAlwaysVisible}
     />
   );
 };

@@ -68,7 +68,7 @@ shareBlurbs:
     struggle against the forces that would reduce everything to nothing. Only by
     fighting the inevitable can we achieve eternal meaning. #Philosophy
 coverImage:
-  url: ./images/true_immortality-1.png
+  url: ./images/true_immortality-2.png
   alt: Illustration for true_immortality
   caption: Generated illustration
 ---
