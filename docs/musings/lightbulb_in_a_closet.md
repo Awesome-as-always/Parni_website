@@ -328,4 +328,4 @@ Every time you create something valuable-whether through traditional means or wi
 
 ---
 
-*For further exploration of these ideas, see related essays on [potential value](./potential_value.md) and [the nature of value](./value.md).*
+*For further exploration of these ideas, see related essays on [Only Existence Matters](./existence_physics_and_life/only_existence_matters) .*

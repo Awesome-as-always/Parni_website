@@ -15,6 +15,22 @@ import { visit } from 'unist-util-visit';
 import { z } from 'zod';
 import { MediaConfig } from '@/lib/types/media';
 import { Node } from 'unist';
+import remarkMdLinks from '../remarkMdLinks';
+import NodeCache from 'node-cache';
+
+// Create a cache for processed markdown content
+// Set TTL to 1 hour (3600 seconds) in production, 10 seconds in development
+const mdCache = new NodeCache({ 
+  stdTTL: process.env.NODE_ENV === 'production' ? 3600 : 10,
+  checkperiod: 120,
+  useClones: false
+});
+
+// Cache key format for markdown content
+const getMdCacheKey = (content: string, filePath?: string): string => {
+  // Create a deterministic key based on content and file path
+  return `md:${Buffer.from(content).toString('base64').substring(0, 40)}:${filePath || 'unknown'}`;
+};
 
 // Define types for heading nodes and text nodes
 interface HeadingNode extends Node {
@@ -210,11 +226,29 @@ const rehypeCleanIds = () => {
  */
 export async function markdownToHtml(content: string, filePath?: string): Promise<string> {
   try {
+    // Check if we have this content cached already
+    const cacheKey = getMdCacheKey(content, filePath);
+    const cachedHtml = mdCache.get<string>(cacheKey);
+    
+    if (cachedHtml) {
+      return cachedHtml;
+    }
+    
+    // Only log when processing new content, not on cache hits
+    console.log('Processing markdown with path:', filePath);
+    
     // Process custom ID syntax in markdown headers: ## Header {#custom-id}
     const processor = unified()
       .use(remarkParse)
       .use(remarkGfm)
       .use(remarkProcessHeadingIds) // Process custom heading IDs
+      // Add remarkMdLinks to convert markdown links from .md to .html
+      .use(remarkMdLinks, { 
+        rootDir: process.cwd(), 
+        currentFilePath: filePath || path.join(process.cwd(), 'content'),
+        checkFiles: false // Don't check files to avoid fs usage in client components
+      })
+      .use(remarkGithubBetaBlockquoteAdmonitions)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
       .use(rehypeSlug) // Add IDs to headings that don't have them
@@ -282,10 +316,18 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
     // Final cleanup to ensure IDs don't have user-content- prefixes
     html = html.replace(/id="user-content-([^"]+)"/g, 'id="$1"');
     
+    // Cache the result before returning
+    mdCache.set(cacheKey, html);
+    
     return html;
   } catch (error) {
     return `<div class="error">Error converting markdown to HTML: ${error instanceof Error ? error.message : String(error)}</div>`;
   }
+}
+
+// Function to clear markdown cache
+export function clearMarkdownCache() {
+  mdCache.flushAll();
 }
 
 export function getMediaConfigFromFrontmatter(mediaString: string | Record<string, unknown>): MediaConfig | null {

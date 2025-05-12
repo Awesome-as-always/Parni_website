@@ -201,6 +201,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
         tags={indexPost?.metadata?.tags || []}
         shareBlurbs={indexPost?.metadata?.shareBlurbs || {}}
         isAlwaysVisible={false}
+        isCollection={true}
       />
     </>
   );

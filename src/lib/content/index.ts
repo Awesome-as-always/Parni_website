@@ -4,6 +4,18 @@ import { parseFrontmatter, markdownToHtml, generateExcerpt, PostMetadata, splitM
 import { generateSlug, getParentSlug, getSectionFromSlug, isIndexSlug } from './slugs';
 import { logger } from '../logger';
 import { cache } from 'react';
+import NodeCache from 'node-cache';
+
+// Create a server-side cache with a default TTL of 5 minutes (300 seconds)
+const contentCache = new NodeCache({ stdTTL: 300 });
+
+// Cache key prefixes
+const CACHE_KEYS = {
+  ALL_CONTENT: 'all_content',
+  POST_BY_SLUG: 'post_by_slug:',
+  CHILD_POSTS: 'child_posts:',
+  SECTION_CONTENT: 'section_content:',
+};
 
 // Define a plain object type for chat segments to pass to client components
 export interface ChatSegmentData {
@@ -166,10 +178,17 @@ export function buildPostRelationships(posts: Post[]): Post[] {
 }
 
 /**
- * Get all content from the content directory
+ * Get all content with proper caching
  * @returns An array of all posts
  */
 export async function getAllContent(): Promise<Post[]> {
+  // Check if content is already cached
+  const cachedContent = contentCache.get(CACHE_KEYS.ALL_CONTENT);
+  if (cachedContent) {
+    return cachedContent as Post[];
+  }
+
+  // If not cached, process content and store in cache
   try {
     const contentDir = getContentDirectory();
     const filePaths = await readDirectoryRecursively(contentDir);
@@ -188,6 +207,8 @@ export async function getAllContent(): Promise<Post[]> {
     // Build parent-child relationships
     const processedPosts = buildPostRelationships(posts);
     
+    // Store in cache before returning
+    contentCache.set(CACHE_KEYS.ALL_CONTENT, processedPosts);
     return processedPosts;
   } catch (error) {
     logger.error(`Error getting all content: ${error}`);
@@ -211,8 +232,19 @@ export async function getSectionContent(section: string): Promise<Post[]> {
  * @returns The post with the specified slug, or null if not found
  */
 export async function getPostBySlug(slug: string): Promise<Post | null> {
+  // Check if post is already cached
+  const cacheKey = `${CACHE_KEYS.POST_BY_SLUG}${slug}`;
+  const cachedPost = contentCache.get(cacheKey);
+  if (cachedPost) {
+    return cachedPost as Post | null;
+  }
+
   const allContent = await getAllContent();
-  return allContent.find(post => post.slug === slug) || null;
+  const post = allContent.find(post => post.slug === slug) || null;
+  
+  // Cache the result
+  contentCache.set(cacheKey, post);
+  return post;
 }
 
 /**
@@ -276,4 +308,9 @@ export const getCachedAllContent = cache(getAllContent);
 export const getCachedSectionContent = cache(getSectionContent);
 export const getCachedPostBySlug = cache(getPostBySlug);
 export const getCachedChildPosts = cache(getChildPosts);
-export const getCachedSections = cache(getSections); 
+export const getCachedSections = cache(getSections);
+
+// Function to clear cache when content changes
+export function clearContentCache() {
+  contentCache.flushAll();
+} 

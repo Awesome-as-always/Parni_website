@@ -11,6 +11,7 @@ interface UseFloatingVisibilityOptions {
   behavior?: VisibilityBehavior;
   footerRef?: RefObject<HTMLElement>;
   alwaysVisible?: boolean;
+  onlyShowAtBottom?: boolean;
 }
 
 export function useFloatingVisibility({
@@ -21,6 +22,7 @@ export function useFloatingVisibility({
   behavior = 'fade',
   footerRef,
   alwaysVisible = false,
+  onlyShowAtBottom = false,
 }: UseFloatingVisibilityOptions = {}) {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
@@ -55,19 +57,23 @@ export function useFloatingVisibility({
         scrollDirectionRef.current = scrollingDown ? 'down' : 'up';
       }
 
-      const shouldBeVisible = 
-        isAtTop || 
-        isAtBottom || 
-        !scrollingDown || 
-        isOverlappingFooter;
+      if (onlyShowAtBottom) {
+        setIsVisible(isAtBottom);
+      } else {
+        const shouldBeVisible = 
+          isAtTop || 
+          isAtBottom || 
+          !scrollingDown || 
+          isOverlappingFooter;
 
-      setIsVisible(shouldBeVisible);
+        setIsVisible(shouldBeVisible);
+      }
       
       lastScrollY.current = currentScroll;
 
       if (window.matchMedia('(max-width: 768px)').matches && mobileTimeout > 0) {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        if (shouldBeVisible) {
+        if (isVisible) {
           timeoutRef.current = setTimeout(() => {
             setIsVisible(false);
           }, mobileTimeout);
@@ -85,7 +91,7 @@ export function useFloatingVisibility({
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer, footerRef, alwaysVisible]);
+  }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer, footerRef, alwaysVisible, onlyShowAtBottom, isVisible]);
 
   return {
     isVisible,

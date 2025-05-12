@@ -24,6 +24,8 @@ async function getPostFromParams(params: PageProps['params']): Promise<Post | nu
   const { section, slug } = params;
   const relativePath = [section, ...slug].join('/');
   const fullSlug = generateSlug(relativePath);
+  
+  // Use the cached version to prevent duplicate processing
   return await getCachedPostBySlug(fullSlug);
 }
 
@@ -107,6 +109,7 @@ export default async function Page({ params }: PageProps) {
         tags={post.metadata.tags || []}
         shareBlurbs={post.metadata.shareBlurbs}
         isAlwaysVisible={false}
+        isCollection={renderAsCollection}
       />
     </>
   );

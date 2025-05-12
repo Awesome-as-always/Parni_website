@@ -17,6 +17,7 @@ interface FloatingShareButtonProps {
   };
   isAlwaysVisible?: boolean;
   url?: string;
+  isCollection?: boolean;
 }
 
 function FloatingShareButton({
@@ -25,13 +26,15 @@ function FloatingShareButton({
   tags = [],
   shareBlurbs = {},
   isAlwaysVisible = false,
-  url
+  url,
+  isCollection = false
 }: FloatingShareButtonProps) {
   const { isVisible, behavior } = useFloatingVisibility({
     scrollThreshold: 100,
     mobileTimeout: 3000,
     behavior: 'fade',
-    alwaysVisible: isAlwaysVisible
+    alwaysVisible: isAlwaysVisible,
+    onlyShowAtBottom: isCollection
   });
   const [mounted, setMounted] = useState(false);
   
