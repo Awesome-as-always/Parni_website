@@ -37,9 +37,8 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts",
-    "src/components/ScrollAwareShare_tsx"
-, "src/components/BlogLayout_tsx", "src/components/BlogNav_tsx", "src/components/BlogPost_tsx", "src/components/BlogSection_tsx", "src/layouts/custom/home_tsx", "src/app/page_tsx"  ],
+    ".next/types/**/*.ts"
+],
   "exclude": [
     "node_modules",
     "archive",
