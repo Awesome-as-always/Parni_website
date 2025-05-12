@@ -18,6 +18,9 @@ interface FloatingShareButtonProps {
   isAlwaysVisible?: boolean;
   url?: string;
   isCollection?: boolean;
+  fullContent?: string;
+  htmlContent?: string;
+  coverImage?: string;
 }
 
 function FloatingShareButton({
@@ -27,7 +30,10 @@ function FloatingShareButton({
   shareBlurbs = {},
   isAlwaysVisible = false,
   url,
-  isCollection = false
+  isCollection = false,
+  fullContent = '',
+  htmlContent = '',
+  coverImage = ''
 }: FloatingShareButtonProps) {
   const { isVisible, behavior } = useFloatingVisibility({
     scrollThreshold: 100,
@@ -47,7 +53,7 @@ function FloatingShareButton({
   return (
     <div 
       className={`
-        fixed bottom-8 lg:right-[calc(50%-32rem)] 
+        fixed bottom-12 lg:right-[calc(50%-32rem)] 
         right-4 z-50
         transition-all duration-300 ease-in-out 
         ${behavior === 'slide' 
@@ -65,6 +71,9 @@ function FloatingShareButton({
         isCompact={true}
         isAlwaysVisible={isAlwaysVisible}
         url={url}
+        fullContent={fullContent}
+        htmlContent={htmlContent}
+        coverImage={coverImage}
       />
     </div>
   );

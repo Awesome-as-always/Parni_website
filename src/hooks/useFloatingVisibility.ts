@@ -60,13 +60,13 @@ export function useFloatingVisibility({
       if (onlyShowAtBottom) {
         setIsVisible(isAtBottom);
       } else {
-        const shouldBeVisible = 
-          isAtTop || 
-          isAtBottom || 
-          !scrollingDown || 
-          isOverlappingFooter;
+      const shouldBeVisible = 
+        isAtTop || 
+        isAtBottom || 
+        !scrollingDown || 
+        isOverlappingFooter;
 
-        setIsVisible(shouldBeVisible);
+      setIsVisible(shouldBeVisible);
       }
       
       lastScrollY.current = currentScroll;

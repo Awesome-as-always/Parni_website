@@ -110,6 +110,11 @@ export default async function Page({ params }: PageProps) {
         shareBlurbs={post.metadata.shareBlurbs}
         isAlwaysVisible={false}
         isCollection={renderAsCollection}
+        fullContent={post.content || ''}
+        htmlContent={post.html || ''}
+        coverImage={typeof post.metadata.coverImage === 'string' 
+          ? post.metadata.coverImage 
+          : post.metadata.coverImage?.url || ''}
       />
     </>
   );

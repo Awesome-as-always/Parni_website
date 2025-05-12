@@ -202,6 +202,11 @@ export default async function SectionPage({ params }: SectionPageProps) {
         shareBlurbs={indexPost?.metadata?.shareBlurbs || {}}
         isAlwaysVisible={false}
         isCollection={true}
+        fullContent={indexPost?.content || ''}
+        htmlContent={indexPost?.html || ''}
+        coverImage={typeof indexPost?.metadata?.coverImage === 'string' 
+          ? indexPost?.metadata?.coverImage 
+          : indexPost?.metadata?.coverImage?.url || ''}
       />
     </>
   );

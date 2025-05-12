@@ -1,7 +1,7 @@
 ---
 draft: false
 date: 2025-05-12T00:00:00.000Z
-title: 'Mechanisms of Self-Reproduction in AI'
+title: 'How AI will Self-Reproduce'
 subheader: 'How Advanced AI Systems Fully Functionally Clone, Maintain, and Evolve Themselves Across Technological Layers'
 description: >-
   Looking at how AI systems might autonomously copy, maintain, and extend
