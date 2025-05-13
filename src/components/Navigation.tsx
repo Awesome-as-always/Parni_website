@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { List } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Navigation.module.css';
+import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 
 interface NavigationProps {
   type: 'toc' | 'chat';
@@ -9,6 +10,8 @@ interface NavigationProps {
   onToggle?: () => void;
   children?: React.ReactNode;
   headerVisible?: boolean;
+  footerRef?: React.RefObject<HTMLElement>;
+  alwaysVisible?: boolean;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
@@ -16,11 +19,33 @@ export const Navigation: React.FC<NavigationProps> = ({
   isOpen = false,
   onToggle,
   children,
-  headerVisible = true
+  headerVisible = true,
+  footerRef,
+  alwaysVisible = false
 }) => {
   const [localIsOpen, setLocalIsOpen] = useState(isOpen);
+  const [isMobile, setIsMobile] = useState(false);
   const isControlled = typeof onToggle === 'function';
   const navRef = useRef<HTMLDivElement>(null);
+  
+  const { isVisible, behavior } = useFloatingVisibility({
+    scrollThreshold: 100,
+    mobileTimeout: 0,
+    behavior: 'fade',
+    footerRef,
+    alwaysVisible
+  });
+  
+  // Check if we're on mobile
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
   
   const handleToggle = () => {
     if (isControlled) {
@@ -66,7 +91,15 @@ export const Navigation: React.FC<NavigationProps> = ({
   
   return (
     <div 
-      className={`${styles['navigation-container']} ${headerVisible ? styles['navigation-container-with-header'] : ''}`} 
+      className={`
+        ${styles['navigation-container']} 
+        ${headerVisible ? styles['navigation-container-with-header'] : ''}
+        ${behavior === 'slide' 
+          ? (isVisible ? 'translate-y-0' : 'translate-y-full')
+          : (isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none')
+        }
+        transition-all duration-300 ease-in-out
+      `}
       ref={navRef}
     >
       <button
@@ -81,9 +114,9 @@ export const Navigation: React.FC<NavigationProps> = ({
       <AnimatePresence>
         {currentIsOpen && (
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -20, y: isMobile ? -20 : 0 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            exit={{ opacity: 0, x: -20, y: isMobile ? -20 : 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
             className={styles['nav-panel']}
           >

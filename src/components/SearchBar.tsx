@@ -200,9 +200,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                   key={post.slug}
                   href={getBlogUrl(post)}
                   className="block px-4 py-3 text-sm border-b border-gray-700 hover:bg-gray-700/50"
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     setIsMobileSearchOpen(false);
                     setSearchTerm('');
+                    if (onClose) onClose();
                   }}
                 >
                   <div className="font-medium text-gray-200">{post.metadata.title}</div>
@@ -216,7 +218,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
               <Link
                 href={`/search?q=${encodeURIComponent(searchTerm)}`}
                 className="block px-4 py-3 text-sm text-blue-300 hover:bg-gray-700/50 font-medium text-center"
-                onClick={() => setIsMobileSearchOpen(false)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsMobileSearchOpen(false);
+                  if (onClose) onClose();
+                }}
               >
                 View all results →
               </Link>
@@ -279,7 +285,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
               key={post.slug}
               href={getBlogUrl(post)}
               className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700 last:border-0"
-              onClick={() => {
+              onClick={(e) => {
+                e.stopPropagation();
                 setSearchTerm('');
                 setIsExpanded(false);
               }}
@@ -295,7 +302,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
           <Link
             href={`/search?q=${encodeURIComponent(searchTerm)}`}
             className="block px-4 py-2 text-sm text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 text-center"
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               setSearchTerm('');
               setIsExpanded(false);
             }}

@@ -176,7 +176,10 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
     return (
       <div 
         className="mobile-search-popup active"
-        onClick={() => setShowSearch(false)}
+        onClick={(e) => {
+          e.preventDefault();
+          setShowSearch(false);
+        }}
       >
         <div 
           className="search-modal-content"

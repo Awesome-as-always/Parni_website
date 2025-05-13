@@ -61,6 +61,7 @@ export default function PostComponent({ post }: PostComponentProps) {
   const [tocOpen, setTocOpen] = useState(false);
   const [headerVisible, setHeaderVisible] = useState(true);
   const tocRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLElement | null>(null);
   
   // Track scroll position to detect when header is shown/hidden
   useEffect(() => {
@@ -79,11 +80,17 @@ export default function PostComponent({ post }: PostComponentProps) {
     };
   }, []);
 
+  useEffect(() => {
+    // Find the footer element and store its reference
+    const footer = document.querySelector('footer');
+    footerRef.current = footer as HTMLElement | null;
+  }, []);
+
   const { isVisible } = useFloatingVisibility({ 
     scrollThreshold: 100,
     mobileTimeout: 0,
-    behavior: 'fade',
-    alwaysVisible: true
+    footerRef,
+    alwaysVisible: false
   });
 
   const handleTocLinkClick = () => {
@@ -225,20 +232,22 @@ export default function PostComponent({ post }: PostComponentProps) {
   
   // Check if TOC should be hidden
   const shouldShowToc = !post.metadata.hide?.includes('toc');
-  
+
   return (
     <div className="post-container">
       {/* Navigation Component for TOC */}
       {shouldShowToc && (
         <div 
           ref={tocRef}
-          className={`${styles.floatingNav} ${isVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
+          className={`${styles.floatingNav} transition-opacity duration-300`}
         >
           <Navigation
             type="toc"
             isOpen={tocOpen}
             onToggle={() => setTocOpen(!tocOpen)}
             headerVisible={headerVisible}
+            footerRef={footerRef}
+            alwaysVisible={false}
           >
             <div className="flex flex-col h-full">
               <div className={styles['nav-panel-header']}>
