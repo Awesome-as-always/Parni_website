@@ -22,7 +22,7 @@ mediaTypes:
   - text
   - image
 coverImage:
-  url: ./images/potential_entropy-2.png
+  url: ./images/potential_entropy-1.png
   alt: Illustration for potential_entropy
   caption: Generated illustration
 ---

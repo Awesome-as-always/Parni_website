@@ -91,7 +91,25 @@ Intelligence human-centri. It is considered in primarily in terms of humans, inc
 
 ## Defining Intelligence
 
-**Intelligence** is the "Ability to acquire and apply knowledge and skills." Rephrased in other words, intelligence can be seen as the ability to remember, learn, adapt, and respond to changing environments. 
+This is going to be an epistemic rabiit hole that we won't go all the way down but...
+
+**Intelligence** is the "Ability to acquire and apply knowledge and skills."  What is knowledge? 
+
+### What is Knowledge?
+
+Knowledge is the structured accumulation of information that enables prediction, understanding, and effective action. It goes beyond mere data collection to include:
+
+- **Pattern Recognition**: Identifying regularities and relationships in the environment
+- **Contextual Understanding**: Interpreting information within specific situations
+- **Causal Relationships**: Grasping how one event leads to another
+- **Predictive Capability**: Anticipating future states based on current conditions
+
+### What are Skills?
+
+
+### What are elements of Intelligence? 
+
+
 
 - **Memory**: Storing and recalling experienced and relayed information.
 - **Problem-Solving**: Finding old and new strategies for overcoming obstacles.
@@ -100,8 +118,13 @@ Intelligence human-centri. It is considered in primarily in terms of humans, inc
 
 Lots of things have those traits, right? I mean Animals certainly do. What about plants? They remember where the sun is, can navigate around rocks, and propigate far beyond their present location. (Improve this)
 
-(make bridge into the next section)
 
+
+Knowledge exists on a spectrum from implicit to explicit. Bacteria "know" how to respond to chemical gradients without conscious awareness, while humans develop elaborate models of reality that can be communicated symbolically. In both cases, the entity possesses information that increases its ability to navigate its environment successfully.
+
+The acquisition of knowledge—whether through direct experience, genetic inheritance, or cultural transmission—is fundamental to intelligence across all timescales. What varies dramatically is how this knowledge is stored, processed, and applied.
+
+Rephrased in other words, intelligence can be seen as the ability to remember, learn, adapt, and respond to changing environments. 
 
 ## Time, Evolution, and Intelligence
 

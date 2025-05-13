@@ -19,7 +19,7 @@ shareBlurbs:
   linkedin: I've been exploring how fundamental physics principles manifest in our everyday lives. From diffusion to the principle of least action, understanding these natural laws helps us design better systems and work with nature rather than against it.
   twitter: Why do toys spread through your house? Why does toast land butter-side down? It's not bad luck-it's physics! 🧸 🍞 #Physics #DailyLife
 coverImage:
-  url: ./images/daily_physics.png
+  url: ./images/daily_physics-2.png
   alt: Illustration for daily physics
   caption: Generated illustration showing everyday physics phenomena
 ---

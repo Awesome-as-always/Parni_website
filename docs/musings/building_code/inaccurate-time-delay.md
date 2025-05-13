@@ -1,7 +1,7 @@
 ---
-title: "The Hidden Cost of UI Lag: When Delays Lead to Disasters"
-date: "2023-11-20"
-description: "Exploring how brief UI delays during window switching can lead to serious errors, lost productivity, and increased stress for knowledge workers."
+title: "The Disasterous Cost of UI Lag"
+date: "2024-01-20"
+description: "Exploring how brief UI delays during window switching can lead to serious errors, lost productivity, and increased stress when working on computers."
 draft: false
 contentType: "article"
 categories:
@@ -17,12 +17,10 @@ tags:
 mediaTypes:
   - "text"
 bullets:
-  - "UI lag causes 8-12% of user errors in multi-window environments"
-  - "These delays cost knowledge workers 15-20 minutes of productivity daily"
-  - "Window-switching issues require solutions beyond simple debouncing"
+  - "UI lag causes user errors and frustration in and between applications"
+  - "Window-switching issues require solutions require 'pereception debouncing'"
 ---
 
-# The Hidden Cost of UI Lag: When Delays Lead to Disasters
 
 We've all experienced it: you click on a window, wait for what feels like an eternity (though it's probably only hundreds of milliseconds), and then the system finally responds. In that brief moment of delay, your attention shifts, you click elsewhere, and suddenly you're performing an action in an entirely different context than you intended.
 

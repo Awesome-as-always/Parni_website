@@ -40,10 +40,7 @@ shareBlurbs:
     an interesting intersection between ancient theological questions and
     cutting-edge discussions about digital consciousness.
 
-    The concept that 'only existence matters' provides a useful framework for
-    evaluating claims across disciplines. It reminds us that for any entity,
-    system, or experience to have significance, it must first cross the
-    threshold of existence.
+    The concept that 'only existence matters' provides a useful framework understanding . It reminds us that for any entity, system, or experience to have significance, it must first cross the    threshold of existence.
 
     I'm curious about your thoughts on this intersection of philosophy,
     technology, and meaning. What constitutes 'existence' in your field? How do
@@ -55,7 +52,7 @@ shareBlurbs:
     consciousness, and even religion. What does it truly mean for something to
     'exist' in a meaningful way? #Philosophy #Existence
 coverImage:
-  url: ./images/only_existence_matters.png
+  url: ./images/only_existence_matters-1.png
   alt: Illustration for only_existence_matters
   caption: Generated illustration
 ---

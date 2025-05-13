@@ -64,7 +64,7 @@ shareBlurbs:
     everyday life. Turns out physics explains why keeping things organized feels
     like fighting an uphill battle! #Entropy #Organization #SystemsThinking
 coverImage:
-  url: ./images/daily_entropy.png
+  url: ./images/daily_entropy.jpeg
   alt: Illustration for daily_entropy
   caption: Generated illustration
 ---
