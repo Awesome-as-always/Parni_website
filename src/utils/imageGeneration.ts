@@ -57,7 +57,7 @@ class GeminiImageGenerator {
       try {
         await fs.access(globalStyleFile);
         const globalStyle = await fs.readFile(globalStyleFile, 'utf-8');
-        styleGuides.push('Global style from docs/global_image_style.txt');
+        styleGuides.push('Global style:\n' + globalStyle.trim());
       } catch (error) {
         // File doesn't exist, skip
       }
@@ -66,21 +66,11 @@ class GeminiImageGenerator {
     }
 
     try {
-      // First, normalize the outputDir to ensure we're using "images" (plural)
-      let imagesDir = outputDir;
-      if (path.basename(outputDir) === 'image') {
-        // If the directory is named "image", change to "images"
-        imagesDir = path.join(path.dirname(outputDir), 'images');
-      } else if (!outputDir.includes('images') && !outputDir.endsWith('images')) {
-        // If the directory doesn't include "images", append it
-        imagesDir = path.join(outputDir, 'images');
-      }
-      
-      const localStyleFile = path.join(imagesDir, 'image_style.txt');
+      const localStyleFile = path.join(outputDir, 'image_style.txt');
       try {
         await fs.access(localStyleFile);
         const localStyle = await fs.readFile(localStyleFile, 'utf-8');
-        styleGuides.push(`Local style from ${localStyleFile}`);
+        styleGuides.push('Local style:\n' + localStyle.trim());
       } catch (error) {
         // File doesn't exist, skip
       }
@@ -91,7 +81,7 @@ class GeminiImageGenerator {
     if (styleGuides.length > 0) {
       console.log('Using style guides:');
       if (styleGuides[0]) console.log('- Global style from docs/global_image_style.txt');
-      if (styleGuides[1]) console.log(`Using style guide from ${outputDir}/images/image_style.txt`);
+      if (styleGuides[1]) console.log(`- Local style from ${outputDir}/image_style.txt`);
     }
 
     return styleGuides.join('\n\n');
@@ -122,7 +112,7 @@ class GeminiImageGenerator {
     const fullPrompt = style ? `${prompt}\n\nStyle guide:\n${style}` : prompt;
 
     if (style) {
-      console.log(`Using style guide from ${absoluteOutputDir}/images/image_style.txt`);
+      console.log(`Using style guide from ${absoluteOutputDir}/image_style.txt`);
     }
 
     const generatedFiles: string[] = [];

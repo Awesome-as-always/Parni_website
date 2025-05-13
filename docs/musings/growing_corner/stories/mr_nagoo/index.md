@@ -23,7 +23,7 @@ mediaTypes:
   - "audio"
 
 coverImage:
-  url: "./images/mr_nagoo.png"
+  url: "./image/mr_nagoo.jpeg"
   alt: "Mr. Nagoo illustration"
   caption: "Mr. Nagoo, the kid who always says no."
   remote_url: ""

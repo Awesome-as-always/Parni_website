@@ -188,6 +188,8 @@
     top: 0;
     bottom: auto;
     margin-left: 0;
+    width: 2.25rem;
+    height: 2.25rem;
   }
   
   .nav-panel {
@@ -200,6 +202,8 @@
     margin: 0;
     max-height: calc(100vh - var(--header-height) - 4rem);
     transform: translateY(-20px);
+    overflow-y: auto;
+    z-index: 990;
   }
 
   .nav-button.active {
@@ -217,5 +221,7 @@
   .nav-panel-content {
     max-height: calc(100vh - var(--header-height) - 6rem);
     padding-bottom: 2rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 } 

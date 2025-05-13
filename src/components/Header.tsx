@@ -202,7 +202,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
           <div className="flex justify-between items-center h-16">
             {/* Logo/Home link */}
             <div className="flex items-center">
-              <Link href="/" className="site-title">
+              <Link href="/" className="site-title text-lg md:text-xl font-bold truncate">
                 Ian Derrington
               </Link>
             </div>
@@ -228,12 +228,12 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
             </nav>
             
             {/* Desktop controls */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2 md:space-x-4">
               {/* QR code button - always visible */}
               <button
                 type="button"
                 onClick={handleQRCodeClick}
-                className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
+                className="p-1 md:p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
                 aria-label="Show QR code"
               >
                 <QrCode size={20} />
@@ -246,11 +246,11 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
               </div>
 
               {/* Mobile-only controls */}
-              <div className="md:hidden flex items-center space-x-4">
+              <div className="md:hidden flex items-center space-x-2">
                 <button
                   type="button"
                   onClick={handleSearchClick}
-                  className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
+                  className="p-1 md:p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
                   aria-label="Search"
                 >
                   <Search size={20} />
@@ -258,7 +258,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
                 <ThemeToggle />
                 <button
                   onClick={handleMenuButtonClick}
-                  className="p-2 rounded-md text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                  className="p-1 md:p-2 rounded-md text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
                   aria-label="Toggle mobile menu"
                   aria-expanded={isOpen}
                 >
@@ -286,7 +286,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
 
         {/* Mobile menu */}
         <div className={`mobile-menu ${isOpen ? 'active' : ''}`}>
-          <div className="px-4 py-6 space-y-6">
+          <div className="px-4 py-6 space-y-6 overflow-y-auto">
             <nav className="grid gap-y-4">
               {sections.map((section) => {
                 const isActive = section.id === currentSection;
