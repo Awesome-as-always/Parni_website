@@ -140,13 +140,6 @@ export default async function Home() {
           </div>
         </div>
       </div>
-
-      {/* Content preview */}
-      <div className="relative max-w-4xl mx-auto px-4 pb-16">
-        <div className="prose prose-lg prose-invert mx-auto text-center text-blue-100">
-          <SafeHTML html={html} />
-        </div>
-      </div>
     </div>
   );
 
