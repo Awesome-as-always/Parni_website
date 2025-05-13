@@ -7,8 +7,10 @@ import SafeHTML from '@/components/SafeHTML';
 import { markdownToHtml } from '@/lib/content/markdown';
 import { loadSiteConfig } from '@/lib/server/config';
 import { loadHomeContent, HomePageContent } from '@/lib/server/content';
+import { getAllContent, Post } from '@/lib/content';
 
 const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
+const FeaturedPosts = dynamic(() => import('@/components/home/FeaturedPosts'), { ssr: true });
 
 // Generate metadata from config
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,6 +60,16 @@ export default async function Home() {
     throw new Error('Home page content not found. Please ensure docs/home/content.yaml exists.');
   }
 
+  // Get all posts for featured sections
+  const allPosts = await getAllContent();
+  
+  // Organize posts by category
+  const postsByCategory: Record<string, Post[]> = {
+    fiction: allPosts.filter(post => post.slug.startsWith('fiction/')),
+    musings: allPosts.filter(post => post.slug.startsWith('musings/')),
+    projects: allPosts.filter(post => post.slug.startsWith('projects/')),
+  };
+
   const html = await markdownToHtml(content.content || '');
 
   // Create components for the home page
@@ -66,6 +78,37 @@ export default async function Home() {
       features={content.features?.items || []} 
       title={content.features?.title}
       description={content.features?.description}
+    />
+  );
+  
+  const CustomFeaturedPosts = () => (
+    <FeaturedPosts
+      title={content.featured_posts?.title || "Featured Content"}
+      description={content.featured_posts?.description || "Latest insights and discoveries"}
+      categories={{
+        fiction: {
+          title: content.featured_posts?.fiction?.title || "Fiction",
+          description: content.featured_posts?.fiction?.description || "Explore imaginative narratives",
+          display_count: content.featured_posts?.fiction?.display_count || 3,
+          pinned: content.featured_posts?.fiction?.pinned || [],
+          posts: [],
+        },
+        musings: {
+          title: content.featured_posts?.musings?.title || "Musings",
+          description: content.featured_posts?.musings?.description || "Thoughts and reflections",
+          display_count: content.featured_posts?.musings?.display_count || 3,
+          pinned: content.featured_posts?.musings?.pinned || [],
+          posts: [],
+        },
+        projects: {
+          title: content.featured_posts?.projects?.title || "Projects",
+          description: content.featured_posts?.projects?.description || "Technical implementations",
+          display_count: content.featured_posts?.projects?.display_count || 3,
+          pinned: content.featured_posts?.projects?.pinned || [],
+          posts: [],
+        },
+      }}
+      posts={postsByCategory}
     />
   );
   
@@ -112,11 +155,14 @@ export default async function Home() {
     <DefaultHomeLayout 
       hero={AnimatedHero}
       features={CustomFeatures}
+      featuredPosts={CustomFeaturedPosts}
       cta={CustomCTA}
       heroProps={{
         title: content.hero?.title || content.title,
         description: content.hero?.subtitle || content.description,
-        cta: content.hero?.cta || content.cta?.button
+        cta: content.hero?.cta || content.cta?.button,
+        background_style: content.hero?.background_style || 'dynamic',
+        background_image: content.hero?.background_image
       }}
     />
   );

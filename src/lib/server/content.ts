@@ -4,6 +4,13 @@ import { existsSync } from 'fs';
 import yaml from 'js-yaml';
 import { cache } from 'react';
 
+export interface CategoryConfig {
+  title: string;
+  description: string;
+  display_count: number;
+  pinned: string[];
+}
+
 export interface HomePageContent {
   title: string;
   description: string;
@@ -14,6 +21,15 @@ export interface HomePageContent {
       text: string;
       link: string;
     };
+    background_style?: 'dynamic' | 'image' | 'gradient';
+    background_image?: string;
+  };
+  featured_posts: {
+    title: string;
+    description: string;
+    fiction: CategoryConfig;
+    musings: CategoryConfig;
+    projects: CategoryConfig;
   };
   features: {
     title: string;

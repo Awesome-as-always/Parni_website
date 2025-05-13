@@ -8,21 +8,25 @@ const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { s
 export interface HomePageProps {
   hero?: ComponentType<any>;
   features?: ComponentType<any>;
+  featuredPosts?: ComponentType<any>;
   cta?: ComponentType<any>;
   // Additional props for customization
   className?: string;
   heroProps?: Record<string, unknown>;
   featuresProps?: Record<string, unknown>;
+  featuredPostsProps?: Record<string, unknown>;
   ctaProps?: Record<string, unknown>;
 }
 
 export default function HomePage({
   hero: CustomHero = AnimatedHero,
   features: CustomFeatures,
+  featuredPosts: CustomFeaturedPosts,
   cta: CustomCTA,
   className = '',
   heroProps = {},
   featuresProps = {},
+  featuredPostsProps = {},
   ctaProps = {},
 }: HomePageProps) {
   return (
@@ -45,6 +49,13 @@ export default function HomePage({
           <div className="w-full px-4 sm:px-6 lg:px-8">
             <CustomFeatures {...featuresProps} />
           </div>
+        </div>
+      )}
+
+      {/* Featured Posts Section - Only render if CustomFeaturedPosts is provided */}
+      {CustomFeaturedPosts && (
+        <div className="w-full bg-white dark:bg-gray-800">
+          <CustomFeaturedPosts {...featuredPostsProps} />
         </div>
       )}
 

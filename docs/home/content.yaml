@@ -7,42 +7,64 @@ hero:
   cta:
     text: Get in Touch
     link: /contact
+  background_style: "dynamic" # Options: "dynamic", "image", "gradient"
+  # If using "image" style, specify an image
+  # background_image: "/images/hero-bg.jpg"
 
 featured_posts:
-  title: Featured Posts
+  title: Featured Content
   description: Latest insights and discoveries
   # Posts will be dynamically loaded from the most recent ones
   # You can pin specific posts by adding their slugs here
-  pinned:
-    - musings/growing_corner/wise_songs/five_whys
-    # Add more pinned posts as needed
+  fiction:
+    title: Fiction
+    description: Explore imaginative narratives and speculative fiction
+    display_count: 3
+    pinned:
+      - fiction/story-one
+      # Add more pinned fiction posts as needed
+  
+  musings:
+    title: Musings
+    description: Thoughts on technology, society, and the future
+    display_count: 3
+    pinned:
+      - musings/growing_corner/wise_songs/five_whys
+      # Add more pinned musings as needed
+  
+  projects:
+    title: Projects
+    description: Technical implementations and open-source contributions
+    display_count: 3
+    pinned:
+      # Add pinned project posts as needed
 
 features:
-  title: What I Do
-  description: Areas of expertise and focus
+  title: What I do
+  description: Important focus areas for the future
   items:
-    - title: Research & Innovation
-      description: Exploring breakthrough ideas and concepts at the frontier of technology and science
+    - title: Biotech Research & Innovation
+      description: Developing novel technologies and solutions for the future of biology 
       icon: lightbulb
-    - title: Technical Writing
-      description: Clear, concise explanations of complex technical concepts and emerging technologies
+    - title: AI & Machine Learning
+      description: Researching and implementing Generative and Predictive AI applications
+      icon: brain
+    - title: Accurate Understanding 
+      description: Working to understand and clearly explain complex concepts and emerging technologies
       icon: pen
     - title: Projects & Code
       description: Open-source contributions and practical implementations of innovative ideas
       icon: code
-    - title: AI & Machine Learning
-      description: Insights into artificial intelligence, machine learning, and their applications
-      icon: brain
     - title: Consulting
       description: Expert guidance on technology strategy and implementation
       icon: users
     - title: Education
-      description: Resources and tutorials to help others learn and grow
+      description: Teaching with words and songs to help minds grow quickly.
       icon: book
 
 cta:
   title: Let's Connect
-  description: Interested in collaboration, speaking engagements, or just want to share ideas? Reach out today.
+  description: Interested in collaboration, consulting, or just want to share ideas? Reach out today.
   button:
     text: Get in Touch
     link: /contact

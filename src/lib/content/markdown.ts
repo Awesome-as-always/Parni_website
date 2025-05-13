@@ -105,6 +105,9 @@ export interface PostMetadata {
   };
   breadcrumbs?: boolean;
   chatSegments?: ChatSegment[];
+  // Analytics and sorting fields
+  views?: number | string;
+  recommendationScore?: number | string;
 }
 
 export function parseFrontmatter(content: string): {
