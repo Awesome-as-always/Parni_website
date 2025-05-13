@@ -84,7 +84,6 @@ export default async function Home() {
   const CustomFeaturedPosts = () => (
     <FeaturedPosts
       title={content.featured_posts?.title || "Featured Content"}
-      description={content.featured_posts?.description || "Latest insights and discoveries"}
       categories={{
         fiction: {
           title: content.featured_posts?.fiction?.title || "Fiction",

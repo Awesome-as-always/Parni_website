@@ -73,7 +73,10 @@ export function useFloatingVisibility({
 
       if (window.matchMedia('(max-width: 768px)').matches && mobileTimeout > 0) {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        if (isVisible) {
+        const currentVisible = 
+          onlyShowAtBottom ? isAtBottom : (isAtTop || isAtBottom || !scrollingDown || isOverlappingFooter);
+        
+        if (currentVisible) {
           timeoutRef.current = setTimeout(() => {
             setIsVisible(false);
           }, mobileTimeout);
@@ -91,7 +94,7 @@ export function useFloatingVisibility({
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer, footerRef, alwaysVisible, onlyShowAtBottom, isVisible]);
+  }, [mobileTimeout, scrollThreshold, bottomOffset, footerBuffer, footerRef, alwaysVisible, onlyShowAtBottom]);
 
   return {
     isVisible,
