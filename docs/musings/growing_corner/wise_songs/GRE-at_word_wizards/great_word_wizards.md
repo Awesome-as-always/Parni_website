@@ -1,0 +1,94 @@
+---
+title: "Verbose Pensive Jubilant Tenacious Sagacious Gregarious"
+date: 2024-06-10
+description: "A song to help you learn and remember advanced GRE vocabulary words."
+draft: false
+
+author:
+  name: "Lincoln Derrington"
+  title: "Educational Songwriter"
+  image: "/images/authors/lincoln_derrington.png"
+contentType: "song"
+categories:
+  - "GRE"
+  - "Vocabulary"
+  - "Songs"
+tags:
+  - "verbose"
+  - "pensive"
+  - "jubilant"
+  - "tenacious"
+  - "sagacious"
+  - "gregarious"
+  - "learning"
+  - "music"
+mediaTypes:
+  - "text"
+  - "audio"
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/great-word-wizards-verbose-pensive-jubilant-tenacious-sagacious-gregarious"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
+excerpt: "A fun song for learning GRE words: verbose, pensive, jubilant, tenacious, sagacious, and gregarious."
+customSlug: "great-word-wizards"
+featured: false
+weight: 1
+render_as: "default"
+
+---
+
+If you're VERBOSE and know it, clap your hands!
+(Clap your hands!)
+If you're VERBOSE and know it, clap your hands!
+(Clap your hands!)
+If you use too many words and your stories are quite long,
+If you're VERBOSE and know it, clap your hands!
+
+If you're PENSIVE, tap your head!
+(Tap your head!)
+If you're PENSIVE, tap your head!
+(Tap your head!)
+When you're thoughtful and reflective, and your mind is quite detective,
+If you're PENSIVE and know it, tap your head!
+
+If you're JUBILANT, shout hooray!
+(Shout hooray!)
+If you're JUBILANT, shout hooray!
+(Shout hooray!)
+When you're filled with celebration and with joyful exultation,
+If you're JUBILANT and know it, shout hooray!
+
+If you're TENACIOUS, make a fist!
+(Make a fist!)
+If you're TENACIOUS, make a fist!
+(Make a fist!)
+When you never give up trying and your spirit's never dying,
+If you're TENACIOUS and know it, make a fist!
+
+If you're SAGACIOUS, touch your nose!
+(Touch your nose!)
+If you're SAGACIOUS, touch your nose!
+(Touch your nose!)
+When you're wise beyond your years and your judgment brings no tears,
+If you're SAGACIOUS and know it, touch your nose!
+
+If you're GREGARIOUS, wave hello!
+(Wave hello!)
+If you're GREGARIOUS, wave hello!
+(Wave hello!)
+When you love to meet new friends and the fun just never ends,
+If you're GREGARIOUS and know it, wave hello!
+
+We've learned some Great words today, hip-hooray!
+(Hip-hooray!)
+We've learned some Great words today, hip-hooray!
+(Hip-hooray!)
+With these words we're growing smart, we can tell ourselves apart,
+We've learned some Great words today, hip-hooray! 
