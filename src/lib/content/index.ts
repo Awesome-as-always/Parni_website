@@ -56,7 +56,21 @@ export async function processMarkdownFile(filePath: string): Promise<Post | null
       return null;
     }
     
+    // Parse frontmatter
     const { metadata, content: markdownContent } = parseFrontmatter(content);
+    
+    // Skip files without valid frontmatter (requiring at least title)
+    if (!metadata || typeof metadata !== 'object' || !metadata.title) {
+      logger.warn(`Skipping file ${filePath} - missing required frontmatter (title)`);
+      return null;
+    }
+    
+    // Skip draft posts
+    if (metadata.draft === true) {
+      logger.info(`Skipping draft post: ${filePath}`);
+      return null;
+    }
+    
     // --- DEBUG LOG: Check parsed metadata --- 
     logger.info(`[Metadata Check: ${filePath}] Parsed render_as: '${metadata.render_as}'`);
     // --- END DEBUG LOG --- 

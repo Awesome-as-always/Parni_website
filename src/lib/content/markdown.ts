@@ -116,6 +116,22 @@ export function parseFrontmatter(content: string): {
   excerpt: string;
 } {
   try {
+    // Check if the content contains frontmatter (starts with ---)
+    const hasFrontmatter = content.trim().startsWith('---');
+    
+    if (!hasFrontmatter) {
+      // Return with empty metadata for files without frontmatter
+      logger.warn('Content has no frontmatter');
+      return {
+        metadata: {
+          title: '',
+          date: ''
+        } as PostMetadata,
+        content: content,
+        excerpt: '',
+      };
+    }
+    
     const { data, content: markdownContent, excerpt } = matter(content, {
       excerpt: true,
       excerpt_separator: '<!-- excerpt -->',
@@ -162,7 +178,7 @@ export function parseFrontmatter(content: string): {
       excerpt: excerpt || '',
     };
   } catch (error) {
-    logger.error('Error parsing front matter:', error);
+    logger.error(`Error parsing front matter: ${error instanceof Error ? error.message : String(error)}`);
     throw error;
   }
 }
@@ -211,6 +227,8 @@ const rehypeCleanIds = () => {
         node.type === 'element' && 
         'properties' in node && 
         node.properties && 
+        typeof node.properties === 'object' &&
+        node.properties !== null &&
         'id' in node.properties && 
         typeof node.properties.id === 'string'
       ) {
@@ -349,7 +367,7 @@ export function getMediaConfigFromFrontmatter(mediaString: string | Record<strin
       if (result.success) {
         return result.data as MediaConfig;
       } else {
-        logger.error('Invalid media config object:', result.error);
+        logger.error(`Invalid media config object: ${result.error}`);
         return null;
       }
     }
@@ -361,7 +379,7 @@ export function getMediaConfigFromFrontmatter(mediaString: string | Record<strin
       if (result.success) {
         return result.data as MediaConfig;
       } else {
-        logger.error('Invalid media config JSON:', result.error);
+        logger.error(`Invalid media config JSON: ${result.error}`);
         return null;
       }
     } catch (error) {
@@ -372,7 +390,7 @@ export function getMediaConfigFromFrontmatter(mediaString: string | Record<strin
       };
     }
   } catch (error) {
-    logger.error('Error processing media config:', error);
+    logger.error(`Error processing media config: ${error instanceof Error ? error.message : String(error)}`);
     return null;
   }
 }

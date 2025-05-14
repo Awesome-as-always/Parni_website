@@ -52,9 +52,9 @@ features:
     - title: Accurate Understanding 
       description: Working to understand and clearly explain complex concepts and emerging technologies
       icon: pen
-    - title: Projects & Code
-      description: Open-source contributions and practical implementations of innovative ideas
-      icon: code
+    - title: Fiction Writing
+      description: Creating speculative fiction that explores future possibilities and human experiences
+      icon: book-open
     - title: Consulting
       description: Expert guidance on technology strategy and implementation
       icon: users
