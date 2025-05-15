@@ -49,7 +49,7 @@ Sailing in the water and the sun.
 Why do some things float and some things sink?
 The answer is buoyancy I think!
 Boats push down and water pushes back,
-Making them rise To float on water's track!
+Making them float on water's track!
 
 Pour the water from your cup,
 Scoop it down and lift it up,
@@ -59,7 +59,7 @@ That's what makes boats float so well!
 Why do some things float and some things sink?
 The answer is buoyancy I think!
 Boats push down and water pushes back,
-Making them rise To float on water's track!
+Making them float on water's track!
 
 Drop a stone and watch it go,
 Sinking to the sand below,
@@ -69,7 +69,7 @@ It will float and never drop!
 Why do some things float and some things sink?
 The answer is buoyancy I think!
 Boats push down and water pushes back,
-Making them rise To float on water's track!
+Making them float on water's track!
 
 Boats are shaped to spread their weight,
 That's what makes them float so great,
@@ -79,4 +79,4 @@ Keeping boats upon their course!
 Why do some things float and some things sink?
 The answer is buoyancy I think!
 Boats push down and water pushes back,
-Making them rise To float on water's track! 
+Making them float on water's track! 
