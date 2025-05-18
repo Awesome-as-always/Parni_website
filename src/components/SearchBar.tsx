@@ -161,6 +161,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                   placeholder-gray-400
                   focus:outline-none focus:ring-2 focus:ring-blue-500
                   transition-all duration-200"
+                autoFocus
               />
               <Search className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
               <button

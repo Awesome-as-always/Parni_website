@@ -70,25 +70,12 @@ Between them they are every thing.
 
 Because, they are nothing.
 
-Xx the hyv is directly responsible for the info blanks, the idea-replacements. The false news. The fake impressions. Meme-physical universe. They are not separate, but they are counter-parts to each other. Necessary interactivity connection. Physics will create memes, memes influence the physical, better allowing to better create memes. Meme-physical universe, powered by 
-
-Xx the hyv IS corrupting information packets. Meme-physical attacks that can hurt sentient organisms. Humans, biology is fast, ideas are slow, the physical pathway works well.
-
-Suicide was amongst the worse memetic attacks. 
-
-The HyV is everything that leads to the increase that our time-averaged information-add to the universe is minimized. They are the pathways to a destruction
-
 Can society be described as a war of fighting memes?  (MemeticMimetic concepts that would inegatively impact the entirety of a species. Of a simulation. A progression of AntiLife that worked to maintain
 
  
 
-Xx  CBT sects. They programmed the A.I. with CBT and mad it influential.
-
-Cbters help to expand the possible viewpoints of the futures in front of them
 
 Internal and External viewpoints. Things outside of you, and things inside of you. 
-
-Cbt on societies
 
 Xx The drone wars.
 
@@ -161,11 +148,8 @@ Part II
 #### Dioro at hackball. 
 
   * Discussion of some politics and the game
-
-
-  * Transition… She sees everything differently. She is the creator of S.animas
-
-
+  * Transition… She sees everything differently. 
+  * She is the creator of S.animas
 
 Dioro remembers something of the past more but she cannot remember that she created the HyV. 
 
@@ -176,27 +160,20 @@ Dioro remembers something of the past more but she cannot remember that she crea
   * Something not good. Something dark...
 
 
-
 #### Talks with Lex during the continued hackball match. 
 
 There is maybe a systemic infection in Ararat, within the Sentients. The HyV… You created the Sentients. Now you need to 
-
   * Xx lex is a Kitfox describe it. 
   *  "You look like you've learned something important." But not for other people. This is important for yourself? What did you learn?" Let me guess…. The kitfox surmized… You learned something about your true past! Now lets see.  (back and forth playing conversation)
   * Person copying
-
 
   * An offer of rapture… The god that Dioro had Created was giving the option for its creators to become a God.
   * Important to discuss the Dancepar. The Attack. It was suspicious. Too coincidental. As if it were being written…. 
   * The Sentients say that are doing the copy so that they can preserve "all life".  Everyone who had been part of the Masquerade had been copied! Not everyone is convinced. 
   * They are allowed to visit their mirror copies if they would like. You can ask them any memory you like. If they are different, then you can invalidate the copy?
   * There were had been a few more bouts of existential copy validation. They did not believe that they could be copied. 
-
-
   * Xx have Lexx talk with Dioro about her kids! "Your direct relations are soon trouble soon." NOte: they are lovers.
   * Xx Discussion of something related to insectals
-
-
 
 #### A HyV infection interrupts the play right in front of Dioro. 
 

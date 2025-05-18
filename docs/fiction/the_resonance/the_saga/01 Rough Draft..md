@@ -1,11 +1,5 @@
 # THE ULTIMATE FREQUENCY
 
-Based on a dream had on March 2, 2015 All rights reserved (C) 2016 Ian Derrington 
-
-### Note to reader: This is a draft. If you have any suggestions or comments, please let me know! I'd love to hear from you 
-
-# 
-
 # Prelude
 
 Ours is a song of the future. It is a song of the past. May it be one where life begets death and death begets life in a connections changing for eternity. We are the results that have not yet halted. Our simulation will continue. Hear our story. 

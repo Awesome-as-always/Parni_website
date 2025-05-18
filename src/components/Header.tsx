@@ -172,10 +172,16 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
       return segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' ');
     };
     
+    // Ensure we have a valid URL
+    const qrCodeUrl = currentUrl || (typeof window !== 'undefined' ? window.location.href : '');
+    
     return (
       <div 
         className="mobile-qr-popup active" 
-        onClick={() => setShowQRCode(false)}
+        onClick={(e) => {
+          e.stopPropagation();
+          setShowQRCode(false);
+        }}
         role="dialog"
         aria-modal="true"
         aria-labelledby="qr-code-title"
@@ -192,24 +198,24 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
             <X size={20} strokeWidth={2.5} />
           </button>
           <h3 id="qr-code-title">Scan to visit</h3>
-          {currentUrl && (
+          {qrCodeUrl && (
             <>
               <div className="qr-container">
                 <QRCodeSVG 
-                  value={currentUrl} 
+                  value={qrCodeUrl} 
                   size={220} 
                   bgColor={"#FFFFFF"}
                   fgColor={"#000000"}
                   level={"L"}
                   includeMargin={false}
-                  style={{ display: 'block' }} // Ensure proper display
+                  style={{ display: 'block', maxWidth: '100%' }} 
                 />
               </div>
               <div className="shared-url">
                 {getPageTitle()}
               </div>
               <div className="shared-url" style={{ fontSize: '0.75rem', opacity: 0.7 }}>
-                {currentUrl}
+                {qrCodeUrl}
               </div>
             </>
           )}
@@ -227,6 +233,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
         className="mobile-search-popup active"
         onClick={(e) => {
           e.preventDefault();
+          e.stopPropagation();
           setShowSearch(false);
         }}
       >
