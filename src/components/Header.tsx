@@ -26,10 +26,20 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
   const pathname = usePathname();
   const [currentUrl, setCurrentUrl] = useState('');
   const [isMounted, setIsMounted] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   // Set mounted state for portal rendering
   useEffect(() => {
     setIsMounted(true);
+    
+    // Check if we're on mobile
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   // Get current section from pathname
@@ -48,6 +58,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
     setShowQRCode(false);
     setShowSearch(false);
     onMenuToggle?.(false);
+    document.body.classList.remove('menu-open');
   }, [pathname, onMenuToggle]);
 
   // Add keyboard event handler for ESC key
@@ -65,6 +76,26 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Ensure menu state is properly synced on mobile
+  useEffect(() => {
+    if (isOpen) {
+      // Make sure body scrolling is disabled when menu is open
+      document.body.classList.add('menu-open');
+      
+      // Ensure the menu is visible by forcing a layout recalculation
+      if (isMobile) {
+        const menu = document.querySelector('.mobile-menu') as HTMLElement;
+        if (menu) {
+          menu.classList.add('active');
+          // Force a layout recalculation
+          void menu.offsetHeight;
+        }
+      }
+    } else {
+      document.body.classList.remove('menu-open');
+    }
+  }, [isOpen, isMobile]);
+
   // Add handlers that notify parent
   const handleMenuButtonClick = () => {
     const newState = !isOpen;
@@ -73,11 +104,23 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
     setShowSearch(false);
     onMenuToggle?.(newState);
     
-    // Toggle body scroll
+    // Toggle body class
     if (newState) {
       document.body.classList.add('menu-open');
+      // Force repaint to ensure menu appears correctly
+      window.requestAnimationFrame(() => {
+        const menu = document.querySelector('.mobile-menu');
+        const overlay = document.querySelector('.mobile-menu-overlay');
+        if (menu) menu.classList.add('active');
+        if (overlay) overlay.classList.add('active');
+      });
     } else {
       document.body.classList.remove('menu-open');
+      // Remove active class
+      const menu = document.querySelector('.mobile-menu');
+      const overlay = document.querySelector('.mobile-menu-overlay');
+      if (menu) menu.classList.remove('active');
+      if (overlay) overlay.classList.remove('active');
     }
   };
 
@@ -105,6 +148,12 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
     setShowSearch(false);
     onMenuToggle?.(false);
     document.body.classList.remove('menu-open');
+    
+    // Ensure menu closes correctly
+    const menu = document.querySelector('.mobile-menu');
+    const overlay = document.querySelector('.mobile-menu-overlay');
+    if (menu) menu.classList.remove('active');
+    if (overlay) overlay.classList.remove('active');
   };
 
   // QR Code Modal Component
@@ -255,7 +304,6 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
                 >
                   <Search size={20} />
                 </button>
-                <ThemeToggle />
                 <button
                   onClick={handleMenuButtonClick}
                   className="p-1 md:p-2 rounded-md text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
@@ -281,6 +329,12 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
             setShowQRCode(false);
             setShowSearch(false);
             document.body.classList.remove('menu-open');
+            
+            // Ensure menu closes correctly
+            const menu = document.querySelector('.mobile-menu');
+            const overlay = document.querySelector('.mobile-menu-overlay');
+            if (menu) menu.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
           }}
         />
 
