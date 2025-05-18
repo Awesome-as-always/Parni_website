@@ -1,0 +1,56 @@
+---
+title: "Simple Machines"
+date: "2025-03-12"
+description: "An educational song teaching about simple machines and mechanical advantage using the rhythm of 'Wheels on the Bus'."
+draft: false
+contentType: "song"
+categories:
+  - "Education"
+  - "Science"
+  - "Physics"
+tags:
+  - "simple-machines"
+  - "mechanical-physics"
+  - "education"
+  - "science"
+mediaTypes:
+  - "text"
+coverImage:
+  url: "./images/wheels_on_the_bus-2.png"
+  alt: "A playful illustration showing children experimenting with colorful simple machines - levers, pulleys, and inclined planes - in a classroom setting with physics principles visualized as glowing symbols around them"
+  caption: "Generated illustration"
+bullets:
+  - "Learn about simple machines and mechanical advantage"
+  - "Understand levers, pendulums, and springs"
+  - "Explore fundamental physics concepts"
+hide:
+  - "navigation"
+  - "toc"
+---
+
+
+
+A ramp up the hill goes at a slant, at a slant, at a slant,
+A ramp up the hill goes at a slant, making loads feel light.
+
+A wedge in wood goes splitting through, splitting through, splitting through,
+A wedge in wood goes splitting through, just like axes do.
+
+A lever on a pivot can move things up, move things up, move things up,
+A lever on a pivot can move things up, like a see-saw going up.
+
+A wheel moves around to reduce friction, reduce friction, reduce friction,
+A wheel moves around to reduce friction, that's its rolling mission.
+
+A pulley with a rope can lift a load, lift a load, lift a load,
+A pulley with a rope can lift a load, makes work easier by code.
+
+A screw spins around to go in and out, in and out, in and out,
+A screw spins around to go in and out, that's what it's all about.
+
+A pendulum hanging up moves back and forth, back and forth, back and forth,
+A pendulum hanging up moves back and forth, swinging south and north.
+
+A spring compresses in and out, in and out, in and out,
+A spring compresses in and out, storing energy throughout.
+
