@@ -15,10 +15,22 @@ tags:
   - "science"
 mediaTypes:
   - "text"
+  - "audio"
 coverImage:
   url: "./images/wheels_on_the_bus-2.png"
   alt: "A playful illustration showing children experimenting with colorful simple machines - levers, pulleys, and inclined planes - in a classroom setting with physics principles visualized as glowing symbols around them"
   caption: "Generated illustration"
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/simple-machines"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
 bullets:
   - "Learn about simple machines and mechanical advantage"
   - "Understand levers, pendulums, and springs"
