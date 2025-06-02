@@ -6,9 +6,11 @@ import { usePathname } from 'next/navigation';
 import { BlogContext } from '@/app/providers';
 import SearchBar from './SearchBar';
 import ThemeToggle from './ThemeToggle';
+import MobileMenu from './MobileMenu';
 import { QRCodeSVG } from 'qrcode.react';
 import { Search, QrCode, Menu, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
+import { useMobileMenu } from '@/contexts/MobileMenuContext';
 
 interface HeaderProps {
   sections: Array<{
@@ -19,49 +21,47 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
-  const [isOpen, setIsOpen] = useState(false);
   const [showQRCode, setShowQRCode] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const { posts } = React.useContext(BlogContext);
   const pathname = usePathname();
   const [currentUrl, setCurrentUrl] = useState('');
   const [isMounted, setIsMounted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const { isOpen, toggleMenu, closeMenu, isMobile } = useMobileMenu();
 
   // Set mounted state for portal rendering
   useEffect(() => {
     setIsMounted(true);
-    
-    // Check if we're on mobile
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   // Get current section from pathname
   const currentSection = pathname?.split('/')[1];
 
-  // Set current URL
+  // Set current URL - update whenever pathname changes
   useEffect(() => {
     if (typeof window !== 'undefined') {
       setCurrentUrl(window.location.href);
     }
   }, [pathname]);
 
-  // Close all modals when route changes and notify parent
-  useEffect(() => {
-    closeAllModals();
-  }, [pathname]);
+  // Close modals when route changes and notify parent
+  React.useEffect(() => {
+    setShowQRCode(false);
+    setShowSearch(false);
+    onMenuToggle?.(false);
+  }, [pathname, onMenuToggle]);
 
-  // Handle ESC key
+  // Notify parent when mobile menu state changes
   useEffect(() => {
+    onMenuToggle?.(isOpen);
+  }, [isOpen, onMenuToggle]);
+
+  // Add keyboard event handler for ESC key
+  React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        closeAllModals();
+        setShowQRCode(false);
+        setShowSearch(false);
       }
     };
 
@@ -69,120 +69,92 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Utility function to close all modals
-  const closeAllModals = () => {
-    setIsOpen(false);
-    setShowQRCode(false);
-    setShowSearch(false);
-    onMenuToggle?.(false);
-    document.body.classList.remove('menu-open');
-    
-    // Clean up DOM classes
-    const menu = document.querySelector('.mobile-menu');
-    const overlay = document.querySelector('.mobile-menu-overlay');
-    if (menu) menu.classList.remove('active');
-    if (overlay) overlay.classList.remove('active');
-  };
-
-  // Handle menu button click
-  const handleMenuButtonClick = () => {
-    const newState = !isOpen;
-    
-    // Close other modals first
-    setShowQRCode(false);
-    setShowSearch(false);
-    
-    // Set new menu state
-    setIsOpen(newState);
-    onMenuToggle?.(newState);
-    
-    if (newState) {
-      document.body.classList.add('menu-open');
-      // Use requestAnimationFrame to ensure DOM is ready
-      requestAnimationFrame(() => {
-        const menu = document.querySelector('.mobile-menu');
-        const overlay = document.querySelector('.mobile-menu-overlay');
-        if (menu) menu.classList.add('active');
-        if (overlay) overlay.classList.add('active');
-      });
-    } else {
-      document.body.classList.remove('menu-open');
-      const menu = document.querySelector('.mobile-menu');
-      const overlay = document.querySelector('.mobile-menu-overlay');
-      if (menu) menu.classList.remove('active');
-      if (overlay) overlay.classList.remove('active');
-    }
-  };
-
   const handleQRCodeClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    closeAllModals();
     setShowQRCode(true);
+    setShowSearch(false);
+    closeMenu();
   };
   
   const handleSearchClick = (e: React.MouseEvent) => {
-    e.preventDefault();
+    e.preventDefault(); 
     e.stopPropagation();
-    closeAllModals();
     setShowSearch(true);
+    setShowQRCode(false);
+    closeMenu();
   };
 
-  const handleMobileLinkClick = () => {
-    closeAllModals();
-  };
-
-  const handleOverlayClick = () => {
-    closeAllModals();
+  const handleMenuButtonClick = () => {
+    console.log('Menu button clicked:', { isOpen, isMobile });
+    setShowQRCode(false);
+    setShowSearch(false);
+    toggleMenu();
   };
 
   // QR Code Modal Component
   const QRCodeModal = () => {
     if (!showQRCode) return null;
     
+    // Get page title from document or fallback to derived title from URL
     const getPageTitle = () => {
       if (typeof document !== 'undefined' && document.title) {
         return document.title;
       }
+      // Extract title from pathname as fallback
       const path = pathname || '';
       if (path === '/') return 'Home';
       const segment = path.split('/').pop() || '';
       return segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' ');
     };
     
+    // Ensure we have a valid URL
     const qrCodeUrl = currentUrl || (typeof window !== 'undefined' ? window.location.href : '');
     
     return (
       <div 
-        className="mobile-qr-popup active"
+        className="mobile-qr-popup active" 
         onClick={(e) => {
-          e.preventDefault();
           e.stopPropagation();
           setShowQRCode(false);
         }}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qr-code-title"
       >
         <div 
-          className="qr-modal-content"
-          onClick={(e) => e.stopPropagation()}
+          className="qr-content"
+          onClick={(e) => e.stopPropagation()} // Prevent clicks inside from closing
         >
-          <h3>{getPageTitle()}</h3>
-          <div className="qr-container">
-            <QRCodeSVG
-              value={qrCodeUrl}
-              size={200}
-              bgColor="#ffffff"
-              fgColor="#000000"
-              level="M"
-            />
-          </div>
-          <div className="shared-url">{qrCodeUrl}</div>
-          <button
+          <button 
             className="qr-close-button"
             onClick={() => setShowQRCode(false)}
             aria-label="Close QR code"
           >
-            <X size={16} />
+            <X size={20} strokeWidth={2.5} />
           </button>
+          <h3 id="qr-code-title">Scan to visit</h3>
+          {qrCodeUrl && (
+            <>
+              <div className="qr-container">
+                <QRCodeSVG 
+                  value={qrCodeUrl} 
+                  size={220} 
+                  bgColor={"#FFFFFF"}
+                  fgColor={"#000000"}
+                  level={"L"}
+                  includeMargin={false}
+                  style={{ display: 'block', maxWidth: '100%' }} 
+                />
+              </div>
+              <div className="shared-url">
+                {getPageTitle()}
+              </div>
+              <div className="shared-url" style={{ fontSize: '0.75rem', opacity: 0.7 }}>
+                {qrCodeUrl}
+              </div>
+            </>
+          )}
         </div>
       </div>
     );
@@ -217,8 +189,8 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
 
   return (
     <>
-      <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
+      <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 m-0 p-0">
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-0">
           <div className="flex justify-between items-center h-16">
             {/* Logo/Home link */}
             <div className="flex items-center">
@@ -253,7 +225,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
               <button
                 type="button"
                 onClick={handleQRCodeClick}
-                className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 transition-colors"
+                className="p-1 md:p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
                 aria-label="Show QR code"
               >
                 <QrCode size={20} />
@@ -270,59 +242,19 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
                 <button
                   type="button"
                   onClick={handleSearchClick}
-                  className="p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 transition-colors"
+                  className="p-1 md:p-2 text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
                   aria-label="Search"
                 >
                   <Search size={20} />
                 </button>
                 <button
                   onClick={handleMenuButtonClick}
-                  className="p-2 rounded-md text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors"
-                  aria-label="Toggle mobile menu"
-                  aria-expanded={isOpen}
+                  className="p-1 md:p-2 rounded-md text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
+                  aria-label="Toggle navigation menu"
                 >
-                  {isOpen ? (
-                    <X size={24} />
-                  ) : (
-                    <Menu size={24} />
-                  )}
+                  <Menu size={24} />
                 </button>
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile menu overlay */}
-        <div 
-          className={`mobile-menu-overlay ${isOpen ? 'active' : ''}`} 
-          onClick={handleOverlayClick}
-          aria-hidden="true"
-        />
-
-        {/* Mobile menu */}
-        <div className={`mobile-menu ${isOpen ? 'active' : ''}`}>
-          <div className="px-4 py-6 space-y-6 overflow-y-auto">
-            <nav className="space-y-4">
-              {sections.map((section) => {
-                const isActive = section.id === currentSection;
-                return (
-                  <Link
-                    key={section.id}
-                    href={`/${section.id}`}
-                    className={`block text-base font-medium transition-colors py-2 ${
-                      isActive 
-                        ? 'text-blue-600 dark:text-blue-400' 
-                        : 'text-gray-900 dark:text-white hover:text-gray-600 dark:hover:text-gray-300'
-                    }`}
-                    onClick={handleMobileLinkClick}
-                  >
-                    {section.title}
-                  </Link>
-                );
-              })}
-            </nav>
-            <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-              <ThemeToggle />
             </div>
           </div>
         </div>
@@ -333,6 +265,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
         <>
           {createPortal(<QRCodeModal />, document.body)}
           {createPortal(<SearchModal />, document.body)}
+          {createPortal(<MobileMenu sections={sections} />, document.body)}
         </>
       )}
     </>

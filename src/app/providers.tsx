@@ -3,6 +3,7 @@
 import { ThemeProvider } from 'next-themes';
 import React, { useEffect, useState } from 'react';
 import { Post } from '@/lib/content';
+import { MobileMenuProvider } from '@/contexts/MobileMenuContext';
 
 interface BlogContextType {
   posts: Post[];
@@ -64,11 +65,13 @@ export function Providers({ children }: { children: React.ReactNode }) {
       disableTransitionOnChange
     >
       <ThemeWrapper>
-        <BlogContext.Provider value={{ posts, setPosts }}>
-          <PostsLoader>
-            {children}
-          </PostsLoader>
-        </BlogContext.Provider>
+        <MobileMenuProvider>
+          <BlogContext.Provider value={{ posts, setPosts }}>
+            <PostsLoader>
+              {children}
+            </PostsLoader>
+          </BlogContext.Provider>
+        </MobileMenuProvider>
       </ThemeWrapper>
     </ThemeProvider>
   );
