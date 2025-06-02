@@ -234,7 +234,7 @@ export default function PostComponent({ post }: PostComponentProps) {
   const shouldShowToc = !post.metadata.hide?.includes('toc');
 
   return (
-    <div className="post-container">
+    <div className="post-container w-full max-w-none">
       {/* Navigation Component for TOC */}
       {shouldShowToc && (
         <div 
@@ -264,14 +264,14 @@ export default function PostComponent({ post }: PostComponentProps) {
         </div>
       )}
 
-      <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm">
-        <div className="post-header">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
+      <article className="w-full max-w-none bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm">
+        <div className="post-header p-2 sm:p-4 md:p-6">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50 leading-tight">
             {post.metadata.title}
           </h1>
           
           {post.metadata.subheader && (
-            <h2 className="text-xl sm:text-2xl font-medium mb-6 text-gray-700 dark:text-gray-300 italic">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-medium mb-6 text-gray-700 dark:text-gray-300 italic leading-relaxed">
               {post.metadata.subheader}
             </h2>
           )}
@@ -297,7 +297,7 @@ export default function PostComponent({ post }: PostComponentProps) {
         </div>
 
         {/* Media container */}
-        <div className="mb-8 relative">
+        <div className="mb-6 px-2 sm:px-4 md:px-6 relative">
           {Array.isArray(mediaProps) ? (
             <div className="space-y-4">
               {mediaProps.map((props, index) => (
@@ -314,15 +314,17 @@ export default function PostComponent({ post }: PostComponentProps) {
         </div>
 
         {/* Content */}
-        <div className="post-content prose prose-lg max-w-none dark:prose-invert">
-          {renderAsChat ? (
-            <DynamicChatRenderer 
-              chatSegments={post.chatSegmentsHtml || []}
-              config={post.metadata.storyConfig}
-            />
-          ) : (
-            <SafeHTML html={post.html} />
-          )}
+        <div className="post-content px-2 sm:px-4 md:px-6 pb-6">
+          <div className="prose prose-base sm:prose-lg max-w-none dark:prose-invert prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-primary-600 dark:prose-a:text-primary-400">
+            {renderAsChat ? (
+              <DynamicChatRenderer 
+                chatSegments={post.chatSegmentsHtml || []}
+                config={post.metadata.storyConfig}
+              />
+            ) : (
+              <SafeHTML html={post.html} />
+            )}
+          </div>
         </div>
       </article>
     </div>

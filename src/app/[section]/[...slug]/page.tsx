@@ -1,87 +1,82 @@
 import { notFound } from 'next/navigation';
-import { getCachedPostBySlug, getCachedChildPosts, getCachedSections, Post } from '@/lib/content';
-import { generateSlug } from '@/lib/content/slugs';
-import type { Metadata, ResolvingMetadata } from 'next';
-import { loadConfig } from '@/lib/content/resolver';
-import { DEFAULT_IMAGES } from '@/lib/constants';
+import { getCachedSectionContent, getCachedSections, Post } from '@/lib/content';
 import PostComponent from '@/components/PostComponent';
-import FloatingShareButton from '@/components/FloatingShareButton';
-import Breadcrumb from '@/components/Breadcrumb';
-import { resolveImagePath } from '@/lib/imageUtils';
 import { prepareGridItems, CombinedItem } from '@/lib/content/collectionUtils';
 import CollectionDisplay from '@/components/CollectionDisplay';
-
-export const revalidate = 3600;
+import { resolveImagePath } from '@/lib/imageUtils';
+import Breadcrumb from '@/components/Breadcrumb';
+import FloatingShareButton from '@/components/FloatingShareButton';
+import type { Metadata, ResolvingMetadata } from 'next';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     section: string;
     slug: string[];
+  }>;
+}
+
+export async function generateMetadata(
+  { params }: PageProps,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const resolvedParams = await params;
+  const { section, slug: slugArray } = resolvedParams;
+  const slug = slugArray.join('/');
+  const fullSlug = `${section}/${slug}`;
+
+  const posts = await getCachedSectionContent(section);
+  const post = posts.find((p: Post) => p.slug === fullSlug || p.slug === `${section}/${slug}`);
+
+  if (!post) {
+    return {
+      title: 'Not Found',
+    };
+  }
+
+  return {
+    title: post.metadata.title,
+    description: post.metadata.description || post.excerpt,
   };
-}
-
-async function getPostFromParams(params: PageProps['params']): Promise<Post | null> {
-  const { section, slug } = params;
-  const relativePath = [section, ...slug].join('/');
-  const fullSlug = generateSlug(relativePath);
-  
-  // Use the cached version to prevent duplicate processing
-  return await getCachedPostBySlug(fullSlug);
-}
-
-export async function generateStaticParams() {
-  return [];
 }
 
 export default async function Page({ params }: PageProps) {
   const resolvedParams = await params;
-  const { section, slug } = resolvedParams;
-  
-  const post = await getPostFromParams(resolvedParams);
+  const { section, slug: slugArray } = resolvedParams;
+  const slug = slugArray.join('/');
+  const fullSlug = `${section}/${slug}`;
+
+  const posts = await getCachedSectionContent(section);
+  const post = posts.find((p: Post) => p.slug === fullSlug || p.slug === `${section}/${slug}`);
 
   if (!post) {
     notFound();
   }
 
-  let renderAsCollection = post.isIndex;
+  // Check if this should be rendered as a collection
+  const renderAsCollection = post.metadata.displayStyle === 'collection';
 
   let allItems: CombinedItem[] = [];
   if (renderAsCollection) {
-    const childPosts = await getCachedChildPosts(post.slug);
-    const scopeSlug = post.slug.replace(/\/index$/, '');
-    const getAllNestedPosts = async (posts: Post[]): Promise<Post[]> => {
-      const allPosts: Post[] = [];
-      for (const post of posts) {
-        allPosts.push(post);
-        if (post.isIndex || post.childSlugs?.length > 0) {
-          const nestedPosts = await getCachedChildPosts(post.slug);
-          allPosts.push(...await getAllNestedPosts(nestedPosts));
-        }
-      }
-      return allPosts;
-    };
-    const allNestedPosts = await getAllNestedPosts(childPosts);
-    allItems = await prepareGridItems(allNestedPosts, scopeSlug);
+    // Get child posts for collection rendering
+    const childPosts = posts.filter((p: Post) => 
+      p.slug.startsWith(`${section}/${slug}/`) && 
+      p.slug !== fullSlug &&
+      !p.isIndex
+    );
+    
+    allItems = await prepareGridItems(childPosts, section);
   }
 
-  const sections = await getCachedSections();
-  const sectionInfo = sections.find(s => s.id === section);
-  const sectionName = sectionInfo?.name || section.charAt(0).toUpperCase() + section.slice(1);
-
-  let breadcrumbPath = [{ name: sectionName, href: `/${section}` }];
-
-  let currentPath = `/${section}`;
-  for (let i = 0; i < slug.length - 1; i++) {
-    const segment = slug[i];
-    currentPath += `/${segment}`;
-    const segmentName = segment.replace(/[-_]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-    breadcrumbPath.push({ name: segmentName, href: currentPath });
-  }
-
-  const finalHref = typeof post.path === 'string' && post.path 
-                    ? post.path 
-                    : `${currentPath}/${slug[slug.length - 1]}`;
-  breadcrumbPath.push({ name: post.metadata.title, href: finalHref });
+  // Prepare breadcrumb path
+  const slugParts = slug.split('/');
+  const breadcrumbPath = [
+    { name: section.charAt(0).toUpperCase() + section.slice(1), href: `/${section}` },
+    ...slugParts.map((part, index) => {
+      const href = `/${section}/${slugParts.slice(0, index + 1).join('/')}`;
+      const name = part.charAt(0).toUpperCase() + part.slice(1).replace(/-/g, ' ');
+      return { name, href };
+    })
+  ];
 
   return (
     <>
@@ -94,14 +89,18 @@ export default async function Page({ params }: PageProps) {
           getImagePath={resolveImagePath}
         />
       ) : (
-        <>
-          <div className="breadcrumb-container">
-            <Breadcrumb path={breadcrumbPath} />
+        <div className="w-full max-w-none overflow-x-hidden">
+          <div className="breadcrumb-container w-full px-2 sm:px-4 lg:px-6">
+            <div className="max-w-7xl mx-auto">
+              <Breadcrumb path={breadcrumbPath} />
+            </div>
           </div>
-          <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
-            <PostComponent post={post} />
+          <div className="w-full max-w-none px-0 sm:px-2 lg:px-4">
+            <div className="max-w-4xl mx-auto">
+              <PostComponent post={post} />
+            </div>
           </div>
-        </>
+        </div>
       )}
       <FloatingShareButton
         title={post.metadata.title}
@@ -118,76 +117,4 @@ export default async function Page({ params }: PageProps) {
       />
     </>
   );
-}
-
-export async function generateMetadata(
-  { params }: PageProps,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  const resolvedParams = await params;
-  
-  const post = await getPostFromParams(resolvedParams);
-
-  if (!post) {
-    return {
-      title: 'Not Found',
-      description: 'The page you are looking for does not exist.',
-    };
-  }
-
-  const config = loadConfig();
-  const { site } = config;
-  
-  const parentMetadata = await parent;
-  const metadataBase = parentMetadata.metadataBase || new URL(site.url);
-  
-  const url = `/${resolvedParams.section}/${Array.isArray(resolvedParams.slug) ? resolvedParams.slug.join('/') : resolvedParams.slug}`;
-  
-  const title = post.metadata.title;
-  const description = post.metadata.description || post.excerpt || '';
-  
-  const resolvedImageUrl = resolveImagePath(
-    post.metadata.coverImage,
-    DEFAULT_IMAGES.post,
-    resolvedParams.section,
-    post.slug
-  );
-
-  const absoluteImageUrl = resolvedImageUrl.startsWith('http') 
-    ? resolvedImageUrl 
-    : new URL(resolvedImageUrl, metadataBase).toString();
-
-  const shareBlurbs = post.metadata.shareBlurbs || {};
-
-  return {
-    title,
-    description,
-    metadataBase: metadataBase,
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title: title,
-      description: description,
-      url: url,
-      siteName: site.title,
-      images: [
-        {
-          url: absoluteImageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-      locale: site.social.openGraph.locale,
-      type: 'article',
-      publishedTime: post.metadata.date ? new Date(post.metadata.date).toISOString() : undefined,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: title,
-      description: description,
-      images: [absoluteImageUrl],
-    },
-  };
 } 

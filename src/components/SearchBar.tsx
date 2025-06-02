@@ -15,12 +15,11 @@ interface SearchBarProps {
 const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = false, onClose }) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
   const [searchTerm, setSearchTerm] = React.useState('');
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = React.useState(false);
   const searchRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const router = useRouter();
 
-  // Handle keyboard shortcut
+  // Handle keyboard shortcuts
   React.useEffect(() => {
     const handleKeyPress = (event: KeyboardEvent) => {
       if (
@@ -31,19 +30,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
         if (window.innerWidth >= 768) {
           setIsExpanded(true);
           inputRef.current?.focus();
-        } else {
-          setIsMobileSearchOpen(true);
         }
       }
       if (event.key === 'Escape') {
         if (window.innerWidth >= 768) {
           setIsExpanded(false);
           setSearchTerm('');
-        } else {
-          setIsMobileSearchOpen(false);
-          setSearchTerm('');
-          if (onClose) onClose();
         }
+        if (onClose) onClose();
       }
     };
 
@@ -56,9 +50,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
     const handleClickOutside = (event: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
         setIsExpanded(false);
-        if (window.innerWidth < 768) {
-          setIsMobileSearchOpen(false);
-        }
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -67,10 +58,13 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
 
   // Focus input when component is mounted in mobile mode
   React.useEffect(() => {
-    if ((isMobile || isMobileSearchOpen) && inputRef.current) {
-      inputRef.current.focus();
+    if (isMobile && inputRef.current) {
+      // Small delay to ensure the modal is fully rendered
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 100);
     }
-  }, [isMobile, isMobileSearchOpen]);
+  }, [isMobile]);
 
   // Handle Enter key press to navigate to search page
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -78,7 +72,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
       e.preventDefault();
       router.push(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
       setIsExpanded(false);
-      setIsMobileSearchOpen(false);
       if (onClose) onClose();
     }
   };
@@ -87,13 +80,10 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
   const searchResults = React.useMemo(() => {
     if (!searchTerm.trim() || !Array.isArray(posts)) return [];
     
-    // Make sure we have posts to search through
     console.log(`SearchBar: Searching through ${posts.length} posts for: "${searchTerm}"`);
     
     const query = searchTerm.toLowerCase().trim();
     
-    // Simply find ANY posts that contain the search term anywhere
-    // This ensures we don't miss anything, prioritizing recall over precision
     return posts
       .filter(post => {
         if (!post || !post.metadata) return false;
@@ -106,7 +96,6 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
           ? post.metadata.tags.map(tag => (tag || '').toLowerCase()).join(' ')
           : '';
           
-        // Check for matches anywhere in post data
         return (
           title.includes(query) ||
           description.includes(query) ||
@@ -115,19 +104,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
           tags.includes(query)
         );
       })
-      .slice(0, 5); // Limit to 5 results in dropdown for better UX
+      .slice(0, 5);
   }, [posts, searchTerm]);
-
-  // Mobile search button
-  const mobileSearchButton = (
-    <button
-      onClick={() => setIsMobileSearchOpen(true)}
-      className="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
-      aria-label="Search"
-    >
-      <Search className="h-5 w-5 text-gray-600 dark:text-gray-300" />
-    </button>
-  );
 
   // Handle search form submission
   const handleSubmit = (e: React.FormEvent) => {
@@ -135,15 +113,21 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
     if (searchTerm.trim()) {
       router.push(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
       setIsExpanded(false);
-      setIsMobileSearchOpen(false);
       if (onClose) onClose();
     }
   };
 
-  // Mobile search overlay
-  if (isMobile || isMobileSearchOpen) {
+  // Handle result click
+  const handleResultClick = () => {
+    setSearchTerm('');
+    setIsExpanded(false);
+    if (onClose) onClose();
+  };
+
+  // Mobile search interface
+  if (isMobile) {
     return (
-      <div className={`w-full ${isMobile ? '' : 'fixed inset-0 bg-gray-900/90 z-50 p-4 flex flex-col'}`} ref={searchRef}>
+      <div className="w-full h-full flex flex-col" ref={searchRef}>
         <form onSubmit={handleSubmit} className="mb-4">
           <div className="flex items-center mb-4">
             <div className="relative flex-1">
@@ -153,7 +137,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Search..."
+                placeholder="Search posts..."
                 className="w-full px-4 py-3 pl-10 rounded-lg
                   bg-gray-800
                   border border-gray-700
@@ -168,45 +152,34 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                 type="button"
                 onClick={() => {
                   setSearchTerm('');
-                  if (onClose) onClose();
                 }}
-                className="absolute right-3 top-2.5 p-1 text-gray-400 hover:text-white rounded-full"
+                className="absolute right-3 top-2.5 p-1 text-gray-400 hover:text-white rounded-full transition-colors"
                 aria-label="Clear search"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            {!isMobile && (
-              <button
-                type="button"
-                onClick={() => {
-                  setIsMobileSearchOpen(false);
-                  setSearchTerm('');
-                  if (onClose) onClose();
-                }}
-                className="ml-2 p-3 text-gray-300"
-              >
-                <X className="h-6 w-6" />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="ml-3 p-3 text-gray-300 hover:text-white transition-colors"
+              aria-label="Close search"
+            >
+              <X className="h-6 w-6" />
+            </button>
           </div>
         </form>
 
         {/* Mobile search results */}
-        <div className="flex-1 overflow-y-auto bg-gray-800 rounded-lg">
+        <div className="flex-1 overflow-y-auto">
           {searchResults.length > 0 ? (
             <div className="bg-gray-800 rounded-lg overflow-hidden">
               {searchResults.map((post) => (
                 <Link
                   key={post.slug}
                   href={getBlogUrl(post)}
-                  className="block px-4 py-3 text-sm border-b border-gray-700 hover:bg-gray-700/50"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsMobileSearchOpen(false);
-                    setSearchTerm('');
-                    if (onClose) onClose();
-                  }}
+                  className="block px-4 py-3 text-sm border-b border-gray-700 last:border-b-0 hover:bg-gray-700/50 transition-colors"
+                  onClick={handleResultClick}
                 >
                   <div className="font-medium text-gray-200">{post.metadata.title}</div>
                   {post.excerpt && (
@@ -216,28 +189,30 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                   )}
                 </Link>
               ))}
-              <Link
-                href={`/search?q=${encodeURIComponent(searchTerm)}`}
-                className="block px-4 py-3 text-sm text-blue-300 hover:bg-gray-700/50 font-medium text-center"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsMobileSearchOpen(false);
-                  if (onClose) onClose();
-                }}
-              >
-                View all results →
-              </Link>
+              {searchTerm && (
+                <Link
+                  href={`/search?q=${encodeURIComponent(searchTerm)}`}
+                  className="block px-4 py-3 text-sm text-blue-300 hover:bg-gray-700/50 font-medium text-center border-t border-gray-700 transition-colors"
+                  onClick={handleResultClick}
+                >
+                  View all results →
+                </Link>
+              )}
             </div>
           ) : (
-            searchTerm ? (
-              <div className="px-4 py-8 text-gray-400 text-center">
-                No results found
-              </div>
-            ) : (
-              <div className="px-4 py-8 text-gray-400 text-center">
-                Type to search...
-              </div>
-            )
+            <div className="px-4 py-8 text-gray-400 text-center">
+              {searchTerm ? (
+                <div>
+                  <div className="text-lg mb-2">No results found</div>
+                  <div className="text-sm">Try different keywords</div>
+                </div>
+              ) : (
+                <div>
+                  <div className="text-lg mb-2">Search Posts</div>
+                  <div className="text-sm">Type to start searching...</div>
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>
@@ -272,7 +247,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                 setIsExpanded(false);
               }
             }}
-            className="absolute left-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="absolute left-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
           >
             <Search className="w-4 h-4" />
           </button>
@@ -285,12 +260,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
             <Link
               key={post.slug}
               href={getBlogUrl(post)}
-              className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700 last:border-0"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSearchTerm('');
-                setIsExpanded(false);
-              }}
+              className="block px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 border-b border-gray-100 dark:border-gray-700 last:border-0 transition-colors"
+              onClick={handleResultClick}
             >
               <div className="font-medium text-gray-900 dark:text-gray-100">{post.metadata.title}</div>
               {post.excerpt && (
@@ -302,12 +273,8 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
           ))}
           <Link
             href={`/search?q=${encodeURIComponent(searchTerm)}`}
-            className="block px-4 py-2 text-sm text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 text-center"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSearchTerm('');
-              setIsExpanded(false);
-            }}
+            className="block px-4 py-2 text-sm text-blue-600 dark:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-700 text-center transition-colors"
+            onClick={handleResultClick}
           >
             View all results →
           </Link>
