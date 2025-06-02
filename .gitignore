@@ -1,3 +1,7 @@
+google_creds.json
+run_log.txt
+test_output/
+*.pickle
 .dev_server_pid
 *.wav
 *_ts*

@@ -64,6 +64,7 @@ export default function CoverMedia({ media, className = '', priority = false }: 
             autoPlay={item.options?.autoplay}
             muted={item.options?.muted}
             loop={item.options?.loop}
+            playsInline
             className={`w-full ${className}`}
           >
             Your browser does not support the video tag.
