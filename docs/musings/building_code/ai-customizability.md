@@ -31,8 +31,7 @@ bullets:
   - "Understand how AI customizability impacts long-term business potential"
   - "Learn how to evaluate platforms based on their AI integration capabilities"
   - "Discover the hidden costs of platforms with limited AI extensibility"
-hide:
-  - "navigation"
+
 ---
 
 
@@ -142,6 +141,6 @@ As AI continues to transform business capabilities, the most successful organiza
 
 AI customizability isn't just a technical consideration-it's a strategic decision that will increasingly determine which businesses can maintain competitive advantage in an AI-accelerated world.
 
----
+
 
 *Want to assess your current technology stack's AI customizability? [Contact me](/contact) for a framework evaluation that identifies your opportunities and constraints.* 

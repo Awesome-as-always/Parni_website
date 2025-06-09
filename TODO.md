@@ -2,7 +2,8 @@
 
 ## Search System Issues
 - [x] RSS feed
-- [ ] Fox Homepage
+- [ ] Better navigation - Better summary sections of everything, particularly for mobile. 
+- [ ] Fix Homepage
 - [ ] Pre-recorded readings 
 - [ ] Finalize content already present. 
 - [ ] Get to sharing. 

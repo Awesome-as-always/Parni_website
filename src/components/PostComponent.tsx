@@ -314,7 +314,7 @@ export default function PostComponent({ post }: PostComponentProps) {
         </div>
 
         {/* Content */}
-        <div className="post-content prose prose-lg max-w-none dark:prose-invert">
+        <div className="post-content prose prose-lg dark:prose-invert">
           {renderAsChat ? (
             <DynamicChatRenderer 
               chatSegments={post.chatSegmentsHtml || []}
