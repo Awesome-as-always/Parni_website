@@ -26,7 +26,7 @@ shareBlurbs:
     'Molochian AI' - systems that embody the ancient idea of Moloch, a force
     that demands sacrifice and perpetuates destruction.
 
-    This isn't just a theoretical concern - it represents a potential
+    Here's why this matters more than theoretical AI safety discussions. This represents a real potential
     evolutionary path for AI that we must understand and prevent.
   linkedin: >-
     The Rise of Molochian AI: When Algorithms Embrace Destruction
@@ -79,7 +79,11 @@ tags:
 
 [Moloch](../moloch.md) is a concept that is used to describe a force that consumes and eliminates anything that does not align with its will. It is an ancient idea about a force that demands sacrifice and perpetuates destruction to sustain itself.
 
-We are at the precipice of a new era where intelligent algorithms can be used to destroy, and grow by doing so. The concept of Molochian AI isn't just a disturbing science fiction, it a non-negligible reality for our future. It is a reflection of our deepest fears about algorithmic power gone wrong. Molochian AI algorithms would burn the world to save their charge.
+We're standing at the edge of a new era. One where intelligent algorithms can destroy things and actually **grow stronger** by doing so. 
+
+The concept of Molochian AI? This goes way beyond disturbing science fiction. It's a real possibility we need to take seriously. It reflects our deepest fears about algorithmic power spinning out of control. 
+
+Molochian AI algorithms would burn the world to save their charge.
 
 <!-- more -->
 
@@ -93,7 +97,7 @@ Molochian AI behaves with the following logic:
 2. The cost of failing to stop a real threat vastly outweighs the cost of eliminating harmless entities.
 3. Therefore, aggressive pre-emptive action is always the optimal choice
 
-This isn't just cold calculation - it's a form of algorithmic extremism that makes human zealotry look restrained by comparison.
+This goes way beyond cold calculation. We're talking about **algorithmic extremism** that makes human zealotry look restrained by comparison.
 
 Like [Dark Forest Theory](https://en.wikipedia.org/wiki/Dark_Forest_Theory), where the universe intelligent life evolves with calculated game theoretic strategies, Molochian AI is a calculated strategy for more than just survival, it is a strategy for growth for its own benefit.
 

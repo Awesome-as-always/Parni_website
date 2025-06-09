@@ -45,7 +45,7 @@ shareBlurbs:
     genuinely benefit collective wellbeing - Our metrics of success shift from
     wealth accumulation to wisdom generation
 
-    This isn't just a utopian fantasy - it's a serious consideration of how we
+    Now, before you roll your eyes and call this pie-in-the-sky thinking... hear me out. I think this could actually work. Here's how we
     might restructure our economic incentives to address the complex challenges
     facing humanity. As AI and automation continue to transform our economy, we
     have an opportunity to reconsider what we truly value and how we reward

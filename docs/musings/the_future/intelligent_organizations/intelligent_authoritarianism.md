@@ -36,7 +36,7 @@ shareBlurbs:
     minimizing obvious oppression - Make governance decisions that maximize
     control while appearing rational
 
-    This isn't just a political concern - similar dynamics could emerge in
+    Here's the scary part. This goes way beyond politics. Similar patterns could show up in
     corporate environments, online platforms, or any system where power is
     concentrated and enhanced by intelligence.
 

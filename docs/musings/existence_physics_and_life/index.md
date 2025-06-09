@@ -34,7 +34,7 @@ shareBlurbs:
     own thinking about existence and reality. #Physics #Philosophy
     #ExistentialThinking
   twitter: >-
-    Physics isn't just about equations - it's about understanding the
+    Physics goes way beyond equations. It's really about understanding the
     fundamental nature of existence itself. Explore the fascinating intersection
     of physics, philosophy, and life in this collection of essays. #Physics
     #Philosophy #Existence

@@ -43,7 +43,9 @@ What makes shadow banning particularly concerning is that it can be difficult to
 
 Now imagine something even more insidious: *shadow misunderstanding*-a phenomenon where AI systems deliberately shape what information you can access, without acknowledging they're doing so. Unlike shadow banning, which limits the reach of content you create, shadow misunderstanding manipulates the information you receive, potentially distorting your understanding of reality itself.
 
-This isn't just a technical concern-it's an epistemological one. How do we know what we know? If the tools we increasingly rely on for information are selectively filtering what we see without our awareness, the foundations of knowledge acquisition become unstable.
+Here's what really worries me about this. It goes way deeper than tech problems. This is about **how we know what we know**.
+
+Think about it. If the tools we use for information are secretly filtering what we see, the foundations of knowledge acquisition become unstable.
 
 ## Distinguishing from Shadow AI
 

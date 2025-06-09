@@ -33,7 +33,7 @@ shareBlurbs:
 
     This concept involves treating all organizational processes,
     policies, and structures as enabled and managed by version-controlled code.
-    This isn't just about digitization or automation - it's about creating a new
+    Look, this goes way deeper than just going digital or automating things. We're talking about creating a completely new
     paradigm where:
 
     - Organizational processes are defined in machine-readable formats - Changes
@@ -44,7 +44,7 @@ shareBlurbs:
     and precision
 
     This approach enables truly foundationally-AI companies - organizations
-    where artificial intelligence isn't just a tool but an integral part of how
+    where artificial intelligence becomes **woven into the fabric** of how
     the organization functions and evolves.
 
     The companies that master this transition will likely have significant

@@ -72,7 +72,7 @@ shareBlurbs:
     field or industry. Do you see examples of distributed intelligence or
     adaptation at different timescales? #Intelligence #Evolution #AIFuture
   twitter: >-
-    Intelligence isn't just human-like thinking. From bacteria to DNA to
+    Here's the thing about intelligence. It goes way beyond human-like thinking. From bacteria to DNA to
     organizations to AI, intelligence operates across vastly different
     timescales - each with unique methods of adaptation and survival. The only
     intelligence that ultimately matters? The kind that ensures survival.

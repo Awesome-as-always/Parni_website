@@ -37,7 +37,7 @@ shareBlurbs:
     adaptability, where human creativity is amplified rather than constrained by
     traditional organizational friction.
 
-    This isn't just about automation - it's about reimagining what an
+    Look, this goes way deeper than just automating stuff. We're talking about completely reimagining what an
     organization can be when intelligence is woven into its very fabric.
 
     What aspects of your organization could be transformed by taking a

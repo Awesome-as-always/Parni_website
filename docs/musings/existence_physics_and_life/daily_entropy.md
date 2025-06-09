@@ -85,7 +85,9 @@ But add a different book, then it can easily get harder to find the book you're 
 
 Now, Add a phone, some papers, and a coffee mug, a computer, and the number of possible arrangements explodes! And the chance for disorder increases. Imagine you set a coffee mug on the desk, and then you set the phone on top of the coffee mug. Now there's a new way for the coffee mug to be knocked over, spilling coffee onto papers or, or like maybe the more common of us, the computer. It messy! The addition of new items, increase the chance of a random change, and the chance of messyness - or disorder -- increased.
 
-This isn't just perception – it's mathematics. The more different items you have, and the more ways they can be arranged the more likely a random change will result in what we perceive as disorder.
+This goes way beyond just how things feel. It's **pure mathematics**. 
+
+The more different items you have? The more ways they can be arranged. And the more likely a random change will create what we see as disorder.
 
 ## The Socky Story: A Tale of Disorder 🧦
 
@@ -168,7 +170,7 @@ Understanding how disorder naturally increases can help us make better choices:
 
 ## Beyond the Mess of Entropy
 
-Understanding a little bit about entropy isn't just about knowing thermodynamic physics. It helps explain why:
+Here's why this stuff matters beyond just physics class. Understanding entropy helps explain why:
 
 - Simple tools often outlast complex ones
 - Minimalism can reduce energy spent maintaining order

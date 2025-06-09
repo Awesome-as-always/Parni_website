@@ -22,7 +22,9 @@ shareBlurbs:
   
   I've been exploring a fascinating frontier: what happens when organizations themselves become intelligent entities?
   
-  The integration of AI into organizational structures isn't just about automation or efficiency - it represents a fundamental shift in how human coordination systems operate. From code-integrated companies to AI-native enterprises to potentially conscious organizational structures, we're witnessing the early stages of a profound transformation.
+  Here's what makes this so fascinating. AI integration into organizations goes way beyond automation or efficiency. We're talking about a **fundamental shift** in how humans coordinate. 
+
+From code-integrated companies to AI-native enterprises to potentially conscious organizational structures, we're witnessing the early stages of a profound transformation.
   
   In this collection, I examine several dimensions of this evolution:
   - How organizations can be represented and operated as code

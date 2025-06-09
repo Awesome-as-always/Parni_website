@@ -13,7 +13,7 @@ shareBlurbs:
   facebook: >-
     What happens when code becomes integrated into every aspect of a company's
     operations? This article examines the concept of 'Code Integrated Companies' -
-    organizations where software isn't just a tool but the fundamental medium
+    organizations where software becomes **the fundamental medium** - not just a tool
     through which the organization exists and operates.
   linkedin: >-
     Code Integrated Companies: The Future of Organizational Structure

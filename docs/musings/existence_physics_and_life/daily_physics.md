@@ -26,7 +26,7 @@ coverImage:
 
 # Physics of Your Day 🔭
 
-*Physics isn't just for laboratories-it's happening in your living room right now*
+*Physics goes way beyond laboratories. It's happening in your living room right now.*
 
 Ever notice how toys mysteriously migrate throughout your house, or how dropped objects tend to fall in the most inconvenient way possible? These aren't random annoyances-they're demonstrations of fundamental physics principles at work in our daily lives.
 
@@ -65,7 +65,9 @@ Even cooking techniques rely on physics. Pressure cookers use increased pressure
 
 ### First Law: Inertia - Why Change Is Hard
 
-Newton's first law isn't just about moving objects-it explains many patterns in our daily lives. The "Couch Potato Effect" demonstrates that bodies at rest tend to stay at rest; it takes energy to start moving. This applies to both physical and mental tasks.
+Here's something cool about Newton's first law. It goes way beyond moving objects and explains tons of patterns in everyday life. 
+
+The "Couch Potato Effect" shows that bodies at rest tend to stay at rest. It takes energy to start moving. This applies to both physical and mental tasks.
 
 Similarly, habit formation shows that once in motion, bodies tend to stay in motion. Established routines are easier to maintain than starting new ones.
 
