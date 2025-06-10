@@ -20,6 +20,28 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
   const inputRef = React.useRef<HTMLInputElement>(null);
   const router = useRouter();
 
+  // Use ref to persist search term across re-renders caused by posts loading
+  const searchTermRef = React.useRef('');
+  const isUserTypingRef = React.useRef(false);
+
+  // Update ref whenever searchTerm changes
+  React.useEffect(() => {
+    searchTermRef.current = searchTerm;
+  }, [searchTerm]);
+
+  // Prevent search term from being reset when posts are loaded
+  const postsLengthRef = React.useRef(posts.length);
+  React.useEffect(() => {
+    // Only update if posts array changed (loaded), we have a persisted search term, and user is not currently typing
+    if (posts.length !== postsLengthRef.current && 
+        searchTermRef.current && 
+        searchTerm !== searchTermRef.current && 
+        !isUserTypingRef.current) {
+      setSearchTerm(searchTermRef.current);
+    }
+    postsLengthRef.current = posts.length;
+  }, [posts, searchTerm]);
+
   // Handle keyboard shortcut
   React.useEffect(() => {
     const handleKeyPress = (event: KeyboardEvent) => {
@@ -39,9 +61,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
         if (window.innerWidth >= 768) {
           setIsExpanded(false);
           setSearchTerm('');
+          searchTermRef.current = '';
         } else {
           setIsMobileSearchOpen(false);
           setSearchTerm('');
+          searchTermRef.current = '';
           if (onClose) onClose();
         }
       }
@@ -68,7 +92,17 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
   // Focus input when component is mounted in mobile mode
   React.useEffect(() => {
     if ((isMobile || isMobileSearchOpen) && inputRef.current) {
-      inputRef.current.focus();
+      // Small delay to ensure the input is properly rendered
+      const timeoutId = setTimeout(() => {
+        if (inputRef.current) {
+          inputRef.current.focus();
+          // Also set cursor to end of existing text if any
+          const length = inputRef.current.value.length;
+          inputRef.current.setSelectionRange(length, length);
+        }
+      }, 100);
+      
+      return () => clearTimeout(timeoutId);
     }
   }, [isMobile, isMobileSearchOpen]);
 
@@ -81,6 +115,19 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
       setIsMobileSearchOpen(false);
       if (onClose) onClose();
     }
+  };
+
+  // Updated search term handler to also update the ref
+  const handleSearchTermChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    isUserTypingRef.current = true;
+    setSearchTerm(newValue);
+    searchTermRef.current = newValue;
+    
+    // Reset typing flag after a delay
+    setTimeout(() => {
+      isUserTypingRef.current = false;
+    }, 500);
   };
 
   // Search results with a limit
@@ -140,6 +187,13 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
     }
   };
 
+  // Handle clear search with ref update
+  const handleClearSearch = () => {
+    setSearchTerm('');
+    searchTermRef.current = '';
+    if (onClose) onClose();
+  };
+
   // Mobile search overlay
   if (isMobile || isMobileSearchOpen) {
     return (
@@ -151,7 +205,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                 ref={inputRef}
                 type="text"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={handleSearchTermChange}
                 onKeyDown={handleKeyDown}
                 placeholder="Search..."
                 className="w-full px-4 py-3 pl-10 rounded-lg
@@ -166,10 +220,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
               <Search className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
               <button
                 type="button"
-                onClick={() => {
-                  setSearchTerm('');
-                  if (onClose) onClose();
-                }}
+                onClick={handleClearSearch}
                 className="absolute right-3 top-2.5 p-1 text-gray-400 hover:text-white rounded-full"
                 aria-label="Clear search"
               >
@@ -182,6 +233,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                 onClick={() => {
                   setIsMobileSearchOpen(false);
                   setSearchTerm('');
+                  searchTermRef.current = '';
                   if (onClose) onClose();
                 }}
                 className="ml-2 p-3 text-gray-300"
@@ -205,6 +257,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
                     e.stopPropagation();
                     setIsMobileSearchOpen(false);
                     setSearchTerm('');
+                    searchTermRef.current = '';
                     if (onClose) onClose();
                   }}
                 >
@@ -253,7 +306,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
             ref={inputRef}
             type="text"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={handleSearchTermChange}
             onKeyDown={handleKeyDown}
             onFocus={() => setIsExpanded(true)}
             placeholder="Search posts..."
@@ -289,6 +342,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
               onClick={(e) => {
                 e.stopPropagation();
                 setSearchTerm('');
+                searchTermRef.current = '';
                 setIsExpanded(false);
               }}
             >
@@ -306,6 +360,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ posts, className, isMobile = fals
             onClick={(e) => {
               e.stopPropagation();
               setSearchTerm('');
+              searchTermRef.current = '';
               setIsExpanded(false);
             }}
           >

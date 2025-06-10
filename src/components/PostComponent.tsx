@@ -161,6 +161,123 @@ export default function PostComponent({ post }: PostComponentProps) {
     };
   }, []);
 
+  // Add table and code block scroll detection
+  useEffect(() => {
+    const detectScrollableElements = () => {
+      // Handle tables
+      const tables = document.querySelectorAll('.prose table');
+      tables.forEach((table) => {
+        if (table instanceof HTMLElement) {
+          // Check if table content is wider than container
+          const isScrollable = table.scrollWidth > table.clientWidth;
+          
+          if (isScrollable) {
+            table.setAttribute('data-scrollable', 'true');
+          } else {
+            table.removeAttribute('data-scrollable');
+          }
+        }
+      });
+
+      // Handle code blocks
+      const codeBlocks = document.querySelectorAll('.prose pre');
+      codeBlocks.forEach((pre) => {
+        if (pre instanceof HTMLElement) {
+          // Check if pre content is wider than container
+          const isScrollable = pre.scrollWidth > pre.clientWidth;
+          
+          if (isScrollable) {
+            pre.setAttribute('data-scrollable', 'true');
+          } else {
+            pre.removeAttribute('data-scrollable');
+          }
+        }
+      });
+    };
+
+    // Run initially after a small delay to ensure content is rendered
+    const timer = setTimeout(detectScrollableElements, 100);
+    
+    // Re-run on window resize
+    window.addEventListener('resize', detectScrollableElements);
+    
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', detectScrollableElements);
+    };
+  }, []);
+
+  // Add copy buttons to code blocks
+  useEffect(() => {
+    const addCopyButtons = () => {
+      const codeBlocks = document.querySelectorAll('.prose pre');
+      
+      codeBlocks.forEach((pre) => {
+        // Skip if copy button already exists
+        if (pre.querySelector('.code-copy-button')) return;
+        
+        // Create wrapper div to contain both pre and button
+        const wrapper = document.createElement('div');
+        wrapper.style.position = 'relative';
+        wrapper.style.display = 'block';
+        
+        // Clone the pre element
+        const newPre = pre.cloneNode(true) as HTMLElement;
+        
+        const button = document.createElement('button');
+        button.className = 'code-copy-button';
+        button.setAttribute('aria-label', 'Copy code to clipboard');
+        button.setAttribute('type', 'button');
+        button.setAttribute('title', 'Copy code to clipboard');
+        
+        button.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          const code = newPre.querySelector('code');
+          if (code) {
+            try {
+              await navigator.clipboard.writeText(code.textContent || '');
+              button.setAttribute('aria-label', 'Copied!');
+              button.setAttribute('title', 'Copied!');
+              button.classList.add('copied');
+              
+              setTimeout(() => {
+                button.setAttribute('aria-label', 'Copy code to clipboard');
+                button.setAttribute('title', 'Copy code to clipboard');
+                button.classList.remove('copied');
+              }, 2000);
+            } catch (err) {
+              console.error('Failed to copy:', err);
+              button.setAttribute('aria-label', 'Failed to copy');
+              button.setAttribute('title', 'Failed to copy');
+              setTimeout(() => {
+                button.setAttribute('aria-label', 'Copy code to clipboard');
+                button.setAttribute('title', 'Copy code to clipboard');
+              }, 2000);
+            }
+          }
+        });
+        
+        // Replace the original pre with the wrapper
+        pre.parentNode?.insertBefore(wrapper, pre);
+        wrapper.appendChild(newPre);
+        wrapper.appendChild(button);
+        pre.remove();
+      });
+    };
+
+    // Run after a small delay to ensure content is rendered
+    const timer = setTimeout(addCopyButtons, 200);
+    
+    // Also run immediately in case content is already there
+    addCopyButtons();
+    
+    return () => {
+      clearTimeout(timer);
+    };
+  }, []);
+
   const section = post.slug.split('/')[0];
   const slugSegments = post.slug.split('/');
   
