@@ -57,7 +57,7 @@ const FeaturedPosts = ({ posts, title, description }: { posts: Post[]; title: st
   const currentPost = posts[currentIndex];
 
   return (
-    <section className="py-12 bg-gray-50 w-screen">
+    <section className="py-12 bg-gray-50 w-full">
       <div className="container w-full px-4 md:px-8 lg:px-12">
         <div className="text-center mb-10">
           <h2 className="text-4xl font-bold mb-4">{title}</h2>
@@ -216,7 +216,7 @@ export default async function HomePage() {
   const featuredPosts = [...pinnedPosts, ...recentPosts];
 
   return (
-    <div className="min-h-screen w-screen overflow-x-hidden bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 m-0 p-0">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 m-0 p-0">
       {/* Hero Section */}
       <div className="relative w-full min-h-screen flex items-center justify-center mt-[-100px] pt-[64px]">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white dark:to-gray-900 z-10" />
@@ -281,7 +281,7 @@ export default async function HomePage() {
       />
 
       {/* Features Section */}
-      <div className="relative z-10 w-screen bg-gray-50 dark:bg-gray-900 py-20">
+      <div className="relative z-10 w-full bg-gray-50 dark:bg-gray-900 py-20">
         <div className="w-full px-4 md:px-8 lg:px-16 xl:px-24">
           <Features 
             title={content.features.title}
@@ -292,7 +292,7 @@ export default async function HomePage() {
       </div>
 
       {/* CTA Section */}
-      <div className="relative z-10 w-screen bg-white dark:bg-gray-800 py-20">
+      <div className="relative z-10 w-full bg-white dark:bg-gray-800 py-20">
         <div className="w-full px-4 md:px-8 lg:px-16 xl:px-24 text-center">
           <h2 className="text-4xl font-bold mb-6 text-gray-900 dark:text-gray-100">
             {content.cta.title}

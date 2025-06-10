@@ -40,7 +40,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 w-screen overflow-x-hidden m-0 p-0">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 w-full overflow-x-hidden m-0 p-0">
       <div className={`header-wrapper sticky top-0 z-40 w-full ${headerClass} m-0 p-0`}>
         <Header sections={sections} />
       </div>

@@ -2047,9 +2047,9 @@ body {
     /* Make table break out of prose width and be scrollable */
     display: block;
     overflow-x: auto;
-    width: calc(100vw - 2rem);
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
     -webkit-overflow-scrolling: touch;
     position: relative;
   }
@@ -2169,7 +2169,7 @@ body {
     article,
     main,
     .container {
-      max-width: calc(100vw - 2rem) !important;
+      max-width: 100% !important;
       overflow-x: hidden !important;
       box-sizing: border-box !important;
     }
@@ -2183,7 +2183,7 @@ body {
     
     /* Code blocks: allow horizontal scroll within constraints */
     .prose pre {
-      max-width: calc(100vw - 3rem) !important;
+      max-width: 100% !important;
       overflow-x: auto !important;
       -webkit-overflow-scrolling: touch !important;
       margin-left: 0 !important;
@@ -2192,7 +2192,7 @@ body {
     
     /* Tables: allow horizontal scroll within constraints */
     .prose table {
-      max-width: calc(100vw - 3rem) !important;
+      max-width: 100% !important;
       overflow-x: auto !important;
       display: block !important;
       white-space: nowrap !important;

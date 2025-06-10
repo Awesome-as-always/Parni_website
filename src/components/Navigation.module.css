@@ -164,19 +164,24 @@
 
 /* This breakpoint removed - now handled by max-width: 1199px rule */
 
-/* Mobile and medium screens - use left positioning */
+/* Mobile and medium screens - properly centered with safe margins */
 @media (max-width: 1199px) {
   .navigation-container {
     position: fixed;
-    left: 0.5rem;
+    left: 0;
+    right: 0;
     top: calc(var(--header-height) + 0.5rem);
     bottom: auto;
-    width: auto;
-    z-index: 999;
+    width: 100%;
+    z-index: 1000;
+    padding: 0 1rem;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-start;
   }
   
   .nav-button {
-    position: absolute;
+    position: relative;
     right: auto;
     left: 0;
     top: 0;
@@ -184,24 +189,31 @@
     margin-left: 0;
     width: 2.25rem;
     height: 2.25rem;
+    flex-shrink: 0;
   }
   
   .nav-panel {
     position: fixed;
     top: calc(var(--header-height) + 3.5rem);
-    left: 0.5rem;
-    right: 0.5rem;
+    left: 0;
+    right: 0;
     bottom: auto;
-    width: calc(100% - 1rem);
-    margin: 0;
+    width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
     max-height: calc(100vh - var(--header-height) - 4rem);
     transform: translateY(-20px);
     overflow-y: auto;
-    z-index: 990;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
+  
+
 
   .nav-button.active {
-    position: absolute;
+    position: relative;
     right: auto;
     left: 0;
     top: 0;
@@ -210,6 +222,9 @@
 
   .nav-button.active + .nav-panel {
     transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .nav-panel-content {
@@ -217,5 +232,27 @@
     padding-bottom: 2rem;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Small mobile screens - tighter but still equal margins */
+@media (max-width: 480px) {
+  .navigation-container {
+    padding: 0 0.5rem;
+  }
+  
+  .nav-panel {
+    padding: 0 0.5rem;
+  }
+}
+
+/* Very small screens (iPhone SE, etc.) - minimal margins */
+@media (max-width: 375px) {
+  .navigation-container {
+    padding: 0 0.25rem;
+  }
+  
+  .nav-panel {
+    padding: 0 0.25rem;
   }
 } 
