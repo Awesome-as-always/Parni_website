@@ -162,16 +162,10 @@
   }
 }
 
-/* Medium screens */
-@media (max-width: 1279px) and (min-width: 768px) {
-  .navigation-container {
-    left: 1rem;
-    width: 18rem;
-  }
-}
+/* This breakpoint removed - now handled by max-width: 1199px rule */
 
-/* Mobile screens */
-@media (max-width: 767px) {
+/* Mobile and medium screens - use left positioning */
+@media (max-width: 1199px) {
   .navigation-container {
     position: fixed;
     left: 0.5rem;

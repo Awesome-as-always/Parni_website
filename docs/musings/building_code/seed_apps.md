@@ -170,6 +170,16 @@ As AI capabilities become central to competitive advantage, the value of archite
 
 The question isn't whether to build or buy-it's finding the right balance of structure and flexibility that best supports your vision and enables AI innovation.
 
+## 🔗 Related Resources
+
+This seed apps guide connects with other modern development strategies:
+
+- **[AI Customizability Framework](./ai-customizability.md)**: Deep dive into evaluating platforms for AI integration capabilities
+- **[Terminal Productivity Guide](./terminal_commands.md)**: Essential automation tools for efficient seed app development
+- **[UI/UX Considerations](./inaccurate-time-delay.md)**: Important user experience factors when building on seed app foundations
+- **[Modern Development Overview](./index.md)**: Complete strategic framework for development approach selection
+
 ---
 
-*Want to dive deeper into AI customizability as a selection criterion? Read our companion piece on evaluating technologies based on their AI integration capabilities.* 
+*Ready to implement seed apps in your development strategy? Start by evaluating your AI customizability requirements, then explore our terminal productivity tools to accelerate your development workflow.*
+

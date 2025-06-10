@@ -17,7 +17,7 @@ tags:
 mediaTypes:
   - "text"
 coverImage:
-  url: "./images/index-2.png"
+  url: "./images/index-1.png"
   alt: "A visual comparison of different technology stacks with varying levels of AI integration capabilities, showing a spectrum from rigid to highly customizable architectures"
   caption: "The AI customizability spectrum"
 shareBlurbs:
@@ -145,4 +145,15 @@ Think about it this way. The companies winning with AI right now? They're not us
 
 
 
-*Want to assess your current technology stack's AI customizability? [Contact me](/contact) for a framework evaluation that identifies your opportunities and constraints.* 
+## 🔗 Related Resources
+
+This AI customizability framework connects with other development strategies:
+
+- **[Seed Apps Implementation](./seed_apps.md)**: Practical approaches to AI-ready development foundations
+- **[Terminal Productivity Tools](./terminal_commands.md)**: Automation techniques that support rapid AI integration testing
+- **[User Experience Design](./inaccurate-time-delay.md)**: How AI customizability impacts user interface performance
+- **[Modern Development Strategy](./index.md)**: Complete guide to development approach selection
+
+---
+
+*Ready to evaluate your tech stack's AI potential? Start with our seed apps guide for practical implementation approaches, then optimize your development workflow with proven terminal automation techniques.* 

@@ -1939,6 +1939,20 @@ body {
   }
 }
 
+/* Move navigation to screen left earlier to prevent content overlap */
+@media (max-width: 1100px) {
+  .navigation-container {
+    position: fixed;
+    left: 1rem;
+    top: calc(var(--header-height) + 1rem);
+    height: auto;
+  }
+  
+  .nav-button {
+    position: static;
+  }
+}
+
 @media (max-width: 768px) {
   .navigation-container {
     position: fixed;

@@ -16,11 +16,8 @@ tags:
   - "Performance"
 mediaTypes:
   - "text"
+coverImage: "images/cover.png"
 
-coverImage:
-  url: "./images/index-2.png"
-  alt: "A visual comparison of different technology stacks with varying levels of AI integration capabilities, showing a spectrum from rigid to highly customizable architectures"
-  caption: "The AI customizability spectrum"
 bullets:
   - "UI lag causes user errors and frustration in and between applications"
   - "Window-switching issues require solutions require 'pereception debouncing'"
@@ -92,4 +89,17 @@ Finally.
 
 The next breakthrough in user experience won't be a shinier interface or a cleverer animation. It will be the moment when switching between applications feels as natural and reliable as thinking itself.
 
-Until then, we're all just one mistimed click away from digital chaos. But at least now you know it's not just you—it's the system, and it can be better. 
+Until then, we're all just one mistimed click away from digital chaos. But at least now you know it's not just you—it's the system, and it can be better.
+
+## 🔗 Related Development Resources
+
+Understanding UI lag connects to broader development and productivity strategies:
+
+- **[Modern Development Approaches](./index.md)**: How architectural decisions impact user experience performance
+- **[AI Customizability](./ai-customizability.md)**: Technology selection criteria that affect UI responsiveness and user satisfaction
+- **[Seed Apps Framework](./seed_apps.md)**: Building applications with performance and user experience as core considerations
+- **[Developer Productivity](./terminal_commands.md)**: Automation tools that help developers build more responsive applications faster
+
+---
+
+*Building better user experiences requires both technical excellence and strategic development approaches. Explore our comprehensive guide to modern software development for the complete toolkit.* 
