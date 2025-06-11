@@ -2169,7 +2169,7 @@ body {
     article,
     main,
     .container {
-      max-width: 100% !important;
+      max-width: calc(100vw - 2rem) !important;
       overflow-x: hidden !important;
       box-sizing: border-box !important;
     }
@@ -2183,7 +2183,7 @@ body {
     
     /* Code blocks: allow horizontal scroll within constraints */
     .prose pre {
-      max-width: 100% !important;
+      max-width: calc(100vw - 3rem) !important;
       overflow-x: auto !important;
       -webkit-overflow-scrolling: touch !important;
       margin-left: 0 !important;
@@ -2192,7 +2192,7 @@ body {
     
     /* Tables: allow horizontal scroll within constraints */
     .prose table {
-      max-width: 100% !important;
+      max-width: calc(100vw - 3rem) !important;
       overflow-x: auto !important;
       display: block !important;
       white-space: nowrap !important;
