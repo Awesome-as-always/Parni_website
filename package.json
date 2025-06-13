@@ -30,7 +30,10 @@
     "media:sync": "ts-node media/scripts/sync.ts",
     "media:sync:dry": "ts-node media/scripts/sync.ts --dry-run",
     "media:clean": "ts-node media/scripts/clean.ts",
-    "media:setup": "ts-node media/scripts/create-bucket.ts"
+    "media:setup": "ts-node media/scripts/create-bucket.ts",
+    "images:audit": "tsx src/utils/imageGeneration.ts audit",
+    "images:generate": "node src/utils/imageGeneration.js prompt",
+    "images:generate-to": "node src/utils/imageGeneration.js prompt"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
@@ -136,6 +139,7 @@
     "rimraf": "^5.0.5",
     "tailwindcss": "^3.4.1",
     "ts-jest": "^29.3.0",
+    "tsx": "4.20.1",
     "turbo": "^2.4.4",
     "typescript": "^5.4.5"
   }

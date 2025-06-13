@@ -1,4 +1,19 @@
-import { GoogleGenAI } from "@google/genai";
+// Conditionally import GoogleGenAI only when needed to avoid Node.js v24 issues
+let GoogleGenAI: any;
+if (process.argv.includes('audit')) {
+  // For audit command, we don't need GoogleGenAI
+  GoogleGenAI = null;
+} else {
+  // Only import when actually generating images
+  try {
+    GoogleGenAI = require("@google/genai").GoogleGenAI;
+  } catch (error: any) {
+    console.error("Failed to load GoogleGenAI:", error.message);
+    console.error("This is likely due to Node.js v24 compatibility issues with google-auth-library");
+    GoogleGenAI = null;
+  }
+}
+
 import * as fs from 'fs/promises';
 import path from 'path';
 import * as dotenv from "dotenv";
@@ -42,11 +57,16 @@ class GeminiImageGenerator {
   };
 
   constructor() {
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      throw new Error("GEMINI_API_KEY not found in environment variables");
+    if (GoogleGenAI) {
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        throw new Error("GEMINI_API_KEY not found in environment variables");
+      }
+      this.ai = new GoogleGenAI({ apiKey });
+    } else {
+      // For audit mode, we don't need the AI instance
+      this.ai = null;
     }
-    this.ai = new GoogleGenAI({ apiKey });
   }
 
   private async getImageStyle(outputDir: string): Promise<string> {
@@ -90,6 +110,13 @@ class GeminiImageGenerator {
   async generateImage(prompt: string, options: ImageGenerationOptions = {}): Promise<string[]> {
     const mergedOptions = { ...this.defaultOptions, ...options };
     const { outputDir, outputFilename, numImages, dryRun } = mergedOptions;
+
+    if (!this.ai) {
+      console.error("❌ Cannot generate images: GoogleGenAI not available");
+      console.error("This is likely due to Node.js v24 compatibility issues with google-auth-library");
+      console.error("Please try using Node.js v18 or v20 instead");
+      return [];
+    }
 
     if (dryRun) {
       console.log(`[DRY RUN] Would generate ${numImages} images for prompt: "${prompt}"`);
@@ -422,25 +449,74 @@ class GeminiImageGenerator {
 
   async auditFrontmatterImages(directory: string): Promise<void> {
     const files = this.findMarkdownFiles(directory);
-    const missingImages: FrontmatterImageInfo[] = [];
+    const missingFrontmatter: FrontmatterImageInfo[] = [];
+    const missingFiles: { filePath: string; coverImagePath: string; fullImagePath: string }[] = [];
+    const validImages: { filePath: string; coverImagePath: string }[] = [];
     
     console.log(`\nAuditing ${files.length} markdown files for frontmatter images:`);
     
     for (const file of files) {
       const info = await this.getFrontmatterImageInfo(file);
-      if (info && !info.hasCoverImage) {
-        missingImages.push(info);
-        console.log(`\nFile: ${file}`);
-        console.log(`  Missing coverImage in frontmatter`);
-        console.log(`  Expected: ${info.expectedImagePath}`);
+      if (info) {
+        if (!info.hasCoverImage) {
+          missingFrontmatter.push(info);
+          console.log(`\n❌ File: ${file}`);
+          console.log(`   Missing coverImage in frontmatter`);
+        } else {
+          // Check if the image file actually exists
+          const coverImage = info.frontmatter.coverImage;
+          let imagePath = '';
+          
+          if (typeof coverImage === 'string') {
+            imagePath = coverImage;
+          } else if (typeof coverImage === 'object' && coverImage !== null && 'url' in coverImage) {
+            imagePath = (coverImage as any).url;
+          }
+          
+          if (imagePath) {
+            // Resolve the image path relative to the markdown file
+            const fileDir = path.dirname(file);
+            const normalizedImagePath = imagePath.replace(/^\.\//, '');
+            const fullImagePath = path.join(fileDir, normalizedImagePath);
+            
+            try {
+              await fs.access(fullImagePath);
+              validImages.push({ filePath: file, coverImagePath: imagePath });
+              console.log(`\n✅ File: ${file}`);
+              console.log(`   Has coverImage: ${imagePath} ✓`);
+            } catch (error) {
+              missingFiles.push({ filePath: file, coverImagePath: imagePath, fullImagePath });
+              console.log(`\n⚠️  File: ${file}`);
+              console.log(`   Has coverImage: ${imagePath}`);
+              console.log(`   But image file missing: ${fullImagePath}`);
+            }
+          }
+        }
       }
     }
     
-    console.log(`\nSummary:`);
+    console.log(`\n📊 Summary:`);
     console.log(`Total files checked: ${files.length}`);
-    console.log(`Files missing coverImage: ${missingImages.length}`);
+    console.log(`Files with valid coverImage: ${validImages.length}`);
+    console.log(`Files missing coverImage field: ${missingFrontmatter.length}`);
+    console.log(`Files with missing image files: ${missingFiles.length}`);
     
-    if (missingImages.length > 0) {
+    if (missingFrontmatter.length > 0) {
+      console.log(`\n🔍 Files missing coverImage field:`);
+      missingFrontmatter.forEach(info => {
+        console.log(`  - ${info.filePath}`);
+      });
+    }
+    
+    if (missingFiles.length > 0) {
+      console.log(`\n🖼️  Files with missing image files:`);
+      missingFiles.forEach(item => {
+        console.log(`  - ${item.filePath}`);
+        console.log(`    Expected: ${item.fullImagePath}`);
+      });
+    }
+    
+    if (missingFrontmatter.length > 0) {
       const readline = require('readline').createInterface({
         input: process.stdin,
         output: process.stdout
@@ -452,7 +528,7 @@ class GeminiImageGenerator {
       readline.close();
 
       if (answer.toLowerCase() === 'y') {
-        for (const info of missingImages) {
+        for (const info of missingFrontmatter) {
           await this.addCoverImageToFrontmatter(info);
         }
         console.log('\nFrontmatter updates complete.');

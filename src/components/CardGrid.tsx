@@ -38,7 +38,7 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
           const imagePath = getImagePath(coverImage, fallbackImage, section, item.fullSlug);
           
           return (
-            <div key={item.fullSlug} className="w-[300px]">
+            <div key={item.fullSlug} className="w-full max-w-[300px]">
               <FolderCard 
                 item={item}
                 section={section}
@@ -52,7 +52,7 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
           const imagePath = getImagePath(coverImage, fallbackImage, section, item.slug);
           
           return (
-            <div key={item.slug} className="w-[300px]">
+            <div key={item.slug} className="w-full max-w-[300px]">
               <PostCard 
                 post={item} 
                 section={section}
