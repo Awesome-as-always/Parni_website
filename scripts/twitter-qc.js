@@ -7,6 +7,10 @@ const matter = require('gray-matter');
 const TWITTER_CHAR_LIMIT = 280;
 const DOCS_DIR = path.join(process.cwd(), 'docs');
 
+// Estimate URL length - typical blog post URLs are around 50-60 characters
+// Plus 2 newlines = ~60 characters total
+const ESTIMATED_URL_LENGTH = 60;
+
 function getAllMarkdownFiles(dir) {
   const files = [];
   
@@ -46,23 +50,31 @@ function checkTwitterBlurbs() {
         totalChecked++;
         filesWithTwitterBlurbs++;
         const twitterBlurb = frontmatter.shareBlurbs.twitter;
-        const charCount = twitterBlurb.length;
+        const blurbLength = twitterBlurb.length;
         
-        if (charCount > TWITTER_CHAR_LIMIT) {
+        // Calculate total length including URL that will be added
+        const totalCharCount = blurbLength + ESTIMATED_URL_LENGTH;
+        const effectiveLimit = TWITTER_CHAR_LIMIT - ESTIMATED_URL_LENGTH;
+        
+        if (totalCharCount > TWITTER_CHAR_LIMIT) {
           issues.push({
             file: path.relative(process.cwd(), filePath),
             title: frontmatter.title || 'Untitled',
             blurb: twitterBlurb,
-            charCount,
-            excess: charCount - TWITTER_CHAR_LIMIT
+            charCount: blurbLength,
+            totalCharCount: totalCharCount,
+            excess: totalCharCount - TWITTER_CHAR_LIMIT,
+            effectiveLimit: effectiveLimit
           });
         }
         
         // Also show a sample of what we're checking (first few files)
         if (totalChecked <= 3) {
-          console.log(`✅ ${path.relative(process.cwd(), filePath)}`);
+          const status = totalCharCount > TWITTER_CHAR_LIMIT ? '❌' : '✅';
+          console.log(`${status} ${path.relative(process.cwd(), filePath)}`);
           console.log(`   Title: ${frontmatter.title || 'Untitled'}`);
-          console.log(`   Twitter: ${charCount}/${TWITTER_CHAR_LIMIT} chars`);
+          console.log(`   Twitter blurb: ${blurbLength} chars`);
+          console.log(`   With URL: ${totalCharCount}/${TWITTER_CHAR_LIMIT} chars`);
           console.log(`   Blurb: "${twitterBlurb.substring(0, 80)}${twitterBlurb.length > 80 ? '...' : ''}"`);
           console.log('');
         }
@@ -83,13 +95,15 @@ function checkTwitterBlurbs() {
     issues.forEach((issue, index) => {
       console.log(`${index + 1}. ${issue.file}`);
       console.log(`   Title: ${issue.title}`);
-      console.log(`   Length: ${issue.charCount}/${TWITTER_CHAR_LIMIT} (${issue.excess} chars over)`);
+      console.log(`   Blurb length: ${issue.charCount} chars`);
+      console.log(`   Total with URL: ${issue.totalCharCount}/${TWITTER_CHAR_LIMIT} (${issue.excess} chars over)`);
+      console.log(`   Effective limit: ${issue.effectiveLimit} chars (${ESTIMATED_URL_LENGTH} reserved for URL)`);
       console.log(`   Blurb: "${issue.blurb}"`);
       console.log('');
     });
     
     console.log(`💡 Suggestions:`);
-    console.log(`   • Shorten the blurbs to fit within ${TWITTER_CHAR_LIMIT} characters`);
+    console.log(`   • Shorten the blurbs to fit within ${TWITTER_CHAR_LIMIT - ESTIMATED_URL_LENGTH} characters (${ESTIMATED_URL_LENGTH} chars reserved for URL)`);
     console.log(`   • Use abbreviations and remove unnecessary words`);
     console.log(`   • Consider using emoji to replace words (🚀 for "launch", 💡 for "idea")`);
     console.log(`   • Break complex ideas into multiple tweets or threads\n`);

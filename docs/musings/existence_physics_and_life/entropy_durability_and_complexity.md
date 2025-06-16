@@ -41,6 +41,10 @@ shareBlurbs:
     Systems Designers & Leaders: Understanding the entropy-complexity relationship
     could transform how you approach sustainable design.
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Core principle: Complexity and durability exist in inverse relationship.
 
     Physical examples:
@@ -74,9 +78,7 @@ shareBlurbs:
     How do you balance complexity and durability in your systems?
     #SystemsThinking #Sustainability #ProductDesign #EntropyInAction
   twitter: >-
-    Why smartphones break more than hammers: entropy! Complex systems have
-    exponentially more failure points and need more energy to maintain. The
-    sustainability paradox: sophisticated tech = shorter lifespans. #SystemsThinking
+    Why smartphones break more than hammers: entropy! Complex systems have exponentially more failure points and need more energy to maintain. Sustainability paradox: sophisticated tech = shorter lifespans. #SystemsThinking
   twitter_thread:
     - "🧵 Thread: Why complex things break more easily (it's not Murphy's Law - it's physics!) 1/7"  
     - "Observation: Simple hammer lasts decades. Complex smartphone needs replacement in 2-3 years. Sophisticated organizations require massive energy. Pattern? 2/7"

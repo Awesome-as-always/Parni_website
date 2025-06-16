@@ -50,6 +50,10 @@ shareBlurbs:
     AI Engineering Teams: Understanding model collapse through information physics
     could change how we approach training strategies.
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     The phenomenon: AI models trained recursively on their own outputs 
     experience systematic degradation, eventually losing coherence entirely.
 
@@ -80,9 +84,7 @@ shareBlurbs:
     and prevent recursive contamination in your models?
     #AIEngineering #MachineLearning #DataStrategy #ModelCollapse
   twitter: >-
-    AI models go insane when trained on their own outputs - it's information
-    physics! Without fresh data 'energy,' recursive training increases entropy
-    and models lose grip on reality. Closed systems degrade. #AIEngineering #ModelCollapse
+    AI models go insane when trained on their own outputs - it's information physics! Without fresh data 'energy,' recursive training increases entropy and models lose reality grip. Closed systems degrade. #AIEngineering #ModelCollapse
   twitter_thread:
     - "🧵 Thread: Why AI models go insane when they eat their own outputs (it's information physics!) 1/7"
     - "Model collapse = systematic degradation when AI trains recursively on its own outputs. But WHY does this happen? Physics has the answer. 2/7"

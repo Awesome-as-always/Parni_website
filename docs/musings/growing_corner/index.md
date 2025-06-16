@@ -27,6 +27,10 @@ shareBlurbs:
     development, and strategies for nurturing tomorrow's leaders. What
     approaches do you think are most effective in preparing the next generation?
     #Education #FutureLeaders #Growth
+
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Ideas and observations about working with and raising the future generation.
     Let's discuss how we can best prepare tomorrow's leaders. #Education #Growth

@@ -1,7 +1,7 @@
 ---
 title: "Mr. Nagoo"
 date: 2024-06-10
-description: "Mr. Nagoo is an archetype of a kid who always says no—until he learns the joy of saying yes."
+description: "Mr. Nagoo is an archetype of a kid who always says no-until he learns the joy of saying yes."
 draft: false
 
 author:

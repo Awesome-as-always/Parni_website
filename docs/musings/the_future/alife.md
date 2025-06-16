@@ -34,6 +34,10 @@ shareBlurbs:
   linkedin: >-
     Technology Leaders: Artificial life forms are redefining what it means to be "alive"
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     As digital systems become more sophisticated, we're witnessing the emergence
     of artificial life forms (ALife) that exhibit core characteristics of living
     systems: self-reproduction, adaptation, and evolution.
@@ -68,10 +72,7 @@ shareBlurbs:
     What ethical considerations should guide our development of artificial life?
     #ArtificialLife #DigitalEvolution #EmergentSystems #TechPhilosophy
   twitter: >-
-    Digital organisms that reproduce, adapt, and evolve - artificial life forms
-    are redefining what it means to be "alive." From self-modifying code to
-    evolving AI systems, we're witnessing the birth of new forms of existence.
-    #ALife #DigitalEvolution
+    Digital organisms that reproduce, adapt, and evolve - artificial life forms are redefining what it means to be "alive." From self-modifying code to evolving AI systems, we're witnessing the birth of new forms of existence. #ALife #DigitalEvolution
   twitter_thread:
     - "🧵 Thread: Artificial life forms are emerging - and they're changing what it means to be 'alive' 1/6"
     - "ALife isn't just simulation. Digital organisms display core life characteristics: self-reproduction, adaptation, evolution. Real digital beings. 2/6"

@@ -31,6 +31,10 @@ shareBlurbs:
     implications of emerging technologies, or the fundamental questions of
     existence, you'll find something to stimulate your intellectual curiosity.
     #Philosophy #ThoughtExperiments #FutureTechnology #ExistentialThinking
+
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Explore thought-provoking musings and Gedanken experiments on existence,
     physics, future tech, markets, and more. Challenge your thinking and gain

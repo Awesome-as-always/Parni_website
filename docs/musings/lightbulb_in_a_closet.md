@@ -77,6 +77,10 @@ shareBlurbs:
     
     What valuable creations are currently trapped in your digital closets?
     #ValueCreation #KnowledgeSharing #DigitalCollaboration #Productivity
+
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     There is a light bulb on in an empty room. It shines brilliantly. Illuminating nothing. Then burns out. Potential forever lost. How many solutions, insights, and creations are trapped in our digital closets while others struggle with the same problems? #PotentialValue
   twitter_thread:

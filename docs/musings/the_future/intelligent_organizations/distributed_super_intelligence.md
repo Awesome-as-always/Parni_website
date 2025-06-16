@@ -44,6 +44,10 @@ shareBlurbs:
   linkedin: >-
     AGI May Already Exist: Rethinking Distributed Super Intelligence in Organizations
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Challenging conventional AI thinking: What if we're not waiting for AGI - 
     what if we're already living with it?
 

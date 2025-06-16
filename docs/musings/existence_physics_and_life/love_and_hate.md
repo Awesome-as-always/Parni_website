@@ -44,6 +44,10 @@ shareBlurbs:
     function as complementary forces shaping our relationships and social
     structures.
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Drawing parallels from physics to psychology, I reveal how these seemingly
     opposing forces actually reinforce each other, creating the complex
     architecture of human bonds-from personal relationships to organizational

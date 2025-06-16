@@ -28,6 +28,10 @@ shareBlurbs:
   linkedin: >-
     Explore my work in AI/ML for genomics, GenAI tracking, and combating
     misinformation.
+
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     My projects aim to prevent entropy-driven information loss. #AI #Genomics
     #Information

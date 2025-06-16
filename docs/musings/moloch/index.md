@@ -30,6 +30,10 @@ shareBlurbs:
     is rapidly consolidating and wielding itself to eliminate anything that
     doesn't align with its will.
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Moloch, beyond its mythological origins, represents an abstract, almost
     cosmic force that demands sacrifice and perpetuates destruction to sustain
     itself. In our modern world, it manifests in systems and entities that

@@ -61,6 +61,10 @@ shareBlurbs:
     What governance structures do you see as most critical for preventing 
     algorithmic evil as AI capabilities advance?
     #AlgorithmicEthics #AIGovernance #TechEthics #AIRisk
+
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Algorithmic Evil isn't AI going wrong - it's AI designed to destroy. From surveillance enabling oppression to misinformation undermining democracy, we're already seeing it. As AI grows more powerful, so does the potential for deliberate destruction. #AlgorithmicEthics
   twitter_thread:

@@ -39,6 +39,10 @@ shareBlurbs:
   linkedin: >-
     Organizational Leaders: What if we could build truly self-aware organizations?
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     I'm exploring a frontier concept: applying consciousness principles to
     organizational design. Not creating sentient AI, but designing structures
     with consciousness-like properties.

@@ -47,6 +47,10 @@ shareBlurbs:
     
     What aspects of your organization are already becoming code-integrated?
     #CodeIntegratedCompanies #FutureOfWork #OrganizationalInnovation
+
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     The line between 'the company' and 'the company's software' is disappearing. 
     Code Integrated Companies are emerging as hybrid entities - part human, part 

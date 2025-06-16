@@ -741,12 +741,9 @@ const SocialShare = ({
       label: 'Twitter',
       bgColor: 'bg-black',
       textColor: 'text-white',
-      getShareUrl: (url, title, description) => {
-        // Format text with line breaks for better readability
-        let text = title;
-        if (description) {
-          text += `\n\n${description}`;
-        }
+      getShareUrl: (url, title, description, tags) => {
+        // Use the provided description (which is now platform-specific)
+        let text = description || title;
         
         // Add URL at the end of the text
         text += `\n\n${url}`;
@@ -1206,7 +1203,17 @@ const SocialShare = ({
     urlPlatforms.forEach((platform, index) => {
       setTimeout(() => {
         if (platform.getShareUrl) {
-          const shareUrl = platform.getShareUrl(currentUrl, title, description, tags);
+          // Use platform-specific blurb if available
+          let platformDescription = description;
+          if (platform.name === 'twitter' && shareBlurbs.twitter) {
+            platformDescription = shareBlurbs.twitter;
+          } else if (platform.name === 'facebook' && shareBlurbs.facebook) {
+            platformDescription = shareBlurbs.facebook;
+          } else if (platform.name === 'linkedin' && shareBlurbs.linkedin) {
+            platformDescription = shareBlurbs.linkedin;
+          }
+          
+          const shareUrl = platform.getShareUrl(currentUrl, title, platformDescription, tags);
           window.open(shareUrl, '_blank', 'noopener,noreferrer');
         }
       }, index * 300); // Stagger the opens to avoid popup blockers
@@ -1217,32 +1224,30 @@ const SocialShare = ({
       handleCopyLink(e);
     }, urlPlatforms.length * 300);
 
-    // Handle Medium and Substack if Ctrl is pressed
-    if (isCtrlPressed) {
-      const mediumPlatform = ctrlPlatforms.find(p => p.name === 'medium');
-      const substackPlatform = ctrlPlatforms.find(p => p.name === 'substack');
+    // Handle Medium and Substack (always include these)
+    const mediumPlatform = ctrlPlatforms.find(p => p.name === 'medium');
+    const substackPlatform = ctrlPlatforms.find(p => p.name === 'substack');
 
-      if (mediumPlatform?.handleClick) {
-        setTimeout(() => {
-          mediumPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
-        }, (urlPlatforms.length + 1) * 300);
-      }
+    if (mediumPlatform?.handleClick) {
+      setTimeout(() => {
+        mediumPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
+      }, (urlPlatforms.length + 1) * 300);
+    }
 
-      if (substackPlatform?.handleClick) {
-        setTimeout(() => {
-          substackPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
-        }, (urlPlatforms.length + 2) * 300);
-      }
+    if (substackPlatform?.handleClick) {
+      setTimeout(() => {
+        substackPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
+      }, (urlPlatforms.length + 2) * 300);
     }
 
     // Show success message
     setTimeout(() => {
       toast.dismiss('share-all');
-      toast.success(`Opened ${urlPlatforms.length + 1 + (isCtrlPressed ? 2 : 0)} sharing options!`, {
+      toast.success(`Opened ${urlPlatforms.length + 3} sharing options!`, {
         position: 'top-center',
         duration: 3000
       });
-    }, (urlPlatforms.length + (isCtrlPressed ? 3 : 1)) * 300);
+    }, (urlPlatforms.length + 3) * 300);
 
     // Close menu
     setTimeout(() => {
@@ -1319,35 +1324,21 @@ const SocialShare = ({
             }}
           >
             <button
-              onClick={isAltPressed ? handleShareToAll : (hasNativeShare ? handleNativeShare : handleShareButtonClick)}
+              onClick={handleShareToAll}
               className={`
                 ${isCompact ? 'w-10 h-10' : 'w-12 h-12'} 
                 rounded-full shadow-lg
                 flex items-center justify-center
-                ${isAltPressed 
-                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-400' 
-                  : hasNativeShare 
-                    ? 'bg-blue-500 text-white' 
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white'
-                }
+                bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-400
                 border border-gray-200 dark:border-gray-700
-                hover:${isAltPressed 
-                  ? 'from-purple-600 to-pink-600' 
-                  : hasNativeShare 
-                    ? 'bg-blue-600' 
-                    : 'bg-blue-50 dark:hover:bg-gray-700'
-                }
+                hover:from-purple-600 hover:to-pink-600
                 transition-all duration-300
-                ${isAltPressed ? 'animate-bounce' : 'animate-pulse'}
+                animate-pulse
               `}
-              aria-label={isAltPressed ? "Share to all platforms" : hasNativeShare ? "Use browser share" : "Share content"}
-              title={isAltPressed ? "Share to all platforms at once" : hasNativeShare ? "Use browser share feature" : "Share content"}
+              aria-label="Share to all platforms at once"
+              title="Share to all platforms - opens multiple tabs"
             >
-              {isAltPressed ? (
-                <span className={`font-bold ${isCompact ? 'text-xs' : 'text-sm'}`}>ALL</span>
-              ) : (
-                <FiShare2 className={isCompact ? "w-5 h-5" : "w-6 h-6"} />
-              )}
+              <span className={`font-bold ${isCompact ? 'text-xs' : 'text-sm'}`}>ALL</span>
             </button>
           </div>
 
@@ -1376,7 +1367,18 @@ const SocialShare = ({
               </button>
             ) : (
               <a
-                href={platform.getShareUrl ? platform.getShareUrl(currentUrl, title, description, tags) : '#'}
+                href={platform.getShareUrl ? (() => {
+                  // Use platform-specific blurb if available
+                  let platformDescription = description;
+                  if (platform.name === 'twitter' && shareBlurbs.twitter) {
+                    platformDescription = shareBlurbs.twitter;
+                  } else if (platform.name === 'facebook' && shareBlurbs.facebook) {
+                    platformDescription = shareBlurbs.facebook;
+                  } else if (platform.name === 'linkedin' && shareBlurbs.linkedin) {
+                    platformDescription = shareBlurbs.linkedin;
+                  }
+                  return platform.getShareUrl(currentUrl, title, platformDescription, tags);
+                })() : '#'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`

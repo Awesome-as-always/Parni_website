@@ -40,6 +40,10 @@ shareBlurbs:
     Reframing Intelligence: Why Bacteria, DNA, and Organizations Are More Intelligent 
     Than We Think
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Working on AI safety, I've discovered that our human-centric view of intelligence 
     is dangerously narrow. When we define intelligence as the ability to remember, 
     learn, adapt, and respond to environments, we find it everywhere:
@@ -126,7 +130,7 @@ Lots of things have those traits, right? I mean Animals certainly do. What about
 
 Knowledge exists on a spectrum from implicit to explicit. Bacteria "know" how to respond to chemical gradients without conscious awareness, while humans develop elaborate models of reality that can be communicated symbolically. In both cases, the entity possesses information that increases its ability to navigate its environment successfully.
 
-The acquisition of knowledge—whether through direct experience, genetic inheritance, or cultural transmission—is fundamental to intelligence across all timescales. What varies dramatically is how this knowledge is stored, processed, and applied.
+The acquisition of knowledge-whether through direct experience, genetic inheritance, or cultural transmission-is fundamental to intelligence across all timescales. What varies dramatically is how this knowledge is stored, processed, and applied.
 
 Rephrased in other words, intelligence can be seen as the ability to remember, learn, adapt, and respond to changing environments. 
 

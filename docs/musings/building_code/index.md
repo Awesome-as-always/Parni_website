@@ -37,7 +37,7 @@ hide:
 
 # Building Code: Modern Software Development Approaches
 
-AI is destroying the paradigm of software development. AI is generating large portions of all new code. "SaaS is dead' —bespoke solutions are enabling efficient, targeted applications designed for rapid iteration. 
+AI is destroying the paradigm of software development. AI is generating large portions of all new code. "SaaS is dead' -bespoke solutions are enabling efficient, targeted applications designed for rapid iteration. 
 
 What is next? 
 

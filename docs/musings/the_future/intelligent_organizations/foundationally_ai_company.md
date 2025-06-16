@@ -44,6 +44,10 @@ shareBlurbs:
     
     What aspects of your organization could be transformed by foundational AI integration?
     #AICompany #FutureOfWork #OrganizationalInnovation #AITransformation
+
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Stop thinking "using AI" and start thinking "being AI-native." Foundationally 
     AI companies don't bolt intelligence onto existing processes - they redesign 

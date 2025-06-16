@@ -61,6 +61,10 @@ shareBlurbs:
     
     How do you distinguish value creation from extraction in your work?
     #ValueTheory #Sustainability #FirstPrinciples #BusinessStrategy
+
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Physics and human values share the same foundation: persistence. True value isn't price or profit - it's sustaining existence. A viral app vs. water purification serving generations? Same market cap, infinitely different value. Create more than you consume. #ValueTheory
   twitter_thread:

@@ -40,6 +40,10 @@ shareBlurbs:
     This article examines the intersection of artificial intelligence, physics,
     and information theory through the lens of recursive systems and entropy.
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     This exploration has led me to some fascinating questions about the
     fundamental nature of information and its relationship to physical reality.
     As AI systems become more complex, they begin to exhibit recursive patterns
@@ -66,10 +70,7 @@ shareBlurbs:
     concepts? How might recursive patterns in your industry reflect deeper
     physical principles? #InformationTheory #AIPhysics #RecursiveSystems
   twitter: >-
-    Exploring the recursive connections between AI, physics, and information
-    theory. When we process information, we change physical reality - a
-    fascinating intersection of abstract computation and concrete
-    thermodynamics. #AI #InformationTheory #Entropy
+    Exploring the recursive connections between AI, physics, and information theory. When we process information, we change physical reality - a fascinating intersection of abstract computation and concrete thermodynamics. #AI #InformationTheory #Entropy
 coverImage:
   url: ./images/information_entropy_and_existence-1.png
   alt: Illustration for existence

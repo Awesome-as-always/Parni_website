@@ -27,6 +27,10 @@ shareBlurbs:
   linkedin: >-
     The Future: Navigating the Promise and Peril of Artificial Intelligence
 
+---
+
+Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     In the grand tapestry of humanity, AI stands as a luminous thread, weaving
     together the fabric of our past and our future. It can bring the dawn of a
     new era. An era where the boundaries of possibility are redefined. An era
