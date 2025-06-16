@@ -36,17 +36,61 @@ bullets:
     explain degradation patterns
 shareBlurbs:
   facebook: >-
-    Why do AI models go crazy when trained on their own outputs? I have been
-    exploring how recursive AI training can lead to model collapse, using
-    principles from thermodynamics as an analogy.
+    Why do AI models go insane when they eat their own outputs? It's not just
+    a technical glitch - it's information physics! I'm exploring how recursive
+    AI training leads to model collapse using thermodynamics as a framework.
+    
+    Think of information as 'energy' that maintains model complexity. When AI
+    systems recycle their own outputs without fresh external data, it's like
+    a closed system losing energy - entropy increases, complexity degrades,
+    and eventually the model loses its grip on reality. The parallel to
+    physical systems is striking and reveals fundamental limits of recursive
+    training approaches.
   linkedin: >-
-    I have been exploring the phenomenon of model collapse in recursively
-    trained AI systems through the lens of thermodynamics and information
-    physics.
+    AI Engineering Teams: Understanding model collapse through information physics
+    could change how we approach training strategies.
+
+    The phenomenon: AI models trained recursively on their own outputs 
+    experience systematic degradation, eventually losing coherence entirely.
+
+    Physics-based explanation:
+    🔋 Information acts as 'energy' maintaining model complexity
+    🌡️ Data quality determines information 'temperature' (noise level)
+    📉 Recursive training = closed system recycling energy
+    ⬆️ Entropy naturally increases without external energy input
+
+    Key insights:
+
+    🔄 Recursive training without fresh data creates information pollution
+    🎯 Models need continuous external information to maintain 'sanity'
+    ⚖️ Quality vs quantity: clean external data beats more recycled data
+    🔧 Heat capacity: some architectures handle information noise better
+
+    Real-world implications:
+    • Foundation models training on increasingly AI-generated web content
+    • Fine-tuning strategies that avoid recursive degradation loops
+    • Data sourcing strategies prioritizing external, verified information
+    • Architecture designs with better 'information heat capacity'
+
+    This isn't just academic theory - as AI-generated content floods the internet,
+    understanding these thermodynamic principles becomes critical for
+    maintaining model quality and preventing systematic degradation.
+
+    Application question: How does your team ensure training data freshness
+    and prevent recursive contamination in your models?
+    #AIEngineering #MachineLearning #DataStrategy #ModelCollapse
   twitter: >-
-    Why do AI models go crazy when trained on their own outputs? It is like
-    entropy in physics - without fresh information energy, models degrade into
-    incoherence.
+    AI models go insane when trained on their own outputs - it's information
+    physics! Without fresh data 'energy,' recursive training increases entropy
+    and models lose grip on reality. Closed systems degrade. #AIEngineering #ModelCollapse
+  twitter_thread:
+    - "🧵 Thread: Why AI models go insane when they eat their own outputs (it's information physics!) 1/7"
+    - "Model collapse = systematic degradation when AI trains recursively on its own outputs. But WHY does this happen? Physics has the answer. 2/7"
+    - "Think information as 'energy' maintaining model complexity. Data quality = information 'temperature' (noise level). Clean data = low temp. 3/7"
+    - "Recursive training = closed system recycling energy. 2nd law of thermodynamics: entropy increases without external energy input. 4/7"
+    - "Models need continuous external information to maintain 'sanity' - their ability to accurately represent reality, not just generate plausible text. 5/7"
+    - "Real concern: As AI-generated content floods the internet, future models risk training on degraded recursive outputs. Information pollution. 6/7"
+    - "Solution: Prioritize fresh, external, verified data sources. Design architectures with better 'information heat capacity.' Physics guides AI engineering. 7/7"
 coverImage:
   url: ./images/information_pollution_and_recursive_training-2.png
   alt: Illustration for information_pollution_and_recursive_training

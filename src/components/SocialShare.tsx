@@ -539,6 +539,7 @@ const SocialShare = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isCtrlPressed, setIsCtrlPressed] = useState(false);
+  const [isAltPressed, setIsAltPressed] = useState(false);
   const [isMac, setIsMac] = useState(false);
   const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
   const [hasNativeShare, setHasNativeShare] = useState(false);
@@ -575,16 +576,22 @@ const SocialShare = ({
     // Detect if user is on Mac
     setIsMac(/Mac|iPod|iPhone|iPad/.test(navigator.platform));
 
-    // Add keyboard event listeners for Ctrl/Cmd key
+    // Add keyboard event listeners for Ctrl/Cmd key and Alt key for ALL mode
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Control' || (isMac && e.key === 'Meta')) {
         setIsCtrlPressed(true);
+      }
+      if (e.key === 'Alt') {
+        setIsAltPressed(true);
       }
     };
 
     const handleKeyUp = (e: KeyboardEvent) => {
       if (e.key === 'Control' || (isMac && e.key === 'Meta')) {
         setIsCtrlPressed(false);
+      }
+      if (e.key === 'Alt') {
+        setIsAltPressed(false);
       }
     };
 
@@ -658,6 +665,35 @@ const SocialShare = ({
     e.preventDefault();
     
     if (navigator.clipboard && currentUrl) {
+      // Check if document is focused to avoid clipboard errors
+      if (!document.hasFocus()) {
+        // Fallback: use old-fashioned approach
+        const textArea = document.createElement('textarea');
+        textArea.value = currentUrl;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+          document.execCommand('copy');
+          toast.success(`Link copied!`, {
+            position: 'top-center',
+          });
+          setTooltipText(`Link copied!`);
+          setShowTooltip(true);
+          setTimeout(() => setShowTooltip(false), 2000);
+        } catch (err) {
+          console.error('Failed to copy link: ', err);
+          toast.error('Failed to copy link');
+        } finally {
+          document.body.removeChild(textArea);
+        }
+        return;
+      }
+      
       navigator.clipboard.writeText(currentUrl)
         .then(() => {
           toast.success(`Link copied!`, {
@@ -1152,6 +1188,68 @@ const SocialShare = ({
     ? allPlatforms.filter(p => mobilePlatforms.includes(p.name))
     : allPlatforms;
 
+  // Handle opening all platforms at once (when Alt is pressed)
+  const handleShareToAll = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    toast.loading('Opening all sharing platforms...', {
+      position: 'top-center',
+      duration: 2000,
+      id: 'share-all'
+    });
+
+    // Get all platforms that have URLs (excluding copyLink and custom handlers initially)
+    const urlPlatforms = allPlatforms.filter(platform => platform.getShareUrl && platform.name !== 'copyLink');
+
+    // Open all URL-based platforms
+    urlPlatforms.forEach((platform, index) => {
+      setTimeout(() => {
+        if (platform.getShareUrl) {
+          const shareUrl = platform.getShareUrl(currentUrl, title, description, tags);
+          window.open(shareUrl, '_blank', 'noopener,noreferrer');
+        }
+      }, index * 300); // Stagger the opens to avoid popup blockers
+    });
+
+    // Handle copyLink separately
+    setTimeout(() => {
+      handleCopyLink(e);
+    }, urlPlatforms.length * 300);
+
+    // Handle Medium and Substack if Ctrl is pressed
+    if (isCtrlPressed) {
+      const mediumPlatform = ctrlPlatforms.find(p => p.name === 'medium');
+      const substackPlatform = ctrlPlatforms.find(p => p.name === 'substack');
+
+      if (mediumPlatform?.handleClick) {
+        setTimeout(() => {
+          mediumPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
+        }, (urlPlatforms.length + 1) * 300);
+      }
+
+      if (substackPlatform?.handleClick) {
+        setTimeout(() => {
+          substackPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
+        }, (urlPlatforms.length + 2) * 300);
+      }
+    }
+
+    // Show success message
+    setTimeout(() => {
+      toast.dismiss('share-all');
+      toast.success(`Opened ${urlPlatforms.length + 1 + (isCtrlPressed ? 2 : 0)} sharing options!`, {
+        position: 'top-center',
+        duration: 3000
+      });
+    }, (urlPlatforms.length + (isCtrlPressed ? 3 : 1)) * 300);
+
+    // Close menu
+    setTimeout(() => {
+      setIsExpanded(false);
+    }, 500);
+  };
+
   const handleShareButtonClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsExpanded(!isExpanded);
@@ -1221,21 +1319,35 @@ const SocialShare = ({
             }}
           >
             <button
-              onClick={hasNativeShare ? handleNativeShare : handleShareButtonClick}
+              onClick={isAltPressed ? handleShareToAll : (hasNativeShare ? handleNativeShare : handleShareButtonClick)}
               className={`
                 ${isCompact ? 'w-10 h-10' : 'w-12 h-12'} 
                 rounded-full shadow-lg
                 flex items-center justify-center
-                ${hasNativeShare ? 'bg-blue-500 text-white' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white'}
+                ${isAltPressed 
+                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-400' 
+                  : hasNativeShare 
+                    ? 'bg-blue-500 text-white' 
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white'
+                }
                 border border-gray-200 dark:border-gray-700
-                hover:${hasNativeShare ? 'bg-blue-600' : 'bg-blue-50 dark:hover:bg-gray-700'}
+                hover:${isAltPressed 
+                  ? 'from-purple-600 to-pink-600' 
+                  : hasNativeShare 
+                    ? 'bg-blue-600' 
+                    : 'bg-blue-50 dark:hover:bg-gray-700'
+                }
                 transition-all duration-300
-                animate-pulse
+                ${isAltPressed ? 'animate-bounce' : 'animate-pulse'}
               `}
-              aria-label={hasNativeShare ? "Use browser share" : "Share content"}
-              title={hasNativeShare ? "Use browser share feature" : "Share content"}
+              aria-label={isAltPressed ? "Share to all platforms" : hasNativeShare ? "Use browser share" : "Share content"}
+              title={isAltPressed ? "Share to all platforms at once" : hasNativeShare ? "Use browser share feature" : "Share content"}
             >
-              <FiShare2 className={isCompact ? "w-5 h-5" : "w-6 h-6"} />
+              {isAltPressed ? (
+                <span className={`font-bold ${isCompact ? 'text-xs' : 'text-sm'}`}>ALL</span>
+              ) : (
+                <FiShare2 className={isCompact ? "w-5 h-5" : "w-6 h-6"} />
+              )}
             </button>
           </div>
 
@@ -1341,6 +1453,7 @@ const SocialShare = ({
           animate-glow
         `}
         aria-label="Share content"
+        title="Share content (Hold Alt for ALL mode)"
       >
         <FiShare2 className={isCompact ? "w-4 h-4" : "w-6 h-6"} />
       </button>

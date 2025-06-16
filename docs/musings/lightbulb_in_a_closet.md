@@ -23,50 +23,71 @@ bullets:
   - Breaking barriers to knowledge sharing and value creation
 shareBlurbs:
   facebook: >-
-    There is a light bulb on in an empty room. It shines brilliantly.
-    Illuminating nothing. Are you that lightbulb? Are your interactions with AI
-    that lightbulb?
-
-    I've been thinking about how much of our energy and potential is wasted when
-    it's not directed toward creating value. Like that light bulb, we often burn
-    brightly but do nothing of consequence.
-
-    How do we change that? 
+    There is a light bulb on in an empty room. It shines brilliantly. Illuminating 
+    nothing. Then it burns out. Its potential forever lost. This haunting image 
+    captures how much human potential is wasted every day. The home cook who 
+    perfects a recipe but never shares it. The teacher who develops an innovative 
+    approach but keeps it to her classroom. The programmer who solves a common 
+    problem but never pushes it to GitHub. We've become digital hoarders, our 
+    hard drives filled with solutions that could help others, insights that could 
+    save time, creations that could inspire - all trapped like light in a closet. 
+    In our AI-amplified world, we create more than ever but share less. How do 
+    we break free from being brilliant light bulbs in empty rooms?
   linkedin: >-
-    I've been reflecting on a simple yet powerful metaphor: a light bulb burning
-    in an empty room.
-
-    There is a light bulb on in an empty room. It shines brilliantly. 
-    Illuminating nothing. Photons dance and jump off the walls. The room heats
-    up, Energy expended without purpose. Then it burns out. Its potential
-    forever lost.
-
-    This image captures something profound about how we often use our energy,
-    attention, and potential. Every time we engage in activities that don't
-    create lasting value, we're like that light bulb - expending energy that
-    heats the room but illuminates nothing beyond it.
-
-    In a world of limited resources and time, value creation is ultimately about
-    bringing our existence further into the future. From the basic needs that
-    ensure our individual survival to the higher pursuits that give meaning to
-    our collective journey, true value extends our impact beyond our immediate
-    circumstances.
-
-    I believe we face a critical choice in how we direct our energy: - Into
-    activities that merely consume resources without creating enduring value -
-    Or into efforts that convert potential value into realized value that
-    benefits ourselves and others
-
-    How conscious are you of where your energy is directed? Do you find yourself
-    sometimes being that brilliant light bulb in an empty room? What practices
-    help you ensure your efforts create meaningful value? #ValueCreation
-    #Productivity #PurposefulLiving
+    Knowledge Workers and Creators: We're facing an epidemic of wasted potential in our digital age.
+    
+    The metaphor haunts me: A light bulb burning brilliantly in an empty room, 
+    illuminating nothing, then burning out with its potential forever lost.
+    
+    🔍 The hidden crisis of unshared value:
+    
+    💡 Daily examples of trapped potential:
+    • Home cook perfects recipe modification → never shares it
+    • Teacher develops innovative explanation method → stays in one classroom  
+    • Programmer solves common problem → never pushes to GitHub
+    • Designer creates beautiful visuals → remain in private folders
+    • Manager develops conflict resolution technique → never documents it
+    • Researcher discovers new data perspective → doesn't publish insight
+    
+    📱 Digital hoarding epidemic:
+    Our devices are filled with half-finished projects, perfect solutions to 
+    problems others struggle with, insights that could save hours of work, 
+    creative works that could inspire - all trapped like light in closets.
+    
+    ⚡ The multiplication effect of sharing:
+    When we create AND share, value multiplies exponentially:
+    - One technique shared with 100 people saves collective hours weekly
+    - Ideas evolve through community improvement and iteration
+    - Learning compounds as shared mistakes become communal wisdom
+    - Resources are conserved when solutions aren't repeatedly reinvented
+    
+    🚧 Barriers to sharing:
+    - Time required to document and format for others
+    - Fear of judgment or criticism
+    - Perfectionism ("it's not ready yet")
+    - No obvious channels for distribution
+    - Organizational "not invented here" syndrome
+    
+    🎯 The AI amplification paradox: AI tools make us more productive creators 
+    but don't automatically solve our sharing problem. We risk creating more 
+    brilliant light bulbs in more empty rooms.
+    
+    💪 Breaking the cycle requires intentional systems for converting potential 
+    value into realized value that benefits ourselves and others.
+    
+    What valuable creations are currently trapped in your digital closets?
+    #ValueCreation #KnowledgeSharing #DigitalCollaboration #Productivity
   twitter: >-
-    There is a light bulb on in an empty room. It shines brilliantly.
-    Illuminating nothing. Then it burns out. Its potential forever lost.
-
-    How much of our energy do we waste on things that create no lasting value?
-    #Potential #ValueCreation
+    There is a light bulb on in an empty room. It shines brilliantly. Illuminating nothing. Then burns out. Potential forever lost. How many solutions, insights, and creations are trapped in our digital closets while others struggle with the same problems? #PotentialValue
+  twitter_thread:
+    - "🧵 Thread: The epidemic of brilliant light bulbs burning in empty rooms (and how to fix it) 1/8"
+    - "Every day: Cook perfects recipe (never shares). Teacher innovates (stays in classroom). Programmer solves problem (never pushes to GitHub). Potential lost. 2/8"
+    - "💡 We've become digital hoarders. Hard drives full of: Half-finished projects, perfect solutions others need, insights that could save hours, creations that could inspire. 3/8"
+    - "⚡ When we share, value multiplies: 1 technique × 100 people = collective hours saved weekly. Ideas evolve through community. Learning compounds. Resources conserved. 4/8"
+    - "🚧 Why we don't share: Takes time to document. Fear of judgment. Perfectionism. No obvious channels. 'Not invented here' syndrome. 5/8"
+    - "🤖 AI paradox: We create more than ever (AI amplifies creativity) but sharing habits haven't changed. More brilliant bulbs, more empty rooms. 6/8"
+    - "💪 Solution: Intentional systems for converting potential value → realized value. Create AND share. Light up rooms, don't just burn in closets. 7/8"
+    - "Question: What valuable creations are trapped in your digital closets right now? What's one thing you could share today that might help someone else? 8/8"
 tags:
   - knowledge-sharing
   - creativity

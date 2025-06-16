@@ -30,58 +30,64 @@ categories:
   - GenAI
 shareBlurbs:
   facebook: >-
-    What if AGI already exists? I've been exploring how distributed intelligence
-    systems - networks of humans and computers working together - may already
-    constitute a form of general intelligence that's evolving toward
-    superintelligence.
-
-    From corporations to governments to online communities, these distributed
-    systems demonstrate capabilities beyond any individual component. As
-    automation increases, they're evolving into something potentially more
-    powerful than any standalone AI system.
+    Plot twist: What if AGI already exists? I'm exploring how distributed intelligence
+    systems - networks of humans and computers in organizations - may already 
+    constitute general intelligence that's rapidly evolving toward superintelligence.
+    
+    Think about it: corporations, governments, and online communities already 
+    demonstrate capabilities far beyond any individual. They process vast information,
+    coordinate complex activities, adapt to challenges, and persist beyond any
+    single person's lifespan. As automation increases, these systems are becoming
+    something potentially more powerful than any standalone AI. The question isn't
+    when AGI will arrive - it's whether we're automating intelligence or stupidity
+    in the systems that already exist.
   linkedin: >-
-    Distributed Super Intelligence: The Overlooked Path to Advanced AI
+    AGI May Already Exist: Rethinking Distributed Super Intelligence in Organizations
 
-    I've been exploring a perspective that challenges conventional thinking
-    about artificial general intelligence (AGI): What if AGI already exists in
-    the form of distributed human-computer networks?
+    Challenging conventional AI thinking: What if we're not waiting for AGI - 
+    what if we're already living with it?
 
-    Large-scale organizations - from corporations to governments to online
-    communities - already demonstrate capabilities that exceed any individual
-    component. These Distributed General Intelligence (DGI) systems can:
+    Large organizations are Distributed General Intelligence (DGI) systems that 
+    already demonstrate superintelligent capabilities:
 
-    - Process vast amounts of information across diverse domains - Coordinate
-    complex activities across time and space - Adapt to changing environments
-    and challenges - Develop specialized capabilities through internal
-    differentiation - Persist and evolve beyond the lifespan of any individual
-    component
+    📊 Process information across domains beyond any individual's capacity
+    🌐 Coordinate complex activities across global scales and time horizons  
+    🔄 Adapt to environmental changes through collective learning
+    🧬 Develop specialized capabilities through internal differentiation
+    ⏰ Persist and evolve beyond individual human lifespans
 
-    As these systems incorporate more automation and AI components, they're
-    evolving toward what could be called Distributed Super Intelligence (DSI) -
-    networks with capabilities far beyond human comprehension or control.
+    The critical insight: As these systems incorporate more AI automation, they're 
+    evolving toward Distributed Super Intelligence (DSI) - networks with capabilities 
+    potentially beyond human comprehension.
 
-    This evolution raises profound questions about alignment, governance, and
-    the future of human agency. Unlike standalone AI systems, these distributed
-    intelligences emerge from complex interactions rather than explicit design,
-    making their behavior and trajectory harder to predict or control.
+    This isn't sci-fi speculation. It's happening now. The question isn't when 
+    superintelligence will arrive, but whether we're automating the intelligence 
+    or the stupidity in existing organizational systems.
 
-    Ensuring these systems remain aligned with human values and planetary
-    wellbeing will require new approaches to governance, oversight, and
-    compartmentalization - creating structures that harness their capabilities
-    while preventing harmful emergent behaviors.
+    Key challenges for leaders:
+    • Alignment: How do we ensure DSI systems serve human values?
+    • Governance: What oversight mechanisms work for emergent intelligence?
+    • Compartmentalization: How do we prevent singleton DSI monopolies?
 
-    I believe understanding and guiding this evolution may be one of the most
-    important challenges of our time.
+    Understanding this evolution may be the most important challenge of our time.
 
-    What distributed intelligence systems do you participate in? How might they
-    be evolving toward greater autonomy and capability? #DistributedIntelligence
-    #AIEvolution #FutureOfIntelligence
+    What distributed intelligence systems are you part of? How are they evolving 
+    with AI integration? #OrganizationalAI #DistributedIntelligence #AIStrategy
   twitter: >-
-    What if AGI already exists as distributed human-computer networks? Large
-    organizations already demonstrate intelligence beyond any individual
-    component. As automation increases, these systems are evolving toward
-    superintelligence - with profound implications for humanity.
-    #DistributedSuperIntelligence
+    AGI might already exist as distributed human-computer networks in organizations. 
+    Large corporations already demonstrate superintelligent capabilities. The question 
+    isn't when AGI arrives - it's whether we automate organizational intelligence 
+    or stupidity. #AGI #DistributedAI
+  twitter_thread:
+    - "🧵 Controversial take: AGI already exists. We're just not recognizing it. 1/9"
+    - "Large organizations - corporations, governments, online communities - are Distributed General Intelligence (DGI) systems with capabilities beyond any individual. 2/9"
+    - "DGI systems can: Process vast info across domains, coordinate complex global activities, adapt through collective learning, persist beyond human lifespans. 3/9"
+    - "As these systems incorporate more AI automation, they're evolving toward Distributed Super Intelligence (DSI) - networks potentially beyond human comprehension. 4/9"
+    - "This isn't future speculation. It's happening now. Your organization is probably already a DGI system being automated with AI tools. 5/9"
+    - "The real question isn't when superintelligence will arrive - it's whether we're automating the intelligence or the stupidity in existing systems. 6/9"
+    - "Many corporate DSI systems already exhibit Cipolla-style stupidity: causing losses to everyone while gaining nothing meaningful. AI might amplify this. 7/9"
+    - "Key challenges: Alignment (serving human values), Governance (oversight of emergent intelligence), Compartmentalization (preventing singleton DSI). 8/9"
+    - "Understanding and guiding this DGI→DSI evolution may be the most important challenge of our time. What distributed intelligence are you part of? 9/9 #AGI"
 coverImage:
   url: ./images/distributed_super_intelligence-2.png
   alt: A multi-layered network of interconnected nodes glowing with electric blue intelligence, branching through transparent organizational structures while white connection streams flow between emergent clusters

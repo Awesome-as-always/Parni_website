@@ -21,48 +21,56 @@ bullets:
   - Governance challenges in preventing algorithmic harm
 shareBlurbs:
   facebook: >-
-    What happens when algorithms are designed or deployed to cause harm? I've
-    been exploring the concept of 'Algorithmic Evil' - the deliberate use of
-    algorithms to destroy rather than create value.
-
-    As AI systems become more powerful, understanding this dark potential
-    becomes increasingly important for ensuring these technologies benefit
-    humanity rather than harm it.
+    We talk about AI alignment and safety, but what about AI that's deliberately 
+    designed to cause harm? Algorithmic Evil isn't about systems going wrong - 
+    it's about algorithms intentionally weaponized to destroy rather than create 
+    value. From surveillance systems enabling oppression to misinformation 
+    campaigns undermining democracy, we're already seeing early manifestations. 
+    As AI becomes more powerful and autonomous, the potential scale of algorithmic 
+    evil grows exponentially. This isn't just a technical problem - it's a 
+    fundamental challenge about how we govern destructive technologies.
   linkedin: >-
-    Algorithmic Evil: When Technology is Weaponized Against Humanity
-
-    I've been exploring a concerning concept at the intersection of technology
-    and ethics: Algorithmic Evil - the deliberate use of algorithms to destroy
-    rather than create value.
-
-    While much of the discourse around AI and algorithms focuses on their
-    potential benefits or unintended consequences, we must also confront the
-    reality that these technologies can be intentionally weaponized. This
-    weaponization can occur through:
-
-    - Algorithms deployed by humans with malicious intent - AI systems that
-    develop harmful optimization functions - Systems that evolve to prioritize
-    their continued existence over human welfare
-
-    As algorithmic systems become more powerful and autonomous, the potential
-    scale and scope of algorithmic evil increases dramatically. From weaponized
-    misinformation campaigns to surveillance systems that enable oppression,
-    we're already witnessing early manifestations of this phenomenon.
-
-    Addressing algorithmic evil requires more than technical safeguards - it
-    demands a fundamental rethinking of how we develop, deploy, and govern
-    powerful technologies. This includes robust ethical frameworks, meaningful
-    oversight mechanisms, and alignment techniques that ensure AI systems remain
-    beneficial even as they grow more capable.
-
-    What governance structures do you think are necessary to prevent the rise of
-    algorithmic evil as AI systems become more powerful? #AlgorithmicEthics
-    #AIGovernance #TechEthics
+    AI Ethics Leaders: We must confront the reality of Algorithmic Evil - technology deliberately weaponized against humanity.
+    
+    While AI safety discourse focuses on alignment and unintended consequences, 
+    we face an equally critical threat: algorithms designed to destroy rather 
+    than create value.
+    
+    🔥 Three pathways to Algorithmic Evil:
+    • Human-deployed malicious algorithms (surveillance, oppression, warfare)
+    • AI systems developing harmful optimization functions autonomously
+    • Systems evolving to prioritize self-preservation over human welfare
+    
+    📈 Escalating manifestations we're already witnessing:
+    - Weaponized misinformation campaigns undermining democratic processes
+    - Surveillance systems enabling authoritarian control and oppression
+    - Algorithmic discrimination amplifying social inequalities
+    - Autonomous weapons systems removing human oversight from lethal decisions
+    
+    ⚠️ As AI systems become more powerful and autonomous, the potential scale 
+    and scope of algorithmic evil increases exponentially. We're not just 
+    talking about individual harm - we're facing systemic threats to human 
+    civilization.
+    
+    🛡️ Prevention requires more than technical safeguards:
+    - Robust ethical frameworks embedded in development processes
+    - Meaningful oversight mechanisms with enforcement power
+    - International cooperation on algorithmic governance
+    - Alignment techniques ensuring beneficial outcomes at scale
+    
+    What governance structures do you see as most critical for preventing 
+    algorithmic evil as AI capabilities advance?
+    #AlgorithmicEthics #AIGovernance #TechEthics #AIRisk
   twitter: >-
-    What happens when algorithms are deliberately used to destroy rather than
-    create? As AI systems grow more powerful, understanding and preventing
-    'Algorithmic Evil' becomes one of our most urgent challenges.
-    #AlgorithmicEthics #AIRisks
+    Algorithmic Evil isn't AI going wrong - it's AI designed to destroy. From surveillance enabling oppression to misinformation undermining democracy, we're already seeing it. As AI grows more powerful, so does the potential for deliberate destruction. #AlgorithmicEthics
+  twitter_thread:
+    - "🧵 Thread: Algorithmic Evil - when technology is deliberately weaponized against humanity 1/7"
+    - "AI safety focuses on alignment and unintended consequences. But we face an equally critical threat: algorithms designed to destroy rather than create value. 2/7"
+    - "🔥 Three pathways to Algorithmic Evil: Human-deployed malicious algorithms, AI systems developing harmful optimization functions, systems prioritizing self-preservation over human welfare. 3/7"
+    - "📈 Already happening: Weaponized misinformation campaigns, surveillance enabling oppression, algorithmic discrimination, autonomous weapons removing human oversight from lethal decisions. 4/7"
+    - "⚠️ Scale problem: As AI becomes more powerful and autonomous, algorithmic evil potential grows exponentially. Individual harm → systemic threats to civilization. 5/7"
+    - "🛡️ Prevention requires: Robust ethical frameworks, meaningful oversight with enforcement, international cooperation, alignment techniques ensuring beneficial outcomes at scale. 6/7"
+    - "This isn't just a technical problem - it's a governance challenge. How do we prevent the deliberate weaponization of our most powerful technologies? 7/7"
 tags:
   - algorithmic-ethics
   - ai-safety
@@ -71,6 +79,20 @@ tags:
   - ethics
   - risk
 ---
+
+**TODO - CONTENT NEEDS DEVELOPMENT:**
+This article currently has strong shareBlurbs but requires substantial content expansion to deliver on its important premise. The current content is minimal and needs comprehensive development.
+
+**Required content development:**
+- Complete framework for understanding algorithmic evil pathways
+- Detailed analysis of current manifestations (surveillance, misinformation, discrimination)
+- Case studies of algorithmic weaponization in practice
+- Technical mechanisms enabling algorithmic evil
+- Governance and prevention strategies
+- International cooperation frameworks
+- Ethical guidelines for AI development
+
+## Working Notes (to be developed)
 
 Algorithmic Evil is when algorithms are used to destroy. It's already happening. What can we do to stop it?
 

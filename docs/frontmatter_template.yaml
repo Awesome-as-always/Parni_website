@@ -81,6 +81,12 @@ series:
 # Social Sharing
 shareBlurbs:           # Platform-specific sharing text
   twitter: "Engaging question or insight + key benefit (100-280 chars). Include 1-2 relevant #hashtags"
+  twitter_thread:      # Optional: Array of tweets for threading complex topics (7-12 tweets max)
+    - "🧵 Thread opener with hook + thread indicator (1/X)"
+    - "Main point 1 with specific insight or data"
+    - "Main point 2 with example or case study"  
+    - "Main point 3 with practical application"
+    - "Conclusion with call-to-action + link"
   facebook: "Compelling hook + personal insight + question to readers. 1-3 short paragraphs (150-250 chars)"
   linkedin: "Professional insight + value proposition + call to action. Include industry terms (150-300 chars)"
   instagram: "Concise, visual-first caption with emotional hook. Use 5-9 #hashtags in separate block"

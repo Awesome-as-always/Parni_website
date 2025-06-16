@@ -7,8 +7,9 @@
     "node": ">=18.17.0"
   },
   "scripts": {
-    "prebuild": "node src/scripts/renderMermaid.js",
+    "prebuild": "npm run twitter:qc && node src/scripts/renderMermaid.js",
     "render-mermaid": "node src/scripts/renderMermaid.js",
+    "twitter:qc": "node scripts/twitter-qc.js",
     "predev": "npm run lint",
     "dev": "next dev",
     "dev:with-mermaid": "npm run render-mermaid && next dev",

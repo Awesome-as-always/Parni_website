@@ -30,53 +30,57 @@ bullets:
 shareBlurbs:
   facebook: >-
     Did you know bacteria are intelligent? So is DNA! I've been exploring how
-    intelligence operates across vastly different timescales - from the rapid
-    adaptations of bacteria to the long-term planning of human organizations and
-    potentially immortal AI systems.
-
-    This broader perspective on intelligence helps us understand how different
-    life forms and systems evolve and adapt to survive. It's not just about
-    human-like thinking!
+    intelligence operates across vastly different timescales - from bacteria that
+    adapt in hours to DNA evolving over eons to AI systems that might operate
+    indefinitely. This perspective completely changes how we think about intelligence
+    and what it means for our AI future. Spoiler: the only intelligence that 
+    ultimately matters is survival intelligence. What does this mean for building
+    AI systems that can cooperate across time rather than just optimize?
   linkedin: >-
-    This essay examines the concept of intelligence across different timescales,
-    challenging our human-centric view of what it means to be 'intelligent.'
+    Reframing Intelligence: Why Bacteria, DNA, and Organizations Are More Intelligent 
+    Than We Think
 
-    When we define intelligence as the ability to remember, learn, adapt, and
-    respond to changing environments, we discover that it manifests in
-    surprising places - from bacteria and DNA to organizations and potentially
-    immortal AI systems.
+    Working on AI safety, I've discovered that our human-centric view of intelligence 
+    is dangerously narrow. When we define intelligence as the ability to remember, 
+    learn, adapt, and respond to environments, we find it everywhere:
 
-    Consider bacteria: they display remarkable adaptability through rapid
-    reproduction, biofilm formation, and quorum sensing - allowing them to
-    communicate and coordinate group behavior. DNA itself contains sophisticated
-    error-correcting mechanisms and evolves beneficial traits over countless
-    generations in ways that resemble problem-solving.
+    🦠 Bacteria: Rapid adaptation, biofilm formation, quorum sensing for group 
+    coordination (hours/days timescale)
 
-    These different forms of intelligence operate on vastly different
-    timescales: - Viruses and bacteria adapt over hours or days - Humans adapt
-    over years or decades - Organizations can evolve over centuries - AI systems
-    might potentially operate over indefinite timescales
+    🧬 DNA: Sophisticated error-correction, beneficial trait evolution, distributed 
+    problem-solving (generational timescale)
 
-    What's particularly fascinating is that the only intelligence that
-    ultimately matters is survival intelligence - the ability to persist and
-    reproduce successfully. This explains why 'fitness beats truth' in
-    evolutionary terms, and why distributed intelligence (like our use of tools
-    and technology) has been so advantageous.
+    🏢 Organizations: Institutional knowledge, cultural adaptation, collective 
+    decision-making (decades/centuries timescale)
 
-    As we develop increasingly sophisticated AI systems, understanding these
-    different timescales of intelligence becomes crucial. How might
-    superintelligent systems operate on timescales beyond human comprehension?
-    What implications might this have for our shared future?
+    🤖 AI Systems: Potentially operating on indefinite timescales with recursive 
+    self-improvement
 
-    I'd be interested in your thoughts on how intelligence manifests in your
-    field or industry. Do you see examples of distributed intelligence or
-    adaptation at different timescales? #Intelligence #Evolution #AIFuture
+    Key insight: "Fitness beats truth" - the only intelligence that ultimately 
+    matters is survival intelligence. This explains why distributed intelligence 
+    (tools, technology, cooperation) has been so advantageous.
+
+    For AI development, this framework is crucial. Instead of creating narrow 
+    optimizers, we need systems that understand cooperation across multiple 
+    timescales - like biological intelligence does naturally.
+
+    How does intelligence manifest across different timescales in your industry? 
+    What lessons can we learn for building more resilient AI systems?
+    #AIDevelopment #SystemsThinking #Intelligence #Evolution
   twitter: >-
-    Here's the thing about intelligence. It goes way beyond human-like thinking. From bacteria to DNA to
-    organizations to AI, intelligence operates across vastly different
-    timescales - each with unique methods of adaptation and survival. The only
-    intelligence that ultimately matters? The kind that ensures survival.
-    #Evolution #AI
+    Intelligence isn't just human-like thinking. Bacteria adapt in hours, DNA 
+    evolves over eons, organizations persist across centuries. The only intelligence 
+    that matters? Survival intelligence. Key insight for AI: build systems that 
+    cooperate across timescales. #AI #Evolution
+  twitter_thread:
+    - "🧵 Thread: Intelligence operates across vastly different timescales - and this changes everything about AI development 1/8"
+    - "We think of intelligence as human-like thinking. But define it as 'ability to remember, learn, adapt, respond to environments' and you find it everywhere. 2/8"
+    - "🦠 Bacteria: Adapt in hours through rapid reproduction, form protective biofilms, use quorum sensing to coordinate group behavior. That's intelligence. 3/8"
+    - "🧬 DNA: Sophisticated error-correction mechanisms, evolves beneficial traits over generations, distributes 'problem-solving' across vast timescales. Also intelligence. 4/8"
+    - "🏢 Organizations: Develop institutional knowledge, adapt culture over decades, make collective decisions that outlast individuals. Distributed intelligence. 5/8"
+    - "Key insight: 'Fitness beats truth.' The only intelligence that ultimately matters is survival intelligence - the ability to persist and reproduce successfully. 6/8"
+    - "For AI: Instead of narrow optimizers, we need systems that understand cooperation across multiple timescales - like biological intelligence does naturally. 7/8"
+    - "This timescales framework is crucial for AI safety. We're not just building smart systems - we're building systems that must cooperate across time. Full essay: [link] 8/8 #AI"
 coverImage:
   url: ./images/timescales_of_intelligence-2.png
   alt: Illustration for timescales_of_intelligence

@@ -18,46 +18,73 @@ bullets:
     understand and help evolve company operations at foundational levels.
 shareBlurbs:
   facebook: >-
-    We have 'infrastructure as code' - what's next? This article examines the
-    concept of 'Organizations as Code' - treating all organizational processes
-    as enabled and managed by version-controlled code. This approach could
-    enable truly AI-native companies where AI systems understand and help evolve
-    operations at foundational levels.
+    What if your entire organization could run like software? I'm exploring
+    'Organizations as Code' - treating all company processes, policies, and
+    structures as version-controlled code that AI can understand and evolve.
+    
+    This goes beyond digitization or automation. We're talking about making
+    organizations fundamentally programmable: hiring processes that execute
+    like functions, organizational changes managed through pull requests,
+    AI systems that understand and optimize company operations at the code
+    level. The companies that master this transition will have unprecedented
+    adaptability and operational efficiency.
   linkedin: >-
-    Organizations as Code: The Next Evolution of Business Operations
+    Business Leaders & CTOs: Organizations as Code represents the next paradigm
+    shift in business operations.
 
-    In the world of technology, some of the biggest leaps forward happen when an
-    existing paradigm is applied to a new domain. Infrastructure as Code (IaC)
-    revolutionized how we manage computing resources. What's next? Organizations
-    as Code (OaC).
+    Infrastructure as Code revolutionized tech operations. Organizations as Code
+    (OaC) applies this paradigm to business operations themselves.
 
-    This concept involves treating all organizational processes,
-    policies, and structures as enabled and managed by version-controlled code.
-    Look, this goes way deeper than just going digital or automating things. We're talking about creating a completely new
-    paradigm where:
+    OaC core concepts:
+    💻 Organizational processes defined in machine-readable formats
+    🔄 Company changes follow software development practices (PRs, reviews, testing)
+    🤖 AI systems understand, reason about, and evolve operations
+    📚 Institutional knowledge preserved in structured, accessible formats
+    ⚡ Adaptation at software speed with unprecedented precision
 
-    - Organizational processes are defined in machine-readable formats - Changes
-    to company operations follow software development practices (PRs, reviews,
-    testing) - AI systems can understand, reason about, and help evolve company
-    operations - Organizational knowledge is preserved and accessible in
-    structured formats - Companies can adapt and evolve with unprecedented speed
-    and precision
+    Example: AI-automated hiring process
+    ✅ Research candidate skills (AI workflow)
+    ✅ Organize interviews (communication workflow)
+    ✅ Score performance (HR workflow)
+    ✅ Recommend decisions (analytics workflow)
+    ✅ Execute onboarding (multi-system integration)
+    ✅ All version-controlled, testable, and improvable
 
-    This approach enables truly foundationally-AI companies - organizations
-    where artificial intelligence becomes **woven into the fabric** of how
-    the organization functions and evolves.
+    Beyond traditional automation:
+    🏗️ Organizational structures become programmable infrastructure
+    📊 Business processes execute like code functions
+    🔧 Company evolution happens through version-controlled iterations
+    🎯 AI systems get unprecedented insight into operations
 
-    The companies that master this transition will likely have significant
-    advantages in adaptability, institutional knowledge retention, and
-    operational efficiency.
+    Competitive advantages:
+    • Institutional knowledge never lost
+    • Operational efficiency at machine scale
+    • Rapid adaptation to market changes
+    • AI-human collaboration at organizational level
+    • Predictable, testable business processes
 
-    What aspects of your organization could benefit from being treated as code?
-    #OrganizationsAsCode #FutureOfWork #AIBusinessTransformation
+    Early adopters are already encoding org structures, decision rights, and
+    workflows. This enables truly foundational-AI companies where intelligence
+    is woven into operational fabric.
+
+    Technical implications: Organizations become the ultimate AI agent toolbox -
+    programmable access to all company functions and processes.
+
+    What organizational processes would benefit most from being treated as code?
+    #OrganizationsAsCode #FutureOfWork #AIStrategy #BusinessTransformation
   twitter: >-
-    We have 'infrastructure as code' - what's next? 'Organizations as Code' -
-    treating all organizational processes as version-controlled code that AI can
-    understand, optimize, and help evolve. The future of business operations is
-    programmable. #OrganizationsAsCode
+    Organizations as Code: treating company processes as version-controlled software
+    that AI can understand and evolve. Beyond automation - making business operations
+    fundamentally programmable. The future of competitive advantage. #OrgAsCode
+  twitter_thread:
+    - "🧵 Thread: Organizations as Code - making business operations fundamentally programmable 1/8"
+    - "Infrastructure as Code revolutionized tech ops. Organizations as Code applies this to business operations: processes, policies, structures as version-controlled code. 2/8"
+    - "Example: AI hiring process executes like software - research candidates, organize interviews, score, decide, onboard. All automated, version-controlled, testable. 3/8"
+    - "Beyond traditional automation: organizational structures become programmable infrastructure, business processes execute like functions. 4/8"
+    - "Key shift: Company changes follow software development practices - pull requests for org changes, testing new processes, version control for policies. 5/8"
+    - "AI advantage: Systems can understand, reason about, and optimize operations at code level. Organizations become ultimate AI agent toolbox. 6/8"
+    - "Competitive edge: Institutional knowledge preserved, operational efficiency at machine scale, rapid adaptation, predictable business processes. 7/8"
+    - "Early adopters already encoding workflows and structures. This enables foundational-AI companies where intelligence is woven into operational fabric. 8/8 #OrgAsCode"
 coverImage:
   url: ./images/organizations_as_code-2.png
   alt: A structured matrix of electric blue code patterns transforming into emerald organizational frameworks, with white data streams flowing through transparent layers showing the evolution from code to living system

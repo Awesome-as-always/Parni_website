@@ -20,59 +20,58 @@ bullets:
   - Markets as tools vs true value generation
 shareBlurbs:
   facebook: >-
-    What if the laws of physics and our daily lives aren't so different after
-    all? I've been exploring how both share a fundamental drive: persistence.
-
-    Strip away all the complexity, and what does value actually mean? I'd argue
-    it's simply this: something has value when it helps sustain existence. Not
-    just immediate survival, but the rich, ongoing experiment of life itself.
+    What if physics and human values share a secret connection? I've discovered 
+    that both realms operate on the same fundamental drive: persistence. From 
+    atoms clinging to electrons to humans preserving cultures, everything seems 
+    to be saying "I want to keep existing." This insight changes everything about 
+    how we should think about value. True value isn't about price or profit - 
+    it's about sustaining existence. A viral app might generate billions, but 
+    a water purification technique serving generations creates infinitely more 
+    actual value. The ultimate challenge? Create more value than you consume. 
+    It's not just moral - it's the mathematical requirement for not collapsing.
   linkedin: >-
-    This essay examines the fundamental principles that connect physics and
-    human values, and I've come to believe they share a common foundation: the
-    drive for persistence.
-
-    When we examine what truly creates value - not just price or profit, but
-    actual worth - we find that it's ultimately about sustaining existence.
-    Something has value when it helps maintain or enhance the ongoing experiment
-    of life itself.
-
-    This perspective reveals several important insights:
-
-    1. Duration matters tremendously. Things that benefit us for longer periods
-    create more value than fleeting pleasures or temporary solutions. A viral
-    app might generate billions in economic activity, but a water purification
-    technique that serves generations creates far more actual value.
-
-    2. Markets are brilliant tools but terrible masters. They efficiently
-    allocate resources but often conflate price with value, measuring only what
-    can be captured privately in the near term while remaining blind to value
-    that's shared widely or realized in the distant future.
-
-    3. The distinction between creating value and extracting it is crucial.
-    Creating value means leaving the world with more potential for sustained
-    existence than you found it. Extracting value means capturing existing value
-    without adding to it-or worse, reducing the total.
-
-    4. Existence precedes everything else. Without existence, there can be no
-    value, no meaning, no experience. This suggests that preserving and
-    expanding the sphere of conscious existence is the bedrock upon which all
-    other values must be built.
-
-    The ultimate challenge for individuals, organizations, and civilizations is
-    simple but profound: create more value than you consume. This isn't just a
-    moral sentiment-it's the mathematical requirement for sustainable existence.
-
-    What gives me hope is that once we view the world through this lens, many
-    seemingly intractable problems become more solvable. Not easy, but at least
-    clear in principle.
-
-    How do you think about value creation versus extraction in your work?
-    #ValueTheory #Sustainability #FirstPrinciples
+    Business Leaders: True value creation follows physics principles - it's all about persistence and existence.
+    
+    After examining the connection between physical laws and human values, I've 
+    identified a fundamental insight that changes how we should evaluate business 
+    decisions and market dynamics.
+    
+    🔬 The physics-value connection:
+    • Both realms share a common drive: persistence and sustained existence
+    • True value = anything that helps maintain or enhance ongoing life
+    • Duration matters more than immediate returns
+    • Systems that consume more than they create inevitably collapse
+    
+    💡 Four critical insights for business strategy:
+    
+    1️⃣ Duration creates exponential value: A water purification technique serving 
+    generations vs. a viral app lasting 6 months - same market cap, vastly different value
+    
+    2️⃣ Markets are brilliant tools but terrible masters: They efficiently allocate 
+    resources but conflate price with value, blind to shared or long-term benefits
+    
+    3️⃣ Creation vs. Extraction distinction: Creating value = leaving more potential 
+    for existence. Extracting value = capturing without adding (or reducing total)
+    
+    4️⃣ Existence precedes everything: Without existence, no value, meaning, or 
+    experience is possible. This is the bedrock for all other values.
+    
+    🎯 The ultimate business imperative: Create more value than you consume. 
+    This isn't just ethics - it's the mathematical requirement for sustainable existence.
+    
+    How do you distinguish value creation from extraction in your work?
+    #ValueTheory #Sustainability #FirstPrinciples #BusinessStrategy
   twitter: >-
-    What if physics and human values share a common foundation? I argue that
-    true value is about sustaining existence - and this perspective changes
-    everything from how we should think about markets to what makes something
-    truly worthwhile. #ValueTheory #FirstPrinciples
+    Physics and human values share the same foundation: persistence. True value isn't price or profit - it's sustaining existence. A viral app vs. water purification serving generations? Same market cap, infinitely different value. Create more than you consume. #ValueTheory
+  twitter_thread:
+    - "🧵 Thread: Physics and human values share a secret connection that changes everything about business 1/8"
+    - "From atoms clinging to electrons to humans preserving cultures, everything operates on the same drive: persistence. 'I want to keep existing.' 2/8"
+    - "💡 True value insight: Something has value when it helps sustain existence. Not just survival, but the rich, ongoing experiment of life itself. 3/8"
+    - "📊 Duration matters exponentially: Viral app (6 months) vs. water purification (generations). Same market cap, vastly different actual value. 4/8"
+    - "🎯 Markets are brilliant tools but terrible masters: They efficiently allocate resources but conflate price with value, blind to long-term shared benefits. 5/8"
+    - "⚖️ Critical distinction: Value creation = leaving more potential for existence. Value extraction = capturing without adding (or reducing total). 6/8"
+    - "🔬 The mathematical requirement: Create more value than you consume. Systems that don't follow this rule inevitably collapse. Not moral - mathematical. 7/8"
+    - "This perspective makes seemingly intractable problems more solvable. Not easy, but clear in principle. Physics as business strategy guide. 8/8"
 tags:
   - philosophy
   - physics

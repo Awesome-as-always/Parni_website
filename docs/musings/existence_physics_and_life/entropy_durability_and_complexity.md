@@ -27,29 +27,64 @@ bullets:
   - Understanding these relationships helps us design more sustainable systems
 shareBlurbs:
   facebook: >-
-    Why do complex things break more easily than simple ones? It's not just bad
-    luck - it's physics! Explore how entropy affects durability and why your
-    smartphone is more fragile than a hammer.
+    Why does your smartphone break more easily than a hammer? It's not just
+    bad luck - it's fundamental physics! I'm exploring how entropy affects
+    durability and why complex systems are inherently more fragile.
+    
+    The pattern is everywhere: simple spoons last decades, complex computers
+    need constant maintenance, sophisticated organizations require enormous
+    energy to function. More parts = more failure points. More complexity =
+    more energy needed to maintain order. This has profound implications for
+    how we design everything from products to institutions. Understanding
+    entropy helps us find the sweet spot between functionality and sustainability.
   linkedin: >-
-    This article examines the fascinating relationship between complexity,
-    durability, and entropy. This fundamental principle explains why our most
-    sophisticated technologies often require the most maintenance.
+    Systems Designers & Leaders: Understanding the entropy-complexity relationship
+    could transform how you approach sustainable design.
 
-    As systems become more complex, they develop more potential failure points
-    and require exponentially more energy to maintain. This has profound
-    implications for how we design everything from consumer products to
-    organizational systems.
+    Core principle: Complexity and durability exist in inverse relationship.
 
-    Understanding these relationships can help us create more sustainable
-    technologies and organizations by finding the optimal balance between
-    functionality and simplicity.
+    Physical examples:
+    🔨 Simple hammer: decades of use, minimal maintenance
+    📱 Smartphone: 2-3 year lifespan, constant updates
+    🏭 Industrial systems: exponential maintenance with complexity
 
-    How do you approach this balance in your work? #SystemsThinking
-    #Sustainability #EntropyInAction
+    Why this happens:
+    📈 More parts = exponentially more failure combinations
+    ⚡ Complex systems require proportionally more energy to maintain
+    🔄 Entropy naturally increases unless energy is continuously added
+    ⚖️ Each additional feature adds multiple potential failure modes
+
+    Business implications:
+    • Product design: balance features vs reliability
+    • Organizational structure: complexity costs scale exponentially
+    • Technology stack: simplicity enables sustainability  
+    • Process design: fewer steps = more resilient systems
+
+    The sustainability paradox: Our most sophisticated technologies often have
+    the shortest lifespans and highest maintenance costs.
+
+    Strategic questions:
+    🎯 Where can you reduce complexity without sacrificing core value?
+    ⚡ How much energy are you spending maintaining vs creating value?
+    🔧 Which systems would benefit from intentional simplification?
+
+    Understanding entropy isn't just physics - it's essential systems thinking
+    for designing resilient, sustainable solutions.
+
+    How do you balance complexity and durability in your systems?
+    #SystemsThinking #Sustainability #ProductDesign #EntropyInAction
   twitter: >-
-    The more complex something is, the more ways it can break - it's not just
-    Murphy's Law, it's physics! Exploring the relationship between entropy,
-    durability, and complexity. #SystemsThinking #Entropy
+    Why smartphones break more than hammers: entropy! Complex systems have
+    exponentially more failure points and need more energy to maintain. The
+    sustainability paradox: sophisticated tech = shorter lifespans. #SystemsThinking
+  twitter_thread:
+    - "🧵 Thread: Why complex things break more easily (it's not Murphy's Law - it's physics!) 1/7"  
+    - "Observation: Simple hammer lasts decades. Complex smartphone needs replacement in 2-3 years. Sophisticated organizations require massive energy. Pattern? 2/7"
+    - "Physics explanation: Entropy always increases unless energy is added. Complex systems have exponentially more ways to fail. 3/7"
+    - "Examples: Spoon = 1 failure mode. Blender = dozens. Computer = millions of potential failure points. Each part multiplies risk. 4/7"
+    - "The maintenance trap: Complex systems require proportionally MORE energy to maintain than simple ones. Energy cost scales exponentially. 5/7"
+    - "Business impact: Most sophisticated tech has shortest lifespans. Design choice: functionality vs durability. Sustainability paradox. 6/7"
+    - "Strategic insight: Understanding entropy guides better system design. Find the sweet spot between functionality and maintainability. 7/7 #SystemsThinking"
 coverImage:
   url: ./images/entropy_durability_and_complexity-2.png
   alt: Illustration for entropy_durability_and_complexity

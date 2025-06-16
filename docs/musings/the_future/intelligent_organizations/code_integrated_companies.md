@@ -11,59 +11,75 @@ bullets:
   - Code Integrated Companies
 shareBlurbs:
   facebook: >-
-    What happens when code becomes integrated into every aspect of a company's
-    operations? This article examines the concept of 'Code Integrated Companies' -
-    organizations where software becomes **the fundamental medium** - not just a tool
-    through which the organization exists and operates.
+    What if companies evolved beyond using software to actually BEING software? 
+    Code Integrated Companies represent a radical organizational shift where the 
+    boundary between 'the company' and 'the company's code' completely dissolves. 
+    Instead of software being a tool, it becomes the fundamental medium through 
+    which the organization exists and operates. Imagine organizational processes 
+    defined in code, decision-making augmented by algorithms, and institutional 
+    knowledge stored in machine-readable formats. This isn't just digital 
+    transformation - it's organizational metamorphosis.
   linkedin: >-
-    Code Integrated Companies: The Future of Organizational Structure
-
-    This essay introduces a concept that represents the next evolution in how
-    organizations operate: Code Integrated Companies (or perhaps more
-    accurately, Code Integrated Organizations).
-
-    These are entities where code isn't merely a tool used by the organization
-    but the fundamental medium through which the organization exists and
-    operates. In these companies:
-
-    - Organizational processes are defined, executed, and evolved through code -
-    Decision-making is augmented or partially automated through algorithmic
-    systems - Organizational knowledge is stored in machine-readable formats -
-    Human and AI systems work in tandem, with clear interfaces between them -
-    The boundary between 'the company' and 'the company's software' becomes
-    increasingly blurred
-
-    This integration goes beyond digital transformation or automation - it
-    represents a fundamental shift in how we conceptualize organizations
-    themselves. The company becomes a hybrid entity, part human and part code,
-    with each component handling what it does best.
-
-    The advantages could be significant: unprecedented adaptability,
-    institutional memory that doesn't degrade, and the ability to scale
-    operations with minimal friction. However, this approach also raises
-    important questions about governance, accountability, and the changing
-    nature of work.
-
-    As AI capabilities continue to advance, I believe this integration will
-    accelerate, creating new organizational forms that would be unrecognizable
-    to previous generations of business leaders.
-
-    What aspects of your organization are already becoming code-integrated? How
-    do you see this trend evolving in your industry? #CodeIntegratedCompanies
-    #FutureOfWork #OrganizationalInnovation
+    Organizational Leaders: The next evolution in business structure is here - Code Integrated Companies.
+    
+    Moving beyond digital transformation, these entities represent a fundamental 
+    shift where code isn't just used BY the organization but IS the organization's 
+    primary medium of existence.
+    
+    🔄 Core characteristics of Code Integrated Companies:
+    • Organizational processes defined, executed, and evolved through code
+    • Decision-making augmented or partially automated through algorithmic systems
+    • Institutional knowledge stored in machine-readable formats
+    • Human and AI systems working in tandem with clear interfaces
+    • The company becomes a hybrid entity - part human, part code
+    
+    💡 Competitive advantages:
+    - Unprecedented adaptability and responsiveness
+    - Institutional memory that doesn't degrade over time
+    - Ability to scale operations with minimal friction
+    - Real-time organizational learning and optimization
+    
+    ⚠️ Critical considerations: Governance structures, accountability frameworks, 
+    and the evolving nature of human work within these hybrid entities.
+    
+    As AI capabilities advance, this integration will accelerate, creating 
+    organizational forms unrecognizable to traditional business leaders.
+    
+    What aspects of your organization are already becoming code-integrated?
+    #CodeIntegratedCompanies #FutureOfWork #OrganizationalInnovation
   twitter: >-
-    What happens when code becomes integrated into every aspect of a company's
-    operations? The line between 'the company' and 'the company's software'
-    blurs, creating hybrid entities that are part human, part code - each
-    handling what it does best. #CodeIntegratedCompanies
+    The line between 'the company' and 'the company's software' is disappearing. 
+    Code Integrated Companies are emerging as hybrid entities - part human, part 
+    code - each handling what it does best. The future of organizational structure. 
+    #CodeIntegratedCompanies
+  twitter_thread:
+    - "🧵 Thread: Code Integrated Companies represent the next evolution in organizational structure 1/7"
+    - "Traditional view: Companies USE software as tools. Code Integrated Companies: The organization IS fundamentally software-based, with code as the primary medium of existence. 2/7"
+    - "Key shift: Organizational processes defined in code, decision-making augmented by algorithms, institutional knowledge stored in machine-readable formats. 3/7"
+    - "Core characteristics: Human and AI systems work in tandem, clear interfaces between components, the boundary between 'company' and 'company's software' dissolves. 4/7"
+    - "Competitive advantages: Unprecedented adaptability, institutional memory that doesn't degrade, ability to scale with minimal friction, real-time organizational learning. 5/7"
+    - "Critical questions: How do we maintain governance and accountability? What does human work look like in hybrid entities? How do we manage the transition? 6/7"
+    - "As AI advances, this integration accelerates. The future belongs to organizations that can seamlessly blend human creativity with code-based operations. 7/7"
 coverImage:
   url: ./images/code_integrated_companies-3.png
   alt: A seamless blend of electric blue code structures and emerald organizational patterns, with transparent layers showing data flows connecting geometric business units through neural-like networks
   caption: Generated illustration
 ---
 
-# Characteristics of Code Integrated Companies
-## 
+# TODO: Characteristics of Code Integrated Companies
+
+**TODO - CONTENT NEEDS DEVELOPMENT:**
+This article currently has strong shareBlurbs but requires significant content expansion to fulfill its promise. The current content is fragmentary notes that need development into a cohesive framework.
+
+**Required content development:**
+- Complete the core framework for Code Integrated Companies
+- Develop the concept of organizational typing and self-referencing systems
+- Expand the growth phases framework (Ideation → Development+Validation → Iterative Scaling)
+- Detail the friction points and silo-breaking mechanisms
+- Provide concrete examples and case studies
+- Address governance and accountability frameworks
+
+## Working Notes (to be developed)
 
 Should I call them code integrated companies or code integrated organizations? I think the latter is more accurate, but the former is more catchy.
 

@@ -26,24 +26,49 @@ bullets:
   - "Implement proven command-line efficiency techniques used by professional developers"
   - "Optimize your development workflow with categorized terminal aliases and functions"
 shareBlurbs:
-  twitter: >-
-    Save 9+ hours annually with these terminal aliases! From `gs` for git status
-    to Docker shortcuts - boost your dev productivity instantly. #DevTools
-    #Productivity #Terminal #GitWorkflow
   facebook: >-
-    Just discovered how much time developers waste typing the same long commands over and
-    over. These terminal aliases could save you 9 hours of typing per year!
-    What's your favorite dev productivity hack?
+    Mind-blown moment: I calculated how much time developers waste typing the same 
+    commands repeatedly. The average developer types 'git status' 15 times per day, 
+    'docker-compose up' 2-3 times, 'conda activate' multiple times... These terminal 
+    aliases could save you 9+ hours of pure typing time annually (plus countless 
+    cognitive load). The efficiency gains from strategic shortcuts are incredible. 
+    What's your favorite productivity hack that most developers don't know about?
   linkedin: >-
-    Developer productivity insight: Strategic terminal aliases can save 9+ hours
-    annually while reducing cognitive load. Here's a comprehensive analysis of
-    keystroke savings and collaboration trade-offs every dev team should
-    consider for workflow optimization.
-  instagram: >-
-    That moment when you realize you've been typing 'git status' 15 times a day
-    for years 😅 These terminal shortcuts are game-changers! #DevLife
-    #Productivity #Terminal #Git #Docker #Coding #TechTips #DeveloperLife
-    #Shortcuts #WorkflowOptimization
+    Engineering Teams: Terminal productivity analysis reveals surprising time savings.
+    
+    Quantified impact of strategic terminal aliases for typical developer workflows:
+    
+    ⏱️ Annual time savings breakdown:
+    • Git operations (`gs` vs `git status`): ~44,000 keystrokes
+    • Commit workflows (`gcam` vs `git commit -am`): ~29,000 keystrokes  
+    • Branch operations (`gco` vs `git checkout`): ~16,000 keystrokes
+    • Environment management (`ca` vs `conda activate`): ~13,000 keystrokes
+    
+    📊 Total impact: 109,000+ keystrokes = 9+ hours annually (excludes cognitive load benefits)
+    
+    ⚠️ Important team considerations:
+    - AI assistants won't recognize custom aliases
+    - Documentation and pair programming require translation
+    - Onboarding complexity vs. productivity gains trade-off
+    
+    Best practices: Maintain shared alias documentation, use standard commands 
+    in scripts, introduce gradually rather than imposing team-wide.
+    
+    How do you balance individual productivity with team collaboration?
+    #DevProductivity #TeamEfficiency #WorkflowOptimization
+  twitter: >-
+    Typing 'git status' 15x daily = 44,000 wasted keystrokes annually. Strategic 
+    terminal aliases save 9+ hours of typing time. The productivity gains from 
+    smart shortcuts are incredible. #DevTools #Productivity
+  twitter_thread:
+    - "🧵 Thread: Terminal aliases can save you 9+ hours annually (with data to prove it) 1/8"
+    - "Calculated keystroke savings for typical developer. Daily usage: 'git status' 15x, 'git commit -am' 8x, 'git checkout' 5x, 'conda activate' 3x, 'docker-compose up' 2x. 2/8"
+    - "Annual savings with aliases: gs (44k keystrokes), gcam (29k), gco (16k), ca (13k), dcup (9k). Total: 109k+ keystrokes = 9+ hours of pure typing time. 3/8"
+    - "Essential git aliases: gs=git status, ga=git add, gcam=git commit -am, gco=git checkout, gp=git pull, gpush=git push, gundo=git reset --soft HEAD~1 4/8"
+    - "Docker shortcuts: d=docker, dc=docker-compose, dcup=docker-compose up, dcdown=docker-compose down, dps=docker ps, dexec=docker exec -it 5/8"
+    - "Environment management: ca=conda activate, py3=python3, jpn=jupyter-lab, serve=python -m http.server 8000 6/8"
+    - "⚠️ Team considerations: AI assistants won't recognize aliases, pair programming needs translation, documentation requires standard commands. Maintain shared alias guide. 7/8"
+    - "Balance individual productivity with team collaboration. Start with most common commands, document everything, introduce gradually. Full guide: [link] 8/8 #DevProductivity"
 coverImage:
   url: "./images/terminal_commands-1.png"
   alt: "Developer hands typing rapidly on keyboard with glowing terminal displaying efficient command shortcuts and automation, representing peak productivity"
@@ -106,9 +131,15 @@ This comprehensive guide provides useful terminal aliases and functions designed
 
 ## 🛠 Essential Terminal Aliases
 
+> 📄 **Quick Setup**: For easy installation, download the complete [terminal-aliases.txt](./terminal-aliases.txt) file and add to your shell configuration.
+
 ### Git Workflow Automation
 
+**Copy this entire block to your `~/.zshrc` or `~/.bashrc`:**
+
 ```bash
+# === GIT WORKFLOW ALIASES ===
+
 # Core Git Operations
 alias gs="git status"                    # Most used git command
 alias ga="git add"                      # Stage files
@@ -116,7 +147,7 @@ alias gd="git diff"                     # View changes
 alias gdn="git diff --name-only"        # List changed files
 alias gl="git log"                      # View commit history
 alias glh="git log | head -1 | cut -f2 -d' '"  # Get latest commit hash
-alias glhc="glh | pbcopy"               # Copy latest commit hash
+alias glhc="glh | pbcopy"               # Copy latest commit hash (macOS)
 
 # Branch & Commit Management  
 alias gb="git branch"                   # List branches
@@ -136,14 +167,18 @@ alias gr="git remote -v"                # View remotes
 alias gst="git stash"                   # Stash changes
 alias gstp="git stash pop"              # Apply stashed changes
 alias gstl="git stash list"             # List stashes
-alias gcp="git cherry-pick"             # Cherry pick commits
+alias gcherry="git cherry-pick"         # Cherry pick commits (avoid 'gcp' - conflicts with GCP CLI)
 alias gundo="git reset --soft HEAD~1"   # Undo last commit, keep changes
 alias gdmno="git diff master --name-only" # Files changed from master
 ```
 
 ### Docker & Container Management
 
+**Copy this entire block to your shell configuration:**
+
 ```bash
+# === DOCKER & CONTAINER ALIASES ===
+
 # Core Docker Operations
 alias d="docker"                        # Docker shortcut
 alias dc="docker-compose"               # Docker Compose
@@ -158,7 +193,11 @@ alias dlogs="docker logs -f"            # Follow container logs
 
 ### Development Environment
 
+**Copy this entire block to your shell configuration:**
+
 ```bash
+# === DEVELOPMENT ENVIRONMENT ALIASES ===
+
 # Python & Conda
 alias ca="conda activate"               # Activate conda environment
 alias cda="conda deactivate"            # Deactivate conda environment
@@ -181,7 +220,11 @@ alias serve="python -m http.server 8000" # Quick HTTP server
 
 ### File Operations & Navigation
 
+**Copy this entire block to your shell configuration:**
+
 ```bash
+# === FILE OPERATIONS & NAVIGATION ALIASES ===
+
 # Enhanced Directory Listing
 alias ll="ls -alF"                      # Detailed list with indicators
 alias la="ls -A"                        # List all except . and ..
@@ -204,11 +247,15 @@ alias egrep="egrep --color=auto"        # Colorized egrep
 
 ### System Operations & Monitoring
 
+**Copy this entire block to your shell configuration:**
+
 ```bash
+# === SYSTEM OPERATIONS & MONITORING ALIASES ===
+
 # System Information
 alias df="df -h"                        # Human readable disk usage
 alias du="du -h"                        # Human readable directory usage
-alias free="free -h"                    # Human readable memory usage
+alias free="free -h"                    # Human readable memory usage (Linux)
 alias ps="ps auxf"                      # Better process listing
 alias psg="ps aux | grep -v grep | grep -i" # Search processes
 
@@ -226,7 +273,11 @@ alias ports="lsof -i -P | grep LISTEN"  # Show listening ports
 
 ### Text Processing & Utilities
 
+**Copy this entire block to your shell configuration:**
+
 ```bash
+# === TEXT PROCESSING & UTILITIES ALIASES ===
+
 # Text Processing
 alias json="python -m json.tool"        # Pretty print JSON
 alias urlencode="python -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))'"
@@ -243,6 +294,24 @@ alias reload="source ~/.zshrc"          # Reload shell config
 alias h="history"                       # Command history
 alias c="clear"                         # Clear terminal
 ```
+
+### Quick Installation
+
+**To install all aliases at once:**
+
+1. Download the [terminal-aliases.txt](./terminal-aliases.txt) file
+2. Add to your shell configuration:
+   ```bash
+   # For zsh users:
+   cat terminal-aliases.txt >> ~/.zshrc
+   source ~/.zshrc
+   
+   # For bash users:
+   cat terminal-aliases.txt >> ~/.bashrc
+   source ~/.bashrc
+   ```
+
+> ⚠️ **Important**: The `gcp` alias has been changed to `gcherry` to avoid conflicts with Google Cloud Platform CLI tools.
 
 ## 🔧 Advanced Shell Configuration
 

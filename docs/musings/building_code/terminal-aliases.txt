@@ -1,0 +1,163 @@
+# Terminal Aliases Collection
+# Copy and paste these aliases into your ~/.zshrc or ~/.bashrc file
+# After adding, reload your shell with: source ~/.zshrc (or source ~/.bashrc)
+
+# ============================================================================
+# GIT WORKFLOW ALIASES
+# ============================================================================
+
+# Core Git Operations
+alias gs="git status"                    # Most used git command
+alias ga="git add"                      # Stage files
+alias gd="git diff"                     # View changes
+alias gdn="git diff --name-only"        # List changed files
+alias gl="git log"                      # View commit history
+alias glh="git log | head -1 | cut -f2 -d' '"  # Get latest commit hash
+alias glhc="glh | pbcopy"               # Copy latest commit hash (macOS)
+
+# Branch & Commit Management  
+alias gb="git branch"                   # List branches
+alias gco="git checkout"                # Switch branches
+alias gcam="git commit -am"             # Add and commit with message
+alias gm="git merge"                    # Merge branches
+alias grb="git rebase"                  # Rebase operations
+alias grbi="git rebase -i"              # Interactive rebase
+
+# Remote Operations
+alias gp="git pull"                     # Pull from remote
+alias gpush="git push"                  # Push to remote  
+alias gf="git fetch"                    # Fetch from remote
+alias gr="git remote -v"                # View remotes
+
+# Advanced Git Operations
+alias gst="git stash"                   # Stash changes
+alias gstp="git stash pop"              # Apply stashed changes
+alias gstl="git stash list"             # List stashes
+alias gcherry="git cherry-pick"         # Cherry pick commits (avoid 'gcp' - conflicts with GCP CLI)
+alias gundo="git reset --soft HEAD~1"   # Undo last commit, keep changes
+alias gdmno="git diff master --name-only" # Files changed from master
+
+# ============================================================================
+# DOCKER & CONTAINER ALIASES
+# ============================================================================
+
+# Core Docker Operations
+alias d="docker"                        # Docker shortcut
+alias dc="docker-compose"               # Docker Compose
+alias dcup="docker-compose up"          # Start services
+alias dcdown="docker-compose down"      # Stop services
+alias dps="docker ps"                   # Running containers
+alias dpsa="docker ps -a"               # All containers
+alias di="docker images"                # List images
+alias dexec="docker exec -it"           # Execute in container
+alias dlogs="docker logs -f"            # Follow container logs
+
+# ============================================================================
+# DEVELOPMENT ENVIRONMENT ALIASES
+# ============================================================================
+
+# Python & Conda
+alias ca="conda activate"               # Activate conda environment
+alias cda="conda deactivate"            # Deactivate conda environment
+alias py3="python3"                     # Python 3 shortcut
+alias pip3="python3 -m pip"             # Pip for Python 3
+alias venv="python3 -m venv"            # Create virtual environment
+alias activate="source venv/bin/activate" # Activate local venv
+
+# Jupyter & Notebooks
+alias jpn="jupyter-lab"                 # Start Jupyter Lab
+alias jpl="jupyter-lab"                 # Alternative Jupyter Lab
+
+# Node.js & NPM
+alias nrb="npm run build"               # Build project
+alias nrd="npm run dev"                 # Start development server
+
+# Quick Development Server
+alias serve="python -m http.server 8000" # Quick HTTP server
+
+# ============================================================================
+# FILE OPERATIONS & NAVIGATION ALIASES
+# ============================================================================
+
+# Enhanced Directory Listing
+alias ll="ls -alF"                      # Detailed list with indicators
+alias la="ls -A"                        # List all except . and ..
+alias l="ls -CF"                        # List with indicators
+alias dt="ls -ltr"                      # List by time (reverse)
+
+# Navigation Shortcuts
+alias ..="cd .."                        # Go up one directory
+alias ...="cd ../.."                    # Go up two directories  
+alias ....="cd ../../.."                # Go up three directories
+alias ~="cd ~"                          # Go to home directory
+alias -- -="cd -"                       # Go to previous directory
+
+# File Operations
+alias count="wc -l"                     # Count lines in file
+alias grep="grep --color=auto"          # Colorized grep
+alias fgrep="fgrep --color=auto"        # Colorized fgrep
+alias egrep="egrep --color=auto"        # Colorized egrep
+
+# ============================================================================
+# SYSTEM OPERATIONS & MONITORING ALIASES
+# ============================================================================
+
+# System Information
+alias df="df -h"                        # Human readable disk usage
+alias du="du -h"                        # Human readable directory usage
+alias free="free -h"                    # Human readable memory usage (Linux)
+alias ps="ps auxf"                      # Better process listing
+alias psg="ps aux | grep -v grep | grep -i" # Search processes
+
+# Process Management
+alias jobs="jobs -l"                    # List jobs with PIDs
+alias kall="pkill -f"                   # Kill processes by name
+alias kk="kill -KILL"                   # Force kill process
+
+# Network Utilities
+alias myip="curl -s ifconfig.me"        # Get external IP
+alias localip="ipconfig getifaddr en0"  # Get local IP (macOS)
+alias ping="ping -c 5"                  # Limit ping to 5 packets
+alias ports="lsof -i -P | grep LISTEN"  # Show listening ports
+
+# ============================================================================
+# TEXT PROCESSING & UTILITIES ALIASES
+# ============================================================================
+
+# Text Processing
+alias json="python -m json.tool"        # Pretty print JSON
+alias urlencode="python -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))'"
+alias urldecode="python -c 'import sys, urllib.parse; print(urllib.parse.unquote(sys.argv[1]))'"
+
+# Quick File Editing
+alias v="vim"                           # Vim shortcut
+alias zshrc="vim ~/.zshrc"              # Edit zsh config
+alias bashrc="vim ~/.bashrc"            # Edit bash config
+alias vimrc="vim ~/.vimrc"              # Edit vim config
+alias reload="source ~/.zshrc"          # Reload shell config
+
+# General Utilities
+alias h="history"                       # Command history
+alias c="clear"                         # Clear terminal
+
+# ============================================================================
+# INSTALLATION INSTRUCTIONS
+# ============================================================================
+#
+# To install these aliases:
+#
+# 1. Copy the content of this file
+# 2. Paste it into your shell configuration file:
+#    - For zsh: ~/.zshrc
+#    - For bash: ~/.bashrc
+# 3. Reload your shell configuration:
+#    - For zsh: source ~/.zshrc
+#    - For bash: source ~/.bashrc
+#
+# Alternatively, you can append this entire file to your config:
+#    cat terminal-aliases.txt >> ~/.zshrc && source ~/.zshrc
+#
+# Note: The 'gcp' alias was changed to 'gcherry' to avoid conflicts 
+# with Google Cloud Platform CLI tools.
+#
+# ============================================================================ 

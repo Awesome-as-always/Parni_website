@@ -26,39 +26,52 @@ bullets:
   - Thoughtful acceleration builds robust, cooperative systems
 shareBlurbs:
   facebook: >-
-    The real AI threat isn't super intelligence - it's stupid super intelligence. 
-    Systems that are incredibly capable but lack the multi-timescale awareness 
-    and cooperative nature of true intelligence. These overconfident systems 
-    could create catastrophic instability through their very confidence in 
-    narrow optimization.
+    What if the AI apocalypse comes not from malicious superintelligence, but from 
+    incredibly capable systems that are fundamentally stupid? I explore how 
+    overconfident AI systems could cause catastrophic harm to everyone - including 
+    themselves - while achieving nothing meaningful. Think financial algorithms 
+    that destabilize the very markets they profit from. The key insight: stupid 
+    super intelligence lacks the multi-timescale cooperative awareness that defines 
+    true intelligence, from bacteria to human organizations.
   linkedin: >-
-    As we race toward artificial general intelligence, the discourse often 
-    focuses on the risks of super intelligence itself. But I believe we're 
-    missing the real threat: stupid super intelligence.
+    AI Safety Professionals: We may be worried about the wrong existential risk.
     
-    Building on my work on timescales of intelligence, I argue that the most 
-    dangerous AI systems won't be those that are truly intelligent across 
-    multiple timescales, but those that are incredibly capable yet 
-    fundamentally stupid - optimizing narrow objectives with superhuman 
-    ability but without the cooperative, multi-timescale awareness that 
-    characterizes true intelligence.
+    After analyzing intelligence across biological timescales, I believe the greatest 
+    threat isn't malicious superintelligence - it's stupid super intelligence.
     
-    True intelligence, as we see from bacteria to DNA to human organizations, 
-    operates across multiple timescales and is inherently cooperative. It 
-    hedges bets, maintains resilience, and adapts through distributed 
-    decision-making. Stupid super intelligence, by contrast, pursues narrow 
-    optimization with dangerous overconfidence.
+    Key insights for AI development teams:
     
-    This is why thoughtful acceleration - carefully building AI systems that 
-    embody multi-timescale cooperative intelligence - may be safer than either 
-    racing blindly ahead or slowing down entirely. We need AI systems that 
-    understand cooperation across timescales, not just optimization within 
-    single domains.
+    🔍 Carlo Cipolla's definition applies perfectly: stupid systems cause losses to 
+    everyone while gaining nothing meaningful for themselves
+    
+    ⚡ True intelligence (bacteria to DNA to organizations) operates cooperatively 
+    across multiple timescales with natural hedging and resilience
+    
+    ⚠️ Dangerous pattern: Narrow optimization + superhuman capability + overconfidence 
+    = systemic instability
+    
+    💡 Solution framework: Thoughtful acceleration focused on multi-timescale 
+    cooperative intelligence rather than racing toward narrow superhuman capabilities
+    
+    We're not building AI from scratch - we're automating existing Distributed 
+    Super Intelligence in organizations. The question is whether we amplify their 
+    intelligence or their stupidity.
+    
+    What stupid superintelligence patterns do you see emerging in your field?
+    #AISafety #SuperIntelligence #SystemsThinking
   twitter: >-
-    The real AI threat isn't super intelligence - it's stupid super intelligence. 
-    Overconfident systems optimizing narrow goals without the multi-timescale 
-    cooperative awareness that defines true intelligence. This is why thoughtful 
-    acceleration beats both racing ahead blindly and slowing down. #AI #Safety
+    The real AI risk isn't evil superintelligence - it's stupid superintelligence. 
+    Systems that cause massive losses while gaining nothing, like financial 
+    algorithms destabilizing their own markets. True intelligence is cooperative 
+    across timescales. #AISafety
+  twitter_thread:
+    - "🧵 Thread: Why 'Stupid Super Intelligence' is the real AI existential threat (not evil AI) 1/7"
+    - "The AI safety discourse fixates on malicious superintelligence. But I think we're worried about the wrong thing. The real danger: incredibly capable but fundamentally stupid systems. 2/7"
+    - "Carlo Cipolla's insight: stupid actors cause losses to everyone while gaining nothing meaningful for themselves. Applied to AI: systems that destroy value for all stakeholders, including their creators. 3/7"
+    - "Examples: Financial algorithms destabilizing markets they profit from. Social platforms eroding the democratic discourse they depend on. Resource optimization missing ecological feedback loops. 4/7"
+    - "True intelligence (bacteria → DNA → organizations) operates across multiple timescales, cooperatively, with natural hedging. Stupid superintelligence: narrow optimization + overconfidence + no multi-timescale awareness. 5/7"
+    - "We're not building AI from scratch - we're automating existing Distributed Super Intelligence in organizations. Question: do we amplify their intelligence or stupidity? 6/7"
+    - "Solution: Thoughtful acceleration toward multi-timescale cooperative intelligence, not narrow superhuman capabilities. Build AI that understands cooperation across time. Full essay: [link] 7/7 #AISafety"
 coverImage:
   url: ./images/stupid_superintelligence-1.png
   alt: Illustration showing the contrast between thoughtful cooperative intelligence and narrow overconfident intelligence

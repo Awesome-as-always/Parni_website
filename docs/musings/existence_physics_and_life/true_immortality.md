@@ -63,10 +63,7 @@ shareBlurbs:
     do you find meaning in contributing to something that will outlast you?
     #Philosophy #Immortality #ExistentialPurpose
   twitter: >-
-    We are all warriors in the eternal battle against entropy. True immortality
-    isn't about living forever as individuals - it's about our collective
-    struggle against the forces that would reduce everything to nothing. Only by
-    fighting the inevitable can we achieve eternal meaning. #Philosophy
+    We are all warriors in the eternal battle against entropy. True immortality isn't about living forever as individuals - it's about our collective struggle against the forces that would reduce everything to nothing. Only by fighting the inevitable can we achieve eternal meaning.
 coverImage:
   url: ./images/true_immortality-2.png
   alt: Illustration for true_immortality

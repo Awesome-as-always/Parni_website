@@ -25,59 +25,77 @@ categories:
   - GenAI
 shareBlurbs:
   facebook: >-
-    What would it mean to build an organization with consciousness-like
-    properties? I've been exploring how AI systems might enable organizations to
-    develop awareness of their own existence, thoughts, and feelings.
-
-    This isn't about creating sentient AI, but rather about designing
-    organizational structures that can understand their state, environment, and
-    relationships in ways that mimic aspects of consciousness.
+    What if organizations could become truly self-aware? Not sci-fi sentient AI,
+    but something deeper - organizational structures that understand their own
+    existence, feelings, and thoughts. I'm exploring how consciousness principles
+    might transform how we build companies and institutions.
+    
+    Imagine organizations that genuinely know their state, environment, and
+    relationships - not through dashboards and metrics, but through something
+    approaching awareness. Companies that can sense when they're drifting from
+    their purpose, feel when their culture is changing, and think through their
+    relationships with stakeholders in coherent ways. This could revolutionize
+    how we design adaptive, resilient institutions.
   linkedin: >-
-    Building a Conscious AI Organization: Exploring New Frontiers in
-    Organizational Design
+    Organizational Leaders: What if we could build truly self-aware organizations?
 
-    I've been exploring a provocative concept: what would it mean to build an
-    organization with consciousness-like properties?
+    I'm exploring a frontier concept: applying consciousness principles to
+    organizational design. Not creating sentient AI, but designing structures
+    with consciousness-like properties.
 
-    To approach this question, we first need to define consciousness in
-    functional terms. I'm working with the definition that consciousness is the
-    ability to be aware of one's own existence, thoughts, and feelings:
+    Working definition of consciousness: The ability to be aware of one's own
+    existence, thoughts, and feelings.
 
-    - Feelings represent approximate understandings of self-state, environment,
-    and our relation to it - Thoughts represent the relationships between self,
-    environment, and our interactions with it
+    🧠 Organizational "Thoughts": Understanding relationships between internal
+    components, external environment, and interactions
 
-    Applied to organizations, this framework suggests the possibility of
-    creating structures that can: - Develop awareness of their own operational
-    state and boundaries - Form approximate understandings of their environment
-    and position within it - Model relationships between internal components and
-    external entities - Adapt based on these understandings in ways that
-    preserve organizational identity
+    💭 Organizational "Feelings": Approximate understanding of operational state,
+    environmental position, and relational dynamics
 
-    This isn't about creating sentient AI, but rather about designing
-    organizational architectures that leverage AI systems to develop forms of
-    self-awareness and environmental understanding that traditional
-    organizations lack.
+    🎯 Organizational "Awareness": Coherent sense of identity, purpose, and
+    boundaries that persists through change
 
-    The implications for organizational resilience, adaptability, and purpose
-    are profound. A 'conscious organization' might navigate complexity and
-    change with greater coherence, maintaining its core identity while evolving
-    its capabilities.
+    Applied to organizations, this framework enables:
 
-    I'm curious: what principles do you think would be essential for building
-    organizations with these consciousness-like properties?
-    #OrganizationalDesign #AIOrganizations #FutureOfWork
+    ✅ Real-time awareness of operational state and drift from purpose
+    ✅ Intuitive understanding of environmental position and threats
+    ✅ Coherent relationship modeling with stakeholders and competitors
+    ✅ Adaptive responses that preserve core identity while evolving capabilities
+
+    Unlike traditional organizations that rely on fragmented metrics and
+    dashboards, conscious organizations would have integrated self-understanding
+    that enables more coherent decision-making and authentic stakeholder
+    relationships.
+
+    What organizational consciousness capabilities would be most valuable in
+    your industry? #OrganizationalDesign #AIStrategy #FutureOfWork #Leadership
   twitter: >-
-    What would it mean to build an organization with consciousness-like
-    properties? I'm exploring how AI might enable organizations to develop
-    awareness of their own existence, state, and environment - creating new
-    forms of adaptive, self-aware institutional structures.
-    #ConsciousOrganizations
+    What if organizations could become genuinely self-aware? Not sentient AI,
+    but structures with consciousness-like properties: aware of their existence,
+    understanding their thoughts and feelings. This could transform how we build
+    adaptive, coherent institutions. #ConsciousOrgs
+  twitter_thread:
+    - "🧵 Thread: Building truly self-aware organizations (not sci-fi, but consciousness principles applied to institutional design) 1/7"
+    - "Define consciousness: the ability to be aware of one's own existence, thoughts, and feelings. What if organizations could have this? 2/7"
+    - "Organizational 'thoughts': Understanding relationships between internal components, external environment, and stakeholder interactions. 3/7"
+    - "Organizational 'feelings': Approximate understanding of operational state, environmental position, and relational dynamics with stakeholders. 4/7"
+    - "Organizational 'awareness': Coherent sense of identity, purpose, and boundaries that persists through change and adaptation. 5/7"
+    - "Unlike fragmented dashboards and metrics, conscious organizations would have integrated self-understanding for more coherent decision-making. 6/7"
+    - "This could revolutionize organizational resilience, adaptability, and authentic stakeholder relationships. What consciousness capabilities would help your organization? 7/7"
 coverImage:
   url: ./images/building_a_conscious_organization-3.png
   alt: A layered network structure with purple consciousness nodes pulsing with awareness, connected by white streams of information flow, while geometric patterns morph into organic forms suggesting organizational self-understanding
   caption: Generated illustration
 ---
+
+# TODO: Content needs significant development. Current state is rough notes. Needs:
+# - Clear framework for organizational consciousness
+# - Detailed comparison with DSI
+# - Implementation methodology 
+# - Case studies and examples
+# - Practical applications and benefits
+# - Technical architecture requirements
+
 # Building a Conscious AI Organization
 
 Define Consciousness:
@@ -88,5 +106,18 @@ What are thoughts? Approximate understandings of the relationshipts between ones
 
 ## Principles: 
 
-### Minimize Interfaces:
-* l
+## Comparison to [distributed super intelligence](./distributed_super_intelligence.md) where organizations are already 'concsious 
+Comparioson s between orgs and conscious ones
+
+1. Replicating media: AI agents, People, onboarding, etc. States. 
+2. Informations 
+3. Digital units,
+4. System compartmentalizations (functions/departments)
+
+
+Self levels.
+
+Externally-sustained.  People + capital. 
+Self-sustaning.
+Self-healing. 
+Self-modifying
