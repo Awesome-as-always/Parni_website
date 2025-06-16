@@ -6,7 +6,8 @@ if (process.argv.includes('audit')) {
 } else {
   // Only import when actually generating images
   try {
-    GoogleGenAI = require("@google/genai").GoogleGenAI;
+    const { GoogleGenAI: GeminiAI } = await import("@google/genai");
+    GoogleGenAI = GeminiAI;
   } catch (error: any) {
     console.error("Failed to load GoogleGenAI:", error.message);
     console.error("This is likely due to Node.js v24 compatibility issues with google-auth-library");
@@ -15,6 +16,7 @@ if (process.argv.includes('audit')) {
 }
 
 import * as fs from 'fs/promises';
+import { existsSync } from 'fs';
 import path from 'path';
 import * as dotenv from "dotenv";
 import * as yaml from 'js-yaml';
