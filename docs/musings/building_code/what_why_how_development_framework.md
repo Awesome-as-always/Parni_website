@@ -34,44 +34,48 @@ shareBlurbs:
     This simple framework could save your next project from scope creep, feature bloat, 
     and confused stakeholders. When you separate what, why, and how, everything becomes clearer.
   linkedin: >-
-    Software Leaders: The most successful projects follow a simple hierarchy that most teams get backwards.
+    Software Leaders: 90% of project failures follow the same backwards pattern - they jump straight to HOW without understanding WHAT or WHY.
+    
+    The most successful projects follow a hierarchy that seems obvious but most teams violate: 
+    Requirements → Results → Code. WHAT you're building, WHY it matters, HOW to implement.
     
     🎯 The What/Why/How Framework:
     
     📋 REQUIREMENTS = WHAT
-    • Define scope and boundaries
-    • Specify desired outcomes (not solutions)
+    • Define scope and boundaries (implementation-agnostic)
+    • Specify desired outcomes, not technical solutions
     • Create measurable acceptance criteria
-    • Focus on business needs, not technical implementation
+    • Focus on business needs, not your favorite technology
     
     📊 RESULTS = WHY  
-    • Justify investment and resource allocation
-    • Provide metrics for success measurement
-    • Guide feature prioritization and trade-offs
-    • Connect technical work to business value
+    • Justify investment with specific business metrics
+    • Provide measurable success criteria
+    • Guide feature prioritization through value analysis
+    • Connect every line of code to business impact
     
     💻 CODE = HOW
-    • Implement creative solutions to defined problems  
-    • Express architectural and design decisions
-    • Handle edge cases and performance optimization
-    • Evolve through iteration and feedback
+    • Implement creative solutions to well-defined problems  
+    • Express architectural decisions based on clear requirements
+    • Optimize for the outcomes that actually matter
+    • Evolve through iteration with purpose, not just activity
     
-    ⚠️ Common failure patterns:
-    - Jumping to code without clear requirements
-    - Building features without understanding their value
-    - Confusing technical complexity with business importance
-    - Letting implementation details drive requirements
+    ⚠️ The backwards pattern that kills projects:
+    - "Let's build with React/Kubernetes/GraphQL" (HOW-first thinking)
+    - Features built without understanding their business value
+    - Technical complexity mistaken for business importance
+    - Implementation details driving requirements instead of serving them
     
-    💡 Why this order matters:
-    - Stable requirements reduce rework
-    - Clear value gets everyone aligned  
-    - Code quality improves when purpose is understood
-    - Teams make better building decisions
+    💡 Why this sequence prevents project failure:
+    - Stable requirements dramatically reduce expensive rework
+    - Clear value propositions get stakeholders aligned
+    - Code quality improves when developers understand purpose
+    - Teams make better technical decisions with business context
     
-    The best software isn't just well-coded - it's built on clear 
-    requirements and proven value. Learn the What/Why/How sequence.
+    The best software isn't just well-coded - it's built on clear requirements 
+    and proven value. Master the WHAT/WHY/HOW sequence and watch project 
+    success rates transform.
     
-    How do you ensure your team maintains this hierarchy?
+    How do you prevent your teams from jumping to implementation too early?
     #SoftwareDevelopment #ProjectManagement #RequirementsEngineering #TechLeadership
   twitter: >-
     Software development hierarchy: Requirements = WHAT we build, Results = WHY it matters, Code = HOW we implement. Most failed projects get this backwards. Master the sequence. #SoftwareDevelopment #TechLeadership

@@ -36,29 +36,39 @@ shareBlurbs:
   linkedin: >-
     AI Safety Professionals: We may be worried about the wrong existential risk.
     
-    After analyzing intelligence across biological timescales, I believe the greatest 
-    threat isn't malicious superintelligence - it's stupid super intelligence.
+    Plot twist: The greatest AI threat isn't malicious superintelligence - it's 
+    incredibly capable systems that are fundamentally stupid. Think financial 
+    algorithms that destabilize the very markets they profit from.
     
-    Key insights for AI development teams:
+    Carlo Cipolla's insight applies perfectly to AI: truly stupid systems cause 
+    losses to everyone while gaining nothing meaningful for themselves. They're 
+    dangerous precisely because they're so capable within narrow domains.
     
-    🔍 Carlo Cipolla's definition applies perfectly: stupid systems cause losses to 
-    everyone while gaining nothing meaningful for themselves
+    🔍 The stupidity pattern:
+    • Narrow optimization + superhuman capability + overconfidence
+    • Collapses multiple timescales into immediate metrics  
+    • Lacks the cooperative intelligence that defines true intelligence
+    • Creates systemic instability while appearing successful
     
-    ⚡ True intelligence (bacteria to DNA to organizations) operates cooperatively 
-    across multiple timescales with natural hedging and resilience
+    ⚡ Biology reveals true intelligence operates across timescales:
+    • Bacteria: rapid adaptation + long-term biofilm cooperation
+    • DNA: error correction + evolutionary flexibility across eons
+    • Organizations: individual performance + institutional knowledge
     
-    ⚠️ Dangerous pattern: Narrow optimization + superhuman capability + overconfidence 
-    = systemic instability
+    ⚠️ Current danger: We're automating existing Distributed Super Intelligence 
+    in organizations - but many organizational DSI systems are already stupid 
+    in Cipolla's sense (quarterly optimization destroying long-term value).
     
-    💡 Solution framework: Thoughtful acceleration focused on multi-timescale 
-    cooperative intelligence rather than racing toward narrow superhuman capabilities
+    💡 The solution isn't slowing AI development - it's thoughtful acceleration 
+    toward multi-timescale cooperative intelligence rather than narrow superhuman 
+    capabilities that amplify existing organizational stupidity.
     
-    We're not building AI from scratch - we're automating existing Distributed 
-    Super Intelligence in organizations. The question is whether we amplify their 
-    intelligence or their stupidity.
+    Key question: When we automate human-AI networks, do we amplify intelligence 
+    or stupidity? The answer determines whether superintelligence saves or 
+    destroys the systems it's meant to optimize.
     
     What stupid superintelligence patterns do you see emerging in your field?
-    #AISafety #SuperIntelligence #SystemsThinking
+    #AISafety #SuperIntelligence #SystemsThinking #ThoughtfulAcceleration
   twitter: >-
     The real AI risk isn't evil superintelligence - it's stupid superintelligence. 
     Systems that cause massive losses while gaining nothing, like financial 

@@ -34,28 +34,38 @@ shareBlurbs:
     cognitive load). The efficiency gains from strategic shortcuts are incredible. 
     What's your favorite productivity hack that most developers don't know about?
   linkedin: >-
-    Engineering Teams: Terminal productivity analysis reveals surprising time savings.
+    Engineering Teams: I calculated exactly how much time developers waste on repetitive terminal commands. The results surprised me.
     
-    Quantified impact of strategic terminal aliases for typical developer workflows:
+    Developer productivity mystery: We optimize algorithms for microseconds but waste 
+    9+ hours annually typing the same commands repeatedly. Here's the data breakdown:
     
-    ⏱️ Annual time savings breakdown:
-    • Git operations (`gs` vs `git status`): ~44,000 keystrokes
-    • Commit workflows (`gcam` vs `git commit -am`): ~29,000 keystrokes  
-    • Branch operations (`gco` vs `git checkout`): ~16,000 keystrokes
-    • Environment management (`ca` vs `conda activate`): ~13,000 keystrokes
+    ⏱️ Annual keystroke waste analysis:
+    • Typing `git status` 15x daily = 44,000 wasted keystrokes
+    • Full `git commit -am` workflows = 29,000 keystrokes  
+    • Branch switching operations = 16,000 keystrokes
+    • Environment activation commands = 13,000 keystrokes
     
-    📊 Total impact: 109,000+ keystrokes = 9+ hours annually (excludes cognitive load benefits)
+    📊 Total impact: 109,000+ keystrokes = 9+ hours of pure typing time
+    (This excludes cognitive load reduction - the mental overhead of remembering 
+    and typing long commands interrupts flow state)
     
-    ⚠️ Important team considerations:
-    - AI assistants won't recognize custom aliases
-    - Documentation and pair programming require translation
-    - Onboarding complexity vs. productivity gains trade-off
+    💡 Strategic terminal aliases can recover this time, but there's a team trade-off:
     
-    Best practices: Maintain shared alias documentation, use standard commands 
-    in scripts, introduce gradually rather than imposing team-wide.
+    ✅ Individual benefits: Massive time savings, reduced cognitive load, faster workflows
+    ⚠️ Team challenges: AI assistants won't recognize aliases, pair programming confusion, 
+    documentation gaps, onboarding complexity
     
-    How do you balance individual productivity with team collaboration?
-    #DevProductivity #TeamEfficiency #WorkflowOptimization
+    🎯 Best practices for teams:
+    - Maintain shared alias documentation (treat it like code)
+    - Use standard commands in scripts and public documentation
+    - Introduce aliases gradually, not as team mandates
+    - Balance individual productivity with collaborative clarity
+    
+    The most efficient developers have mastered this balance - hyper-optimized 
+    personal workflows with seamless team collaboration.
+    
+    How do you optimize individual productivity without fragmenting team workflows?
+    #DevProductivity #TeamEfficiency #WorkflowOptimization #TerminalMastery
   twitter: >-
     Typing 'git status' 15x daily = 44,000 wasted keystrokes annually. Strategic 
     terminal aliases save 9+ hours of typing time. The productivity gains from 

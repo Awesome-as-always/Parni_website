@@ -29,42 +29,45 @@ shareBlurbs:
     making the future so exciting that the past seems small. When we're 
     building tomorrow, we stop fighting about yesterday.
   linkedin: >-
-    Leaders & Visionaries: The most powerful way to resolve conflict isn't 
-    looking backward - it's building forward.
+    Leaders & Visionaries: What if the secret to healing our deepest divisions isn't fixing the past, but building such an exciting future that yesterday's problems become irrelevant?
+    
+    History reveals a powerful pattern: when people become truly excited about building 
+    something magnificent, past fights fade like morning mist. Not through forced 
+    forgiveness, but through the simple magic of building together.
     
     🚀 The Future Vision Principle:
     Make people so excited about building tomorrow that yesterday's problems 
     become inconsequential and forgiven.
     
     📊 Historical evidence:
-    • Manhattan Project: Former enemies collaborated to build atomic weapons
-    • Apollo Program: Political rivals united around moon landing vision  
-    • Silicon Valley: Misfits and rebels became world-changing innovators
-    • Open Source: Competing companies contribute to shared projects
+    • Manhattan Project: Brilliant minds who hated each other suddenly collaborated
+    • Apollo Program: Political enemies became teammates with shared moon vision
+    • Silicon Valley: College dropouts and corporate refugees became world-changers
+    • Open Source: Competing companies contribute to shared infrastructure
     
-    🧠 The psychology behind it:
+    🧠 The psychology that makes this work:
     • Shared creation bonds stronger than shared suffering
-    • Forward momentum generates more energy than backward focus
+    • Forward momentum generates more energy than backward analysis
     • Ambitious goals require putting aside petty differences
     • Building something meaningful transcends personal grievances
     
-    ⚡ Why this works:
-    - Future visions create new identities beyond past roles
-    - Collaboration on exciting projects builds trust through action
-    - Success momentum makes past failures feel distant
-    - Shared ownership of outcomes realigns incentives
+    ⚡ Why future-obsession succeeds where conflict resolution fails:
+    - Creates new identities beyond past roles and divisions
+    - Builds trust through action rather than discussion
+    - Makes past failures feel distant compared to future possibilities
+    - Aligns incentives around shared outcomes rather than individual positions
     
-    💡 How to do this:
-    1. Paint visions so exciting they demand attention
-    2. Make the future real with specific, big goals
-    3. Create roles where former enemies become needed allies
+    💡 The framework for leaders:
+    1. Paint visions so audacious they pull people out of current frameworks
+    2. Make goals concrete enough to build, ambitious enough to matter
+    3. Structure roles where former adversaries become essential allies
     4. Celebrate building progress more than analyzing past problems
     
     The question isn't "How do we resolve our differences?" 
-    It's "What future are we building together that makes our differences irrelevant?"
+    It's "What future are we building that makes our differences irrelevant?"
     
     What future vision has united unlikely allies in your experience?
-    #Leadership #Vision #Collaboration #FutureBuilding #Innovation
+    #Leadership #Vision #FutureBuilding #Collaboration #Innovation
   twitter: >-
     The secret to resolving conflicts: Make people so excited about building an exciting future that past problems become irrelevant. When we're creating tomorrow, we stop fighting about yesterday. #Leadership #Vision #FutureBuilding
   twitter_thread:
