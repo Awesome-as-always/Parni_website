@@ -1,6 +1,6 @@
 ---
 title: "The Disasterous Cost of UI Lag"
-date: "2025-01-20"
+date: 2025-03-18
 description: "Exploring how brief UI delays during window switching can lead to serious errors, lost productivity, and increased stress when working on computers."
 draft: false
 contentType: "article"

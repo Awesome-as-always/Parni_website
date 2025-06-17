@@ -72,7 +72,7 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     ⚡ How much energy are you spending maintaining vs creating value?
     🔧 Which systems would benefit from intentional simplification?
 
-    Understanding entropy isn't just physics - it's essential systems thinking
+    Understanding entropy extends beyond physics - it's essential systems thinking
     for designing resilient, sustainable solutions.
 
     How do you balance complexity and durability in your systems?
@@ -95,7 +95,7 @@ coverImage:
 
 *Why Complex Things Break More Easily Than Simple Ones*
 
-Have you ever noticed how a simple tool like a hammer can last decades while your smartphone might need replacement after just a few years? This isn't just planned obsolescence - it's a fundamental principle of physics and systems design. Let's explore why complexity and durability often exist in an inverse relationship.
+Have you ever noticed how a simple tool like a hammer can last decades while your smartphone might need replacement after just a few years? This goes beyond planned obsolescence - it's a fundamental principle of physics and systems design. Let's explore why complexity and durability often exist in an inverse relationship.
 
 <!-- more -->
 

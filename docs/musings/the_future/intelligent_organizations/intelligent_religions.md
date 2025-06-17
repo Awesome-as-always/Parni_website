@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-02-03T00:00:00.000Z
+date: 2025-03-06
 title: Intelligent Religions
 description: The Next Evolution of Religions
 categories:

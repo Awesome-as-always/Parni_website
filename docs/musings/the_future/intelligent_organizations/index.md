@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-02-03
+date: 2025-01-30
 title: "Intelligent Organizations"
 description: "The Next Evolution of Organizations"
 coverImage:

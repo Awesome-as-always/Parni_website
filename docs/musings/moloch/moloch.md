@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-01-24T00:00:00.000Z
+date: 2024-10-18
 title: The Age of Moloch
 description: Exploring the concept of Moloch and its implications for our future.
 categories:
@@ -19,7 +19,7 @@ bullets:
 shareBlurbs:
   facebook: >-
     We're living in the Age of Moloch - where power consolidates and devours
-    anything that doesn't serve its growth. This isn't just ancient mythology;
+    anything that doesn't serve its growth. This goes beyond ancient mythology;
     it's the pattern behind environmental destruction, social cancellation, and
     the relentless optimization for growth at all costs.
     
@@ -36,7 +36,7 @@ shareBlurbs:
 
 Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
 
-    Moloch isn't just mythology - it's a systems pattern we see across industries:
+    Moloch transcends mythology - it's a systems pattern we see across industries:
     the insatiable force that demands sacrifice and perpetuates destruction to
     sustain itself.
 

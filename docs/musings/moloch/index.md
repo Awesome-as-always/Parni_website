@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-01-24T00:00:00.000Z
+date: 2025-06-09
 title: The Age of Moloch
 description: Exploring the concept of Moloch and its implications for our future.
 categories:
@@ -59,7 +59,7 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     #PowerDynamics #FutureSociety
   twitter: >-
     We're living in the Age of Moloch - where power consolidates and eliminates
-    anything not aligned with its will. This isn't just mythology; it's
+    anything not aligned with its will. This transcends mythology; it's
     happening now in our systems and institutions. Awareness can be our shield,
     and action our sword. #Moloch #PowerDynamics
 tags:

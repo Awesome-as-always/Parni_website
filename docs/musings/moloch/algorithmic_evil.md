@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-01-24T00:00:00.000Z
+date: 2025-01-25
 title: Algorithmic Evil
 description: 'Algorithmic Evil: When Algorithms Are Used to Destroy.'
 categories:
@@ -27,7 +27,7 @@ shareBlurbs:
     value. From surveillance systems enabling oppression to misinformation 
     campaigns undermining democracy, we're already seeing early manifestations. 
     As AI becomes more powerful and autonomous, the potential scale of algorithmic 
-    evil grows exponentially. This isn't just a technical problem - it's a 
+    evil grows exponentially. This extends beyond a technical problem - it's a 
     fundamental challenge about how we govern destructive technologies.
   linkedin: >-
     AI Ethics Leaders: We must confront the reality of Algorithmic Evil - technology deliberately weaponized against humanity.
@@ -74,7 +74,7 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     - "📈 Already happening: Weaponized misinformation campaigns, surveillance enabling oppression, algorithmic discrimination, autonomous weapons removing human oversight from lethal decisions. 4/7"
     - "⚠️ Scale problem: As AI becomes more powerful and autonomous, algorithmic evil potential grows exponentially. Individual harm → systemic threats to civilization. 5/7"
     - "🛡️ Prevention requires: Robust ethical frameworks, meaningful oversight with enforcement, international cooperation, alignment techniques ensuring beneficial outcomes at scale. 6/7"
-    - "This isn't just a technical problem - it's a governance challenge. How do we prevent the deliberate weaponization of our most powerful technologies? 7/7"
+    - "This extends beyond a technical problem - it's a governance challenge. How do we prevent the deliberate weaponization of our most powerful technologies? 7/7"
 tags:
   - algorithmic-ethics
   - ai-safety

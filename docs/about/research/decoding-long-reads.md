@@ -1,6 +1,6 @@
 ---
 title: "Decoding Long Nanopore Sequencing Reads"
-date: "2012-01-12"
+date: 2025-03-19
 description: "First demonstration of multi-kilobase reads of genomic DNA using the MspA nanopore, advancing long-read sequencing capabilities."
 draft: false
 contentType: "article"

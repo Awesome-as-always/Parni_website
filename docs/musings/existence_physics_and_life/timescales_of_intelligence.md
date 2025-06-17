@@ -1,6 +1,6 @@
 ---
 title: Timescales of Intelligence and how life is not certainly doomed -- yet
-date: 2024-10-22T00:00:00.000Z
+date: 2025-04-08
 description: The timescales of intelligence are changing. We need to change with them.
 contentType: article
 draft: true
@@ -72,7 +72,7 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     What lessons can we learn for building more resilient AI systems?
     #AIDevelopment #SystemsThinking #Intelligence #Evolution
   twitter: >-
-    Intelligence isn't just human-like thinking. Bacteria adapt in hours, DNA 
+    Intelligence transcends human-like thinking. Bacteria adapt in hours, DNA 
     evolves over eons, organizations persist across centuries. The only intelligence 
     that matters? Survival intelligence. Key insight for AI: build systems that 
     cooperate across timescales. #AI #Evolution

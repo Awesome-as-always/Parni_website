@@ -1,6 +1,6 @@
 ---
 title: "Nanopore tweezers show fractional-nucleotide translocation in sequence-dependent pausing by RNA polymerase"
-date: "2023-01-15"
+date: 2025-01-17
 description: "With Single-Molecule Picometer Resolution Nanopore Tweezers we measure how a RNA polymerase moves with exquisite detail"
 draft: false
 

@@ -1,6 +1,6 @@
 ---
 title: Information Pollution
-date: 2024-06-12T00:00:00.000Z
+date: 2024-06-27
 description: >-
   An exploration of how recursive AI training can lead to model collapse,
   explained through the lens of thermodynamics and information physics.
@@ -76,7 +76,7 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     • Data sourcing strategies prioritizing external, verified information
     • Architecture designs with better 'information heat capacity'
 
-    This isn't just academic theory - as AI-generated content floods the internet,
+    This extends beyond academic theory - as AI-generated content floods the internet,
     understanding these thermodynamic principles becomes critical for
     maintaining model quality and preventing systematic degradation.
 

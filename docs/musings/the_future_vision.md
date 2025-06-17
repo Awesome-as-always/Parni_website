@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-01-12T00:00:00.000Z
+date: 2024-06-24
 title: "The Future Vision: When Tomorrow's Possibility Makes Yesterday's Problems Irrelevant"
 description: How to create such compelling visions of the future that people become so excited about building it, past conflicts and problems become insignificant and forgiven
 categories:

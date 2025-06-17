@@ -1,6 +1,6 @@
 ---
 title: Fiction
-date: 2025-03-12T21:41:16.176Z
+date: 2024-10-28
 description: >-
   A collection of thought-provoking speculative fiction exploring science,
   philosophy, and possible futures

@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-02-03T00:00:00.000Z
+date: 2024-12-25
 title: Intelligent Authoritarianism
 description: The Next Evolution of Authoritarianism
 categories:

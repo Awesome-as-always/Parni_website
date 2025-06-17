@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-01-24T00:00:00.000Z
+date: 2024-11-19
 title: Molochian AI
 description: 'Molochian AI: When Algorithms Embrace Destruction for their Usage Benefit.'
 categories:

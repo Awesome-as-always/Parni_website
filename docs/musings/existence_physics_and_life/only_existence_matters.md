@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-02-03T00:00:00.000Z
+date: 2024-11-06
 title: Only Existence Matters
 description: The only thing that can matter is existence
 categories:

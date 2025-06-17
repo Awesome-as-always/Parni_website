@@ -1,6 +1,6 @@
 ---
 title: "Founder of Make Truth Matter Again"
-date: 2019-01-01
+date: 2025-02-08
 description: "Leading a non-profit organization dedicated to combating disinformation through innovative technology and community engagement."
 draft: false
 

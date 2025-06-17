@@ -1,6 +1,6 @@
 ---
 title: "In the beginning"
-date: 2023-06-12
+date: 2025-04-29
 description: "A cosmic creation narrative exploring the emergence of fundamental forces and conscious entities in the early universe."
 draft: false
 

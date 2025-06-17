@@ -1,6 +1,6 @@
 ---
 title: "Actually Useful Nursery Rhymes"
-date: "2025-03-12"
+date: 2024-12-20
 description: "A collection of nursery rhymes that are _actually useful_ because they teach real concepts while maintaining the familiar rhythm and structure of classic children's songs."
 draft: false
 contentType: "article"

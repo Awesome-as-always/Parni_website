@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2024-10-22T00:00:00.000Z
+date: 2025-05-02
 title: GENASI
 description: General Artificial Super Intelligence, and the future of civilization.
 categories:

@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-03-12T21:41:16.176Z
+date: 2024-09-17
 title: Wise Songs
 description: |
   A collection of songs that harness the power of music to enhance learning and memory,

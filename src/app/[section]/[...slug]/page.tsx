@@ -10,6 +10,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import { resolveImagePath } from '@/lib/imageUtils';
 import { prepareGridItems, CombinedItem } from '@/lib/content/collectionUtils';
 import CollectionDisplay from '@/components/CollectionDisplay';
+import StructuredData from '@/components/StructuredData';
 
 export const revalidate = 3600;
 
@@ -83,8 +84,19 @@ export default async function Page({ params }: PageProps) {
                     : `${currentPath}/${slug[slug.length - 1]}`;
   breadcrumbPath.push({ name: post.metadata.title, href: finalHref });
 
+  // Get site config for structured data
+  const config = loadConfig();
+  const currentUrl = `${config.site.url}/${resolvedParams.section}/${resolvedParams.slug.join('/')}`;
+
   return (
     <>
+      {/* Add structured data for better scraper support */}
+      <StructuredData 
+        post={post} 
+        url={currentUrl}
+        siteTitle={config.site.title}
+      />
+      
       {renderAsCollection ? (
         <CollectionDisplay
           indexPost={post}
@@ -166,6 +178,34 @@ export async function generateMetadata(
     alternates: {
       canonical: url,
     },
+    // Add additional meta tags for scrapers
+    other: {
+      // Dublin Core metadata
+      'DC.title': title,
+      'DC.description': description,
+      'DC.creator': typeof post.metadata.author === 'object' && post.metadata.author !== null
+        ? post.metadata.author.name
+        : (typeof post.metadata.author === 'string' ? post.metadata.author : 'Ian Derrington'),
+      'DC.type': 'Text',
+      'DC.format': 'text/html',
+      'DC.language': 'en',
+      // Article metadata
+      'article:author': typeof post.metadata.author === 'object' && post.metadata.author !== null
+        ? post.metadata.author.name
+        : (typeof post.metadata.author === 'string' ? post.metadata.author : 'Ian Derrington'),
+      // Add tags and categories as meta keywords
+      ...(post.metadata.tags && post.metadata.tags.length > 0 && {
+        'keywords': post.metadata.tags.join(', ')
+      }),
+      ...(post.metadata.categories && post.metadata.categories.length > 0 && {
+        'article:section': post.metadata.categories.join(', ')
+      }),
+      // Add date and published time only if they exist
+      ...(post.metadata.date && {
+        'DC.date': new Date(post.metadata.date).toISOString(),
+        'article:published_time': new Date(post.metadata.date).toISOString()
+      }),
+    },
     openGraph: {
       title: title,
       description: description,
@@ -182,12 +222,20 @@ export async function generateMetadata(
       locale: site.social.openGraph.locale,
       type: 'article',
       publishedTime: post.metadata.date ? new Date(post.metadata.date).toISOString() : undefined,
+      // Add tags and categories to OpenGraph
+      ...(post.metadata.tags && post.metadata.tags.length > 0 && {
+        tags: post.metadata.tags
+      }),
+      ...(post.metadata.categories && post.metadata.categories.length > 0 && {
+        section: post.metadata.categories.join(', ')
+      }),
     },
     twitter: {
       card: 'summary_large_image',
       title: title,
       description: description,
       images: [absoluteImageUrl],
+      creator: site.social.twitter.handle,
     },
   };
 } 

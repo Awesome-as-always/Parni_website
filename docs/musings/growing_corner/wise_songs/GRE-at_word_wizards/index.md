@@ -1,6 +1,6 @@
 ---
 title: "GRE-at Word Wizards"
-date: 2024-06-10
+date: 2024-07-03
 description: "A collection of fun songs to help you learn and remember GRE vocabulary words."
 draft: false
 

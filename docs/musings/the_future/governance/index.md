@@ -1,7 +1,7 @@
 ---
 title: Governance
 description: Exploring ideas about governance systems and the future of democracy
-date: 2023-10-01
+date: 2025-05-07
 tags: [governance, democracy, future, politics]
 ---
 
