@@ -37,8 +37,22 @@ shareBlurbs:
     These questions have profound implications for how we understand both
     technology and the natural world.
   linkedin: >-
-    This article examines the intersection of artificial intelligence, physics,
-    and information theory through the lens of recursive systems and entropy.
+    Systems Designers & AI Leaders: The intersection of AI, physics, and information theory reveals critical constraints on technological development.
+
+    As AI systems become more powerful, they exhibit recursive patterns that mirror natural systems - from neural networks to ecosystems. But there's a deeper connection: information processing inevitably affects physical systems through energy consumption and heat generation.
+
+    🔍 Key insights for technical leaders:
+    • The laws of thermodynamics constrain artificial intelligence development
+    • Recursive information processing patterns create emergent system behaviors
+    • Physical entropy limits define computational boundaries in AI systems
+    • Energy-information relationships impact infrastructure scaling decisions
+
+    💡 Strategic implications:
+    Understanding these connections is becoming essential for AI infrastructure planning and sustainable technology development. The boundaries between information, energy, and matter are more permeable than traditional engineering approaches assume.
+
+    This interdisciplinary framework helps predict both opportunities and limitations in AI system evolution.
+
+    How are these physical constraints affecting your AI infrastructure decisions? #InformationTheory #AIInfrastructure #SystemsThinking #TechStrategy
 
 ---
 
