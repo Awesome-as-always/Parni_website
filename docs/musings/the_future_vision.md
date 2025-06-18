@@ -10,7 +10,8 @@ categories:
 author: Ian Derrington
 coverImage:
   url: ./images/the_future_vision-2.png
-  alt: An abstract visualization of temporal magnetism - streams of luminous energy flowing from a dark, fragmented past toward a brilliant, crystalline future. The image shows the gravitational pull of possibility as geometric forms representing conflict and division in the background dissolve into flowing light that converges toward an intricate, prismatic structure representing the future. The composition suggests movement and transformation, with warm golden light intensifying toward the future while cooler, scattered fragments fade behind. The overall feeling is of irresistible forward momentum, where the very fabric of time seems to bend toward possibility. Style: abstract conceptual art with flowing energy patterns, emphasizing temporal dynamics and the magnetic attraction of potential over the weight of the past.
+  alt: >-
+    An abstract visualization of temporal magnetism - streams of luminous energy flowing from a dark, fragmented past toward a brilliant, crystalline future. The image shows the gravitational pull of possibility as geometric forms representing conflict and division in the background dissolve into flowing light that converges toward an intricate, prismatic structure representing the future. The composition suggests movement and transformation, with warm golden light intensifying toward the future while cooler, scattered fragments fade behind. The overall feeling is of irresistible forward momentum, where the very fabric of time seems to bend toward possibility. Style: abstract conceptual art with flowing energy patterns, emphasizing temporal dynamics and the magnetic attraction of potential over the weight of the past.
   caption: When we build tomorrow together, yesterday's divisions become stepping stones
 bullets:
   - Why compelling future visions unite even former enemies
