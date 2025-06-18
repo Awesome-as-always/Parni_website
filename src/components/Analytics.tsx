@@ -46,12 +46,13 @@ export function Analytics({ gtmId, ga4Id }: AnalyticsProps) {
         </>
       )}
 
-      {/* Google Analytics 4 (if not using GTM) */}
-      {finalGa4Id && !finalGtmId && (
+      {/* Google Analytics 4 - Direct gtag.js implementation */}
+      {finalGa4Id && (
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${finalGa4Id}`}
             strategy="afterInteractive"
+            async
           />
           <Script
             id="ga4-script"
@@ -61,10 +62,7 @@ export function Analytics({ gtmId, ga4Id }: AnalyticsProps) {
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${finalGa4Id}', {
-                  page_title: document.title,
-                  page_location: window.location.href,
-                });
+                gtag('config', '${finalGa4Id}');
               `,
             }}
           />
