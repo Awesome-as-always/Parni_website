@@ -13,7 +13,7 @@
     "precommit": "node scripts/pre-commit-check.js",
     "precommit:auto": "node scripts/pre-commit-check.js --auto-commit",
     "predev": "npm run lint",
-    "dev": "turbo run dev",
+    "dev": "next dev",
     "dev:with-mermaid": "turbo run render-mermaid dev --parallel",
     "build": "turbo run build",
     "vercel-build": "node scripts/optimize-build.js",

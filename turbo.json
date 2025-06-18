@@ -1,6 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "pipeline": {
+  "tasks": {
     "build": {
       "dependsOn": ["^build", "prebuild"],
       "outputs": [".next/**", "!.next/cache/**", "public/diagrams/**"],

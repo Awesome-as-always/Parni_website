@@ -381,35 +381,23 @@ export default function PostComponent({ post }: PostComponentProps) {
         </div>
       )}
 
-      <article 
-        className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm"
-        itemScope
-        itemType="https://schema.org/Article"
-      >
+      <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm">
         <div className="post-header">
-          <h1 
-            className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50"
-            itemProp="headline"
-            data-title={post.metadata.title}
-          >
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
             {post.metadata.title}
           </h1>
           
           {post.metadata.subheader && (
-            <h2 
-              className="text-xl sm:text-2xl font-medium mb-6 text-gray-700 dark:text-gray-300 italic"
-              itemProp="alternativeHeadline"
-            >
+            <h2 className="text-xl sm:text-2xl font-medium mb-6 text-gray-700 dark:text-gray-300 italic">
               {post.metadata.subheader}
             </h2>
           )}
           
           <div className="text-sm text-gray-600 dark:text-gray-300">
-            <div className="mb-1" itemScope itemType="https://schema.org/Person">
+            <div className="mb-1">
               <Link 
                 href={post.metadata.authorUrl || '/about'} 
                 className="text-primary-600 dark:text-primary-400 hover:underline"
-                itemProp="author"
               >
                 {typeof post.metadata.author === 'object' && post.metadata.author !== null
                   ? post.metadata.author.name
@@ -429,13 +417,9 @@ export default function PostComponent({ post }: PostComponentProps) {
               )}
             </div>
             {post.metadata.date && (
-              <time 
-                className="text-gray-500 dark:text-gray-400"
-                itemProp="datePublished"
-                dateTime={new Date(post.metadata.date).toISOString()}
-              >
+              <span className="text-gray-500 dark:text-gray-400">
                 {formatDate(post.metadata.date)}
-              </time>
+              </span>
             )}
           </div>
         </div>
@@ -458,10 +442,7 @@ export default function PostComponent({ post }: PostComponentProps) {
         </div>
 
         {/* Content */}
-        <div 
-          className="post-content prose prose-lg dark:prose-invert"
-          itemProp="articleBody"
-        >
+        <div className="post-content prose prose-lg dark:prose-invert">
           {renderAsChat ? (
             <DynamicChatRenderer 
               chatSegments={post.chatSegmentsHtml || []}
