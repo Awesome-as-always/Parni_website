@@ -50,6 +50,10 @@ shareBlurbs:
     AI Engineering Teams: Understanding model collapse through information physics
     could change how we approach training strategies.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     The phenomenon: AI models trained recursively on their own outputs 
     experience systematic degradation, eventually losing coherence entirely.
 

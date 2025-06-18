@@ -19,6 +19,10 @@ shareBlurbs:
   linkedin: >-
     Make Truth Matter is a 501c3 non-profit I co-founded to combat epistemic
     pollution and promote critical thinking in our information ecosystem.
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Make Truth Matter: fighting misinformation through critical thinking and
     better communication. #TruthMatters #CriticalThinking

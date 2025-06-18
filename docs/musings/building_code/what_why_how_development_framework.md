@@ -77,6 +77,10 @@ shareBlurbs:
     
     How do you prevent your teams from jumping to implementation too early?
     #SoftwareDevelopment #ProjectManagement #RequirementsEngineering #TechLeadership
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Software development hierarchy: Requirements = WHAT we build, Results = WHY it matters, Code = HOW we implement. Most failed projects get this backwards. Master the sequence. #SoftwareDevelopment #TechLeadership
   twitter_thread:

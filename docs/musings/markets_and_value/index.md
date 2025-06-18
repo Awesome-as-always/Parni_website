@@ -34,6 +34,10 @@ shareBlurbs:
     Markets ecosystems for exchanging value, real and perceived.  They provide
     mirrors reflecting what we collectively value as a society, while
     simultaneously shaping those very values through their mechanisms.
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Markets are mirrors of our values. Explore how economic forces and societal
     values intertwine, shaping each other in a continuous dance. #MarketValues

@@ -67,6 +67,10 @@ shareBlurbs:
     
     What aspects of your natural expression could enhance your coding if interfaces understood them?
     #ExpressiveComputing #FutureTech #DevExperience #HumanComputerInteraction
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     What if coding through music, movement, and emotion became possible? Speculative future where your creativity becomes code and your vibe becomes your variable. #VibeInterfaces #FutureTech
   twitter_thread:

@@ -12,6 +12,10 @@ shareBlurbs:
     This collection of essays delves into the profound connections between physics, existence, and
     the human experience.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Physics provides us with a framework for understanding the fundamental
     nature of reality, but its implications extend far beyond equations and
     experiments. When we examine concepts like entropy, information, and

@@ -64,6 +64,10 @@ shareBlurbs:
     
     What other demographic shift effects do you see in your sector?
     #MarketAnalysis #EconomicImpacts #DemographicShifts #PolicyImpacts
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Mass deportation = predictable market cascades. Fewer workers → labor shortages, wage pressure, automation acceleration. Fewer spenders → reduced demand, housing shifts. Some sectors crash, others boom. First-principles economic analysis, not politics. #Economics
   twitter_thread:

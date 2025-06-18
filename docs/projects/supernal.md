@@ -37,6 +37,10 @@ shareBlurbs:
     amplifies your capabilities while keeping you firmly in control of the
     creative direction. #ArtificialIntelligence #CreativeTech #ProductivityTools
     #AIInnovation
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Introducing Supernal AI: our platform that enhances human creativity and
     problem-solving through context-aware AI assistance that learns and adapts

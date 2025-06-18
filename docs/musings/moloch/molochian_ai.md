@@ -36,6 +36,10 @@ shareBlurbs:
   linkedin: >-
     AI Safety Professionals: The greatest AI threat isn't malicious superintelligence - it's protective systems that embrace destruction as optimization.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     We're building toward 'Molochian AI' - systems designed to eliminate anything 
     that could potentially threaten their benefactors, regardless of collateral damage. 
     These aren't evil machines, they're hyperrational guardians with terrifying logic:

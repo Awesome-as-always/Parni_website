@@ -23,6 +23,10 @@ shareBlurbs:
     implications for technology, consciousness, and meaning: only existence
     matters.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     This principle may seem self-evident - if something doesn't exist, it cannot
     matter by definition. Yet this simple observation leads to fascinating
     questions about what it means for something to truly 'exist' in a meaningful

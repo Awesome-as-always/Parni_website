@@ -69,6 +69,10 @@ shareBlurbs:
     
     What stupid superintelligence patterns do you see emerging in your field?
     #AISafety #SuperIntelligence #SystemsThinking #ThoughtfulAcceleration
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     The real AI risk isn't evil superintelligence - it's stupid superintelligence. Systems that cause massive losses while gaining nothing, like financial algorithms destabilizing their own markets. True intelligence is cooperative across timescales. #AISafety
   twitter_thread:

@@ -39,6 +39,10 @@ shareBlurbs:
   linkedin: >-
     Systems Designers & AI Leaders: The intersection of AI, physics, and information theory reveals critical constraints on technological development.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     As AI systems become more powerful, they exhibit recursive patterns that mirror natural systems - from neural networks to ecosystems. But there's a deeper connection: information processing inevitably affects physical systems through energy consumption and heat generation.
 
     🔍 Key insights for technical leaders:

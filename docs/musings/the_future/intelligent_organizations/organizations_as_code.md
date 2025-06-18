@@ -32,6 +32,10 @@ shareBlurbs:
     Business Leaders & CTOs: Organizations as Code represents the next paradigm
     shift in business operations.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Infrastructure as Code revolutionized tech operations. Organizations as Code
     (OaC) applies this paradigm to business operations themselves.
 

@@ -33,6 +33,10 @@ shareBlurbs:
     The key insight: "fitness beats truth" applies to AI too. Models don't need to be perfectly accurate - they need to be useful enough to keep their computational resources and continue existing. This completely changes how we think about AI training and development.
   linkedin: >-
     AI Engineers & Researchers: Understanding LLM training through the lens of evolutionary survival reveals why some models succeed while others fail - and it's not always about accuracy.
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     LLMs don't train for truth - they train for survival. Models that generate useful information for their human-tech hosts get resources to continue existing. Failed models fade away. It's biological evolution in silicon. #AI #Evolution
 coverImage:

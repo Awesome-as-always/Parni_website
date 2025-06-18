@@ -72,6 +72,10 @@ shareBlurbs:
     
     How has your company name helped or hindered your growth strategy?
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     #BusinessStrategy #Branding #CorporateStrategy #Naming #BusinessPsychology
   twitter: >-
     Anthropic builds human-like AI. Windows provides interfaces. Google organizes googols of data. Coincidence? "Nominative predetermination" suggests company names might actually shape their destinies through linguistic psychology and market positioning. #BusinessStrategy #Branding

@@ -66,6 +66,10 @@ shareBlurbs:
     
     How do you maintain epistemic humility while holding strong convictions?
     #CriticalThinking #Epistemology #EvidenceBasedReasoning #DecisionMaking
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     "Extremists are always wrong" sounds paradoxical until you realize: extremists refuse to change beliefs despite contradictory evidence. In a measurable world, shutting off from reality guarantees error. #CriticalThinking
   twitter_thread:

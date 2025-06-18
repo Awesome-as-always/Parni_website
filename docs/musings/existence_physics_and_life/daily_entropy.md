@@ -42,6 +42,10 @@ shareBlurbs:
     organizational challenges and systems design. This fundamental force of
     physics has profound implications for how we structure our work and lives.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Entropy explains why maintaining order requires constant energy input -
     whether it's organizing your desk, managing a complex project, or
     maintaining software systems. As complexity increases, the number of

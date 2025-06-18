@@ -32,6 +32,10 @@ shareBlurbs:
     Systems Leaders: We're living in the Age of Moloch - and recognition is our
     first defense.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Moloch transcends mythology - it's a systems pattern we see across industries:
     the insatiable force that demands sacrifice and perpetuates destruction to
     sustain itself.

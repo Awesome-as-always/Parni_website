@@ -34,6 +34,10 @@ shareBlurbs:
   linkedin: >-
     Technology Leaders & AI Researchers: Artificial life forms (ALife) are no longer science fiction - they're emerging digital entities that reproduce, adapt, and evolve in computational environments.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     🧬 We're witnessing digital organisms displaying core life characteristics:
     • Self-reproduction: Code that copies and modifies itself
     • Adaptation: Systems that evolve behavior based on environmental feedback

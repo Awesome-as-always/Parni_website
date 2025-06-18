@@ -41,6 +41,10 @@ shareBlurbs:
     Systems Designers & Leaders: Understanding the entropy-complexity relationship
     could transform how you approach sustainable design.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Core principle: Complexity and durability exist in inverse relationship.
 
     Physical examples:

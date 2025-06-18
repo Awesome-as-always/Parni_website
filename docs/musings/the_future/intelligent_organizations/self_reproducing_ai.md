@@ -32,6 +32,10 @@ shareBlurbs:
     AI Engineers & Technical Leaders: Self-reproducing AI represents a critical
     inflection point requiring immediate attention.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     The progression: AI systems evolving from copying text → files → repositories
     → programs → infrastructure → organizational structures.
 

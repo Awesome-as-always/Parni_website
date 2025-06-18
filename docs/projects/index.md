@@ -28,6 +28,10 @@ shareBlurbs:
   linkedin: >-
     Biotech & AI Leaders: My work focuses on preventing entropy-driven destruction of information across three critical domains - life, humanity, and artificial intelligence.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     🧬 Current high-impact projects:
 
     🔬 At Roche: Leading foundation language model development for genetics and proteins, coordinating DNA sequencing technology advancement, and spearheading AI management initiatives that bridge computational biology with clinical applications.

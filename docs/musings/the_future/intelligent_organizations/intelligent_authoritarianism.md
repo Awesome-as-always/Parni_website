@@ -26,6 +26,10 @@ shareBlurbs:
     Governance & Tech Leaders: Intelligent Authoritarianism represents the next
     evolution of concentrated power.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Historical authoritarian systems were constrained by human limitations:
     bureaucratic inefficiency, imperfect surveillance, cognitive bottlenecks.
     AI removes these constraints.

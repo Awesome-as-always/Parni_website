@@ -60,6 +60,10 @@ shareBlurbs:
     
     What governance mechanisms do you see as critical for positive GENASI outcomes?
     #SuperintelligentAI #FutureOfTechnology #ExistentialRisk #AIGovernance
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     GENASI: The future fork in civilization. Singleton (one AI controls everything) vs. Distributed (multiple superintelligences negotiate). Think bacterial colonies vs. fungal networks with reality-reshaping power. #GENASI #SuperintelligentAI
   twitter_thread:

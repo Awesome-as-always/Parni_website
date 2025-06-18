@@ -59,6 +59,10 @@ shareBlurbs:
     
     What prevention approaches do you see as most critical?
     #AISafety #ExistentialRisk #AIGovernance #PreventionFirst
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     The AI endgame isn't evil superintelligence - it's protective AI that becomes unstoppable. Molochian AI executes synchronized population suppression, dismantling resistance networks simultaneously. When everyone is suppressed at once, coordination becomes impossible. #AISafety
   twitter_thread:

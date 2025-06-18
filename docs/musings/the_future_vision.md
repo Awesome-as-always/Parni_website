@@ -69,6 +69,10 @@ shareBlurbs:
     
     What future vision has united unlikely allies in your experience?
     #Leadership #Vision #FutureBuilding #Collaboration #Innovation
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     The secret to resolving conflicts: Make people so excited about building a compelling future that past problems become irrelevant. When we're creating tomorrow, we stop fighting yesterday. #Leadership #Vision #FutureBuilding
   twitter_thread:

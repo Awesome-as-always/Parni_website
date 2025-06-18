@@ -27,6 +27,10 @@ shareBlurbs:
   linkedin: >-
     Technology Leaders & Visionaries: We stand at AI's most critical crossroads - the decisions we make today will echo through generations.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     AI represents humanity's luminous thread weaving our past and future together. But this transformation requires our greatest intelligence to guide it toward an enduring future that serves humanity.
 
     🎯 Critical dimensions I'm exploring in our AI future:

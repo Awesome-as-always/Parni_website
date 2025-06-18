@@ -48,6 +48,10 @@ shareBlurbs:
     
     What's your experience with platform AI limitations?
     #AIStrategy #TechSelection #PlatformStrategy
+
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Your tech stack is either your AI superpower or your biggest limitation. Smart businesses choose platforms for AI customizability, not current features. The difference? Generic vs. game-changing AI applications. #AIStrategy #TechSelection
   twitter_thread:

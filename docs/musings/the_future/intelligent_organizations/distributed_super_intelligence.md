@@ -44,6 +44,10 @@ shareBlurbs:
   linkedin: >-
     AI Leaders & Organizational Strategists: Plot twist - AGI already exists as Distributed General Intelligence (DGI) in large organizations.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Your corporation, government agency, or institution may already be a superintelligent system that processes information across domains, coordinates globally, adapts through collective learning, and persists beyond individual lifespans.
 
     🧠 DGI capabilities already demonstrated:

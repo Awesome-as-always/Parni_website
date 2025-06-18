@@ -40,6 +40,10 @@ shareBlurbs:
     Reframing Intelligence: Why Bacteria, DNA, and Organizations Are More Intelligent 
     Than We Think
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     Working on AI safety, I've discovered that our human-centric view of intelligence 
     is dangerously narrow. When we define intelligence as the ability to remember, 
     learn, adapt, and respond to environments, we find it everywhere:

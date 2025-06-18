@@ -4,9 +4,9 @@ const path = require('path');
 // LinkedIn CTA footer to add
 const linkedinCTA = `
 
----
+    - i -
 
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!`;
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!`;
 
 function processFile(filePath) {
   try {

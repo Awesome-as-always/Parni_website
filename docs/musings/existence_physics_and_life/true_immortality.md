@@ -36,6 +36,10 @@ shareBlurbs:
     endless continuation of individual consciousness, but as humanity's
     collective struggle against entropy and meaninglessness.
 
+    - i -
+
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+
     In this poetic reflection, I explore how we are all warriors in an eternal
     battle against the seemingly inevitable. Our shared existential struggle
     keeps us balanced between 'that which is' and 'that which is not.'
