@@ -10,7 +10,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import { resolveImagePath } from '@/lib/imageUtils';
 import { prepareGridItems, CombinedItem } from '@/lib/content/collectionUtils';
 import CollectionDisplay from '@/components/CollectionDisplay';
-import StructuredData from '@/components/StructuredData';
+
 
 export const revalidate = 3600;
 
@@ -90,12 +90,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      {/* Add structured data for better scraper support */}
-      <StructuredData 
-        post={post} 
-        url={currentUrl}
-        siteTitle={config.site.title}
-      />
+
       
       {renderAsCollection ? (
         <CollectionDisplay

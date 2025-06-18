@@ -7,9 +7,9 @@ const matter = require('gray-matter');
 const TWITTER_CHAR_LIMIT = 280;
 const DOCS_DIR = path.join(process.cwd(), 'docs');
 
-// Estimate URL length - typical blog post URLs are around 50-60 characters
-// Plus 2 newlines = ~60 characters total
-const ESTIMATED_URL_LENGTH = 60;
+// Twitter automatically shortens all URLs to t.co links which are always 23 characters
+// Plus a space before the URL = 24 characters total
+const ESTIMATED_URL_LENGTH = 24;
 
 function getAllMarkdownFiles(dir) {
   const files = [];
