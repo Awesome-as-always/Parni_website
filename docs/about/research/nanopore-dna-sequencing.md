@@ -1,6 +1,6 @@
 ---
 title: "Nanopore DNA Sequencing with MspA"
-date: 2012-01-12
+date: 2024-08-30
 description: "Demonstration of MspA nanopore's sensitivity for DNA sequencing and development of methods to enable practical sequencing applications."
 draft: false
 

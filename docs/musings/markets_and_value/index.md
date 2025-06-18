@@ -1,6 +1,6 @@
 ---
 title: Markets and Value
-date: 2024-10-22T00:00:00.000Z
+date: 2024-11-05
 description: >-
   Market dynamics and societal values, examining how they shape and influence
   each other across various sectors.

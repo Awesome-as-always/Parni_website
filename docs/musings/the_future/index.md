@@ -25,7 +25,23 @@ shareBlurbs:
     artificial life to information pollution to wasted potential. Join me in
     these reflections.
   linkedin: >-
-    The Future: Navigating the Promise and Peril of Artificial Intelligence
+    Technology Leaders & Visionaries: We stand at AI's most critical crossroads - the decisions we make today will echo through generations.
+
+    AI represents humanity's luminous thread weaving our past and future together. But this transformation requires our greatest intelligence to guide it toward an enduring future that serves humanity.
+
+    🎯 Critical dimensions I'm exploring in our AI future:
+    • Artificial life forms blurring technology-biology boundaries
+    • Information pollution and recursive training risks in AI systems
+    • Directing technological energy toward genuine human value creation
+    • Intelligent organizations reshaping institutional landscapes
+
+    ⚡ The challenge: AI could be humanity's last invention done "by ourselves" - making our guidance approach absolutely crucial for long-term outcomes.
+
+    🌍 What's at stake: The emergence of systems with capabilities beyond individual human comprehension, requiring unprecedented wisdom in their development and deployment.
+
+    The choices we make in AI development, governance, and integration will determine whether technology amplifies human flourishing or creates unintended consequences.
+
+    Which aspects of our technological future most concern or excite your organization? #ArtificialIntelligence #TechLeadership #AIStrategy #FutureTech
 
     In the grand tapestry of humanity, AI stands as a luminous thread, weaving
     together the fabric of our past and our future. It can bring the dawn of a

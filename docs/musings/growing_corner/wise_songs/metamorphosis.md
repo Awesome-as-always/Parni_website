@@ -1,6 +1,6 @@
 ---
 title: "Scutter to Flutter"
-date: "2025-04-13"
+date: 2024-08-14
 description: "A musical journey through the amazing transformation of a butterfly, teaching children about metamorphosis and life cycles"
 draft: false
 contentType: "song"

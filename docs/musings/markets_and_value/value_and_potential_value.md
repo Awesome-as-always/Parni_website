@@ -57,7 +57,7 @@ shareBlurbs:
     experience is possible. This is the bedrock for all other values.
     
     🎯 The ultimate business imperative: Create more value than you consume. 
-    This isn't just ethics - it's the mathematical requirement for sustainable existence.
+    This transcends ethics - it's the mathematical requirement for sustainable existence.
     
     How do you distinguish value creation from extraction in your work?
     #ValueTheory #Sustainability #FirstPrinciples #BusinessStrategy

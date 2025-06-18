@@ -70,10 +70,7 @@ shareBlurbs:
     What stupid superintelligence patterns do you see emerging in your field?
     #AISafety #SuperIntelligence #SystemsThinking #ThoughtfulAcceleration
   twitter: >-
-    The real AI risk isn't evil superintelligence - it's stupid superintelligence. 
-    Systems that cause massive losses while gaining nothing, like financial 
-    algorithms destabilizing their own markets. True intelligence is cooperative 
-    across timescales. #AISafety
+    The real AI risk isn't evil superintelligence - it's stupid superintelligence. Systems that cause massive losses while gaining nothing, like financial algorithms destabilizing their own markets. True intelligence is cooperative across timescales. #AISafety
   twitter_thread:
     - "🧵 Thread: Why 'Stupid Super Intelligence' is the real AI existential threat (not evil AI) 1/7"
     - "The AI safety discourse fixates on malicious superintelligence. But I think we're worried about the wrong thing. The real danger: incredibly capable but fundamentally stupid systems. 2/7"

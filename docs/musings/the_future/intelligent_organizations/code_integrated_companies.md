@@ -17,13 +17,13 @@ shareBlurbs:
     Instead of software being a tool, it becomes the fundamental medium through 
     which the organization exists and operates. Imagine organizational processes 
     defined in code, decision-making augmented by algorithms, and institutional 
-    knowledge stored in machine-readable formats. This isn't just digital 
+    knowledge stored in machine-readable formats. This transcends digital 
     transformation - it's organizational metamorphosis.
   linkedin: >-
     Organizational Leaders: The next evolution in business structure is here - Code Integrated Companies.
     
     Moving beyond digital transformation, these entities represent a fundamental 
-    shift where code isn't just used BY the organization but IS the organization's 
+    shift where code extends beyond being used BY the organization but IS the organization's 
     primary medium of existence.
     
     🔄 Core characteristics of Code Integrated Companies:

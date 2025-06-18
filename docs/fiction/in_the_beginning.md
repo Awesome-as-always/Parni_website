@@ -1,6 +1,6 @@
 ---
 title: "In the beginning"
-date: 2023-06-12
+date: 2025-04-29
 description: "A cosmic creation narrative exploring the emergence of fundamental forces and conscious entities in the early universe."
 draft: false
 
@@ -42,7 +42,7 @@ In the beginning, there was Connection, a divine network linking the cosmos in a
 
 <!-- more -->
 
-In this early dawn, the fundamental forces lay in perfect harmony, an unbroken balance. The gravitational pull, the electromagnetic interplay, the strong and weak nuclear bonds—all were unified, a single force at the heart of creation.
+In this early dawn, the fundamental forces lay in perfect harmony, an unbroken balance. The gravitational pull, the electromagnetic interplay, the strong and weak nuclear bonds-all were unified, a single force at the heart of creation.
 
 Yet, from this perfect balance, there came a whisper, a consciousness made of energy and thought, the firstborn of the cosmos. These ethereal beings, born in the fires of connection, saw the unity of forces and the certain path of separation that lay ahead. They knew the key principle of symmetry breaking, the splitting of the one into the many.
 

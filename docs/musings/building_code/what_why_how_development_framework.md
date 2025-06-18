@@ -1,6 +1,6 @@
 ---
 title: "The What/Why/How Framework: Rethinking Software Development Hierarchy"
-date: "2025-01-12"
+date: 2025-03-17
 description: "A fundamental framework for understanding software development: Requirements are what, Results provide why, Code is how. Why this hierarchy matters for building better software."
 draft: true
 contentType: "article"
@@ -71,7 +71,7 @@ shareBlurbs:
     - Code quality improves when developers understand purpose
     - Teams make better technical decisions with business context
     
-    The best software isn't just well-coded - it's built on clear requirements 
+    The best software goes beyond being well-coded - it's built on clear requirements 
     and proven value. Master the WHAT/WHY/HOW sequence and watch project 
     success rates transform.
     
@@ -91,13 +91,13 @@ shareBlurbs:
 
 The most beautiful software design can fail badly if built on the wrong foundation. After years of watching projects succeed and fail, I've seen that the most successful follow a simple order: **Requirements are what, Results provide why, Code is how.**
 
-This isn't just another development methodology—it's a fundamental way of thinking that separates successful projects from expensive mistakes.
+This represents more than another development methodology-it's a fundamental way of thinking that separates successful projects from expensive mistakes.
 
 <!-- more -->
 
 ## The Hierarchy That Changes Everything
 
-Most software failures aren't technical—they're conceptual. Teams jump straight to implementation without establishing what they're building or why it matters. The What/Why/How framework provides a logical sequence that prevents this common chaos.
+Most software failures aren't technical-they're conceptual. Teams jump straight to implementation without establishing what they're building or why it matters. The What/Why/How framework provides a logical sequence that prevents this common chaos.
 
 ### Requirements Are What 📋
 
@@ -158,7 +158,7 @@ When developers understand both what they're building and why it matters, they m
 Consider authentication again:
 - **What**: Users recover access in 2 minutes via email
 - **Why**: Reduce support costs and improve retention
-- **How**: Maybe OAuth2 with JWT, or maybe passwordless magic links, or maybe biometric authentication—the choice depends on user context, security requirements, and technical constraints
+- **How**: Maybe OAuth2 with JWT, or maybe passwordless magic links, or maybe biometric authentication-the choice depends on user context, security requirements, and technical constraints
 
 ## Common Anti-Patterns That Break the Hierarchy
 
@@ -255,13 +255,13 @@ Following the What/Why/How sequence provides psychological benefits beyond proje
 
 ## When the Framework Breaks Down
 
-The What/Why/How framework isn't magic—it can fail under certain conditions:
+The What/Why/How framework isn't magic-it can fail under certain conditions:
 
 ### Requirements Cannot Be Known
 Some projects are inherently exploratory. Research projects, proof-of-concepts, and innovation initiatives may need to start with "how" to discover "what." In these cases, treat the framework as iterative: build small experiments to discover requirements and results.
 
 ### Results Are Impossible to Measure
-Some value is genuinely hard to quantify—developer productivity tools, security improvements, or infrastructure investments. Focus on leading indicators and proxy metrics, but don't abandon the framework entirely.
+Some value is genuinely hard to quantify-developer productivity tools, security improvements, or infrastructure investments. Focus on leading indicators and proxy metrics, but don't abandon the framework entirely.
 
 ### Technical Constraints Override Business Logic
 Sometimes technical debt or system limitations force implementation decisions that seem to violate requirements. Make these trade-offs explicit and temporary, with plans to address the underlying constraints.
@@ -297,8 +297,8 @@ When we separate what we're building from why it matters and how we'll implement
 - **Code becomes more elegant** because it serves a clear, understood purpose
 - **Teams become more aligned** because everyone understands all three levels
 
-The framework isn't revolutionary—it's fundamental. Like any good foundation, it becomes invisible when done right, but its absence is immediately felt when things start to crumble.
+The framework isn't revolutionary-it's fundamental. Like any good foundation, it becomes invisible when done right, but its absence is immediately felt when things start to crumble.
 
-The best software isn't just well-coded; it's built on a foundation of clear requirements serving justified value. Master the What/Why/How sequence, and watch your projects transform from technical exercises into value-creating systems that actually solve the problems they were meant to address.
+The best software transcends being well-coded; it's built on a foundation of clear requirements serving justified value. Master the What/Why/How sequence, and watch your projects transform from technical exercises into value-creating systems that actually solve the problems they were meant to address.
 
-In a world of endless technical possibilities, the problem isn't what we can build—it's understanding what we should build and why it matters. The framework gives us that understanding, one step at a time. 
+In a world of endless technical possibilities, the problem isn't what we can build-it's understanding what we should build and why it matters. The framework gives us that understanding, one step at a time. 

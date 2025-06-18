@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-01-24T00:00:00.000Z
+date: 2024-10-18
 title: The Age of Moloch
 description: Exploring the concept of Moloch and its implications for our future.
 categories:
@@ -19,7 +19,7 @@ bullets:
 shareBlurbs:
   facebook: >-
     We're living in the Age of Moloch - where power consolidates and devours
-    anything that doesn't serve its growth. This isn't just ancient mythology;
+    anything that doesn't serve its growth. This goes beyond ancient mythology;
     it's the pattern behind environmental destruction, social cancellation, and
     the relentless optimization for growth at all costs.
     
@@ -32,7 +32,7 @@ shareBlurbs:
     Systems Leaders: We're living in the Age of Moloch - and recognition is our
     first defense.
 
-    Moloch isn't just mythology - it's a systems pattern we see across industries:
+    Moloch transcends mythology - it's a systems pattern we see across industries:
     the insatiable force that demands sacrifice and perpetuates destruction to
     sustain itself.
 
@@ -63,10 +63,7 @@ shareBlurbs:
     build systems that resist rather than enable destructive optimization?
     #SystemsThinking #PowerDynamics #Moloch #Leadership
   twitter: >-
-    We're living in the Age of Moloch - where power consolidates and devours
-    anything not serving its growth. Environmental destruction, social cancellation,
-    growth-at-all-costs: it's the same pattern. Recognition is our first defense. 
-    #Moloch #SystemsThinking
+    We're living in the Age of Moloch - where power consolidates and devours anything not serving its growth. Environmental destruction, social cancellation, growth-at-all-costs: it's the same pattern. Recognition is our first defense. #Moloch #SystemsThinking
   twitter_thread:
     - "🧵 Thread: We're living in the Age of Moloch - and most people don't recognize the pattern 1/8"
     - "Moloch isn't mythology. It's the systems pattern behind environmental destruction, social cancellation, and growth-at-all-costs optimization. 2/8"

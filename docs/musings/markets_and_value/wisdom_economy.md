@@ -69,7 +69,7 @@ shareBlurbs:
     What professions would be valued differently in a wisdom economy?
     #WisdomEconomy #EconomicTransformation #FutureOfWork #AIEconomics
   twitter: >-
-    What if teachers earned more than hedge fund managers because education creates more societal value? The Wisdom Economy aligns compensation with actual benefit to society. With AI simulation, we could measure and reward true contribution. #WisdomEconomy
+    What if teachers earned more than hedge fund managers because education creates more societal value? The Wisdom Economy aligns compensation with actual benefit to society. With AI simulation, we could measure true contribution. #WisdomEconomy
   twitter_thread:
     - "🧵 Thread: The Wisdom Economy - what if we paid people based on actual societal benefit? 1/8"
     - "Thought experiment: Teachers vs. hedge fund managers. Who creates more lasting value for society? Yet who gets paid more? The Wisdom Economy flips this. 2/8"

@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2024-10-22T00:00:00.000Z
+date: 2024-06-21
 title: Building an AI Company
 description: Building an AI Company
 categories:

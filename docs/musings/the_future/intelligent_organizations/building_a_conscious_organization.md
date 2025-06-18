@@ -14,7 +14,7 @@ bullets:
   - >-
     Thoughts represent the relationships between self, environment, and our
     interactions with it
-date: 2025-01-22T00:00:00.000Z
+date: 2025-05-23
 draft: true
 authors:
   - ianderrington

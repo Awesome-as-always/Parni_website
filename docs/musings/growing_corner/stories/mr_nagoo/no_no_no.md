@@ -1,7 +1,7 @@
 ---
 title: "No No No"
-date: 2024-06-10
-description: "A song about Mr. Nagoo, a kid who always says no—until he learns the joy of saying yes."
+date: 2024-07-22
+description: "A song about Mr. Nagoo, a kid who always says no-until he learns the joy of saying yes."
 draft: false
 
 author:

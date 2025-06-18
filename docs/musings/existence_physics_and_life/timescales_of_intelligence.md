@@ -1,6 +1,6 @@
 ---
 title: Timescales of Intelligence and how life is not certainly doomed -- yet
-date: 2024-10-22T00:00:00.000Z
+date: 2025-04-08
 description: The timescales of intelligence are changing. We need to change with them.
 contentType: article
 draft: true
@@ -68,7 +68,7 @@ shareBlurbs:
     What lessons can we learn for building more resilient AI systems?
     #AIDevelopment #SystemsThinking #Intelligence #Evolution
   twitter: >-
-    Intelligence isn't just human-like thinking. Bacteria adapt in hours, DNA 
+    Intelligence transcends human-like thinking. Bacteria adapt in hours, DNA 
     evolves over eons, organizations persist across centuries. The only intelligence 
     that matters? Survival intelligence. Key insight for AI: build systems that 
     cooperate across timescales. #AI #Evolution
@@ -126,7 +126,7 @@ Lots of things have those traits, right? I mean Animals certainly do. What about
 
 Knowledge exists on a spectrum from implicit to explicit. Bacteria "know" how to respond to chemical gradients without conscious awareness, while humans develop elaborate models of reality that can be communicated symbolically. In both cases, the entity possesses information that increases its ability to navigate its environment successfully.
 
-The acquisition of knowledge—whether through direct experience, genetic inheritance, or cultural transmission—is fundamental to intelligence across all timescales. What varies dramatically is how this knowledge is stored, processed, and applied.
+The acquisition of knowledge-whether through direct experience, genetic inheritance, or cultural transmission-is fundamental to intelligence across all timescales. What varies dramatically is how this knowledge is stored, processed, and applied.
 
 Rephrased in other words, intelligence can be seen as the ability to remember, learn, adapt, and respond to changing environments. 
 

@@ -1,6 +1,6 @@
 ---
 title: "Scientific Method"
-date: "2025-03-12"
+date: 2024-07-12
 description: "An educational song teaching about the scientific method, critical thinking, and the process of discovery using the rhythm of 'Yankee Doodle'."
 draft: false
 contentType: "song"

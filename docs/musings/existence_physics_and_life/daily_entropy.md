@@ -1,6 +1,6 @@
 ---
 title: Daily Entropy
-date: 2024-11-10T00:00:00.000Z
+date: 2025-06-03
 description: >-
   Entropy is a fundamental force that drives everything towards increasing
   disorder. Only energy keeps it in check. Thats why you're always trying to
@@ -60,9 +60,7 @@ shareBlurbs:
     strategies for minimizing entropy in your professional environment?
     #SystemsThinking #Complexity #OrganizationalDesign
   twitter: >-
-    Why your desk always looks like a tornado hit it: the science of entropy in
-    everyday life. Turns out physics explains why keeping things organized feels
-    like fighting an uphill battle! #Entropy #Organization #SystemsThinking
+    Why your desk always looks like a tornado hit it: the science of entropy in everyday life. Physics explains why keeping things organized feels like fighting an uphill battle! #Entropy #Organization #SystemsThinking
 coverImage:
   url: ./images/daily_entropy.jpeg
   alt: Illustration for daily_entropy
