@@ -28,8 +28,11 @@ const mdCache = new NodeCache({
 
 // Cache key format for markdown content
 const getMdCacheKey = (content: string, filePath?: string): string => {
-  // Create a deterministic key based on content and file path
-  return `md:${Buffer.from(content).toString('base64').substring(0, 40)}:${filePath || 'unknown'}`;
+  // Create a stable hash from content instead of base64 to avoid memory issues
+  const crypto = require('crypto');
+  const contentHash = crypto.createHash('md5').update(content).digest('hex').substring(0, 16);
+  const pathHash = filePath ? crypto.createHash('md5').update(filePath).digest('hex').substring(0, 8) : 'unknown';
+  return `md:${contentHash}:${pathHash}`;
 };
 
 // Define types for heading nodes and text nodes
@@ -255,7 +258,7 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
       return cachedHtml;
     }
     
-    // Only log when processing new content, not on cache hits
+    // Only log when processing new content, not on cache hits  
     console.log('Processing markdown with path:', filePath);
     
     // Process custom ID syntax in markdown headers: ## Header {#custom-id}

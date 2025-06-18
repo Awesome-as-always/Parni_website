@@ -103,3 +103,8 @@ diffs.txt
 
 # Generated files
 media/generated/
+good_images/
+new_generated_images/
+
+# Build optimization cache
+.build-cache/

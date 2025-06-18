@@ -7,7 +7,7 @@ import { getRootPagesConfig } from '@/lib/content/pages-config';
 import PageLayout from '@/components/PageLayout';
 import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
-import GoogleTagManager from '@/components/GoogleTagManager';
+import { Analytics } from '@/components/Analytics';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -53,7 +53,7 @@ export default async function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
       </head>
       <body className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
-        <GoogleTagManager />
+        <Analytics />
         <div className={inter.className}>
           <Providers>
             <PageLayout sections={orderedSections}>
