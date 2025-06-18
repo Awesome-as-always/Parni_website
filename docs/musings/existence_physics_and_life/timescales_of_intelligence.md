@@ -72,10 +72,7 @@ shareBlurbs:
     What lessons can we learn for building more resilient AI systems?
     #AIDevelopment #SystemsThinking #Intelligence #Evolution
   twitter: >-
-    Intelligence transcends human-like thinking. Bacteria adapt in hours, DNA 
-    evolves over eons, organizations persist across centuries. The only intelligence 
-    that matters? Survival intelligence. Key insight for AI: build systems that 
-    cooperate across timescales. #AI #Evolution
+    Intelligence isn't just human. Bacteria adapt in hours, DNA evolves over eons, organizations last centuries. The only intelligence that matters? Survival. For AI: build systems that cooperate across timescales. #AI #Evolution
   twitter_thread:
     - "🧵 Thread: Intelligence operates across vastly different timescales - and this changes everything about AI development 1/8"
     - "We think of intelligence as human-like thinking. But define it as 'ability to remember, learn, adapt, respond to environments' and you find it everywhere. 2/8"

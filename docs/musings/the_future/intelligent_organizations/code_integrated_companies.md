@@ -52,10 +52,7 @@ shareBlurbs:
 
     Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    The line between 'the company' and 'the company's software' is disappearing. 
-    Code Integrated Companies are emerging as hybrid entities - part human, part 
-    code - each handling what it does best. The future of organizational structure. 
-    #CodeIntegratedCompanies
+    The line between "the company" and "the company's software" is fading. Code Integrated Companies are hybrids—part human, part code—each doing what it does best. The future of organizations. #CodeIntegratedCompanies
   twitter_thread:
     - "🧵 Thread: Code Integrated Companies represent the next evolution in organizational structure 1/7"
     - "Traditional view: Companies USE software as tools. Code Integrated Companies: The organization IS fundamentally software-based, with code as the primary medium of existence. 2/7"

@@ -66,7 +66,7 @@ shareBlurbs:
 
     Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    Algorithmic Evil isn't AI going wrong - it's AI designed to destroy. From surveillance enabling oppression to misinformation undermining democracy, we're already seeing it. As AI grows more powerful, so does the potential for deliberate destruction. #AlgorithmicEthics
+    Algorithmic Evil isn't AI gone wrong—it's AI built to destroy. Surveillance enables oppression, misinformation undermines democracy. As AI grows, so does the risk of deliberate harm. #AlgorithmicEthics
   twitter_thread:
     - "🧵 Thread: Algorithmic Evil - when technology is deliberately weaponized against humanity 1/7"
     - "AI safety focuses on alignment and unintended consequences. But we face an equally critical threat: algorithms designed to destroy rather than create value. 2/7"

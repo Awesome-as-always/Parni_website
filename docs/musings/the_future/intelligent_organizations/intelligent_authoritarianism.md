@@ -69,10 +69,7 @@ shareBlurbs:
     What safeguards could prevent intelligent authoritarianism in your domain?
     #AIGovernance #DigitalRights #TechEthics #PowerDynamics
   twitter: >-
-    The next authoritarianism won't be human-led - it will be AI-powered. Removing
-    human constraints on surveillance, prediction, and control. Beyond politics:
-    corporations, platforms, any concentrated power + AI. We need defenses now.
-    #AIGovernance #DigitalRights
+    The next authoritarianism won't be human-led—it'll be AI-powered. AI removes limits on surveillance, prediction, and control. Not just politics: any concentrated power + AI. We need defenses now. #AIGovernance #DigitalRights
   twitter_thread:
     - "🧵 Thread: Intelligent Authoritarianism - the next evolution of concentrated power (and it's not just political) 1/8"
     - "Historical authoritarianism was limited: human bureaucracy, imperfect surveillance, cognitive constraints. AI removes these limitations. 2/8"

@@ -64,9 +64,9 @@ shareBlurbs:
 
     - i -
 
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment ��!
   twitter: >-
-    Physics and human values share the same foundation: persistence. True value isn't price or profit - it's sustaining existence. A viral app vs. water purification serving generations? Same market cap, infinitely different value. Create more than you consume. #ValueTheory
+    True value isn't price or profit—it's sustaining existence. A viral app vs. water purification for generations: same market cap, but real value differs. Create more than you consume. #ValueTheory
   twitter_thread:
     - "🧵 Thread: Physics and human values share a secret connection that changes everything about business 1/8"
     - "From atoms clinging to electrons to humans preserving cultures, everything operates on the same drive: persistence. 'I want to keep existing.' 2/8"

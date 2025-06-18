@@ -40,12 +40,9 @@ shareBlurbs:
 
     - i -
 
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment ��!
   twitter: >-
-    Introducing Supernal AI: our platform that enhances human creativity and
-    problem-solving through context-aware AI assistance that learns and adapts
-    to your unique approach. Amplify your capabilities while maintaining
-    creative control. #AI #CreativeTech #Productivity
+    Meet Supernal AI: a platform that boosts creativity and problem-solving with context-aware assistance that learns your style. Amplify your abilities while staying in control. #AI #CreativeTech #Productivity
 coverImage:
   url: ./images/SAI_logo.png
   alt: Illustration for supernal

@@ -74,10 +74,7 @@ shareBlurbs:
     What organizational consciousness capabilities would be most valuable in
     your industry? #OrganizationalDesign #AIStrategy #FutureOfWork #Leadership
   twitter: >-
-    What if organizations could become genuinely self-aware? Not sentient AI,
-    but structures with consciousness-like properties: aware of their existence,
-    understanding their thoughts and feelings. This could transform how we build
-    adaptive, coherent institutions. #ConsciousOrgs
+    What if organizations could be self-aware? Not sentient AI, but structures aware of their existence, thoughts, and feelings. This could transform how we build adaptive, coherent institutions. #ConsciousOrgs
   twitter_thread:
     - "🧵 Thread: Building truly self-aware organizations (not sci-fi, but consciousness principles applied to institutional design) 1/7"
     - "Define consciousness: the ability to be aware of one's own existence, thoughts, and feelings. What if organizations could have this? 2/7"

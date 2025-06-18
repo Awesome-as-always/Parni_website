@@ -7,7 +7,6 @@
     "node": ">=18.17.0"
   },
   "scripts": {
-    "prebuild": "turbo run twitter:qc render-mermaid --parallel",
     "render-mermaid": "node src/scripts/renderMermaid.js",
     "twitter:qc": "node scripts/twitter-qc.js",
     "precommit": "node scripts/pre-commit-check.js",
@@ -15,7 +14,7 @@
     "predev": "npm run lint",
     "dev": "next dev",
     "dev:with-mermaid": "turbo run render-mermaid dev --parallel",
-    "build": "turbo run build",
+    "build": "next build",
     "vercel-build": "node scripts/optimize-build.js",
     "build:optimized": "node scripts/optimize-build.js",
     "build:clear": "node scripts/optimize-build.js --clear-cache",

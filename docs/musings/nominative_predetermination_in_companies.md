@@ -78,7 +78,7 @@ shareBlurbs:
 
     #BusinessStrategy #Branding #CorporateStrategy #Naming #BusinessPsychology
   twitter: >-
-    Anthropic builds human-like AI. Windows provides interfaces. Google organizes googols of data. Coincidence? "Nominative predetermination" suggests company names might actually shape their destinies through linguistic psychology and market positioning. #BusinessStrategy #Branding
+    Anthropic builds human-like AI. Windows provides interfaces. Google organizes data. Coincidence? Names may shape company destiny through psychology and market positioning. #BusinessStrategy #Branding
   twitter_thread:
     - "🧵 Thread: How company names might determine corporate destiny (Nominative Predetermination in business) 1/8"
     - "Anthropic → human-aligned AI. Windows → computing interfaces. Google → organizing infinite data. These aren't just coincidences - names might shape corporate futures. 2/8"

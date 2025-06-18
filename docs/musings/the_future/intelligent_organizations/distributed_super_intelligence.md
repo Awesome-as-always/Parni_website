@@ -99,10 +99,7 @@ shareBlurbs:
     What distributed intelligence systems are you part of? How are they evolving 
     with AI integration? #OrganizationalAI #DistributedIntelligence #AIStrategy
   twitter: >-
-    AGI might already exist as distributed human-computer networks in organizations. 
-    Large corporations already demonstrate superintelligent capabilities. The question 
-    isn't when AGI arrives - it's whether we automate organizational intelligence 
-    or stupidity. #AGI #DistributedAI
+    AGI might already exist as distributed human-computer networks in organizations. Large corporations show superintelligent capabilities. The real question: are we automating intelligence or stupidity? #AGI #DistributedAI
   twitter_thread:
     - "🧵 Controversial take: AGI already exists. We're just not recognizing it. 1/9"
     - "Large organizations - corporations, governments, online communities - are Distributed General Intelligence (DGI) systems with capabilities beyond any individual. 2/9"

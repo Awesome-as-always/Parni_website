@@ -58,10 +58,7 @@ shareBlurbs:
     collectively resist these destructive patterns? #SystemicChange
     #PowerDynamics #FutureSociety
   twitter: >-
-    We're living in the Age of Moloch - where power consolidates and eliminates
-    anything not aligned with its will. This transcends mythology; it's
-    happening now in our systems and institutions. Awareness can be our shield,
-    and action our sword. #Moloch #PowerDynamics
+    We're in the Age of Moloch—where power eliminates anything not aligned with its will. It's not just myth; it's in our systems now. Awareness is our shield, action our sword. #Moloch #PowerDynamics
 tags:
   - moloch
   - power-dynamics

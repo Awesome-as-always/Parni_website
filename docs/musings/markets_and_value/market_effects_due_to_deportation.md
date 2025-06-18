@@ -69,7 +69,7 @@ shareBlurbs:
 
     Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    Mass deportation = predictable market cascades. Fewer workers → labor shortages, wage pressure, automation acceleration. Fewer spenders → reduced demand, housing shifts. Some sectors crash, others boom. First-principles economic analysis, not politics. #Economics
+    Mass deportation triggers market cascades: fewer workers = labor shortages, wage pressure, automation. Fewer spenders = less demand, housing shifts. Some sectors crash, others boom. It's economics, not politics. #Economics
   twitter_thread:
     - "🧵 Thread: Mass deportation creates predictable market cascades - here's the economic analysis 1/8"
     - "Two primary effect branches: Fewer Workers (labor shortages, wage pressure) + Fewer Spenders (reduced demand, housing shifts). 2/8"

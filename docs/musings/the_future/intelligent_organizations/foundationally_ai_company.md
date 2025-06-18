@@ -47,12 +47,9 @@ shareBlurbs:
 
     - i -
 
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment ��!
   twitter: >-
-    Stop thinking "using AI" and start thinking "being AI-native." Foundationally 
-    AI companies don't bolt intelligence onto existing processes - they redesign 
-    the entire organization around AI capabilities. The future of competitive advantage. 
-    #AICompany #FutureOfWork
+    Don't just "use AI"—be AI-native. Foundationally AI companies redesign everything around AI capabilities, not just add tools. That's the future of competitive advantage. #AICompany #FutureOfWork
   twitter_thread:
     - "🧵 Thread: Foundationally AI companies represent the next organizational evolution 1/8"
     - "Traditional approach: Use AI as tools within existing processes. Foundational AI approach: Redesign the entire organization around AI capabilities as core infrastructure. 2/8"

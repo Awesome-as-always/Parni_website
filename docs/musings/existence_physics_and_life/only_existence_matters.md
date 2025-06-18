@@ -51,7 +51,7 @@ shareBlurbs:
     you determine what forms of existence truly matter? #Philosophy
     #Consciousness #ExistentialTechnology
   twitter: >-
-    Only existence matters - if something doesn't exist, it can't matter by definition. This simple principle has profound implications for AI, consciousness, and even religion. What does it truly mean for something to 'exist' in a meaningful way? #Philosophy #Existence
+    Only existence matters—if it doesn't exist, it can't matter. This idea shapes AI, consciousness, and religion. What does it mean to truly 'exist'? #Philosophy #Existence
 coverImage:
   url: ./images/only_existence_matters-1.png
   alt: Illustration for only_existence_matters
