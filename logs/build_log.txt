@@ -1,0 +1,49 @@
+
+> ian-derrington-blog@0.1.0 prebuild
+> node src/scripts/renderMermaid.js
+
+Processed 0 files with changes
+
+> ian-derrington-blog@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.28
+  - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Skipping validation of types
+   Skipping linting
+   Collecting page data ...
+   Generating static pages (0/14) ...
+   Generating static pages (3/14) 
+   Generating static pages (6/14) 
+   Generating static pages (10/14) 
+ ✓ Generating static pages (14/14)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                            Size     First Load JS
+┌ ○ /                                  3.86 kB         542 kB
+├ ○ /_not-found                        186 B           539 kB
+├ ● /[section]                         212 B           549 kB
+├   ├ /about
+├   ├ /blog
+├   ├ /contact
+├   └ [+4 more paths]
+├ ● /[section]/[...slug]               6.26 kB         555 kB
+├ ƒ /api/blog/posts                    0 B                0 B
+├ ○ /api/blog/tags                     0 B                0 B
+├ ƒ /api/docs/[...path]                0 B                0 B
+├ ƒ /api/feed                          0 B                0 B
+├ ○ /blog                              3.18 kB         548 kB
+└ ○ /search                            2.02 kB         541 kB
++ First Load JS shared by all          539 kB
+  └ chunks/vendor-d6bdea60f69786c4.js  537 kB
+  └ other shared chunks (total)        1.93 kB
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses getStaticProps)
+ƒ  (Dynamic)  server-rendered on demand
+

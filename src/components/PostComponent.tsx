@@ -411,13 +411,22 @@ export default function PostComponent({ post }: PostComponentProps) {
                 className="text-primary-600 dark:text-primary-400 hover:underline"
                 itemProp="author"
               >
-                <span itemProp="name">
-                  {typeof post.metadata.author === 'object' && post.metadata.author !== null
-                    ? post.metadata.author.name
-                    : (post.metadata.authors || 
-                       (typeof post.metadata.author === 'string' ? post.metadata.author : 'Ian Derrington'))}
-                </span>
+                {typeof post.metadata.author === 'object' && post.metadata.author !== null
+                  ? post.metadata.author.name
+                  : (post.metadata.authors || 
+                     (typeof post.metadata.author === 'string' ? post.metadata.author : 'Ian Derrington'))}
+                {typeof post.metadata.author === 'object' && post.metadata.author !== null && post.metadata.author.title && (
+                  <span className="text-gray-500 dark:text-gray-400 ml-1">
+                    • {post.metadata.author.title}
+                  </span>
+                )}
               </Link>
+              {/* Hidden author title for bots/LLMs - invisible to users */}
+              {typeof post.metadata.author === 'object' && post.metadata.author !== null && post.metadata.author.title && (
+                <span className="sr-only" aria-hidden="true">
+                  Author title: {post.metadata.author.title}
+                </span>
+              )}
             </div>
             {post.metadata.date && (
               <time 
