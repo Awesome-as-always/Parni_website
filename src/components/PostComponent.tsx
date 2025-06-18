@@ -409,6 +409,12 @@ export default function PostComponent({ post }: PostComponentProps) {
                   </span>
                 )}
               </Link>
+              {/* Hidden author title for bots/LLMs - invisible to users */}
+              {typeof post.metadata.author === 'object' && post.metadata.author !== null && post.metadata.author.title && (
+                <span className="sr-only" aria-hidden="true">
+                  Author title: {post.metadata.author.title}
+                </span>
+              )}
             </div>
             {post.metadata.date && (
               <span className="text-gray-500 dark:text-gray-400">

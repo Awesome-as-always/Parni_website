@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
-// GTM ID
-const GTM_ID = 'GTM-KP3L4P7N';
+// GTM ID from environment variables
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 // Define dataLayer type consistently
 type DataLayerType = any[];
@@ -18,6 +18,12 @@ export default function GoogleTagManager() {
   const initialized = useRef(false);
 
   useEffect(() => {
+    // Don't initialize if GTM ID is not configured
+    if (!GTM_ID) {
+      console.warn('Google Tag Manager ID not found. Please set NEXT_PUBLIC_GTM_ID in your environment variables.');
+      return;
+    }
+
     if (initialized.current) {
       return;
     }
@@ -40,6 +46,11 @@ export default function GoogleTagManager() {
     
     document.head.appendChild(script);
   }, []);
+  
+  // Don't render noscript if GTM ID is not configured
+  if (!GTM_ID) {
+    return null;
+  }
   
   return (
     <noscript>

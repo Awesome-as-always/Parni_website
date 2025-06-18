@@ -1,0 +1,2297 @@
+{
+  "timestamp": "2025-06-17T07:16:57.062Z",
+  "summary": {
+    "totalFiles": 169,
+    "withLinkedIn": 76,
+    "published": 152,
+    "publishedWithLinkedIn": 60,
+    "averageScore": 71.3157894736842,
+    "averageLength": 707.9868421052631
+  },
+  "results": [
+    {
+      "file": "docs/about/experience/index.md",
+      "title": "Professional Experience",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 302,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/experience/make-truth-matter.md",
+      "title": "Founder of Make Truth Matter Again",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 267,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/experience/roche.md",
+      "title": "Principal Data Scientist at Roche",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 275,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/index.md",
+      "title": "About Ian",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 95,
+      "length": 717,
+      "issues": [
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/other_interests.md",
+      "title": "Other Interests",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 178,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/research/decoding-long-reads.md",
+      "title": "Decoding Long Nanopore Sequencing Reads",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/about/research/detection-mapping.md",
+      "title": "Detection and Mapping of 5-methylcytosine",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/about/research/increasing-accuracy.md",
+      "title": "Increasing the accuracy of nanopore DNA sequencing using a time-varying cross membrane",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 521,
+      "issues": [
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/research/index.md",
+      "title": "Research",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 828,
+      "issues": [
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/research/nanopore-dna-sequencing.md",
+      "title": "Nanopore DNA Sequencing with MspA",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/about/research/nanopore-tweezers.md",
+      "title": "Nanopore tweezers show fractional-nucleotide translocation in sequence-dependent pausing by RNA polymerase",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 100,
+      "length": 347,
+      "issues": [
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/research/reading-dna.md",
+      "title": "Reading DNA with the MspA Nanopore",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/about/research/single-molecule-detection.md",
+      "title": "Single Molecule DNA detection with an engineered MspA protein nanopore",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 100,
+      "length": 355,
+      "issues": [
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/about/research/subangstrom-measurements.md",
+      "title": "Subangstrom Measurements of Enzyme Function",
+      "category": "About/Research",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/blog/index.md",
+      "title": "Blog",
+      "category": "Blog",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/blog/llm-survival-intelligence.md",
+      "title": "LLM Training as Evolutionary Survival - Why AI Models Compete to Stay Useful",
+      "category": "Blog",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 184,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/blog/marketing-to-ai-not-developers.md",
+      "title": "Marketing to AI, Not Developers: The Fundamental Shift in Tech Product Strategy",
+      "category": "Blog",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 294,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/contact/index.md",
+      "title": "Contact",
+      "category": "Contact",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 85,
+      "length": 583,
+      "issues": [
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/fiction/MolochoV.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/in_the_beginning.md",
+      "title": "In the beginning",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 209,
+      "issues": [
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/fiction/index.md",
+      "title": "Fiction",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 95,
+      "length": 263,
+      "issues": [
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/fiction/multiversers.md",
+      "title": "The Multiversers",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 95,
+      "length": 251,
+      "issues": [
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/fiction/super_control.md",
+      "title": "Super Control",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 213,
+      "issues": [
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/index.md",
+      "title": "The Resonance",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 329,
+      "issues": [
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/resonance_7.md",
+      "title": "Resonance 7",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 318,
+      "issues": [
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/00_Header.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/01 Rough Draft..md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/02 Rough Draft..md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/03a Dioro.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/04 Load Ararat.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/05_ Hackball.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/06 Chiana w_ S.Animas.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/07 xxxx Callum_s escape _1.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/08 Shifted memories _Dioro_.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/09 Chiana Returns Home.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/10 Load Ararat Simulation.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/11 xx Callum Escapes.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/12 Chiana with to S.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/12 xX Chiana .md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/13_ Dioro getting shit done.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/14 Chiana goes home.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/15 XX Information Extraction.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/16 XX Dioro back with S.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/17xxxxx Callum_s Refmatting.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/18 Rapture.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/19 The Wrath of Gods.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/20 Diaspora.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/B2 Connectionism.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Book 2/Book 2. The Isle_s funeral..md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Book 2/Book Two_ Summary and  Ideas.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Book 2/Book2_ Brainstorming.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Book 2/Book_ Lets create god together.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Book 2/README.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_ Ararat_ societal and physical structure.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_ Chosen ones.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_ Trivitae_ and block-chained anonomous governance.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_Callum.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_Chiana.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_Dioro.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_Insectals.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_Lex_Catfox.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_Puras.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_S.animas.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/C_the_molochov.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/Character Sketches/README.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/junk/.S. additions to dance par.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/junk/TUF_ Chat Notes with Sin.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/B1_ TUF Brainstorming.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/Chat notes with masa.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/Insane ramblings.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/Masa_s comments.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/Quotes and Random Poetry.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/Symbols_and_metaphors.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/T1_ Technology and Research for TUF.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/T3_ Global History.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/T4_ Info Economy.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/fiction/the_resonance/the_saga/notes/TUF_ Acknowledgements.md",
+      "title": "Untitled",
+      "category": "Other",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/building_code/ai-customizability.md",
+      "title": "AI Customizability: The New Essential Feature for Technology Selection",
+      "category": "Tech/Development",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 100,
+      "length": 866,
+      "issues": [
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/building_code/inaccurate-time-delay.md",
+      "title": "The Disasterous Cost of UI Lag",
+      "category": "Tech/Development",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/building_code/index.md",
+      "title": "Building Code: Modern Software Development Approaches",
+      "category": "Tech/Development",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 272,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/building_code/seed_apps.md",
+      "title": "Seed Apps: Bridging Low-Code and Custom Development in the AI Era",
+      "category": "Tech/Development",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 1052,
+      "issues": [
+        "Too long (1052 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/building_code/terminal_commands.md",
+      "title": "Stop wasting your fingers, and your time",
+      "category": "Tech/Development",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 1584,
+      "issues": [
+        "Too long (1584 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/building_code/vibe_interfaces.md",
+      "title": "Vibe Interfaces: Programming Through Pure Expression",
+      "category": "Tech/Development",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 1539,
+      "issues": [
+        "Too long (1539 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/building_code/what_why_how_development_framework.md",
+      "title": "The What/Why/How Framework: Rethinking Software Development Hierarchy",
+      "category": "Tech/Development",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1937,
+      "issues": [
+        "Too long (1937 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/complexity_and_fragility.md",
+      "title": "The Paradox of Complexity and Fragility",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 296,
+      "issues": [
+        "Missing hashtags",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/daily_entropy.md",
+      "title": "Daily Entropy",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 221,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/daily_physics.md",
+      "title": "Physics of Your Day",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 244,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/entropy_durability_and_complexity.md",
+      "title": "Entropy, Durability, and Complexity",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 30,
+      "length": 131,
+      "issues": [
+        "Too short (131 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/index.md",
+      "title": "Existence, Physics, and Life",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 35,
+      "length": 116,
+      "issues": [
+        "Too short (116 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/information_entropy_and_existence.md",
+      "title": "Information, Entropy, and Existence",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1285,
+      "issues": [
+        "Too long (1285 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/love_and_hate.md",
+      "title": "Love Creates Hate, and Hate Creates Love: The Paradox of Connection",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 155,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/only_existence_matters.md",
+      "title": "Only Existence Matters",
+      "category": "Philosophy/Science",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 154,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/potential_entropy.md",
+      "title": "Potential Entropy",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/responsibility.md",
+      "title": "Responsibility is Causality: Beyond Risk to Relationships and Reactions",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 266,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/stupid_superintelligence_the_real_threat.md",
+      "title": "Stupid Super Intelligence - The Real Existential Threat",
+      "category": "Philosophy/Science",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 1821,
+      "issues": [
+        "Too long (1821 chars, should be under 1000)",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/timescales_of_intelligence.md",
+      "title": "Timescales of Intelligence and how life is not certainly doomed -- yet",
+      "category": "Philosophy/Science",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 20,
+      "length": 96,
+      "issues": [
+        "Too short (96 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/existence_physics_and_life/true_immortality.md",
+      "title": "True Immortality",
+      "category": "Philosophy/Science",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 195,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/extremists_are_always_wrong.md",
+      "title": "Extremists Are Always Wrong",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 65,
+      "length": 1851,
+      "issues": [
+        "Too long (1851 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/index.md",
+      "title": "Growing Corner",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 100,
+      "length": 321,
+      "issues": [
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/stories/index.md",
+      "title": "Stories from the Growing Corner",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/stories/mr_nagoo/index.md",
+      "title": "Mr. Nagoo",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/stories/mr_nagoo/no_no_no.md",
+      "title": "No No No",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/stories/oval_and_noval/index.md",
+      "title": "Oval and Noval Story",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/stories/oval_and_noval/oval_and_noval.md",
+      "title": "Oval and Noval",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/GRE-at_word_wizards/ephemeral_audacious_fastidious_capricious_enigmatic_perspicacious.md",
+      "title": "Ephemeral Audacious Fastidious Capricious Enigmatic Perspicacious",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/GRE-at_word_wizards/great_word_wizards.md",
+      "title": "Verbose Pensive Jubilant Tenacious Sagacious Gregarious",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/GRE-at_word_wizards/index.md",
+      "title": "GRE-at Word Wizards",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/GRE-at_word_wizards/voracious_precarious_meticulous_obstinate_venerable_zealous.md",
+      "title": "Voracious Precarious Meticulous Obstinate Venerable Zealous",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/astronomy.md",
+      "title": "Astronomy",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/atomic_physics.md",
+      "title": "Atomic Physics",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/cell_biology.md",
+      "title": "Cell Biology",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/cellular_respiration.md",
+      "title": "Cellular Respiration",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/combustion_cycles.md",
+      "title": "Combustion Cycles",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/daily_exercise.md",
+      "title": "Daily Exercise",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 234,
+      "issues": [
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/dna_genetics.md",
+      "title": "DNA & Genetics",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/enzymes_biochemistry.md",
+      "title": "Enzymes & Biochemistry",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/evolution_genetics.md",
+      "title": "Evolution & Genetics",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/index.md",
+      "title": "Actually Useful Nursery Rhymes",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/problem_solving.md",
+      "title": "Problem Solving",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/scientific_method.md",
+      "title": "Scientific Method",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/simple_machines.md",
+      "title": "Simple Machines",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/ask_big_questions.md",
+      "title": "Ask, Ask, Little One",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/boats-upon-the-sea.md",
+      "title": "Boats Upon the Sea (Buoyancy)",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/busy-buzzy-bees.md",
+      "title": "Busy Buzzy Bees",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/crying_wolf.md",
+      "title": "The Boy Who Cried Wolf",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 167,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/five_whys.md",
+      "title": "Five Little Whys",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 206,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/index.md",
+      "title": "Wise Songs",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/metamorphosis.md",
+      "title": "Scutter to Flutter",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/the_wind_and_sun.md",
+      "title": "The Wind and Sun",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 198,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/tortoise_and_hare.md",
+      "title": "The Tortoise and the Hare",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 195,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/growing_corner/wise_songs/what_is_wifi.md",
+      "title": "What Is WiFi?",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/index.md",
+      "title": "Musings",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 569,
+      "issues": [
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/lightbulb_in_a_closet.md",
+      "title": "A Light Bulb in an Empty Closet",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 2032,
+      "issues": [
+        "Too long (2032 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/markets_and_value/index.md",
+      "title": "Markets and Value",
+      "category": "Economics",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 207,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/markets_and_value/market_effects_due_to_deportation.md",
+      "title": "Market Effects Due to Deportation",
+      "category": "Economics",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 1629,
+      "issues": [
+        "Too long (1629 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/markets_and_value/value_and_potential_value.md",
+      "title": "Value and Potential Value: The first principles of existance",
+      "category": "Economics",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 1552,
+      "issues": [
+        "Too long (1552 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/markets_and_value/wisdom_economy.md",
+      "title": "The Wisdom Economy",
+      "category": "Economics",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1702,
+      "issues": [
+        "Too long (1702 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/moloch/algorithmic_evil.md",
+      "title": "Algorithmic Evil",
+      "category": "AI Safety",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1566,
+      "issues": [
+        "Too long (1566 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/moloch/index.md",
+      "title": "The Age of Moloch",
+      "category": "AI Safety",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 177,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/moloch/moloch.md",
+      "title": "The Age of Moloch",
+      "category": "AI Safety",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 30,
+      "length": 90,
+      "issues": [
+        "Too short (90 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/moloch/molochian_ai.md",
+      "title": "Molochian AI",
+      "category": "AI Safety",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 30,
+      "length": 149,
+      "issues": [
+        "Too short (149 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/moloch/molochian_ai_endgame.md",
+      "title": "Molochian AI Endgame",
+      "category": "AI Safety",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1474,
+      "issues": [
+        "Too long (1474 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/moloch/the_rise_of_molochian_ai.md",
+      "title": "Molochian AI",
+      "category": "AI Safety",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1517,
+      "issues": [
+        "Too long (1517 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/nominative_predetermination_in_companies.md",
+      "title": "The Power of Names: Nominative Predetermination in Corporate Success",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 65,
+      "length": 1707,
+      "issues": [
+        "Too long (1707 chars, should be under 1000)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/alife.md",
+      "title": "Artificial Life Forms",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 1556,
+      "issues": [
+        "Too long (1556 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/governance/index.md",
+      "title": "Governance",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/governance/no_to_fascism.md",
+      "title": "No to Fascism",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/governance/shadow_disinformation.md",
+      "title": "Shadow Misunderstanding: The New Frontier of AI Manipulation",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/index.md",
+      "title": "The Future",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1283,
+      "issues": [
+        "Too long (1283 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/information_pollution_and_recursive_training.md",
+      "title": "Information Pollution",
+      "category": "Future Tech",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 30,
+      "length": 128,
+      "issues": [
+        "Too short (128 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/building_a_conscious_organization.md",
+      "title": "Building an Conscious AI organization",
+      "category": "Future Tech",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 30,
+      "length": 78,
+      "issues": [
+        "Too short (78 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/code_integrated_companies.md",
+      "title": "Code Integrated Companies",
+      "category": "Future Tech",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1347,
+      "issues": [
+        "Too long (1347 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/distributed_super_intelligence.md",
+      "title": "Distributed Super Intelligence",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 1558,
+      "issues": [
+        "Too long (1558 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/foundationally_ai_company.md",
+      "title": "Building an AI Company",
+      "category": "Future Tech",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 65,
+      "length": 1340,
+      "issues": [
+        "Too long (1340 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/genasi.md",
+      "title": "GENASI",
+      "category": "Future Tech",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1746,
+      "issues": [
+        "Too long (1746 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/index.md",
+      "title": "Intelligent Organizations",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 40,
+      "length": 1266,
+      "issues": [
+        "Too long (1266 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/intelligent_authoritarianism.md",
+      "title": "Intelligent Authoritarianism",
+      "category": "Future Tech",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 30,
+      "length": 108,
+      "issues": [
+        "Too short (108 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/intelligent_religions.md",
+      "title": "Intelligent Religions",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 80,
+      "length": 1903,
+      "issues": [
+        "Too long (1903 chars, should be under 1000)",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/organizations_as_code.md",
+      "title": "Organizations as Code",
+      "category": "Future Tech",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 30,
+      "length": 105,
+      "issues": [
+        "Too short (105 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future/intelligent_organizations/self_reproducing_ai.md",
+      "title": "How AI will Self-Reproduce",
+      "category": "Future Tech",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 30,
+      "length": 123,
+      "issues": [
+        "Too short (123 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/musings/the_future_vision.md",
+      "title": "The Future Vision: When Tomorrow's Possibility Makes Yesterday's Problems Irrelevant",
+      "category": "Musings/Philosophy",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 90,
+      "length": 2044,
+      "issues": [
+        "Too long (2044 chars, should be under 1000)",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/projects/anti_satire.md",
+      "title": "AntiSatire.org",
+      "category": "Projects",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 173,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/projects/index.md",
+      "title": "Projects",
+      "category": "Projects",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 75,
+      "length": 1435,
+      "issues": [
+        "Too long (1435 chars, should be under 1000)",
+        "Missing call to action or engagement prompt",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/projects/isxy.md",
+      "title": "IsXY!?",
+      "category": "Projects",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 85,
+      "length": 193,
+      "issues": [
+        "Missing hashtags",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/projects/make_truth_matter.md",
+      "title": "Make Truth Matter",
+      "category": "Projects",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 20,
+      "length": 142,
+      "issues": [
+        "Too short (142 chars, needs 150+ chars)",
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/projects/stack-grow.md",
+      "title": "Stack-Grow",
+      "category": "Projects",
+      "isDraft": true,
+      "hasLinkedIn": false,
+      "score": 0,
+      "length": 0,
+      "issues": [
+        "No LinkedIn shareBlurb found"
+      ]
+    },
+    {
+      "file": "docs/projects/supernal.md",
+      "title": "Supernal AI",
+      "category": "Projects",
+      "isDraft": true,
+      "hasLinkedIn": true,
+      "score": 85,
+      "length": 885,
+      "issues": [
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    },
+    {
+      "file": "docs/projects/the_honest_majority.md",
+      "title": "The Honest Majority",
+      "category": "Projects",
+      "isDraft": false,
+      "hasLinkedIn": true,
+      "score": 70,
+      "length": 187,
+      "issues": [
+        "Missing hashtags",
+        "Missing call to action or engagement prompt",
+        "Could use more professional language",
+        "Poor structure - needs bullets, emojis, or paragraphs",
+        "Unclear value proposition",
+        "Missing standard LinkedIn engagement ending"
+      ]
+    }
+  ]
+}
