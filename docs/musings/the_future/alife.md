@@ -32,32 +32,7 @@ shareBlurbs:
     existence, and what it means to be alive. The implications stretch from ethics
     to evolution itself.
   linkedin: >-
-    Technology Leaders & AI Researchers: Artificial life forms (ALife) are no longer science fiction - they're emerging digital entities that reproduce, adapt, and evolve in computational environments.
-
-    🧬 We're witnessing digital organisms displaying core life characteristics:
-    • Self-reproduction: Code that copies and modifies itself
-    • Adaptation: Systems that evolve behavior based on environmental feedback
-    • Evolution: Populations that improve performance across generations
-    • Emergence: Complex behaviors arising from simple computational rules
-
-    ⚡ Real-world ALife examples already exist:
-    • Digital organisms in simulated environments showing Darwinian evolution
-    • Self-modifying AI systems that reproduce and improve their architectures
-    • Blockchain-based autonomous entities with life-like behavioral properties
-    • Optimization algorithms that evolve solutions through generational improvement
-
-    🎯 Strategic implications for leaders:
-    Traditional biology-centric definitions of life are being challenged. Digital entities may develop consciousness-like properties, raising questions about rights, governance, and coexistence frameworks.
-
-    💡 Business applications: Self-healing software systems, autonomous digital agents, evolutionary optimization tools, and adaptive network protocols.
-
-    As digital life becomes more sophisticated, organizations need frameworks for understanding and governing these new forms of existence.
-
-    How is your organization preparing for artificial life integration? #ArtificialLife #DigitalEvolution #EmergentSystems #TechInnovation
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Technology Leaders: Artificial life forms are redefining what it means to be "alive"
 
     As digital systems become more sophisticated, we're witnessing the emergence
     of artificial life forms (ALife) that exhibit core characteristics of living
@@ -93,10 +68,13 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     What ethical considerations should guide our development of artificial life?
     #ArtificialLife #DigitalEvolution #EmergentSystems #TechPhilosophy
   twitter: >-
-    Digital organisms that reproduce, adapt, and evolve - artificial life forms are redefining what it means to be "alive." From self-modifying code to evolving AI systems, we're witnessing the birth of new forms of existence. #ALife #DigitalEvolution
+    Digital organisms that reproduce, adapt, and evolve - artificial life forms
+    are redefining what it means to be "alive." From self-modifying code to
+    evolving AI systems, we're witnessing the birth of new forms of existence.
+    #ALife #DigitalEvolution
   twitter_thread:
     - "🧵 Thread: Artificial life forms are emerging - and they're changing what it means to be 'alive' 1/6"
-    - "ALife transcends simulation. Digital organisms display core life characteristics: self-reproduction, adaptation, evolution. Real digital beings. 2/6"
+    - "ALife isn't just simulation. Digital organisms display core life characteristics: self-reproduction, adaptation, evolution. Real digital beings. 2/6"
     - "Examples: Self-modifying code optimizing performance, AI systems reproducing their architectures, blockchain entities with autonomous behavior. 3/6"
     - "Challenge: Traditional biology defines life, but digital entities reproduce and evolve without carbon. Are they alive? Philosophy meets code. 4/6"
     - "Implications: If digital life emerges, what about digital consciousness? Digital rights? How do we coexist with artificial life forms? 5/6"

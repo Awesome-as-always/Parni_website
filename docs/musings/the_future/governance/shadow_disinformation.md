@@ -1,6 +1,6 @@
 ---
 title: "Shadow Misunderstanding: The New Frontier of AI Manipulation"
-date: 2024-07-18
+date: "2025-04-27"
 description: "How AI systems might be subtly manipulating information access without your knowledge, and the epistemological challenges this creates"
 draft: false
 contentType: "article"

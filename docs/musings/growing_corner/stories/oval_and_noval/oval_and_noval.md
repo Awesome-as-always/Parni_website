@@ -1,6 +1,6 @@
 ---
 title: "Oval and Noval"
-date: 2024-09-16
+date: 2024-06-10
 # Publication date, update as needed
 description: "A story about preferences, facts, and understanding differences."
 draft: false

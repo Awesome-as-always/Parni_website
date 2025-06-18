@@ -1,6 +1,6 @@
 ---
 title: "Increasing the accuracy of nanopore DNA sequencing using a time-varying cross membrane"
-date: 2025-02-06
+date: "2019-01-01"
 description: "A breakthrough in DNA sequencing accuracy: leveraging DNA's natural flexibility to create a continuous scanning method that significantly improves nanopore sequencing reliability."
 draft: false
 

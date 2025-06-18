@@ -1,6 +1,6 @@
 ---
 title: "Ask, Ask, Little One"
-date: 2024-09-06
+date: "2025-04-13"
 description: "A heartwarming song about the importance of curiosity, asking questions, and learning from those who inspire us to explore the world"
 draft: false
 contentType: "song"

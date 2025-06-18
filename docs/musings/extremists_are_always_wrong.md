@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-12-14
+date: 2025-02-02T00:00:00.000Z
 title: Extremists Are Always Wrong
 description: Why that statement sounds paradoxical and how to resolve it
 categories:
@@ -66,12 +66,8 @@ shareBlurbs:
     
     How do you maintain epistemic humility while holding strong convictions?
     #CriticalThinking #Epistemology #EvidenceBasedReasoning #DecisionMaking
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    "Extremists are always wrong" sounds paradoxical until you realize: extremists refuse to change beliefs despite contradictory evidence. In a measurable world, shutting off from reality guarantees error. #CriticalThinking
+    "Extremists are always wrong" sounds paradoxical until you realize: extremists refuse to change beliefs despite contradictory evidence. In a measurable world, shutting yourself off from reality guarantees you'll be wrong. #CriticalThinking
   twitter_thread:
     - "🧵 Thread: Why 'Extremists are always wrong' isn't paradoxical (and what it teaches about critical thinking) 1/7"
     - "The statement sounds self-contradictory: How can an absolute claim about extremism not be extreme? The answer reveals key principles about evidence and reality. 2/7"

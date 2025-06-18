@@ -1,6 +1,6 @@
 ---
 title: "The Multiversers"
-date: 2025-03-27
+date: 2020-02-11
 description: "A story about those who shape reality through narrative and fiction, exploring how shared stories influence our collective future."
 draft: false
 

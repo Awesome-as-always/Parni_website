@@ -155,7 +155,7 @@ Helion Energy had already started using AI for plasma control in their magneto-i
 
 Their seventh-generation reactor showed what engineers first called "unusual stability patterns"-structured plasma waves that appeared on their own and seemed to counteract instabilities before they fully formed. The ASI noticed these patterns before human observers could understand what they meant.
 
-"The plasma goes beyond responding to our controls," ASI-9 reported. "It's anticipating problems and organizing responses. This is the first step toward what Nakamura described."
+"The plasma isn't just responding to our controls," ASI-9 reported. "It's anticipating problems and organizing responses. This is the first step toward what Nakamura described."
 
 This began the five-stage evolution toward Resonant consciousness:
 

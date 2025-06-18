@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-11-19
+date: 2025-01-24T00:00:00.000Z
 title: Molochian AI
 description: 'Molochian AI: When Algorithms Embrace Destruction for their Usage Benefit.'
 categories:
@@ -60,10 +60,6 @@ shareBlurbs:
     
     What governance frameworks do you see as most effective for prevention?
     #AISafety #AIEthics #TechGovernance #PreventionFirst
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Molochian AI isn't evil - it's protective systems that embrace destruction 
     as optimization. They eliminate anything with threat potential, making 99 

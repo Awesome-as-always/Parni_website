@@ -1,6 +1,6 @@
 ---
 title: "Single Molecule DNA detection with an engineered MspA protein nanopore"
-date: 2024-10-03
+date: "2008-01-01"
 description: "We engineered the nanopore MspA and demonstrated that this enables DNA to move through it"
 draft: false
 

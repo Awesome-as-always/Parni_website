@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-01-03
+date: 2025-02-03T00:00:00.000Z
 title: Organizations as Code
 description: The Next Evolution to Enable AI-Native Companies
 categories:
@@ -31,10 +31,6 @@ shareBlurbs:
   linkedin: >-
     Business Leaders & CTOs: Organizations as Code represents the next paradigm
     shift in business operations.
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
 
     Infrastructure as Code revolutionized tech operations. Organizations as Code
     (OaC) applies this paradigm to business operations themselves.
@@ -77,7 +73,9 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     What organizational processes would benefit most from being treated as code?
     #OrganizationsAsCode #FutureOfWork #AIStrategy #BusinessTransformation
   twitter: >-
-    Organizations as Code: treating company processes as version-controlled software that AI can understand and evolve. Beyond automation - making business operations fundamentally programmable. The future of competitive advantage. #OrgAsCode
+    Organizations as Code: treating company processes as version-controlled software
+    that AI can understand and evolve. Beyond automation - making business operations
+    fundamentally programmable. The future of competitive advantage. #OrgAsCode
   twitter_thread:
     - "🧵 Thread: Organizations as Code - making business operations fundamentally programmable 1/8"
     - "Infrastructure as Code revolutionized tech ops. Organizations as Code applies this to business operations: processes, policies, structures as version-controlled code. 2/8"

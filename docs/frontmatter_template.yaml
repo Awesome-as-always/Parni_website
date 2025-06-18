@@ -79,13 +79,8 @@ series:
   order: 1              # Order in the series
 
 # Social Sharing
-# CHARACTER LIMITS (including URL space):
-# Twitter: 220 chars max (280 total - 60 for URL)
-# Facebook: No strict limit, but 150-250 chars optimal  
-# LinkedIn: No strict limit, but 150-300 chars optimal
-# Instagram: 2200 chars max, but front-load key info
 shareBlurbs:           # Platform-specific sharing text
-  twitter: "Engaging question or insight + key benefit (MAX 220 chars - URL takes 60). Include 1-2 relevant #hashtags"
+  twitter: "Engaging question or insight + key benefit (100-280 chars). Include 1-2 relevant #hashtags"
   twitter_thread:      # Optional: Array of tweets for threading complex topics (7-12 tweets max)
     - "🧵 Thread opener with hook + thread indicator (1/X)"
     - "Main point 1 with specific insight or data"
@@ -93,12 +88,7 @@ shareBlurbs:           # Platform-specific sharing text
     - "Main point 3 with practical application"
     - "Conclusion with call-to-action + link"
   facebook: "Compelling hook + personal insight + question to readers. 1-3 short paragraphs (150-250 chars)"
-  linkedin: >-
-    Professional insight + value proposition + call to action. Include industry terms (150-300 chars)
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a �, repost ♻️, and let others know your thoughts with a comment 💭!
+  linkedin: "Professional insight + value proposition + call to action. Include industry terms (150-300 chars)"
   instagram: "Concise, visual-first caption with emotional hook. Use 5-9 #hashtags in separate block"
 
 # Quick Summary Points

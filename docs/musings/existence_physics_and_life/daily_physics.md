@@ -1,6 +1,6 @@
 ---
 title: Physics of Your Day 
-date: 2024-12-31
+date: 2024-03-21T00:00:00.000Z
 description: From scattered toys to falling objects, discover how fundamental physics principles shape our daily lives in unexpected ways.
 contentType: article
 draft: false

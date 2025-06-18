@@ -14,7 +14,7 @@ bullets:
   - >-
     Thoughts represent the relationships between self, environment, and our
     interactions with it
-date: 2025-05-23
+date: 2025-01-22T00:00:00.000Z
 draft: true
 authors:
   - ianderrington
@@ -38,10 +38,6 @@ shareBlurbs:
     how we design adaptive, resilient institutions.
   linkedin: >-
     Organizational Leaders: What if we could build truly self-aware organizations?
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
 
     I'm exploring a frontier concept: applying consciousness principles to
     organizational design. Not creating sentient AI, but designing structures

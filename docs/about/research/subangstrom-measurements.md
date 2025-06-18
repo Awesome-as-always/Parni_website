@@ -1,6 +1,6 @@
 ---
 title: "Subangstrom Measurements of Enzyme Function"
-date: 2024-12-28
+date: "2012-01-12"
 description: "Using the exquisite sub-angstrom precision of the MspA nanopore to directly measure sub-catalysis reaction steps for the Hel-308 helicase."
 draft: false
 contentType: "article"

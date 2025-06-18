@@ -1,6 +1,6 @@
 ---
 title: "Problem Solving"
-date: 2024-12-04
+date: "2025-03-12"
 description: "An educational song teaching about problem-solving strategies, persistence, and critical thinking using the rhythm of 'Itsy Bitsy Spider'."
 draft: false
 contentType: "song"

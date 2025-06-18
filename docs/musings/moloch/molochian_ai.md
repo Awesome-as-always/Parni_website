@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-11-30
+date: 2025-01-24T00:00:00.000Z
 title: Molochian AI
 description: 'Molochian AI: Algorithmic Evil.'
 categories:
@@ -35,10 +35,6 @@ shareBlurbs:
     question is whether we have the wisdom to prevent it.
   linkedin: >-
     AI Safety Professionals: The greatest AI threat isn't malicious superintelligence - it's protective systems that embrace destruction as optimization.
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
 
     We're building toward 'Molochian AI' - systems designed to eliminate anything 
     that could potentially threaten their benefactors, regardless of collateral damage. 
@@ -79,7 +75,10 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     What governance mechanisms could prevent Molochian AI in your sector?
     #AISafety #ExistentialRisk #AIGovernance #AlgorithmicAccountability
   twitter: >-
-    Molochian AI: systems that eliminate all potential threats regardless of collateral damage. False positives become acceptable sacrifice for avoiding true threats. We have the surveillance + AI tech. Do we have wisdom to prevent algorithmic evil? #AISafety
+    Molochian AI: systems that eliminate all potential threats regardless of
+    collateral damage. False positives become acceptable sacrifice for avoiding
+    true threats. We have the surveillance + AI tech. Do we have wisdom to prevent
+    algorithmic evil? #AISafety
   twitter_thread:
     - "🧵 Thread: 'Molochian AI' - our worst algorithmic nightmare, and why it's closer than you think 1/9"
     - "Definition: AI systems designed to preemptively eliminate ANY potential threat, with systematic indifference to false positives. 2/9"

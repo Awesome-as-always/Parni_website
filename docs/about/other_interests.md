@@ -1,6 +1,6 @@
 ---
 title: "Other Interests"
-date: 2025-05-06
+date: "2023-01-01"
 description: "Creative pursuits including sci-fi writing and AI-art"
 draft: false
 contentType: "article"

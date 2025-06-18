@@ -1,6 +1,6 @@
 ---
 title: "Astronomy"
-date: 2025-02-05
+date: "2025-03-12"
 description: "Educational songs teaching about stars, the moon, and the sun using the rhythm of 'Twinkle Twinkle Little Star'."
 draft: false
 contentType: "song"

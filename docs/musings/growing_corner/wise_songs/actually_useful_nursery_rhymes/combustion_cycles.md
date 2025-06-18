@@ -1,6 +1,6 @@
 ---
 title: "Combustion Cycles"
-date: 2025-02-25
+date: "2025-03-12"
 description: "An educational song teaching about combustion engine mechanics and the four-stroke cycle using the rhythm of 'Wheels on the Bus'."
 draft: false
 contentType: "song"

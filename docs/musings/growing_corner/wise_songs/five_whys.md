@@ -1,6 +1,6 @@
 ---
 title: 'Five Little Whys'
-date: 2025-05-05
+date: '2025-04-13'
 description: >-
   A children's song that teaches the problem-solving technique of asking 'why'
   five times to discover root causes

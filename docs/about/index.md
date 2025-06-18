@@ -1,6 +1,6 @@
 ---
 title: "About Ian"
-date: 2024-12-26
+date: "2012-01-12"
 description: "About Ian - Gen AI engineer, Physics PhD, and innovator"
 draft: false
 contentType: "article"

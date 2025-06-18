@@ -1,6 +1,6 @@
 ---
 title: "Enzymes & Biochemistry"
-date: 2025-05-16
+date: "2025-03-12"
 description: "An educational song teaching about enzyme function and biochemical reactions using the rhythm of 'Pat-a-Cake'."
 draft: false
 contentType: "song"

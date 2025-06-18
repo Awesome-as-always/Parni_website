@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-05-02
+date: 2024-10-22T00:00:00.000Z
 title: GENASI
 description: General Artificial Super Intelligence, and the future of civilization.
 categories:
@@ -60,12 +60,8 @@ shareBlurbs:
     
     What governance mechanisms do you see as critical for positive GENASI outcomes?
     #SuperintelligentAI #FutureOfTechnology #ExistentialRisk #AIGovernance
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    GENASI: The future fork in civilization. Singleton (one AI controls everything) vs. Distributed (multiple superintelligences negotiate). Think bacterial colonies vs. fungal networks with reality-reshaping power. #GENASI #SuperintelligentAI
+    GENASI: The future fork in civilization. Singleton (one AI controls everything) vs. Distributed (multiple superintelligences negotiate). Think bacterial colonies vs. fungal networks, but with reality-reshaping power. #GENASI #SuperintelligentAI
   twitter_thread:
     - "🧵 Thread: GENASI - the ultimate fork in civilization's technological road 1/7"
     - "Two radically different futures await: Singleton (one GENASI controls all major systems) vs. Distributed (multiple superintelligences must negotiate). 2/7"

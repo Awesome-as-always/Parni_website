@@ -1,6 +1,6 @@
 ---
 title: "Research"
-date: 2024-10-04
+date: "2012-01-12"
 description: "My journey in scientific research has centered around Nanopore DNA sequencing technology, contributing to fundamental developments in this 'DNA-scanner' technology."
 draft: false
 contentType: "article"

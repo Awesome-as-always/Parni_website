@@ -20,10 +20,6 @@ shareBlurbs:
     I created IsXY!? as a scalable solution to help people evaluate and share
     online content. Built with React/Node.js, it aims to improve information
     quality across social media and web platforms.
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     IsXY!?: A scalable solution for evaluating and sharing quality online
     content. #InformationQuality #OnlineContent

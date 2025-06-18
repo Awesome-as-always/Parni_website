@@ -17,10 +17,6 @@ shareBlurbs:
     philosophical implications of emerging tech, or any of the topics covered in
     my blog. #ProfessionalNetworking #Collaboration #AIInnovation
     #BiotechConnections
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Questions or ideas? Want to collaborate? Fill out my contact form and let's
     connect about AI, biotech, philosophy, or any of the topics from my blog.

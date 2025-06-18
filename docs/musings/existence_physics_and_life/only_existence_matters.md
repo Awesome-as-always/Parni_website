@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2024-11-06
+date: 2025-02-03T00:00:00.000Z
 title: Only Existence Matters
 description: The only thing that can matter is existence
 categories:
@@ -22,10 +22,6 @@ shareBlurbs:
     I've been exploring a fundamental philosophical concept that has profound
     implications for technology, consciousness, and meaning: only existence
     matters.
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
 
     This principle may seem self-evident - if something doesn't exist, it cannot
     matter by definition. Yet this simple observation leads to fascinating
@@ -51,7 +47,10 @@ Do you think this is useful or interesting? Let other's know with a 👍, repost
     you determine what forms of existence truly matter? #Philosophy
     #Consciousness #ExistentialTechnology
   twitter: >-
-    Only existence matters - if something doesn't exist, it can't matter by definition. This simple principle has profound implications for AI, consciousness, and even religion. What does it truly mean for something to 'exist' in a meaningful way? #Philosophy #Existence
+    Only existence matters - if something doesn't exist, it can't matter by
+    definition. This simple principle has profound implications for AI,
+    consciousness, and even religion. What does it truly mean for something to
+    'exist' in a meaningful way? #Philosophy #Existence
 coverImage:
   url: ./images/only_existence_matters-1.png
   alt: Illustration for only_existence_matters

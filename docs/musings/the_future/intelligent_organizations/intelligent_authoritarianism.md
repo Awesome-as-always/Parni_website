@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2024-12-25
+date: 2025-02-03T00:00:00.000Z
 title: Intelligent Authoritarianism
 description: The Next Evolution of Authoritarianism
 categories:
@@ -25,10 +25,6 @@ shareBlurbs:
   linkedin: >-
     Governance & Tech Leaders: Intelligent Authoritarianism represents the next
     evolution of concentrated power.
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
 
     Historical authoritarian systems were constrained by human limitations:
     bureaucratic inefficiency, imperfect surveillance, cognitive bottlenecks.

@@ -1,6 +1,6 @@
 ---
 title: Fiction
-date: 2024-10-28
+date: 2025-03-12T21:41:16.176Z
 description: >-
   A collection of thought-provoking speculative fiction exploring science,
   philosophy, and possible futures
@@ -33,10 +33,6 @@ shareBlurbs:
     technology, philosophy, and human experience. These speculative narratives
     examine possible futures and the profound questions that arise as humanity evolves.
     #SpeculativeFiction #SciFi #Philosophy
-
----
-
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Explore thought-provoking fiction at the intersection of science,
     philosophy, and speculative futures. Stories that challenge perception
