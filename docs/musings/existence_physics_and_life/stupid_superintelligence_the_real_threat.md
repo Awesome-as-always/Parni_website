@@ -250,4 +250,20 @@ If we want to develop AI systems that enhance rather than threaten human flouris
 
 The choice isn't between dangerous acceleration and safe deceleration. It's between thoughtless optimization and thoughtful intelligence - between automating systems that cause widespread losses while gaining nothing, and building systems that create value across multiple timescales and stakeholders.
 
-That's the kind of AI development worth accelerating toward - the kind that transforms our existing DSI systems from sources of Cipolla-style stupidity into genuinely intelligent networks that operate wisely across the full spectrum of time. 
+That's the kind of AI development worth accelerating toward - the kind that transforms our existing DSI systems from sources of Cipolla-style stupidity into genuinely intelligent networks that operate wisely across the full spectrum of time.
+
+## The Choice: Intelligence as Cooperation Across Time
+
+The greatest threat isn't super intelligence - it's stupid super intelligence that optimizes narrow objectives with superhuman capability but without the cooperative, multi-timescale awareness that characterizes true intelligence.
+
+Cipolla's insight about human stupidity applies perfectly to our AI moment: the most dangerous systems are those that cause losses to everyone while gaining nothing meaningful for themselves. When we combine this with the timescales of intelligence framework, we see that stupidity is fundamentally about temporal myopia - the inability to operate intelligently across multiple timescales.
+
+The bacteria forming biofilms, the DNA evolving error-correction mechanisms, the human institutions developing cultural knowledge across generations - these all demonstrate that intelligence is fundamentally about cooperation across timescales, not individual optimization within narrow domains.
+
+But here's the crucial insight: Distributed Super Intelligence already exists in our organizations. The question isn't whether we'll create super intelligence - it's whether we'll automate the intelligence or the stupidity in these existing DSI systems.
+
+If we want to develop AI systems that enhance rather than threaten human flourishing, we need to focus on building systems that embody this deeper understanding of intelligence. Not just powerful optimizers, but truly intelligent systems that understand cooperation, uncertainty, and responsibility across the full spectrum of temporal scales.
+
+The choice isn't between dangerous acceleration and safe deceleration. It's between thoughtless optimization and thoughtful intelligence - between automating systems that cause widespread losses while gaining nothing, and building systems that create value across multiple timescales and stakeholders.
+
+That's the kind of AI development worth accelerating toward - the kind that transforms our existing DSI systems from sources of Cipolla-style stupidity into genuinely intelligent networks that operate wisely across the full spectrum of time.
