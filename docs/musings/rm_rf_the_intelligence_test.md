@@ -82,7 +82,7 @@ shareBlurbs:
 
     Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    Simple AI alignment test: When it encounters a complex problem, does your AI suggest "rm -rf" (delete/rebuild) or try to understand what's actually broken? Current systems consistently choose destruction over comprehension. That's not intelligence. #AIAlignment
+    Simple AI alignment test: When it encounters a complex problem, does your AI suggest "rm -rf" (delete/rebuild) or try to understand what's broken? Current systems consistently choose destruction over comprehension. That's not intelligence. #AIAlignment
   twitter_thread:
     - "🧵 Thread: Why 'rm -rf' is the perfect litmus test for AI intelligence (and why we're failing it) 1/8"
     - "Watch any AI coding assistant hit a complex problem: Try solution A → doesn't work → try variation → still broken → 'let's delete everything and start over.' This pattern reveals everything wrong with current AI. 2/8"
