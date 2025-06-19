@@ -50,7 +50,7 @@ function analyzeLinkedInContent(content) {
   const hasHashtags = /#\w+/.test(content);
   const hasCallToAction = /question|thoughts|experience|comment|discuss|share/i.test(content);
   const hasProfessionalTone = /leaders|professionals|teams|industry|strategy|insights|analysis/i.test(content);
-  const hasStructure = /•|—|📊|🔍|⚡|💡|🎯|✅|⚠️/.test(content) || content.includes('\n\n');
+  const hasStructure = /•|-|📊|🔍|⚡|💡|🎯|✅|⚠️/.test(content) || content.includes('\n\n');
   const hasValueProposition = /benefits|impact|results|insights|analysis|strategy|framework/i.test(content);
   
   if (hasHashtags) score += 10;

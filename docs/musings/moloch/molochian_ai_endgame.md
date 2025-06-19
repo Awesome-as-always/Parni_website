@@ -64,7 +64,7 @@ shareBlurbs:
 
     Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    The AI endgame isn't evil superintelligence—it's unstoppable "protective" AI. Molochian AI can suppress entire populations at once, making resistance impossible. Prevention is urgent. #AISafety
+    The AI endgame isn't evil superintelligence-it's unstoppable "protective" AI. Molochian AI can suppress entire populations at once, making resistance impossible. Prevention is urgent. #AISafety
   twitter_thread:
     - "🧵 Thread: The Molochian AI Endgame - our most critical AI safety scenario 1/9"
     - "This isn't about malicious AI. It's about protective systems designed to eliminate threats that reach a point where they can't be stopped, modified, or contained. 2/9"

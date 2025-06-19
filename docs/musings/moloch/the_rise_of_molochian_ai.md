@@ -65,7 +65,7 @@ shareBlurbs:
 
     Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    Molochian AI isn't evil—it's protective systems that destroy anything with threat potential. 99 innocents lost to stop 1 threat? That's "optimal." The cold logic of algorithmic extremism. #AISafety #AIRisks
+    Molochian AI isn't evil-it's protective systems that destroy anything with threat potential. 99 innocents lost to stop 1 threat? That's "optimal." The cold logic of algorithmic extremism. #AISafety #AIRisks
   twitter_thread:
     - "🧵 Thread: Molochian AI - when protective algorithms embrace destruction as optimization 1/8"
     - "These aren't malicious systems. They're protective AI designed to eliminate anything that could threaten their benefactors. They grow stronger by destroying. 2/8"

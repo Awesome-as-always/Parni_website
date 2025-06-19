@@ -82,7 +82,7 @@ shareBlurbs:
 
     Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
-    There's a light bulb on in an empty room—brilliant, but illuminating nothing. How much potential is lost when we don't share our ideas? Don't let your creations stay hidden. Share and help others! #PotentialValue
+    There's a light bulb on in an empty room-brilliant, but illuminating nothing. How much potential is lost when we don't share our ideas? Don't let your creations stay hidden. Share and help others! #PotentialValue
   twitter_thread:
     - "🧵 Thread: The epidemic of brilliant light bulbs burning in empty rooms (and how to fix it) 1/8"
     - "Every day: Cook perfects recipe (never shares). Teacher innovates (stays in classroom). Programmer solves problem (never pushes to GitHub). Potential lost. 2/8"

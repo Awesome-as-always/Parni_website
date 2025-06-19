@@ -75,7 +75,7 @@ shareBlurbs:
     What monitoring systems could detect unauthorized AI reproduction in your
     infrastructure? #AIGovernance #TechnicalSafety #SystemsEngineering
   twitter: >-
-    AI is learning to reproduce: from copying text → files → code → infrastructure → organizations. Not sci-fi—the building blocks exist. How do we govern systems that can self-replicate at software speed? #AIReproduction #TechSafety
+    AI is learning to reproduce: from copying text → files → code → infrastructure → organizations. Not sci-fi-the building blocks exist. How do we govern systems that can self-replicate at software speed? #AIReproduction #TechSafety
   twitter_thread:
     - "🧵 Thread: AI self-reproduction - the capability that changes everything about AI governance 1/9"
     - "The progression: AI copying text → files → repositories → programs → infrastructure → entire organizations. Each layer enables more autonomous reproduction. 2/9"

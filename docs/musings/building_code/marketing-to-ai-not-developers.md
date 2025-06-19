@@ -90,7 +90,7 @@ So how do you win when AI is making the decisions?
 
 **Start with the basics.** Instead of asking "How can we make this sound exciting?" ask "What does our product actually do?" AI systems want straightforward answers. If you make databases, don't call yourself "The future of data management." Just say "Fast NoSQL database for web apps."
 
-**Get specific about everything.** Vague promises like "improved performance" mean nothing. AI wants numbers. "50% faster query times" or "Handles 10,000 concurrent users" — that's the kind of information that gets products recommended.
+**Get specific about everything.** Vague promises like "improved performance" mean nothing. AI wants numbers. "50% faster query times" or "Handles 10,000 concurrent users" - that's the kind of information that gets products recommended.
 
 **Make your docs do double duty.** Your technical documentation serves far more than users anymore. It's your new marketing material. When AI looks for information about your product, it's going to find your docs first. Make sure they're complete, accurate, and easy to understand.
 

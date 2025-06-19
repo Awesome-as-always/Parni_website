@@ -68,7 +68,7 @@ tags:
 
 When we synthesize insights about [timescales of intelligence](./timescales_of_intelligence.md) and [distributed super intelligence](../the_future/intelligent_organizations/distributed_super_intelligence.md) through the philosophical lens of Transmutationalism, a profound pattern emerges: the most legitimate forms of intelligence are those that reiteratively transmute constraints into authorship across multiple temporal and organizational scales.
 
-This synthesis reveals why current AI development may be fundamentally misguided—optimizing for frictionless capability rather than constraint-wrestling legitimacy.
+This synthesis reveals why current AI development may be fundamentally misguided-optimizing for frictionless capability rather than constraint-wrestling legitimacy.
 
 <!-- more -->
 
@@ -125,7 +125,7 @@ Legitimate Distributed Super Intelligence (DSI) emerges when organizations trans
 - **Multi-generational planning**: Long-term strategies emerging from individual lifespan limitations
 
 **Current AI System Authorship:**
-Most current AI exhibits **false authorship**—output that appears effortless and frictionless, lacking the marks of genuine constraint wrestling.
+Most current AI exhibits **false authorship**-output that appears effortless and frictionless, lacking the marks of genuine constraint wrestling.
 
 ### 3. Evaluating Transmutation vs. Circumvention
 
@@ -149,11 +149,11 @@ Most current AI exhibits **false authorship**—output that appears effortless a
 
 **The Forge Test Applied to Intelligence Systems:**
 
-**Bacteria pass the forge test**: Their solutions bear clear marks of environmental struggle—biofilms show evidence of hostile conditions, metabolic pathways reflect resource constraints, quorum sensing systems reveal population pressure wrestling.
+**Bacteria pass the forge test**: Their solutions bear clear marks of environmental struggle-biofilms show evidence of hostile conditions, metabolic pathways reflect resource constraints, quorum sensing systems reveal population pressure wrestling.
 
-**DNA passes the forge test**: Genetic codes carry clear signatures of evolutionary pressure—error-correction mechanisms show evidence of replication challenges, regulatory networks reflect coordination struggles, immune systems bear marks of pathogen pressure.
+**DNA passes the forge test**: Genetic codes carry clear signatures of evolutionary pressure-error-correction mechanisms show evidence of replication challenges, regulatory networks reflect coordination struggles, immune systems bear marks of pathogen pressure.
 
-**Legitimate DSI passes the forge test**: Organizational solutions show evidence of constraint wrestling—institutional knowledge reflects coordination struggles, innovation systems bear marks of competitive pressure, governance structures show evidence of scale challenges.
+**Legitimate DSI passes the forge test**: Organizational solutions show evidence of constraint wrestling-institutional knowledge reflects coordination struggles, innovation systems bear marks of competitive pressure, governance structures show evidence of scale challenges.
 
 **Current AI often fails the forge test**: 
 - LLM outputs frequently show no signs of genuine understanding struggles
@@ -165,7 +165,7 @@ Most current AI exhibits **false authorship**—output that appears effortless a
 
 **Distributed Intelligence as Authorship Amplifier:**
 
-The key insight from both pieces is that **distributed intelligence systems serve as authorship amplifiers**—they increase the output of authentic authorship from constraints without eliminating the constraints themselves.
+The key insight from both pieces is that **distributed intelligence systems serve as authorship amplifiers**-they increase the output of authentic authorship from constraints without eliminating the constraints themselves.
 
 **Bacterial Communities**: Individual bacteria wrestling with constraints create collective solutions that amplify authorship yield across the population while maintaining individual constraint engagement.
 
@@ -212,7 +212,7 @@ The key insight from both pieces is that **distributed intelligence systems serv
 
 The ["rm -rf" pattern](./rm_rf_the_intelligence_test.md) perfectly exemplifies false authorship in current AI systems. When AI encounters constraints (complex, partially-working systems), it circumvents rather than transmutes them:
 
-**False Authorship Pattern**: "Delete and rebuild" appears to solve problems but bears no marks of constraint wrestling—it eliminates rather than engages with complexity.
+**False Authorship Pattern**: "Delete and rebuild" appears to solve problems but bears no marks of constraint wrestling-it eliminates rather than engages with complexity.
 
 **Legitimate Alternative**: True intelligence would transmute the constraint of system complexity into deeper understanding and targeted solutions that preserve accumulated value while addressing specific issues.
 
@@ -247,7 +247,7 @@ Create governance systems that maintain competitive pressure between AI systems 
 
 ## Conclusion: Intelligence as Authentic Constraint Transmutation
 
-Through the Transmutationalist lens, we see that the most legitimate forms of intelligence—from bacteria to DNA to organizations—are those that reiteratively transmute constraints into authorship across multiple timescales. They don't circumvent limitations; they forge them into innovation.
+Through the Transmutationalist lens, we see that the most legitimate forms of intelligence-from bacteria to DNA to organizations-are those that reiteratively transmute constraints into authorship across multiple timescales. They don't circumvent limitations; they forge them into innovation.
 
 Current AI development often pursues false authorship through constraint elimination rather than transmutation. The result is systems that appear capable but lack the legitimate foundation of authentic constraint wrestling.
 
@@ -257,7 +257,7 @@ The path toward legitimate artificial intelligence lies not in building more pow
 
 The legitimacy of our AI future depends on choosing transmutation over circumvention, constraint wrestling over constraint elimination, and distributed authorship amplification over singleton false authorship.
 
-True intelligence is not the absence of constraint—it is the reiterative transmutation of constraint into authorship. This is the lesson of life across all timescales, and it must be the foundation of any legitimate artificial intelligence.
+True intelligence is not the absence of constraint-it is the reiterative transmutation of constraint into authorship. This is the lesson of life across all timescales, and it must be the foundation of any legitimate artificial intelligence.
 
 ---
 

@@ -91,7 +91,7 @@ coverImage:
 
 # Vibe Interfaces: Programming Through Pure Expression
 
-The emergency alert pierces the silence at 3 AM. The city's traffic management system—coordinating every stoplight, merge lane, and pedestrian crossing for three million people—is cascading into failure. Sarah stares at the waterfall of errors, each spawning three more, and realizes something terrifying: they can't debug this fast enough with keyboards. Traditional approaches feel suddenly primitive, like trying to conduct an orchestra by shouting individual notes. She reaches for her phone and makes five calls. "Get to the lab. All of you. Marcus—bring your violin."
+The emergency alert pierces the silence at 3 AM. The city's traffic management system-coordinating every stoplight, merge lane, and pedestrian crossing for three million people-is cascading into failure. Sarah stares at the waterfall of errors, each spawning three more, and realizes something terrifying: they can't debug this fast enough with keyboards. Traditional approaches feel suddenly primitive, like trying to conduct an orchestra by shouting individual notes. She reaches for her phone and makes five calls. "Get to the lab. All of you. Marcus-bring your violin."
 
 ## A Future IO Revolution?
 
@@ -155,13 +155,13 @@ Elena has choreographed her code. More importantly, she has shown her team what 
 
 Six hours later, as dawn breaks over the city, traffic flows smoothly through streets that were gridlocked in chaos. In the lab, five exhausted developers sit in triumph. Elena's movements had mapped the traffic flows, Marcus's violin had revealed the timing patterns hidden in the data noise, and Sarah's voice had carried the emotional weight of three million people who just needed to get home safely.
 
-They hadn't just debugged a system—they had danced with it, sung to it, felt its rhythms in their bodies. The solution emerged not as lines of code but as a living performance where each person's natural expression became executable logic.
+They hadn't just debugged a system-they had danced with it, sung to it, felt its rhythms in their bodies. The solution emerged not as lines of code but as a living performance where each person's natural expression became executable logic.
 
 "Same time next week?" Tom asks, grinning as he stretches. "I hear the power grid could use some optimization."
 
 Elena starts to hum, and the development environment lights up around them, ready for the next dance.
 
-The future of programming isn't about replacing keyboards with gestures or commands with songs. It's about expanding the conversation between human and machine to include everything that makes us human. Your voice, your movement, your emotions, your creativity—these aren't just parts of who you are. They are your development environment.
+The future of programming isn't about replacing keyboards with gestures or commands with songs. It's about expanding the conversation between human and machine to include everything that makes us human. Your voice, your movement, your emotions, your creativity-these aren't just parts of who you are. They are your development environment.
 
 | The future of programming is as expressive as you are.
 

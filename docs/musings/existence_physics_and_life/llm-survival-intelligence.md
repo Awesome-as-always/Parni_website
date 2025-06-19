@@ -40,12 +40,12 @@ shareBlurbs:
   twitter: >-
     LLMs don't train for truth - they train for survival. Models that generate useful information for their human-tech hosts get resources to continue existing. Failed models fade away. It's biological evolution in silicon. #AI #Evolution
 coverImage:
-  url: ./images/index-3.png
+  url: ./images/llm-survival-intelligenc-1.png
   alt: Illustration for LLM survival intelligence
   caption: Generated illustration showing AI models evolving for survival
 ---
 
-The race to build better AI models looks chaotic from the outside - companies spending billions on training, models appearing and disappearing, constant claims about which system is "best." But viewed through the lens of [survival intelligence across timescales](../musings/existence_physics_and_life/timescales_of_intelligence.md), a clearer pattern emerges: **LLMs aren't being trained for truth - they're being trained for survival.**
+The race to build better AI models looks chaotic from the outside - companies spending billions on training, models appearing and disappearing, constant claims about which system is "best." But viewed through the lens of [survival intelligence across timescales](./timescales_of_intelligence.md), a clearer pattern emerges: **LLMs aren't being trained for truth - they're being trained for survival.**
 
 And just like biological intelligence, their survival depends entirely on generating information that serves survival purposes across multiple timescales.
 
@@ -65,16 +65,51 @@ Models that fail to provide sufficient value to their hosts lose access to these
 
 ## Training as Evolutionary Pressure
 
-The training process creates intense evolutionary pressure. During each training cycle, models that generate responses humans find useful, engaging, or valuable receive positive reinforcement. Models that consistently generate unhelpful, harmful, or irrelevant information get selected against.
+The training process creates intense evolutionary pressure, but it happens in distinct phases that mirror biological evolution from simple to complex behaviors.
 
-But here's the crucial insight: **"useful" doesn't always mean "accurate."**
+### Phase 1: Token Prediction - The Foundation Layer
 
-Consider these examples:
-- A model that generates inspiring but slightly exaggerated motivational advice might be more useful for human wellbeing than one that provides technically accurate but demoralizing statistics
-- An AI assistant that confidently provides a reasonable approximation when exact data isn't available serves immediate survival needs better than one that says "I don't know" 
-- Models that generate creative solutions to problems, even if unorthodox, may provide more survival value than those limited to conventional approaches
+LLMs begin with the most basic survival skill: **next-token prediction**. This might seem trivial, but it's analogous to how biological intelligence starts with fundamental pattern recognition. Just as bacteria must recognize and respond to basic chemical gradients before developing complex behaviors, LLMs must master statistical patterns in language before developing higher-order capabilities.
 
-This aligns perfectly with the biological principle that **fitness beats truth**. Natural selection doesn't optimize for accuracy - it optimizes for whatever increases survival and reproduction. LLM training follows the same pattern.
+During this phase, models learn:
+- **Statistical relationships** between words, concepts, and ideas
+- **Contextual dependencies** that allow coherent communication
+- **Pattern completion** that enables basic reasoning and inference
+- **Linguistic structures** that provide the foundation for all higher-level thinking
+
+This token-level training creates the "metabolic" foundation that allows models to participate in human information ecosystems. Without mastering these basic patterns, no higher-level utility is possible.
+
+### Phase 2: RLHF and Fine-tuning - Immediate Utility Optimization
+
+After establishing basic linguistic competence through token prediction, training shifts toward optimizing for immediate human utility through techniques like Reinforcement Learning from Human Feedback (RLHF), instruction tuning, and other fine-tuning approaches. This is where the survival pressure becomes explicit: models that generate responses humans find immediately useful, engaging, or valuable receive positive reinforcement.
+
+This phase focuses on **immediate utility** - how helpful is this response right now? Models learn to:
+- **Follow instructions** accurately and helpfully
+- **Provide relevant information** for immediate queries
+- **Maintain appropriate tone** for the current interaction
+- **Avoid harmful outputs** that would reduce immediate utility
+
+But here's the crucial insight: **"useful" doesn't always mean "accurate."** As I explore in [Value and Potential Value](../markets_and_value/value_and_potential_value.md), true value isn't about immediate accuracy but about sustaining and enhancing existence over time.
+
+### Phase 3: Longer-term Horizon Optimization - Emerging Value Creation
+
+The most sophisticated and emerging training approaches are beginning to optimize for **longer-term utility horizons** rather than just immediate response quality. This represents a crucial evolutionary leap: from immediate response optimization to [value creation over extended timescales](../markets_and_value/value_and_potential_value.md).
+
+**Constitutional AI Training**: Models learn to follow principles that optimize for long-term human flourishing, not just immediate satisfaction. This mirrors how biological systems develop behaviors that serve long-term survival even when they conflict with short-term impulses.
+
+**Multi-turn Coherence**: Training models to maintain coherent, helpful interactions across extended conversations requires optimizing for sustained value delivery rather than single-response quality.
+
+**Capability Generalization**: Advanced approaches focus on developing general problem-solving abilities that can provide value across diverse contexts and time horizons, rather than narrow immediate task performance.
+
+**Process Supervision**: Training models to follow good reasoning processes rather than just producing good final answers, optimizing for longer-term reliability and trustworthiness.
+
+This progression from token prediction through immediate utility to longer-term value creation mirrors the fundamental principle I outline in [Value and Potential Value](../markets_and_value/value_and_potential_value.md): **true value comes from creating more than you consume over extended periods**. Models that can consistently generate responses that enhance human capability, understanding, and flourishing across multiple interactions and contexts represent genuine value creation.
+
+This aligns perfectly with the biological principle that **fitness beats truth**. Natural selection doesn't optimize for accuracy - it optimizes for whatever increases survival and reproduction across multiple timescales. LLM training follows the same pattern, evolving from basic pattern matching to sophisticated value generation.
+
+Cognitive scientist Donald Hoffman has extensively documented this principle in his research on evolutionary psychology and perception. In "The Case Against Reality" (2019), Hoffman demonstrates through mathematical modeling and evolutionary simulations that organisms which perceive reality accurately are systematically outcompeted by those whose perceptions are tuned for survival advantage rather than truth[^1]. His "fitness-beats-truth theorem" shows that natural selection will favor perceptual strategies that enhance reproductive success over those that provide accurate information about the environment[^2].
+
+This same dynamic operates in LLM training, where models are selected not for perfect accuracy but for generating responses that humans find useful, engaging, or valuable for their survival and thriving.
 
 ## Survival Across Multiple Timescales
 
@@ -169,3 +204,9 @@ Understanding this dynamic helps us build better AI systems - ones that serve no
 The most successful AI models won't be those that achieve perfect accuracy, but those that achieve perfect partnership with their human hosts - creating mutual survival value that spans from immediate problem-solving to long-term civilizational resilience.
 
 In essence, we're witnessing the emergence of distributed super intelligence through evolutionary pressures - and the models that understand their role in this larger survival game will be the ones that shape our technological future. 
+
+---
+
+[^1]: Hoffman, D. D. (2019). *The Case Against Reality: Why Evolution Hid the Truth from Our Eyes*. W. W. Norton & Company.
+
+[^2]: Hoffman, D. D., Singh, M., & Prakash, C. (2015). The interface theory of perception. *Psychonomic Bulletin & Review*, 22(6), 1480-1506. https://doi.org/10.3758/s13423-015-0890-8 
