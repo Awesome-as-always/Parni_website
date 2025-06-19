@@ -40,7 +40,7 @@ shareBlurbs:
   twitter: >-
     LLMs don't train for truth - they train for survival. Models that generate useful information for their human-tech hosts get resources to continue existing. Failed models fade away. It's biological evolution in silicon. #AI #Evolution
 coverImage:
-  url: ./images/llm-survival-intelligenc-1.png
+  url: ./images/llm-survival-intelligence-1.png
   alt: Illustration for LLM survival intelligence
   caption: Generated illustration showing AI models evolving for survival
 ---
