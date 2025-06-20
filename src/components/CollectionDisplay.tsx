@@ -2,10 +2,14 @@ import React from 'react';
 import { Post } from '@/lib/content';
 import { CombinedItem } from '@/lib/content/collectionUtils';
 import { CoverImage } from '@/lib/imageUtils';
+import { CoverMedia } from '@/lib/mediaUtils';
 import Breadcrumb from './Breadcrumb';
 import SafeHTML from './SafeHTML';
 import CardGrid from './CardGrid';
+import Media from './media/Media';
 import { DEFAULT_IMAGES } from '@/lib/constants';
+import { MediaResolver } from '@/lib/utils/mediaResolver';
+import { MediaProps, MediaType } from '@/lib/types/media';
 
 // Define the structure for breadcrumb items if not already globally available
 interface BreadcrumbItem {
@@ -39,12 +43,101 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
   const isIndex = indexPost?.isIndex || false;
   const hasIndexContent = indexPost?.html && indexPost.html.trim() !== '';
 
+  // Handle media rendering (similar to PostComponent)
+  const coverMedia = indexPost?.metadata?.coverMedia;
+  const coverImage = indexPost?.metadata?.coverImage;
+  
+  const mediaContext = {
+    section,
+    slug: indexPost?.slug || '',
+  };
+
+  // Process media if it exists
+  const processMediaItem = (mediaItem: CoverMedia): MediaProps | null => {
+    const mediaUrl = mediaItem?.url || null;
+    const resolvedMediaUrl = mediaUrl ? MediaResolver.resolveUrl(
+      mediaUrl,
+      mediaContext
+    ) : null;
+
+    if (!resolvedMediaUrl) return null;
+
+    return {
+      url: resolvedMediaUrl,
+      alt: mediaItem.alt || indexPost?.metadata?.title || '',
+      type: (mediaItem.type || MediaResolver.getMediaType(resolvedMediaUrl)) as MediaType,
+      caption: mediaItem.caption,
+      options: {
+        priority: true,
+        autoplay: false, // Don't autoplay on collection pages
+        muted: true,
+        loop: false,
+        controls: true,
+        soundcloud: mediaItem.soundOptions || {
+          autoPlay: false,
+          hideRelated: true,
+          showComments: false,
+          showUser: true,
+          showReposts: false,
+          visual: true
+        }
+      }
+    };
+  };
+
+  const mediaProps = coverMedia 
+    ? Array.isArray(coverMedia)
+      ? coverMedia.map(processMediaItem).filter((props): props is MediaProps => Boolean(props?.url))
+      : processMediaItem(coverMedia)
+    : null;
+
+  // Fallback image props if no media
+  const imageUrl = coverImage 
+    ? (typeof coverImage === 'object' ? coverImage.url : coverImage)
+    : indexPost?.metadata?.image;
+
+  const resolvedImageUrl = imageUrl ? MediaResolver.resolveUrl(
+    imageUrl,
+    mediaContext,
+    DEFAULT_IMAGES.collection
+  ) : DEFAULT_IMAGES.collection;
+
+  const imageProps: MediaProps = {
+    url: resolvedImageUrl,
+    alt: typeof coverImage === 'object' ? coverImage.alt : indexPost?.metadata?.title || '',
+    type: 'image' as MediaType,
+    caption: typeof coverImage === 'object' ? coverImage.caption : undefined,
+    options: {
+      priority: true,
+      quality: 95
+    }
+  };
+
   return (
     <div className="max-w-[1600px] mx-auto px-1 sm:px-6 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       {/* Render Breadcrumbs */}
       <div className="breadcrumb-container">
         <Breadcrumb path={breadcrumbPath} />
       </div>
+
+      {/* Render Media Container */}
+      {(mediaProps || (!mediaProps && !hasIndexContent)) && (
+        <div className="mb-8 relative">
+          {Array.isArray(mediaProps) ? (
+            <div className="space-y-4">
+              {mediaProps.map((props, index) => (
+                <Media key={`media-${index}`} {...props} />
+              ))}
+            </div>
+          ) : (
+            mediaProps && mediaProps.url ? (
+              <Media {...mediaProps} />
+            ) : (
+              !hasIndexContent && <Media {...imageProps} />
+            )
+          )}
+        </div>
+      )}
 
       {/* Render Optional Index Post Content */}
       {hasIndexContent && (
