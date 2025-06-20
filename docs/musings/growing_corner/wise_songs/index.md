@@ -13,6 +13,17 @@ coverImage:
     concepts from science, mathematics, and life skills woven into musical
     notation and instruments
   caption: Generated illustration
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/sets/supernal-family-all"
+    soundOptions:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
 hide:
   - navigation
   - toc
