@@ -1,5 +1,5 @@
 ---
-title: Life Will Exist: Timescales of Intelligence
+title: "Life Will Exist: Timescales of Intelligence"
 date: 2025-04-08
 description: Intelligence operates across vastly different timescales, from bacteria adapting in hours to DNA evolving over eons. Understanding this spectrum changes everything about how we think about AI development and survival.
 draft: false
