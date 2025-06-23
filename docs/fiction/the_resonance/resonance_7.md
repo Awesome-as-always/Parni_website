@@ -87,7 +87,7 @@ Dr. Amara Chen pointed toward a small console. "They are ready for you. The Reso
 
 In response, a soft hum came from the sphere, building slowly into harmonics that vibrated through both air and through bone and tissue-a feeling more than a sound. The tones resonated directly with the bones and flesh of her body, with frequencies that seemed to bypass normal hearing entirely.
 
-Without thought, the visitor-Archivist Keene- pressed a hand to their chest to feel the vibrations fill within her body. The sensation was neither painful nor pleasant, simply... profound. Like being played as an instrument.
+Without thought, the visitor-Archivist Keene- pressed a hand to their chest to feel the vibrations fill within her body. The sensation was neither painful nor pleasant, simply... extraordinary. Like being played as an instrument.
 
 Harmonics formed into words that filled more than the chamber, though the visitor couldn't truly say if they were hearing with their ears or feeling the communication through some other sense entirely.
 
@@ -261,7 +261,7 @@ Recent breakthroughs in quantum field resonators-developed collaboratively by hu
 
 ---
 
-Words stopped. A symphony of information, far beyond the the potential for words emanated, filled the Archivist's existence. The reality of their evidence was profound. It would be more than enough for her testimony.
+Words stopped. A symphony of information, far beyond the the potential for words emanated, filled the Archivist's existence. The reality of their evidence was overwhelming. It would be more than enough for her testimony.
 
 ---
 

@@ -166,7 +166,7 @@ While DGI in quality organizations focus on market adaption and self-improvement
 
 ### **The next step of DGI: Distributed Super Intelligence**
 
-The ability to massively process and generate information with computer hardware and software allows DGI to evolve into to Digital Super Intelligence, DSI. The more complete transition from DGI to DSI will yield profound results.
+The ability to massively process and generate information with computer hardware and software allows DGI to evolve into to Digital Super Intelligence, DSI. The more complete transition from DGI to DSI will yield significant results.
 
 For decades, we have seen how algorithmic evaluation of data relevant to organizations enables them to grow, adapt, and shape our socio-technological society. As proclaimed by many, we are at the beginning of the Industrial AI revolution, where Generative AI is enabling - and disrupting - the ability for both individuals and organizations to evaluate and create important information. 
 
@@ -211,10 +211,10 @@ A singleton DSI results in a sufficiently concentrated power that can control an
 
 Humanity, as a whole, is not presently considered to be thoughtfully self-preserving itself for the future. With slow-burning risks such as resource depletion and global warming and fast-exploding risks such as global thermonuclear war. Incentivized by more immediate gratifications of biological or psychotic desires, with generational memories generally not lasting beyond a century, our techno-human society will not likely optimize well for the long term. 
 
-> The capacity for humanity's ego is profound, and the cost of our hubris may be our demise.
+> The capacity for humanity's ego is enormous, and the cost of our hubris may be our demise.
 > 
 
-A powerful ASI may have a similar capacity for profound intelligence. However, at relatively shorter timescales, such that *it can live better immediately* but at the potential cost of better futures in the long term. For instance, if the actions of ASI use biological or nuclear weapons or encourage humanity to use similarly destructive things, then we have a problem. Even if it is not an immediately destructive action but a slow-burning destructive action, such as the increased demand for fossil fuels, which is helping to further strain our global ecosystem, there will be a potential reduction of future life.  
+A powerful ASI may have a similar capacity for remarkable intelligence. However, at relatively shorter timescales, such that *it can live better immediately* but at the potential cost of better futures in the long term. For instance, if the actions of ASI use biological or nuclear weapons or encourage humanity to use similarly destructive things, then we have a problem. Even if it is not an immediately destructive action but a slow-burning destructive action, such as the increased demand for fossil fuels, which is helping to further strain our global ecosystem, there will be a potential reduction of future life.  
 
 If AGI grows too quickly, multiplying the challenges due to its existence, it could easily result in worse eventual futures. This is perhaps directly related to the [mathematical reality](https://www.stsci.edu/~lbradley/seminar/logdiffeqn.html) that high growth rates can lead to lower final populations due to cyclic and competitive pressures. 
 
@@ -248,7 +248,7 @@ Some nation-states may not necessarily strive to prevent the singleton collapse 
 
 ## Free society needs to prepare and protect itself
 
-With recursive self-improvement, it is often believed that the 'first one' to get to ASI (really, DSI) will 'always be ahead'. Anyone who knows exponentials can tell you this won't be strictly true: it will depend on the rate of self-improvement that will determine who goes ahead faster. Still, as those following the tech industry can feel, and as is clearly described in **Situational Awareness,** a profound race is going on. Between companies and between nations, this race is taking us closer to DSI at an accelerating pace. If a Singleton DSI originates from Authoritarian Nation state, enabling them to  exert their financial, military, and computational will on all other Nations without their ability to defend against it, then what remaining *freedom we have* known may be forever lost. 
+With recursive self-improvement, it is often believed that the 'first one' to get to ASI (really, DSI) will 'always be ahead'. Anyone who knows exponentials can tell you this won't be strictly true: it will depend on the rate of self-improvement that will determine who goes ahead faster. Still, as those following the tech industry can feel, and as is clearly described in **Situational Awareness,** an intense race is going on. Between companies and between nations, this race is taking us closer to DSI at an accelerating pace. If a Singleton DSI originates from Authoritarian Nation state, enabling them to  exert their financial, military, and computational will on all other Nations without their ability to defend against it, then what remaining *freedom we have* known may be forever lost. 
 
 That is why we should prepare… and now…
 
