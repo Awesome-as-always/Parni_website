@@ -207,7 +207,7 @@ The most successful forms of intelligence across all timescales have been those 
 
 ## Implications for AI Development
 
-Understanding intelligence across timescales has profound implications for how we develop AI systems:
+Understanding intelligence across timescales has important implications for how we develop AI systems:
 
 ### Design for Multiple Timescales
 

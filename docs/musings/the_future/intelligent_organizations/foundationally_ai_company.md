@@ -16,7 +16,7 @@ shareBlurbs:
     companies - organizations designed with artificial intelligence woven into 
     their DNA, not bolted on afterward. These aren't companies that use AI tools; 
     they're companies structured around AI capabilities for research, development, 
-    deployment, maintenance, and iteration. The difference is profound: while 
+    deployment, maintenance, and iteration. The difference is significant: while 
     traditional companies fight organizational friction, AI-native companies flow 
     like intelligence itself.
   linkedin: >-

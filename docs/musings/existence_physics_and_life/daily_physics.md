@@ -83,7 +83,7 @@ For every action, there is an equal and opposite reaction. This explains countle
 
 ## Thermodynamics: The Arrow of Time ☕
 
-Thermodynamics gives us profound insights into why certain processes seem inevitable. The second law states that entropy (disorder) in an isolated system always increases over time.
+Thermodynamics gives us important insights into why certain processes seem inevitable. The second law states that entropy (disorder) in an isolated system always increases over time.
 
 This explains why your hot coffee cools to room temperature (heat energy disperses) and why maintaining a clean house requires constant energy input. The implications go beyond temperature: complex systems require energy to maintain their structure, and order doesn't happen spontaneously without energy input.
 

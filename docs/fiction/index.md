@@ -31,7 +31,7 @@ shareBlurbs:
   linkedin: >-
     Discover our fiction collection that explores the intersection of
     technology, philosophy, and human experience. These speculative narratives
-    examine possible futures and the profound questions that arise as humanity evolves.
+    examine possible futures and the deep questions that arise as humanity evolves.
     #SpeculativeFiction #SciFi #Philosophy
 
     - i -

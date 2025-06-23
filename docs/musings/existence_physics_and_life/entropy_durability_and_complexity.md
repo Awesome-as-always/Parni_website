@@ -34,7 +34,7 @@ shareBlurbs:
     The pattern is everywhere: simple spoons last decades, complex computers
     need constant maintenance, sophisticated organizations require enormous
     energy to function. More parts = more failure points. More complexity =
-    more energy needed to maintain order. This has profound implications for
+    more energy needed to maintain order. This has important implications for
     how we design everything from products to institutions. Understanding
     entropy helps us find the sweet spot between functionality and sustainability.
   linkedin: >-

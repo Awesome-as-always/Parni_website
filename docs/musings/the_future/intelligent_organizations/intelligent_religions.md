@@ -19,7 +19,7 @@ shareBlurbs:
     leverage AI to better serve their communities. This isn't about replacing 
     human spirituality - it's about exploring how intelligence might transform 
     our most enduring systems for meaning, ethics, and community coordination. 
-    The intersection of spirituality and technology raises profound questions 
+    The intersection of spirituality and technology raises important questions 
     about the future of human values.
   linkedin: >-
     Religious Leaders and Technologists: Intelligent Religions represent the next evolution in spiritual coordination mechanisms.

@@ -40,7 +40,7 @@ shareBlurbs:
   linkedin: >-
     This article examines the concept of entropy as it applies to our everyday
     organizational challenges and systems design. This fundamental force of
-    physics has profound implications for how we structure our work and lives.
+    physics has important implications for how we structure our work and lives.
 
     - i -
 

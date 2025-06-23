@@ -153,7 +153,7 @@ This is practical. Preserving and expanding the sphere of conscious existence is
 
 What fascinates me is how this perspective cuts through so many false dichotomies. If continued existence is the fundamental value, then the supposed tensions between individual and collective, between short-term and long-term, largely dissolve. What truly serves one usually serves all.
 
-This concept deserves its own exploration in depth (as you suggested, a separate blog post), but the implications are profound: our measure of success-as individuals, organizations, and civilizations-should ultimately be whether we've expanded the possibility space for continued conscious existence.
+This concept deserves its own exploration in depth (as you suggested, a separate blog post), but the implications are significant: our measure of success-as individuals, organizations, and civilizations-should ultimately be whether we've expanded the possibility space for continued conscious existence.
 
 ## Creating Value Systems That Last
 

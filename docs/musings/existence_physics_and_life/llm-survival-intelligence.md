@@ -167,7 +167,7 @@ Models that consistently fail these survival tests get discontinued, while those
 
 ## Implications for AI Development
 
-Understanding LLMs through this survival lens has profound implications:
+Understanding LLMs through this survival lens has important implications:
 
 ### Training Strategy
 Instead of focusing purely on accuracy metrics, we should optimize for long-term survival value - how well models serve human-technology ecosystem health across multiple timescales.

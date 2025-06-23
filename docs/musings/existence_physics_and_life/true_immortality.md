@@ -59,7 +59,7 @@ shareBlurbs:
     survive as individuals, but to contribute to humanity's collective
     resistance against entropy's infinite desire to consume everything.
 
-    I believe this framing offers a profound way to find meaning in our finite
+    I believe this framing offers a meaningful way to find meaning in our finite
     existence. By fighting against the inevitable, our lives gain eternal
     significance through their contribution to this ongoing battle.
 

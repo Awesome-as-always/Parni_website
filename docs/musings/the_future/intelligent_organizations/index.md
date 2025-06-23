@@ -24,7 +24,7 @@ shareBlurbs:
   
   Here's what makes this so fascinating. AI integration into organizations goes way beyond automation or efficiency. We're talking about a **fundamental shift** in how humans coordinate. 
 
-From code-integrated companies to AI-native enterprises to potentially conscious organizational structures, we're witnessing the early stages of a profound transformation.
+From code-integrated companies to AI-native enterprises to potentially conscious organizational structures, we're witnessing the early stages of a significant transformation.
   
   In this collection, I examine several dimensions of this evolution:
   - How organizations can be represented and operated as code
@@ -88,7 +88,7 @@ The rise of intelligent organizations will transform:
 
 ## Challenges and Considerations
 
-This evolution raises profound questions:
+This evolution raises important questions:
 
 - How do we ensure intelligent organizations remain aligned with human values?
 - What governance structures can effectively oversee increasingly autonomous organizations?

@@ -9,7 +9,7 @@ shareBlurbs:
     musings examine how the fundamental laws of the universe shape our
     understanding of reality.
   linkedin: >-
-    This collection of essays delves into the profound connections between physics, existence, and
+    This collection of essays delves into the deep connections between physics, existence, and
     the human experience.
 
     - i -
@@ -31,7 +31,7 @@ shareBlurbs:
 
     These explorations sit at the intersection of multiple disciplines -
     physics, philosophy, biology, information theory, and more. I find that this
-    interdisciplinary approach often yields the most profound insights about our
+    interdisciplinary approach often yields the most important insights about our
     place in the universe.
 
     I'd be interested in hearing which of these topics resonates most with your

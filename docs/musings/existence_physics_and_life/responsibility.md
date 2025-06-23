@@ -156,7 +156,7 @@ When the political candidate uses inflammatory rhetoric after years of civil dis
 
 ## Why This Matters
 
-How we think about responsibility has profound implications for how we approach risk, relationships, politics, and how we hold ourselves and others accountable in our social and legal systems.
+How we think about responsibility has important implications for how we approach risk, relationships, politics, and how we hold ourselves and others accountable in our social and legal systems.
 
 If we deny all responsibility for putting ourselves at risk, we surrender agency over our own safety. If we place all responsibility on victims, we excuse the much graver moral wrongs of those who choose to harm others. If we treat human agents like natural forces, we deny the moral significance of human choice.
 

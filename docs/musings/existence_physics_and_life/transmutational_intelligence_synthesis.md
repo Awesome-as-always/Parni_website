@@ -66,7 +66,7 @@ tags:
 
 ## Synthesis: Intelligence as Constraint Transmutation
 
-When we synthesize insights about [timescales of intelligence](./timescales_of_intelligence.md) and [distributed super intelligence](../the_future/intelligent_organizations/distributed_super_intelligence.md) through the philosophical lens of Transmutationalism, a profound pattern emerges: the most legitimate forms of intelligence are those that reiteratively transmute constraints into authorship across multiple temporal and organizational scales.
+When we synthesize insights about [timescales of intelligence](./timescales_of_intelligence.md) and [distributed super intelligence](../the_future/intelligent_organizations/distributed_super_intelligence.md) through the philosophical lens of Transmutationalism, a clear pattern emerges: the most legitimate forms of intelligence are those that reiteratively transmute constraints into authorship across multiple temporal and organizational scales.
 
 This synthesis reveals why current AI development may be fundamentally misguided-optimizing for frictionless capability rather than constraint-wrestling legitimacy.
 
@@ -104,7 +104,7 @@ This synthesis reveals why current AI development may be fundamentally misguided
 ### 2. Tracing Authorship Emergence
 
 **Bacterial Authorship:**
-Bacteria demonstrate profound authorship through:
+Bacteria demonstrate remarkable authorship through:
 - **Biofilm creation**: Novel architectural solutions emerging from survival constraints
 - **Quorum sensing protocols**: Communication systems forged from isolation constraints
 - **Metabolic pathway innovation**: Chemical solutions emerging from resource constraints

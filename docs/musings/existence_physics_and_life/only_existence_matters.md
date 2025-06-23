@@ -12,14 +12,14 @@ bullets:
   - The only thing that can matter is existence
 shareBlurbs:
   facebook: >-
-    I've been contemplating a simple yet profound idea: only existence matters.
+    I've been contemplating a simple yet important idea: only existence matters.
     If something doesn't exist, it can't matter - by definition.
 
     This seemingly obvious statement has deep implications for how we think
     about consciousness, AI, and even religion. What does it mean for something
     to truly 'exist' in a meaningful way?
   linkedin: >-
-    I've been exploring a fundamental philosophical concept that has profound
+    I've been exploring a fundamental philosophical concept that has important
     implications for technology, consciousness, and meaning: only existence
     matters.
 

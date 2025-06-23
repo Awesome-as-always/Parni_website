@@ -34,7 +34,7 @@ shareBlurbs:
     nature? What happens when we view information processing through the lens of
     physical entropy?
 
-    These questions have profound implications for how we understand both
+    These questions have important implications for how we understand both
     technology and the natural world.
   linkedin: >-
     Systems Designers & AI Leaders: The intersection of AI, physics, and information theory reveals critical constraints on technological development.
@@ -70,7 +70,7 @@ shareBlurbs:
     energy consumption and heat generation - a concrete manifestation of the
     abstract concept of entropy.
 
-    These connections raise profound questions: - How do the laws of
+    These connections raise important questions: - How do the laws of
     thermodynamics constrain artificial intelligence? - Can we understand
     consciousness as an emergent property of recursive information processing? -
     What are the physical limits of computation in an entropic universe?

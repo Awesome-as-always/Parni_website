@@ -100,7 +100,7 @@ Organizations developing AI systems should consider:
 
 4. **Independent Oversight**: Establishing review mechanisms to ensure filtering aligns with stated principles and serves user interests.
 
-Shadow misunderstanding represents a subtle but profound challenge to how we establish knowledge in the AI era. By acknowledging this phenomenon and advocating for greater transparency, we can work to ensure these powerful tools enhance rather than undermine our understanding of the world.
+Shadow misunderstanding represents a subtle but serious challenge to how we establish knowledge in the AI era. By acknowledging this phenomenon and advocating for greater transparency, we can work to ensure these powerful tools enhance rather than undermine our understanding of the world.
 
 The future relationship between humans and AI will be shaped not just by what these systems can do, but by how honestly they communicate their limitations and filtering decisions.
 
