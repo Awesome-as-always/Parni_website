@@ -31,10 +31,10 @@ shareBlurbs:
     Or environmental scientists being rewarded proportionally to their contribution 
     to humanity's survival. With AI and simulation technologies, we could actually 
         measure and reward true societal benefit. These systems represent a practical 
-    framework for aligning economic incentives with collective wellbeing. 
+    approach to aligning economic incentives with collective wellbeing. 
     The question isn't whether we can build such systems, but whether we will choose to.
   linkedin: >-
-    Economic Leaders: The Wisdom Economy represents a practical framework for aligning incentives with societal benefit.
+    Economic Leaders: The Wisdom Economy represents a practical approach to aligning incentives with societal benefit.
     
     This thought experiment asks: What if compensation reflected actual contribution 
     to society rather than just market capture ability?
@@ -62,7 +62,7 @@ shareBlurbs:
     - Healthcare workers valued for prevention, not just treatment
     - Artists compensated for cultural preservation and meaning creation
     
-    🎯 The transition challenge: Requires profound shifts in institutions, metrics, 
+    🎯 The transition challenge: Requires major shifts in institutions, metrics, 
     and cultural values, but potential benefits include sustainable resource use 
     and better individual-collective alignment.
     
@@ -82,7 +82,7 @@ shareBlurbs:
     - "⚡ Potential transformations: Environmental scientists rewarded for survival contribution. Healthcare workers valued for prevention. Artists compensated for meaning creation. 5/8"
     - "🔬 Technology enablers: We already simulate quantum mechanics to cosmos. Why not simulate societal value? Bitcoin mining energy could power future simulations instead. 6/8"
     - "🎯 The challenge: Requires shifts in institutions, metrics, cultural values. But benefits include sustainable resource use and individual-collective alignment. 7/8"
-    - "The Wisdom Economy represents a practical framework enabled by current technology. The question: will we choose to build systems that reward true value? 8/8"
+    - "The Wisdom Economy represents a practical approach enabled by current technology. The question: will we choose to build systems that reward true value? 8/8"
 tags:
   - economics
   - wisdom

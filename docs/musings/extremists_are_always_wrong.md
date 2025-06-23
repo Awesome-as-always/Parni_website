@@ -18,7 +18,7 @@ shareBlurbs:
   facebook: >-
     "Extremists are always wrong" - sounds paradoxical, right? How can an absolute 
     statement about extremism not be extreme itself? The answer reveals something 
-    profound about critical thinking and reality. Extremists aren't wrong because 
+    important about critical thinking and reality. Extremists aren't wrong because 
     of their passion or conviction - they're wrong because they refuse to change 
     their beliefs no matter what evidence emerges. In a measurable world where 
     facts can be tested and verified, shutting yourself off from reality guarantees 
