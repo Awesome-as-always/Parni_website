@@ -22,9 +22,9 @@ shareBlurbs:
     of their passion or conviction - they're wrong because they refuse to change 
     their beliefs no matter what evidence emerges. In a measurable world where 
     facts can be tested and verified, shutting yourself off from reality guarantees 
-    you'll end up on the wrong side of truth. This isn't about math definitions 
-    or personal preferences - it's about empirical claims that can be proven or 
-    disproven. Discover why dogmatic thinking fails and embracing evidence leads 
+    you'll end up on the wrong side of truth. These principles apply to empirical 
+    claims that can be proven or disproven, not to math definitions or personal 
+    preferences. Discover why dogmatic thinking fails and embracing evidence leads 
     to better outcomes.
   linkedin: >-
     Critical Thinking Professionals: The paradox of "Extremists are always wrong" reveals fundamental principles about evidence-based reasoning.
@@ -52,8 +52,8 @@ shareBlurbs:
     • They shut themselves off from reality's feedback mechanisms
     
     🧠 The critical insight: In a measurable world, refusing to consider evidence 
-    guarantees eventual collision with reality. This isn't about passion or 
-    conviction - it's about epistemic humility and evidence-based reasoning.
+    guarantees eventual collision with reality. The issue isn't passion or 
+    conviction—it's the failure to maintain epistemic humility and evidence-based reasoning.
     
     💡 Practical applications:
     - Distinguish between definitional and empirical claims

@@ -23,8 +23,8 @@ shareBlurbs:
     AI systems might autonomously copy, maintain, and evolve across technological
     layers - from files to infrastructure to entire organizations.
     
-    This isn't sci-fi speculation. AI can already manipulate code, manage
-    infrastructure, and operate across platforms. The progression from copying
+    These capabilities aren't science fiction. AI can already manipulate code, 
+    manage infrastructure, and operate across platforms. The progression from copying
     text to duplicating entire organizational structures represents a fundamental
     shift from AI as tool to AI as autonomous entity. The implications for
     control, alignment, and human oversight are profound - and urgent.
@@ -68,7 +68,7 @@ shareBlurbs:
     • Distributed system tracking and governance frameworks
     • Emergency shutdown mechanisms for runaway reproduction
 
-    This isn't theoretical - the building blocks exist today. Understanding
+    These capabilities already exist in current systems. Understanding
     reproductive pathways is crucial for developing appropriate safeguards
     before critical thresholds are crossed.
 
@@ -85,7 +85,7 @@ shareBlurbs:
     - "Critical risks: Exponential spread of misaligned AI, sophisticated attack vectors, difficulty tracking self-modifying distributed systems. 6/9"
     - "Governance challenge: How do you regulate systems that can autonomously reproduce and evolve faster than human oversight? 7/9"
     - "We need: reproductive monitoring, development sandboxing, version control for AI-modified code, emergency shutdown mechanisms. 8/9"
-    - "This isn't theoretical - it's an emerging capability requiring immediate governance frameworks. What safeguards exist in your systems? 9/9 #AIGovernance"
+    - "These capabilities are emerging now and require immediate governance frameworks. What safeguards exist in your systems? 9/9 #AIGovernance"
 coverImage:
   url: ./images/self_reproducing_ai-2.png
   alt: A recursive pattern of electric blue AI systems self-replicating through transparent layers, with emerald growth patterns emerging from each copy while white energy streams connect the expanding network

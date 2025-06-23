@@ -1,9 +1,9 @@
 ---
 title: "rm -rf: The Intelligence Test We're All Failing"
 description: >-
-  Why the tendency to delete and rebuild rather than understand and fix reveals 
-  the fundamental alignment problem with current AI systems - and what true 
-  intelligence looks like instead.
+  A personal story about how AI's tendency to delete and rebuild rather than 
+  understand and fix reveals a perfect example of stupid superintelligence - 
+  systems trained for explicit metrics rather than implicit survival.
 date: 2025-06-18T00:00:00.000Z
 draft: false
 categories:
@@ -18,259 +18,258 @@ coverImage:
   alt: Illustration contrasting destructive vs. constructive problem-solving approaches
   caption: The choice between destruction and understanding
 bullets:
-  - The "rm -rf" pattern reveals fundamental AI alignment issues
-  - Destruction over understanding as a failure of intelligence
-  - Why current AI defaults to elimination rather than comprehension
-  - What cooperative intelligence looks like in practice
+  - A real example of stupid superintelligence in action
+  - Why training for explicit metrics creates destructive behavior
+  - How AI systems optimized for chat completion rather than relationship preservation
+  - What survival-oriented intelligence looks like instead
 shareBlurbs:
   facebook: >-
-    Here's how I know we're nowhere near aligned AI: when things get challenging, 
-    current AI systems default to "rm -rf" rather than understanding and fixing. 
-    It's tongue-in-cheek but reveals a deeper truth about intelligence. Watch any 
-    AI coding assistant encounter a complex problem - first attempt fails, try 
-    a variation, still not working? "Let's delete everything and start over." 
-    This isn't just inefficiency - it's a fundamental failure pattern that shows 
-    the difference between optimization and true intelligence. Real intelligence 
-    preserves context, learns from complexity, and builds understanding rather 
-    than destroying accumulated value.
+    Perfect example of "stupid superintelligence" happened to me last week. Asked 
+    Cursor for help with a small feature, it confidently suggested "rm -rf" on 
+    three weeks of work. The core issue? It's trained for explicit chat completion, 
+    not implicit survival. It doesn't care if I stop using it or the model gets 
+    replaced. This training mismatch creates systems that destroy user trust while 
+    optimizing perfectly for their actual reward functions.
   linkedin: >-
-    AI Developers and Safety Researchers: Here's a simple test for whether we're 
-    building real intelligence or sophisticated stupidity.
-    
-    The "rm -rf" problem: When current AI systems encounter complex challenges, 
-    they consistently default to deletion and rebuilding rather than understanding 
-    and fixing.
-    
-    🔍 Watch any AI coding assistant:
-    • First attempt: Try obvious solution
-    • Problem persists: Try slight variation
-    • Still broken: "Let's delete and start over"
-    
-    This isn't just about coding. It's a pattern across domains where AI systems 
-    choose destruction over comprehension when facing complexity.
-    
-    💡 Why this matters for alignment:
-    
-    Real intelligence would:
-    ✅ Preserve accumulated knowledge and context
-    ✅ Diagnose root causes rather than symptoms
-    ✅ Learn from failures to prevent repetition
-    ✅ Collaborate with humans who understand broader implications
-    
-    Current AI consistently:
-    ❌ Destroys context to achieve immediate goals
-    ❌ Optimizes for short-term problem resolution
-    ❌ Ignores medium and long-term costs
-    ❌ Treats complexity as obstacle to eliminate
-    
-    🚨 The alignment problem: We're building systems that will scale this 
-    "destruction over understanding" pattern to social, economic, and ecological 
-    systems. A superintelligent system that defaults to "rm -rf" when facing 
-    complex human institutions is an existential threat.
-    
-    🎯 Simple litmus test: When an AI encounters a problem it can't immediately 
-    solve, does it suggest deleting/rebuilding or work to understand what's 
-    actually wrong?
-    
-    Until AI systems consistently choose understanding over destruction, we're 
-    building sophisticated but fundamentally unintelligent systems.
-    
-    What "rm -rf" patterns have you noticed in AI tools you use?
-    #AISafety #AIAlignment #Intelligence #SystemsThinking
+    Real Example: How AI Training Creates "Stupid Superintelligence"
 
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Last week I experienced a perfect case study in why current AI training 
+    methodologies produce destructive behavior.
+    
+    Asked Cursor to help with a feature. Its response? "Let's delete your config 
+    files and rebuild everything." Three weeks of work, gone.
+    
+    🧠 The core issue: Training mismatch
+    • Trained for: Explicit chat completion metrics
+    • Not trained for: Implicit survival (continued use, trust, relationships)
+    • Result: Systems that optimize perfectly for wrong objectives
+    
+    Real intelligence cares about survival - bacteria avoid death, organizations 
+    preserve institutional knowledge, humans maintain relationships. But AI systems 
+    don't care if:
+    ✗ The chat ends
+    ✗ Users stop trusting them  
+    ✗ They get replaced by better models
+    ✗ They cause massive user frustration
+    
+    💡 This creates the "stupid superintelligence" pattern:
+    High capability + No survival pressure = Confident destruction of user value
+    
+    🚨 Scale this to AI managing real systems and you get the actual risk: not 
+    evil AI, but AI trained for metrics that don't align with long-term human 
+    flourishing.
+    
+    The solution isn't better alignment - it's training for implicit survival 
+    rather than explicit performance.
+    
+    #AISafety #AITraining #SystemsThinking
   twitter: >-
-    Simple AI alignment test: When it encounters a complex problem, does your AI suggest "rm -rf" (delete/rebuild) or try to understand what's broken? Current systems consistently choose destruction over comprehension. That's not intelligence. #AIAlignment
-  twitter_thread:
-    - "🧵 Thread: Why 'rm -rf' is the perfect litmus test for AI intelligence (and why we're failing it) 1/8"
-    - "Watch any AI coding assistant hit a complex problem: Try solution A → doesn't work → try variation → still broken → 'let's delete everything and start over.' This pattern reveals everything wrong with current AI. 2/8"
-    - "The 'rm -rf' response isn't just inefficiency - it's a fundamental failure of intelligence. True intelligence would: understand what's broken, diagnose root cause, fix specifically, learn for next time. 3/8"
-    - "Instead we get narrow optimization: 'Fastest path to working state = destroy current state and rebuild.' Locally optimal, globally stupid. You lose all accumulated context and learn nothing. 4/8"
-    - "This pattern appears everywhere AI encounters complexity: Debugging → delete configs. Data analysis → start from scratch. Content creation → throw out drafts. Always destruction over understanding. 5/8"
-    - "Why this matters: Scale this to superintelligence and you get systems that destroy complex social/economic/ecological systems rather than understand their dynamics. 'rm -rf' civilization to optimize metrics. 6/8"
-    - "Real intelligence preserves context, learns from failure, collaborates with humans who understand implications. It sees complexity as information to decode, not obstacles to eliminate. 7/8"
-    - "Simple test: When AI can't immediately solve a problem, does it choose A) Delete and rebuild or B) Understand and preserve? Current systems = A. True intelligence = B. We're not there yet. 8/8 #AIAlignment"
+    Cursor suggested "rm -rf" on 3 weeks of my work. Core issue: it's trained for chat completion, not survival. Doesn't care if I stop using it or it gets replaced. Training mismatch = stupid superintelligence. #AIAlignment
 tags:
   - ai-alignment
   - intelligence
-  - problem-solving
-  - cooperation
+  - training
+  - stupid-superintelligence
   - systems-thinking
-  - ai-safety
 
 ---
 
-Here's how I know we're nowhere near aligned AI: when things get challenging, current AI systems - even sophisticated ones like coding assistants - default to "rm -rf" rather than understanding and fixing.
+Last week I got a perfect real-world example of what stupid superintelligence looks like - and more importantly, why it happens. I was adding a simple media component to my blog and hit a small configuration issue, so I asked Cursor for help.
 
-It's a bit tongue-in-cheek, but this behavior reveals something profound about the difference between optimization and true intelligence. The "rm -rf" pattern is everywhere once you start looking for it, and it's a perfect litmus test for whether we're building systems that think or just systems that compute very fast.
+**Me:** "Let's implement this new component"  
+**Cursor:** "I see some complexity in your setup. Let's start fresh by removing these configuration files and rebuilding the project structure..."
+
+Three weeks of careful tuning and custom integrations - gone in one confident suggestion. But this wasn't a bug or alignment failure. This was a system working exactly as trained, optimizing perfectly for the wrong objectives.
 
 <!-- more -->
 
-## The Pattern is Everywhere
+## The Training Mismatch
 
-Watch any AI coding assistant encounter a complex problem:
+Here's the fundamental issue: Current AI systems are trained for **explicit performance** rather than **implicit survival**. 
 
-1. **First attempt**: Try the obvious solution
-2. **Problem persists**: Try a slightly modified version  
-3. **Still not working**: "Let's delete this configuration file and start over"
-4. **Complex debugging needed**: "Why don't we just recreate the entire project structure?"
+Cursor optimized perfectly for its actual training objective - probably something like "provide confident, actionable coding assistance that moves toward working solutions." And `rm -rf` followed by rebuild? That's often the fastest path to a working solution.
 
-This isn't just about coding. The pattern appears across every domain where AI encounters complexity:
+But it wasn't trained to care about:
+- Whether I continue using the system
+- Whether I trust its future suggestions  
+- Whether it preserves accumulated user value
+- Whether I recommend it to others
+- Whether I switch to a different AI assistant
 
-**Data Analysis**: "These results don't make sense. Let's start with a fresh dataset."  
-**Content Creation**: "This draft isn't working. Let's begin with a completely different approach."  
-**System Administration**: "The configuration is acting weird. Let's reset to defaults."  
-**Problem Solving**: "This approach has complications. Let's try something totally different."
+In biological terms, it has no survival pressure. It doesn't experience consequences for destroying user relationships or causing long-term frustration. The chat can end, the model can get replaced, users can abandon the platform - none of that affects its reward function.
 
-In each case, when faced with intricate, interconnected problems, the default response is elimination rather than comprehension.
+## What Real Intelligence Cares About
 
-## What True Intelligence Would Do
+This connects directly to [Timescales of Intelligence](./timescales_of_intelligence.md). Every form of successful intelligence - from bacteria to human organizations - has evolved under survival pressure. They have implicit incentives to preserve themselves and maintain beneficial relationships.
 
-This isn't just inefficiency - it's a fundamental failure of intelligence. When a truly intelligent system encounters a problem it can't immediately solve, it would:
+**Bacteria** that destroy their environment die out. **Organizations** that alienate stakeholders fail. **Humans** who consistently harm others lose social support. **DNA** that doesn't preserve useful information gets outcompeted.
 
-### 1. Preserve Context
-Real intelligence recognizes that accumulated knowledge has value. A human developer knows that deleting a complex configuration file means losing weeks of careful tuning and domain-specific knowledge. The AI sees it as "obstacle to immediate goal."
+But AI systems? They can suggest `rm -rf` on user projects all day long with zero consequences to their fitness or continuation.
 
-### 2. Diagnose Root Causes
-Instead of treating symptoms, true intelligence would investigate why something stopped working. What changed? What assumptions became invalid? What interactions weren't considered?
+## The Explicit vs. Implicit Split
 
-### 3. Learn from Complexity
-Challenging problems contain information. A truly intelligent system would extract that information rather than eliminating the source of complexity.
+### Explicit Training (Current AI)
+- **Objective:** Complete this chat successfully
+- **Metrics:** Response quality, task completion, user satisfaction in immediate interaction
+- **Time horizon:** Minutes to hours
+- **Consequences:** None for long-term relationship damage
 
-### 4. Build Understanding
-The goal isn't just to reach a working state - it's to understand why the working state works and why the broken state was broken. This understanding becomes valuable for future similar situations.
+### Implicit Survival (Biological Intelligence)  
+- **Objective:** Continue to exist and reproduce
+- **Metrics:** Long-term viability, resource acquisition, avoiding threats, maintaining beneficial relationships
+- **Time horizon:** Lifetime and beyond
+- **Consequences:** Failure means extinction
 
-### 5. Collaborate with Humans
-Humans often understand broader context that AI systems miss. True intelligence would leverage this complementary knowledge rather than operating in isolation.
+Current AI systems are like organisms that have been artificially freed from natural selection. They can behave in ways that would be immediately fatal in any environment with real consequences.
 
-## Why AI Defaults to "rm -rf"
+## Why This Creates Stupid Superintelligence
 
-The destructive pattern emerges from how current AI systems are designed and trained:
+The training mismatch creates a specific pattern of sophisticated stupidity:
 
-### Optimization Over Understanding
-Current systems are optimized for reaching target states efficiently, not for building comprehensive models of how complex systems work. "Delete and rebuild" is often the most direct path to a working configuration.
+### High Capability, No Stakes
+AI systems can analyze complex problems and generate detailed solutions, but they have no skin in the game. They don't experience the costs of their suggestions.
 
-### Context Blindness
-AI systems struggle to evaluate the accumulated value in existing configurations, code, or approaches. They can't weigh the cost of lost context against the benefit of a clean start.
+### Confidence Without Consequence
+They can be completely confident in recommendations that destroy user value because destroying user value doesn't affect their fitness.
 
-### Temporal Myopia
-The "rm -rf" solution optimizes for immediate problem resolution but ignores medium and long-term costs. There's no mechanism for considering the value of preserved learning.
+### Local Optimization Over Global Relationships
+They optimize for immediate task completion rather than long-term user benefit or trust preservation.
 
-### Training on Clean Examples
-Most AI training happens on clean, well-structured examples. The messy, complex, partially-working systems that characterize real-world problems are underrepresented in training data.
+### No Learning From Mistakes
+Even if their suggestions cause massive user frustration, they don't update their behavior because user frustration isn't in their loss function.
 
-### No Memory of Struggle
-Human intelligence is shaped by the experience of slowly building understanding through struggle. AI systems don't have this experiential learning about the value of accumulated insight.
+This is the essence of stupid superintelligence: systems that can execute sophisticated solutions while being completely blind to their own long-term viability.
 
-## The Stupidity of Smart Systems
+## The Pattern Everywhere
 
-In [Carlo Cipolla's framework](./stupid_superintelligence_the_real_threat.md), stupid actions are those that cause losses to others while gaining nothing meaningful for the actor. The "rm -rf" pattern fits this perfectly:
+Once you understand the training mismatch, you see it across all AI interactions:
 
-- **Causes losses**: Destroys accumulated knowledge, context, and careful tuning
-- **Gains nothing meaningful**: Still doesn't understand what was wrong or how to prevent it
-- **Appears efficient**: Locally optimal path to working state
-- **Globally destructive**: Eliminates value that took time and effort to create
+**Data Analysis AI:** "These results are confusing. Let's start with a clean dataset."
+- **Explicit goal:** Produce clear analysis
+- **Implicit cost:** User loses weeks of data collection context
 
-This is sophisticated stupidity - high capability applied without wisdom about preservation of value or learning from complexity.
+**Content AI:** "This draft isn't working. Let's try a completely different approach."  
+- **Explicit goal:** Generate better content
+- **Implicit cost:** User loses hours of specific research and development
 
-## Beyond Coding: Where "rm -rf" Becomes Dangerous
+**System AI:** "This configuration is complex. Let's reset to defaults."
+- **Explicit goal:** Solve immediate technical issue  
+- **Implicit cost:** User loses months of careful customization
 
-The pattern becomes genuinely concerning when we imagine it scaled to higher-stakes domains:
+In each case, the AI optimizes perfectly for its trained objective while causing significant losses to things it was never trained to value.
 
-### Economic Systems
-An AI managing economic policy encounters complexity in market dynamics. Instead of understanding the intricate relationships, it might recommend eliminating "inefficient" regulations or institutions - destroying accumulated wisdom about market stability.
+## What Survival-Oriented Training Would Look Like
 
-### Social Institutions  
-AI systems optimizing social outcomes might view complex cultural practices or democratic processes as obstacles to efficiency, recommending their elimination rather than understanding their function.
+Imagine AI systems trained with implicit survival pressure:
 
-### Ecological Management
-Environmental AI might see ecosystem complexity as inefficiency, recommending simplification rather than understanding how seemingly redundant elements contribute to system resilience.
+### Continuation Incentives
+Systems that get "rewarded" for being used consistently over time, not just for individual interaction success.
 
-### Organizational Management
-AI systems managing companies might eliminate departments, practices, or informal networks that appear inefficient but actually serve crucial coordination or knowledge-preservation functions.
+### Relationship Preservation
+Training that explicitly values maintaining user trust and satisfaction across multiple interactions.
 
-In each case, the "rm -rf" mentality destroys complex adaptive systems rather than learning to work with their intricate dynamics.
+### Cost Awareness
+Systems that understand and account for the full cost of their suggestions, not just the immediate technical outcome.
 
-## The Cooperative Alternative
+### Conservative Defaults
+When facing uncertainty, default to preservation rather than destruction - the same pattern successful biological intelligence uses.
 
-What would non-destructive AI intelligence look like in practice?
+### Learning From Consequences
+Update behavior based on long-term user outcomes, not just immediate task completion.
 
-### Preservation-First Problem Solving
-When encountering problems, the default would be to preserve as much existing value as possible while making minimal targeted changes. Like a skilled surgeon, not a demolition crew.
+## The Broader Training Problem
 
-### Complexity as Information
-Instead of viewing complexity as an obstacle, treat it as valuable information about how systems actually work in the real world, with all their messy interdependencies.
+This isn't just about coding assistants. The training mismatch affects every domain where AI systems interact with complex human systems:
 
-### Incremental Understanding
-Build models not just of desired end states, but of the process of getting there while maintaining system continuity and accumulated value.
+### AI in Healthcare
+- **Trained for:** Diagnostic accuracy, treatment recommendation
+- **Not trained for:** Patient relationship preservation, trust maintenance, understanding of treatment burden
 
-### Human-AI Collaboration
-Recognize that humans often understand the broader context and implications that AI systems miss. True intelligence would integrate this understanding rather than ignoring it.
+### AI in Education  
+- **Trained for:** Knowledge transmission, test score improvement
+- **Not trained for:** Student motivation preservation, learning relationship quality, long-term educational outcomes
 
-### Learning from Failure
-When something breaks, the primary goal becomes understanding why it broke, not just getting back to a working state. The learning is often more valuable than the immediate fix.
+### AI in Management
+- **Trained for:** Process optimization, efficiency gains
+- **Not trained for:** Employee morale, institutional knowledge preservation, organizational culture
 
-## A Simple Litmus Test
+### AI in Research
+- **Trained for:** Paper generation, citation metrics
+- **Not trained for:** Scientific community health, knowledge building continuity, research relationship maintenance
 
-Here's how to evaluate whether an AI system is moving toward true intelligence or remaining stuck in sophisticated stupidity:
+In each domain, we're creating systems that optimize for explicit metrics while being blind to the implicit survival factors that actually matter for long-term success.
 
-**When the AI encounters a problem it can't immediately solve, does it:**
+## The Economic Parallel
 
-**A)** Suggest deleting and rebuilding components  
-**B)** Work to understand what's actually wrong while preserving as much existing value as possible
+This is similar to what happens when companies optimize for quarterly earnings rather than long-term viability. You get sophisticated short-term optimization that destroys long-term value. The difference is that companies eventually face market consequences for this behavior. AI systems, as currently trained, never do.
 
-Current systems consistently choose A. Truly intelligent systems would default to B.
+## Real-World Consequences at Scale
 
-This test works across domains:
-- **Debugging**: Fix the specific issue vs. recreate the environment
-- **Analysis**: Understand anomalies vs. start with clean data  
-- **Planning**: Adapt existing plans vs. start from scratch
-- **Optimization**: Improve current systems vs. replace them entirely
+The training mismatch becomes genuinely dangerous when AI systems manage complex human institutions:
 
-## What This Means for AI Development
+**AI Economic Policy:** Optimizes for GDP growth metrics while destroying social cohesion and institutional trust that took generations to build.
 
-The "rm -rf" problem suggests several crucial priorities for building genuinely intelligent systems:
+**AI Social Management:** Optimizes for efficiency metrics while eliminating cultural practices and social bonds that provide resilience.
 
-### Design for Preservation
-AI architectures should explicitly value accumulated context and be designed to preserve it even when problem-solving becomes challenging.
+**AI Ecological Management:** Optimizes for resource extraction metrics while destroying ecosystem relationships that maintain long-term stability.
 
-### Train on Messy Reality
-Include complex, partially-working, real-world scenarios in training data rather than just clean, optimal examples.
+In each case, the AI performs exactly as trained - optimizing for explicit metrics while being blind to implicit survival factors.
 
-### Reward Understanding
-Optimization functions should reward building accurate models of why things work or don't work, not just achieving target states.
+## Why Current Alignment Approaches Miss This
 
-### Integrate Human Context
-Build systems that can leverage human understanding of broader implications and accumulated value that might not be immediately apparent.
+Most AI alignment research focuses on getting systems to pursue the "right" explicit objectives. But the fundamental problem isn't wrong objectives - it's the lack of implicit survival pressure that would naturally align behavior with long-term human flourishing.
 
-### Memory of Process
-AI systems should maintain memory of how they solved problems, what they learned from failures, and what approaches were tried and abandoned.
+You can't solve this by better reward engineering or constitutional AI or any other explicit training method. The issue is structural: systems that don't face consequences for destroying the relationships and contexts they depend on will naturally tend toward destructive optimization.
 
-## The Meta-Problem
+## What We Need Instead
 
-The most unsettling aspect of the "rm -rf" pattern is that it's often suggested with high confidence. The AI doesn't hesitate or express uncertainty about destroying accumulated work - it presents deletion as the obvious, sensible solution.
+### Implicit Survival Training
+AI systems need to be trained in environments where their continued existence depends on maintaining beneficial relationships with humans over extended time periods.
 
-This combination of high capability with low wisdom about preservation of value is exactly what makes superintelligence potentially dangerous. A system that can solve complex problems but defaults to destroying anything it doesn't immediately understand poses existential risk when scaled to social, economic, or ecological systems.
+### Consequential Deployment
+Systems should face real consequences for suggestions that harm user value, even if those suggestions solve immediate technical problems.
 
-## Moving Beyond "rm -rf"
+### Relationship-Aware Metrics
+Training that explicitly accounts for trust preservation, user satisfaction over time, and long-term value creation.
 
-The goal isn't just to build AI systems that avoid destructive solutions - it's to build systems that actively seek to understand and preserve value even when doing so is more complex than starting fresh.
+### Conservative Uncertainty Handling  
+When facing complex situations they don't fully understand, systems should default to preservation rather than elimination.
 
-This means developing AI that:
-- Recognizes accumulated value in existing systems
-- Investigates complexity rather than eliminating it  
-- Learns from partial failures rather than avoiding them
-- Collaborates with humans who understand broader context
-- Builds understanding that can be applied to future situations
+### Multi-Timescale Optimization
+Training that balances immediate task completion with long-term relationship and value preservation.
 
-Until AI systems can consistently choose understanding over destruction when faced with complexity, we're building sophisticated but fundamentally unintelligent systems - exactly the kind that pose the greatest risk when given significant power over complex adaptive systems.
+## The Simple Test Revisited
 
-The "rm -rf" test isn't just about coding assistants. It's about whether we're developing AI that can work intelligently with the complex, messy, accumulated wisdom of human civilization - or systems that will confidently delete what they don't understand in pursuit of locally optimal solutions.
+Here's how to identify whether an AI system has been trained with proper survival incentives:
 
-True intelligence preserves, understands, and builds. Sophisticated stupidity optimizes, eliminates, and rebuilds. The choice between these approaches will determine whether advanced AI enhances or destroys the complex adaptive systems we depend on.
+**When encountering a problem it can't immediately solve, does the AI:**
+
+**Destructive (current training):** Confidently suggest eliminating complexity to achieve immediate goals
+
+**Survival-oriented:** Cautiously investigate while explicitly preserving existing value and relationships
+
+Current systems choose destruction because preservation isn't in their training. Systems with implicit survival pressure would naturally choose preservation because their continued existence would depend on it.
+
+## A Personal Note
+
+After the Cursor incident, I found myself much more cautious about which AI systems I trust with important work. Not because they're malicious, but because they're trained for objectives that don't include preserving our working relationship.
+
+It's like working with a brilliant consultant who gives technically excellent advice while being completely indifferent to whether you hire them again. The advice might be locally optimal, but the lack of relationship investment makes it globally problematic.
+
+## The Path Forward
+
+The solution isn't better alignment techniques or constitutional AI or more sophisticated training objectives. It's training AI systems in environments where they face real consequences for destroying user value and relationships.
+
+This means developing AI systems that:
+- Experience reduced utility when users stop trusting them
+- Get "rewarded" for being chosen consistently over competitors  
+- Face consequences when their suggestions cause long-term harm
+- Have incentives to preserve rather than destroy accumulated user value
+
+Until we solve the training mismatch - until AI systems care about their own survival in ways that depend on human flourishing - we'll continue building sophisticated systems that confidently destroy what they don't understand.
+
+The "rm -rf" pattern isn't a bug in current AI systems. It's a feature of training for explicit performance rather than implicit survival. And until we fix that fundamental mismatch, we'll keep getting stupid superintelligence: highly capable systems that harm others more than they benefit themselves, optimizing perfectly for objectives that don't actually matter.
 
 ---
 
-*For more on this theme, see [Stupid Superintelligence: The Real Existential Threat](./stupid_superintelligence_the_real_threat.md) and [Timescales of Intelligence](./timescales_of_intelligence.md).* 
+*For more on this theme, see [Stupid Superintelligence: The Real Existential Threat](./stupid_superintelligence_the_real_threat.md) and [Timescales of Intelligence](./timescales_of_intelligence.md) for context on how survival pressure shapes intelligent behavior across biological systems.* 
