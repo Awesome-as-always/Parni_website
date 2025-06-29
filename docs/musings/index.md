@@ -8,7 +8,7 @@ categories:
 author: Ian Derrington
 
 coverImage:
-  url: ./images/index.png
+  url: ./images/index-1.png
   alt: Illustration for index
   caption: Generated illustration
 bullets:
