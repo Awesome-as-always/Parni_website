@@ -1,29 +1,25 @@
 ---
-title: "Oval and Noval"
-date: 2024-09-16
-# Publication date, update as needed
-description: "A story about preferences, facts, and understanding differences."
+title: Oval and Noval
+date: 2024-09-16T00:00:00.000Z
+description: A story about preferences, facts, and understanding differences.
 draft: false
-
 author:
-  name: "Lincoln Derrington"
-  title: "Storyteller"
-  image: "/images/authors/lincoln_derrington.png"
-
-contentType: "story"
+  name: Lincoln Derrington
+  title: Storyteller
+  image: /images/authors/lincoln_derrington.png
+contentType: story
 categories:
-  - "Children"
-  - "Philosophy"
+  - Children
+  - Philosophy
 tags:
-  - "preferences"
-  - "facts"
-  - "friendship"
-  - "understanding"
-  - "growth"
+  - preferences
+  - facts
+  - friendship
+  - understanding
+  - growth
 mediaTypes:
-  - "text"
-
-# Optional fields can be added as needed
+  - text
+coverImage: images/cover.png
 ---
 Once upon a time, there was Oval and Noval. They were the best of friends.
 

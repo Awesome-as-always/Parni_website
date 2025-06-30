@@ -1,34 +1,36 @@
 ---
-title: "Voracious Precarious Meticulous Obstinate Venerable Zealous"
-date: 2024-08-02
-description: "A song to help you learn and remember advanced GRE vocabulary words through rhythm and rhyme."
+title: Voracious Precarious Meticulous Obstinate Venerable Zealous
+date: 2024-08-02T00:00:00.000Z
+description: >-
+  A song to help you learn and remember advanced GRE vocabulary words through
+  rhythm and rhyme.
 draft: false
-
 author:
-  name: "Lincoln Derrington"
-  title: "Educational Songwriter"
-  image: "/images/authors/lincoln_derrington.png"
-contentType: "song"
+  name: Lincoln Derrington
+  title: Educational Songwriter
+  image: /images/authors/lincoln_derrington.png
+contentType: song
 categories:
-  - "GRE"
-  - "Vocabulary"
-  - "Songs"
+  - GRE
+  - Vocabulary
+  - Songs
 tags:
-  - "voracious"
-  - "precarious"
-  - "meticulous"
-  - "obstinate"
-  - "venerable"
-  - "zealous"
-  - "learning"
-  - "music"
+  - voracious
+  - precarious
+  - meticulous
+  - obstinate
+  - venerable
+  - zealous
+  - learning
+  - music
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/word-wizards-voracious-precarious-meticulous-obstinate-venerable-zealous"
+  - type: sound
+    soundType: soundcloud
+    url: >-
+      https://soundcloud.com/supernalfamily/word-wizards-voracious-precarious-meticulous-obstinate-venerable-zealous
     options:
       autoPlay: false
       hideRelated: true
@@ -36,12 +38,14 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
-excerpt: "A fun song for learning GRE words: voracious, precarious, meticulous, obstinate, venerable, and zealous."
-customSlug: "word-wizards-second-set"
+excerpt: >-
+  A fun song for learning GRE words: voracious, precarious, meticulous,
+  obstinate, venerable, and zealous.
+customSlug: word-wizards-second-set
 featured: false
 weight: 2
-render_as: "default"
-
+render_as: default
+coverImage: images/cover.png
 ---
 
 VORACIOUS is my appetite

@@ -1,26 +1,26 @@
 ---
-title: "No No No"
-date: 2024-07-22
-description: "A song about Mr. Nagoo, a kid who always says no-until he learns the joy of saying yes."
+title: No No No
+date: 2024-07-22T00:00:00.000Z
+description: >-
+  A song about Mr. Nagoo, a kid who always says no-until he learns the joy of
+  saying yes.
 draft: false
-
 author:
-  name: "Lincoln Derrington"
-  title: "Children's Songwriter"
-  image: "/images/authors/lincoln_derrington.png"
-
-contentType: "song"
+  name: Lincoln Derrington
+  title: Children's Songwriter
+  image: /images/authors/lincoln_derrington.png
+contentType: song
 categories:
-  - "Children"
-  - "Songs"
+  - Children
+  - Songs
 tags:
-  - "no"
-  - "yes"
-  - "growth"
-  - "friendship"
+  - 'no'
+  - 'yes'
+  - growth
+  - friendship
 mediaTypes:
-  - "text"
-
+  - text
+coverImage: images/cover.png
 ---
 
 Mr. Nagoo says "No, no, no!"

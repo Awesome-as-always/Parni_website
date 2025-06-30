@@ -1,10 +1,18 @@
 ---
-title: "Ephemeral Audacious Fastidious Capricious Enigmatic Perspicacious"
-description: "A catchy song to help remember these challenging GRE vocabulary words through rhythm and rhyme"
-author: "Lincoln Derrington"
-date: "2024-03-27"
-tags: ["vocabulary", "education", "GRE", "song", "learning"]
-image: "/images/gre_vocabulary_learning.jpg"
+title: Ephemeral Audacious Fastidious Capricious Enigmatic Perspicacious
+description: >-
+  A catchy song to help remember these challenging GRE vocabulary words through
+  rhythm and rhyme
+author: Lincoln Derrington
+date: '2024-03-27'
+tags:
+  - vocabulary
+  - education
+  - GRE
+  - song
+  - learning
+image: /images/gre_vocabulary_learning.jpg
+coverImage: images/cover.png
 ---
 
 ## Song

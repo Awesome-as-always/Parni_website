@@ -1,31 +1,34 @@
 ---
-title: "Daily Exercise"
-date: "2023-09-15"
-description: "A modern take on the classic nursery rhyme that emphasizes the importance of daily physical activity for children's health and wellbeing."
+title: Daily Exercise
+date: '2023-09-15'
+description: >-
+  A modern take on the classic nursery rhyme that emphasizes the importance of
+  daily physical activity for children's health and wellbeing.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Nursery Rhymes"
-  - "Children's Health"
-  - "Physical Activity"
+  - Nursery Rhymes
+  - Children's Health
+  - Physical Activity
 tags:
-  - "Exercise"
-  - "Children's Fitness"
-  - "Active Play"
-  - "Nursery Rhymes"
-  - "Physical Development"
-  - "Health Education"
+  - Exercise
+  - Children's Fitness
+  - Active Play
+  - Nursery Rhymes
+  - Physical Development
+  - Health Education
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 author:
-  name: "Supernal Family"
-  title: "Educational Content Creator"
-  image: "./images/supernal_family.png"
+  name: Supernal Family
+  title: Educational Content Creator
+  image: ./images/supernal_family.png
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/jack-be-nimble-daily-exercise?si=96a20288344041da8ef78d2b4880d16b&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+  - type: sound
+    soundType: soundcloud
+    url: >-
+      https://soundcloud.com/supernalfamily/jack-be-nimble-daily-exercise?si=96a20288344041da8ef78d2b4880d16b&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -34,17 +37,28 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Promotes daily physical activity"
-  - "Teaches the importance of exercise"
-  - "Modern adaptation of a classic nursery rhyme"
-  - "Encourages active play and movement"
+  - Promotes daily physical activity
+  - Teaches the importance of exercise
+  - Modern adaptation of a classic nursery rhyme
+  - Encourages active play and movement
 shareBlurbs:
-  facebook: "Help your little ones develop healthy habits with our modern take on Jack Be Nimble! This nursery rhyme emphasizes the importance of daily exercise in a fun, memorable way. #ChildrensHealth #NurseryRhymes #PhysicalActivity"
-  linkedin: "Introducing children to the importance of physical activity through familiar nursery rhymes. Our modern version of Jack Be Nimble makes exercise fun and memorable for young learners. #EarlyEducation #ChildDevelopment #PhysicalLiteracy"
-  twitter: "Jack be nimble, Jack be quick, Daily exercise does the trick! 🏃‍♂️ Our modern nursery rhyme helps kids understand the importance of staying active. #KidsHealth #NurseryRhymes"
+  facebook: >-
+    Help your little ones develop healthy habits with our modern take on Jack Be
+    Nimble! This nursery rhyme emphasizes the importance of daily exercise in a
+    fun, memorable way. #ChildrensHealth #NurseryRhymes #PhysicalActivity
+  linkedin: >-
+    Introducing children to the importance of physical activity through familiar
+    nursery rhymes. Our modern version of Jack Be Nimble makes exercise fun and
+    memorable for young learners. #EarlyEducation #ChildDevelopment
+    #PhysicalLiteracy
+  twitter: >-
+    Jack be nimble, Jack be quick, Daily exercise does the trick! 🏃‍♂️ Our
+    modern nursery rhyme helps kids understand the importance of staying active.
+    #KidsHealth #NurseryRhymes
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
+coverImage: images/cover.png
 ---
 
 Jack be nimble, Jack be quick,

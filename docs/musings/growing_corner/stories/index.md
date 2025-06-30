@@ -1,6 +1,7 @@
 ---
-title: "Stories from the Growing Corner"
-description: "A collection of stories and reflections for growth and learning."
+title: Stories from the Growing Corner
+description: A collection of stories and reflections for growth and learning.
+coverImage: images/cover.png
 ---
 
 

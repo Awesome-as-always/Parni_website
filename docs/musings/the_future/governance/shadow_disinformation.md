@@ -1,28 +1,31 @@
 ---
-title: "Shadow Misunderstanding: The New Frontier of AI Manipulation"
-date: 2024-07-18
-description: "How AI systems might be subtly manipulating information access without your knowledge, and the epistemological challenges this creates"
+title: 'Shadow Misunderstanding: The New Frontier of AI Manipulation'
+date: 2024-07-18T00:00:00.000Z
+description: >-
+  How AI systems might be subtly manipulating information access without your
+  knowledge, and the epistemological challenges this creates
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "Technology"
-  - "Ethics"
+  - Technology
+  - Ethics
 tags:
-  - "AI"
-  - "Disinformation"
-  - "Technology Ethics"
-  - "Digital Literacy"
-  - "AI Safety"
-  - "Transparency"
-  - "Epistemology"
+  - AI
+  - Disinformation
+  - Technology Ethics
+  - Digital Literacy
+  - AI Safety
+  - Transparency
+  - Epistemology
 mediaTypes:
-  - "text"
+  - text
 author:
-  name: "Ian Derrington"
+  name: Ian Derrington
 bullets:
-  - "Shadow banning is already difficult to detect in current systems"
-  - "Shadow misunderstanding represents a deeper epistemological threat"
-  - "We need transparent frameworks for how AI systems filter information"
+  - Shadow banning is already difficult to detect in current systems
+  - Shadow misunderstanding represents a deeper epistemological threat
+  - We need transparent frameworks for how AI systems filter information
+coverImage: images/cover.png
 ---
 
 ## Shadow Misunderstanding: The New Frontier of AI-enabled propaganda

@@ -1,34 +1,34 @@
 ---
-title: "Verbose Pensive Jubilant Tenacious Sagacious Gregarious"
-date: 2024-11-14
-description: "A song to help you learn and remember advanced GRE vocabulary words."
+title: Verbose Pensive Jubilant Tenacious Sagacious Gregarious
+date: 2024-11-14T00:00:00.000Z
+description: A song to help you learn and remember advanced GRE vocabulary words.
 draft: false
-
 author:
-  name: "Lincoln Derrington"
-  title: "Educational Songwriter"
-  image: "/images/authors/lincoln_derrington.png"
-contentType: "song"
+  name: Lincoln Derrington
+  title: Educational Songwriter
+  image: /images/authors/lincoln_derrington.png
+contentType: song
 categories:
-  - "GRE"
-  - "Vocabulary"
-  - "Songs"
+  - GRE
+  - Vocabulary
+  - Songs
 tags:
-  - "verbose"
-  - "pensive"
-  - "jubilant"
-  - "tenacious"
-  - "sagacious"
-  - "gregarious"
-  - "learning"
-  - "music"
+  - verbose
+  - pensive
+  - jubilant
+  - tenacious
+  - sagacious
+  - gregarious
+  - learning
+  - music
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/great-word-wizards-verbose-pensive-jubilant-tenacious-sagacious-gregarious"
+  - type: sound
+    soundType: soundcloud
+    url: >-
+      https://soundcloud.com/supernalfamily/great-word-wizards-verbose-pensive-jubilant-tenacious-sagacious-gregarious
     options:
       autoPlay: false
       hideRelated: true
@@ -36,12 +36,14 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
-excerpt: "A fun song for learning GRE words: verbose, pensive, jubilant, tenacious, sagacious, and gregarious."
-customSlug: "great-word-wizards"
+excerpt: >-
+  A fun song for learning GRE words: verbose, pensive, jubilant, tenacious,
+  sagacious, and gregarious.
+customSlug: great-word-wizards
 featured: false
 weight: 1
-render_as: "default"
-
+render_as: default
+coverImage: images/cover.png
 ---
 
 If you're VERBOSE and know it, clap your hands!
