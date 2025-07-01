@@ -495,17 +495,20 @@ const createHtmlClipboardItem = (html: string): Promise<boolean> => {
 // Helper function to copy plain text to clipboard
 const copyTextToClipboard = async (text: string): Promise<boolean> => {
   try {
-    if (navigator.clipboard) {
+    // Check if document has focus before trying clipboard API
+    if (navigator.clipboard && document.hasFocus()) {
       await navigator.clipboard.writeText(text);
       return true;
     }
     
-    // Fallback for browsers without navigator.clipboard
+    // Fallback for browsers without navigator.clipboard or when document doesn't have focus
     const tempElem = document.createElement('textarea');
     tempElem.value = text;
     tempElem.style.position = 'fixed';
     tempElem.style.left = '-9999px';
     tempElem.style.top = '-9999px';
+    tempElem.style.opacity = '0';
+    tempElem.style.pointerEvents = 'none';
     document.body.appendChild(tempElem);
     tempElem.focus();
     tempElem.select();
@@ -515,7 +518,25 @@ const copyTextToClipboard = async (text: string): Promise<boolean> => {
     return success;
   } catch (error) {
     console.error('Failed to copy text to clipboard:', error);
-    return false;
+    
+    // Final fallback - try the old-fashioned way one more time
+    try {
+      const tempElem = document.createElement('textarea');
+      tempElem.value = text;
+      tempElem.style.position = 'fixed';
+      tempElem.style.left = '-999999px';
+      tempElem.style.top = '-999999px';
+      document.body.appendChild(tempElem);
+      tempElem.focus();
+      tempElem.select();
+      
+      const success = document.execCommand('copy');
+      document.body.removeChild(tempElem);
+      return success;
+    } catch (finalError) {
+      console.error('Final fallback also failed:', finalError);
+      return false;
+    }
   }
 };
 
@@ -1196,58 +1217,81 @@ const SocialShare = ({
       id: 'share-all'
     });
 
+    // For "ALL" mode, we want to include ALL platforms regardless of Ctrl state
+    const allAvailablePlatforms = [...mainPlatforms, ...ctrlPlatforms];
+    
     // Get all platforms that have URLs (excluding copyLink and custom handlers initially)
-    const urlPlatforms = allPlatforms.filter(platform => platform.getShareUrl && platform.name !== 'copyLink');
+    const urlPlatforms = allAvailablePlatforms.filter(platform => platform.getShareUrl && platform.name !== 'copyLink');
 
     // Open all URL-based platforms
     urlPlatforms.forEach((platform, index) => {
       setTimeout(() => {
-        if (platform.getShareUrl) {
-          // Use platform-specific blurb if available
-          let platformDescription = description;
-          if (platform.name === 'twitter' && shareBlurbs.twitter) {
-            platformDescription = shareBlurbs.twitter;
-          } else if (platform.name === 'facebook' && shareBlurbs.facebook) {
-            platformDescription = shareBlurbs.facebook;
-          } else if (platform.name === 'linkedin' && shareBlurbs.linkedin) {
-            platformDescription = shareBlurbs.linkedin;
+        try {
+          if (platform.getShareUrl) {
+            // Use platform-specific blurb if available
+            let platformDescription = description;
+            if (platform.name === 'twitter' && shareBlurbs.twitter) {
+              platformDescription = shareBlurbs.twitter;
+            } else if (platform.name === 'facebook' && shareBlurbs.facebook) {
+              platformDescription = shareBlurbs.facebook;
+            } else if (platform.name === 'linkedin' && shareBlurbs.linkedin) {
+              platformDescription = shareBlurbs.linkedin;
+            }
+            
+            const shareUrl = platform.getShareUrl(currentUrl, title, platformDescription, tags);
+            window.open(shareUrl, '_blank', 'noopener,noreferrer');
           }
-          
-          const shareUrl = platform.getShareUrl(currentUrl, title, platformDescription, tags);
-          window.open(shareUrl, '_blank', 'noopener,noreferrer');
+        } catch (error) {
+          console.error(`Error opening ${platform.name} during share to all:`, error);
         }
-      }, index * 300); // Stagger the opens to avoid popup blockers
+      }, index * 200); // Reduced delay to 200ms to prevent too long of a sequence
     });
 
-    // Handle copyLink separately
-    setTimeout(() => {
-      handleCopyLink(e);
-    }, urlPlatforms.length * 300);
+    // Handle copyLink separately with error handling
+    setTimeout(async () => {
+      try {
+        handleCopyLink(e);
+      } catch (error) {
+        console.error('Error copying link during share to all:', error);
+        // Continue with other operations even if copy link fails
+      }
+    }, urlPlatforms.length * 200);
 
-    // Handle Medium and Substack (always include these)
-    const mediumPlatform = ctrlPlatforms.find(p => p.name === 'medium');
-    const substackPlatform = ctrlPlatforms.find(p => p.name === 'substack');
+    // Handle Medium and Substack (get them from allAvailablePlatforms which includes them)
+    const mediumPlatform = allAvailablePlatforms.find(p => p.name === 'medium');
+    const substackPlatform = allAvailablePlatforms.find(p => p.name === 'substack');
 
     if (mediumPlatform?.handleClick) {
-      setTimeout(() => {
-        mediumPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
-      }, (urlPlatforms.length + 1) * 300);
+      setTimeout(async () => {
+        try {
+          await mediumPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
+        } catch (error) {
+          console.error('Error sharing to Medium during share to all:', error);
+        }
+      }, (urlPlatforms.length + 1) * 200);
     }
 
     if (substackPlatform?.handleClick) {
-      setTimeout(() => {
-        substackPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
-      }, (urlPlatforms.length + 2) * 300);
+      setTimeout(async () => {
+        try {
+          await substackPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
+        } catch (error) {
+          console.error('Error sharing to Substack during share to all:', error);
+        }
+      }, (urlPlatforms.length + 2) * 200);
     }
+
+    // Calculate total platforms opened (URL platforms + copyLink + Medium + Substack)
+    const totalPlatforms = urlPlatforms.length + 1 + (mediumPlatform ? 1 : 0) + (substackPlatform ? 1 : 0);
 
     // Show success message
     setTimeout(() => {
       toast.dismiss('share-all');
-      toast.success(`Opened ${urlPlatforms.length + 3} sharing options!`, {
+      toast.success(`Opened ${totalPlatforms} sharing options!`, {
         position: 'top-center',
         duration: 3000
       });
-    }, (urlPlatforms.length + 3) * 300);
+    }, (urlPlatforms.length + 3) * 200);
 
     // Close menu
     setTimeout(() => {
