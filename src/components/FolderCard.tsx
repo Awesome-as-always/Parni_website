@@ -7,7 +7,6 @@ import SocialShare from './SocialShare';
 import { Post } from '@/lib/content';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import { markdownToHtml } from '@/lib/content/markdown';
-import { MediaResolver } from '@/lib/utils/mediaResolver';
 
 interface CoverImage {
   url: string;
@@ -49,7 +48,7 @@ export default function FolderCard({ item, section, defaultImage }: FolderCardPr
     }
   }, [folderExcerpt]);
 
-  // Handle relative paths using MediaResolver
+  // Handle relative paths
   const finalImagePath = (() => {
     if (!imagePath) {
       return defaultImage;
@@ -60,14 +59,11 @@ export default function FolderCard({ item, section, defaultImage }: FolderCardPr
       return imagePath;
     }
 
-    // Use MediaResolver to properly resolve the path
-    const mediaContext = {
-      section,
-      slug: item.fullSlug,
-      contentDir: 'docs'
-    };
+    // Remove any './' prefix from the image path
+    const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-    return MediaResolver.resolveUrl(imagePath, mediaContext, defaultImage);
+    // For relative paths in a post's directory, use the full slug
+    return `/${item.fullSlug}/${cleanImagePath}`;
   })();
 
   // Get the alt text from coverImage if it's an object, otherwise use the folder title

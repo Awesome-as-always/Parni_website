@@ -229,6 +229,54 @@ export default function BlogGrid({
     setTagsExpanded(prev => !prev);
   }, []);
 
+  // Client-safe image path resolution function
+  const resolveImagePathClient = (
+    imageSource: CoverImage | string | null | undefined,
+    fallbackImage: string | null | undefined,
+    section: string,
+    fullSlug: string
+  ): string => {
+    let imagePath: string | undefined | null = null;
+
+    // Check if imageSource is a CoverImage object
+    if (typeof imageSource === 'object' && imageSource?.url) {
+      imagePath = imageSource.url;
+    }
+    // Check if imageSource is a non-empty string
+    else if (typeof imageSource === 'string' && imageSource.trim() !== '') {
+      imagePath = imageSource;
+    }
+    // Check if fallbackImage is a non-empty string
+    else if (typeof fallbackImage === 'string' && fallbackImage.trim() !== '') {
+      imagePath = fallbackImage;
+    }
+
+    // If we have a potential path, resolve it
+    if (imagePath) {
+      // If it's an external URL, use as is
+      if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+        return imagePath;
+      }
+      // If it's an absolute path (starts with '/'), assume it's relative to the public dir
+      else if (imagePath.startsWith('/')) {
+        return imagePath;
+      }
+      // If it's relative, assume it's relative to the content item's directory
+      else {
+        const contentDir = 'docs'; // Hardcoded for client-side
+        const itemDir = fullSlug.includes('/') ? fullSlug.substring(0, fullSlug.lastIndexOf('/')) : '';
+        return `/${contentDir}/${itemDir}${itemDir ? '/' : ''}${imagePath.replace(/^\.\//, '')}`;
+      }
+    }
+
+    // If no specific image path found, use default images
+    const sectionDefault = DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section];
+    const postDefault = DEFAULT_IMAGES.post;
+    const collectionDefault = DEFAULT_IMAGES.collection;
+
+    return sectionDefault || postDefault || collectionDefault || '/default-image.png';
+  };
+
   return (
     <div className="w-full">
       {/* Controls: search + sort */}
@@ -329,32 +377,13 @@ export default function BlogGrid({
       {filteredPosts.length > 0 ? (
         <div className="grid justify-items-stretch gap-8 md:gap-10">
           {filteredPosts.map((post, index) => {
-            const imagePath = (() => {
-              // Get the section from the post's slug
-              const section = post.slug.split('/')[0];
-              
-              // Get the image path - check coverImage first, then fall back to image
-              const coverImage = typeof post.metadata.coverImage === 'string' 
-                ? { url: post.metadata.coverImage } 
-                : (post.metadata.coverImage as CoverImage | undefined);
-                
-              let imagePath = coverImage?.url || post.metadata.image || DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
-              
-              // Ensure image path is absolute
-              if (imagePath.startsWith('http')) {
-                return imagePath;
-              }
-              
-              // Handle relative paths starting with ./
-              if (imagePath.startsWith('./')) {
-                const slugParts = post.slug.split('/');
-                const parentDir = slugParts.slice(0, -1).join('/');
-                return `/${parentDir}/${imagePath.slice(2)}`;
-              }
-              
-              // Otherwise ensure it starts with / for public directory
-              return imagePath.startsWith('/') ? imagePath : `/${section}/${imagePath}`;
-            })();
+            // Get the section from the post's slug
+            const section = post.slug.split('/')[0];
+            
+            // Use the client-safe resolveImagePath function
+            const coverImage = post.metadata.coverImage;
+            const fallbackImage = post.metadata.image || DEFAULT_IMAGES.section[section as keyof typeof DEFAULT_IMAGES.section] || DEFAULT_IMAGES.post;
+            const imagePath = resolveImagePathClient(coverImage, fallbackImage, section, post.slug);
 
             return (
               <div key={post.slug}>
