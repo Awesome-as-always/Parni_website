@@ -96,11 +96,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
     ? (typeof coverImage === 'object' ? coverImage.url : coverImage)
     : indexPost?.metadata?.image;
 
-  const resolvedImageUrl = imageUrl ? MediaResolver.resolveUrl(
-    imageUrl,
-    mediaContext,
-    DEFAULT_IMAGES.collection
-  ) : DEFAULT_IMAGES.collection;
+  const resolvedImageUrl = indexPost?.slug ? getImagePath(coverImage, indexPost?.metadata?.image, section, indexPost.slug) : DEFAULT_IMAGES.collection;
 
   const imageProps: MediaProps = {
     url: resolvedImageUrl,

@@ -35,7 +35,7 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
           const indexPost = item.indexPost;
           const coverImage = indexPost?.metadata?.coverImage ?? undefined;
           const fallbackImage = indexPost?.metadata?.image ?? defaultImage;
-          const imagePath = getImagePath(coverImage, fallbackImage, section, item.fullSlug);
+          const imagePath = getImagePath(coverImage, fallbackImage, section, item.fullSlug + '/index');
           
           return (
             <div key={item.fullSlug} className="w-full max-w-[300px]">
