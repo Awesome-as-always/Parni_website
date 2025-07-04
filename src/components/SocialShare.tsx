@@ -1211,6 +1211,8 @@ const SocialShare = ({
     e.preventDefault();
     e.stopPropagation();
     
+    console.log('🚀 handleShareToAll called');
+    
     toast.loading('Opening all sharing platforms...', {
       position: 'top-center',
       duration: 2000,
@@ -1219,9 +1221,11 @@ const SocialShare = ({
 
     // For "ALL" mode, we want to include ALL platforms regardless of Ctrl state
     const allAvailablePlatforms = [...mainPlatforms, ...ctrlPlatforms];
+    console.log('📝 All available platforms:', allAvailablePlatforms.map(p => p.name));
     
     // Get all platforms that have URLs (excluding copyLink and custom handlers initially)
     const urlPlatforms = allAvailablePlatforms.filter(platform => platform.getShareUrl && platform.name !== 'copyLink');
+    console.log('🌐 URL platforms to open:', urlPlatforms.map(p => p.name));
 
     // Open all URL-based platforms
     urlPlatforms.forEach((platform, index) => {
@@ -1239,10 +1243,12 @@ const SocialShare = ({
             }
             
             const shareUrl = platform.getShareUrl(currentUrl, title, platformDescription, tags);
-            window.open(shareUrl, '_blank', 'noopener,noreferrer');
+            console.log(`🔗 Opening ${platform.name}:`, shareUrl);
+            const newWindow = window.open(shareUrl, '_blank', 'noopener,noreferrer');
+            console.log(`✅ Window opened for ${platform.name}:`, newWindow !== null);
           }
         } catch (error) {
-          console.error(`Error opening ${platform.name} during share to all:`, error);
+          console.error(`❌ Error opening ${platform.name} during share to all:`, error);
         }
       }, index * 200); // Reduced delay to 200ms to prevent too long of a sequence
     });
@@ -1250,9 +1256,10 @@ const SocialShare = ({
     // Handle copyLink separately with error handling
     setTimeout(async () => {
       try {
+        console.log('📋 Copying link...');
         handleCopyLink(e);
       } catch (error) {
-        console.error('Error copying link during share to all:', error);
+        console.error('❌ Error copying link during share to all:', error);
         // Continue with other operations even if copy link fails
       }
     }, urlPlatforms.length * 200);
@@ -1260,13 +1267,16 @@ const SocialShare = ({
     // Handle Medium and Substack (get them from allAvailablePlatforms which includes them)
     const mediumPlatform = allAvailablePlatforms.find(p => p.name === 'medium');
     const substackPlatform = allAvailablePlatforms.find(p => p.name === 'substack');
+    console.log('📚 Medium platform found:', !!mediumPlatform);
+    console.log('📰 Substack platform found:', !!substackPlatform);
 
     if (mediumPlatform?.handleClick) {
       setTimeout(async () => {
         try {
+          console.log('🔄 Calling Medium handleClick...');
           await mediumPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
         } catch (error) {
-          console.error('Error sharing to Medium during share to all:', error);
+          console.error('❌ Error sharing to Medium during share to all:', error);
         }
       }, (urlPlatforms.length + 1) * 200);
     }
@@ -1274,15 +1284,17 @@ const SocialShare = ({
     if (substackPlatform?.handleClick) {
       setTimeout(async () => {
         try {
+          console.log('🔄 Calling Substack handleClick...');
           await substackPlatform.handleClick!(e, currentUrl, title, description, tags, fullContent, htmlContent, coverImage);
         } catch (error) {
-          console.error('Error sharing to Substack during share to all:', error);
+          console.error('❌ Error sharing to Substack during share to all:', error);
         }
       }, (urlPlatforms.length + 2) * 200);
     }
 
     // Calculate total platforms opened (URL platforms + copyLink + Medium + Substack)
     const totalPlatforms = urlPlatforms.length + 1 + (mediumPlatform ? 1 : 0) + (substackPlatform ? 1 : 0);
+    console.log(`📊 Total platforms being opened: ${totalPlatforms}`);
 
     // Show success message
     setTimeout(() => {
@@ -1368,21 +1380,35 @@ const SocialShare = ({
             }}
           >
             <button
-              onClick={handleShareToAll}
+              onClick={isAltPressed ? handleShareToAll : (hasNativeShare ? handleNativeShare : handleShareButtonClick)}
               className={`
                 ${isCompact ? 'w-10 h-10' : 'w-12 h-12'} 
                 rounded-full shadow-lg
                 flex items-center justify-center
-                bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-400
+                ${isAltPressed 
+                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-400' 
+                  : hasNativeShare 
+                    ? 'bg-blue-500 text-white' 
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white'
+                }
                 border border-gray-200 dark:border-gray-700
-                hover:from-purple-600 hover:to-pink-600
+                hover:${isAltPressed 
+                  ? 'from-purple-600 to-pink-600' 
+                  : hasNativeShare 
+                    ? 'bg-blue-600' 
+                    : 'bg-blue-50 dark:hover:bg-gray-700'
+                }
                 transition-all duration-300
-                animate-pulse
+                ${isAltPressed ? 'animate-pulse' : 'animate-pulse'}
               `}
-              aria-label="Share to all platforms at once"
-              title="Share to all platforms - opens multiple tabs"
+              aria-label={isAltPressed ? "Share to all platforms at once" : hasNativeShare ? "Use browser share" : "Share content"}
+              title={isAltPressed ? "Share to all platforms - opens multiple tabs" : hasNativeShare ? "Use browser share feature" : "Share content"}
             >
-              <span className={`font-bold ${isCompact ? 'text-xs' : 'text-sm'}`}>ALL</span>
+              {isAltPressed ? (
+                <span className={`font-bold ${isCompact ? 'text-xs' : 'text-sm'}`}>ALL</span>
+              ) : (
+                <FiShare2 className={isCompact ? "w-5 h-5" : "w-6 h-6"} />
+              )}
             </button>
           </div>
 
@@ -1485,23 +1511,31 @@ const SocialShare = ({
       onMouseLeave={() => setIsHovering(false)}
     >
       <button
-        onClick={handleShareButtonClick}
+        onClick={isAltPressed ? handleShareToAll : handleShareButtonClick}
         className={`
           ${isCircular 
             ? `rounded-full ${isCompact ? 'w-8 h-8' : 'w-12 h-12'} flex items-center justify-center` 
             : 'px-3 py-2 rounded-lg flex items-center gap-2'
           } 
-          bg-white dark:bg-gray-800 
-          text-gray-700 dark:text-white 
-          border border-gray-200 dark:border-gray-700 
-          shadow-md hover:bg-blue-50 dark:hover:bg-gray-700
+          ${isAltPressed 
+            ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-400' 
+            : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white border-gray-200 dark:border-gray-700'
+          }
+          shadow-md hover:${isAltPressed 
+            ? 'from-purple-600 to-pink-600' 
+            : 'bg-blue-50 dark:hover:bg-gray-700'
+          }
           transition-all duration-300
-          animate-glow
+          ${isAltPressed ? 'animate-pulse' : 'animate-glow'}
         `}
-        aria-label="Share content"
-        title="Share content (Hold Alt for ALL mode)"
+        aria-label={isAltPressed ? "Share to all platforms at once" : "Share content"}
+        title={isAltPressed ? "Share to all platforms - opens multiple tabs" : "Share content (Hold Alt for ALL mode)"}
       >
-        <FiShare2 className={isCompact ? "w-4 h-4" : "w-6 h-6"} />
+        {isAltPressed ? (
+          <span className={`font-bold ${isCompact ? 'text-xs' : 'text-sm'}`}>ALL</span>
+        ) : (
+          <FiShare2 className={isCompact ? "w-4 h-4" : "w-6 h-6"} />
+        )}
       </button>
 
       {renderMenu()}
