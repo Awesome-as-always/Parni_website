@@ -2,7 +2,7 @@
 draft: false
 date: 2025-01-10
 title: "Your Digital Twin Is Being Built Without You"
-description: Your authentic posts are training AI systems, but so are Russian bots, billionaire manipulation, and algorithmic distortion. While you can't control how others shape your digital likeness, you still have one choice: contribute authentic data or let others define you entirely.
+description: "Your authentic posts are training AI systems, but so are Russian bots, billionaire manipulation, and algorithmic distortion. While you can't control how others shape your digital likeness, you still have one choice: contribute authentic data or let others define you entirely."
 categories:
   - Technology
   - Future

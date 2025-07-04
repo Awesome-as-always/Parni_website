@@ -96,7 +96,11 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
     ? (typeof coverImage === 'object' ? coverImage.url : coverImage)
     : indexPost?.metadata?.image;
 
-  const resolvedImageUrl = indexPost?.slug ? getImagePath(coverImage, indexPost?.metadata?.image, section, indexPost.slug) : DEFAULT_IMAGES.collection;
+  const resolvedImageUrl = indexPost?.slug ? MediaResolver.resolveUrl(
+    imageUrl,
+    mediaContext,
+    DEFAULT_IMAGES.collection
+  ) : DEFAULT_IMAGES.collection;
 
   const imageProps: MediaProps = {
     url: resolvedImageUrl,
@@ -118,7 +122,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
 
       {/* Render Media Container */}
       {(mediaProps || (!mediaProps && !hasIndexContent)) && (
-        <div className="mb-8 relative">
+        <div className="mb-8 relative max-w-xl mx-auto">
           {Array.isArray(mediaProps) ? (
             <div className="space-y-4">
               {mediaProps.map((props, index) => (

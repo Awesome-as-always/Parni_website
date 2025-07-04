@@ -75,12 +75,18 @@ export class MediaResolver {
     // Clean the media path (remove ./ prefix)
     const cleanMediaPath = mediaPath.replace(/^\.\//, '');
 
+    // For collection index posts, use the slug as the directory
+    // For regular posts, use the parent directory of the slug
+    const itemDir = slugWithoutSection.includes('/') 
+      ? path.dirname(slugWithoutSection)
+      : slugWithoutSection;
+
     // Construct the full path
     const fullPath = path.join(
       '/',
       contentDir,
       context.section,
-      path.dirname(slugWithoutSection),
+      itemDir,
       cleanMediaPath
     );
 

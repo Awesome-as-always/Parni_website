@@ -5,7 +5,7 @@ description: >-
   super intelligence through the lens of Transmutationalism - evaluating how 
   systems transform constraints into authorship across temporal and organizational scales.
 date: 2025-06-19T00:00:00.000Z
-draft: false
+draft: true
 categories:
   - AI
   - Philosophy
