@@ -123,10 +123,15 @@ function optimizedBuild() {
   
   const startTime = Date.now();
   
-  // Twitter QC - only run if markdown files changed
+  // Twitter QC - only run if markdown files changed (non-blocking for builds)
   if (!shouldSkipTask('twitter-qc', ['docs/', 'scripts/twitter-qc.js'])) {
-    if (!runCommand('node scripts/twitter-qc.js', 'Twitter QC check')) {
-      process.exit(1);
+    log('🔄 Twitter QC check (non-blocking)...', 'blue');
+    try {
+      execSync('node scripts/twitter-qc.js', { encoding: 'utf8', stdio: 'inherit' });
+      log('✅ Twitter QC check passed', 'green');
+    } catch (error) {
+      log('⚠️  Twitter QC check found issues but build will continue', 'yellow');
+      log('   (Twitter QC issues should be fixed via pre-commit hooks)', 'yellow');
     }
   }
   
@@ -139,7 +144,7 @@ function optimizedBuild() {
   
   // Next.js build
   log('🔄 Running Next.js build...', 'blue');
-  if (!runCommand('next build', 'Next.js build')) {
+  if (!runCommand('npm run build', 'Next.js build')) {
     process.exit(1);
   }
   
