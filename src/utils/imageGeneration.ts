@@ -1,17 +1,20 @@
 // Conditionally import GoogleGenAI only when needed to avoid Node.js v24 issues
-let GoogleGenAI: any;
-if (process.argv.includes('audit')) {
-  // For audit command, we don't need GoogleGenAI
-  GoogleGenAI = null;
-} else {
-  // Only import when actually generating images
-  try {
-    const { GoogleGenAI: GeminiAI } = await import("@google/genai");
-    GoogleGenAI = GeminiAI;
-  } catch (error: any) {
-    console.error("Failed to load GoogleGenAI:", error.message);
-    console.error("This is likely due to Node.js v24 compatibility issues with google-auth-library");
+let GoogleGenAI: any = null;
+
+async function loadGoogleGenAI() {
+  if (process.argv.includes('audit')) {
+    // For audit command, we don't need GoogleGenAI
     GoogleGenAI = null;
+  } else {
+    // Only import when actually generating images
+    try {
+      const { GoogleGenAI: GeminiAI } = await import("@google/genai");
+      GoogleGenAI = GeminiAI;
+    } catch (error: any) {
+      console.error("Failed to load GoogleGenAI:", error.message);
+      console.error("This is likely due to Node.js v24 compatibility issues with google-auth-library");
+      GoogleGenAI = null;
+    }
   }
 }
 
@@ -32,6 +35,9 @@ interface ImageGenerationOptions {
   outputFilename?: string;
   numImages?: number;
   dryRun?: boolean;
+  frontmatterOnly?: boolean;
+  contentOnly?: boolean;
+  force?: boolean;
 }
 
 interface ImageGenerationTask {
@@ -111,7 +117,7 @@ class GeminiImageGenerator {
 
   async generateImage(prompt: string, options: ImageGenerationOptions = {}): Promise<string[]> {
     const mergedOptions = { ...this.defaultOptions, ...options };
-    const { outputDir, outputFilename, numImages, dryRun } = mergedOptions;
+    const { outputDir, outputFilename, numImages, dryRun, force } = mergedOptions;
 
     if (!this.ai) {
       console.error("❌ Cannot generate images: GoogleGenAI not available");
@@ -142,6 +148,26 @@ class GeminiImageGenerator {
 
     if (style) {
       console.log(`Using style guide from ${absoluteOutputDir}/image_style.txt`);
+    }
+
+    // Check for existing files unless force is true
+    if (!force) {
+      const existingFiles: string[] = [];
+      for (let i = 1; i <= numImages!; i++) {
+        const filename = `${outputFilename}-${i}.png`;
+        const filepath = path.join(absoluteOutputDir, filename);
+        if (existsSync(filepath)) {
+          existingFiles.push(filepath);
+        }
+      }
+      
+      if (existingFiles.length > 0) {
+        console.log(`⚠️  Existing images found:`);
+        existingFiles.forEach(file => console.log(`  - ${file}`));
+        console.log(`\n❌ Skipping generation to avoid overwriting existing files.`);
+        console.log(`   Use --force to overwrite existing images.`);
+        return existingFiles;
+      }
     }
 
     const generatedFiles: string[] = [];
@@ -182,53 +208,31 @@ class GeminiImageGenerator {
     return generatedFiles;
   }
 
-  private async findImageTasks(content: string, filePath: string): Promise<ImageGenerationTask[]> {
+  private async findImageTasks(content: string, filePath: string, options: ImageGenerationOptions = {}): Promise<ImageGenerationTask[]> {
     const tasks: ImageGenerationTask[] = [];
     
     // Use matter to parse frontmatter
     const { data: frontmatter } = matter(content);
     
-    if (frontmatter && frontmatter.coverImage) {
-      const coverImage = frontmatter.coverImage;
-      let imageUrl = '';
-      let imageAlt = '';
+    // Process frontmatter images (unless contentOnly is specified)
+    if (!options.contentOnly && frontmatter && frontmatter.coverImage) {
+      const imageStatus = await this.evaluateCoverImageStatus(filePath, frontmatter);
       
-      if (typeof coverImage === 'string') {
-        imageUrl = coverImage;
-        imageAlt = `Illustration for ${path.basename(filePath, path.extname(filePath))}`;
-      } else if (typeof coverImage === 'object') {
-        imageUrl = coverImage.url;
-        imageAlt = coverImage.alt || `Illustration for ${path.basename(filePath, path.extname(filePath))}`;
-      }
-      
-      if (imageUrl) {
-        // Get absolute path to where image should be
-        const fileDir = path.dirname(filePath);
-        
-        // Handle relative paths properly 
-        const normalizedImageUrl = imageUrl.replace(/^\.\//, '');
-        const imagePath = path.join(fileDir, normalizedImageUrl);
-        
-        // Check if image exists
-        try {
-          await fs.stat(imagePath);
-          // Image exists, no need to add to tasks
-        } catch (error) {
-          // Image doesn't exist, add to tasks
-          const outputDir = path.dirname(imagePath);
-          tasks.push({
-            filePath,
-            description: imageAlt,
-            line: 1, // Frontmatter is always at start
-            context: `Frontmatter coverImage: ${imageAlt}`,
-            outputDir
-          });
-        }
+      if (imageStatus.needsImageGeneration) {
+        tasks.push({
+          filePath,
+          description: imageStatus.imageAlt,
+          line: 1, // Frontmatter is always at start
+          context: `Frontmatter coverImage: ${imageStatus.imageAlt}`,
+          outputDir: imageStatus.outputDir
+        });
       }
     }
     
-    // Match various image patterns in the content
-    const patterns = [
+    // Process content images (unless frontmatterOnly is specified)
+    if (!options.frontmatterOnly) {
+      // Match various image patterns in the content
+      const patterns = [
       {
         // Standard markdown image
         regex: /!\[([^\]]+)\]\(([^\)]*)\)/g,
@@ -273,12 +277,16 @@ class GeminiImageGenerator {
             const contextEnd = Math.min(lines.length, index + 3);
             const context = lines.slice(contextStart, contextEnd).join('\n');
             
+            // Set output directory to images folder relative to the markdown file
+            const fileDir = path.dirname(filePath);
+            const outputDir = path.join(fileDir, 'images');
+            
             tasks.push({
               filePath,
               description: alt,
               line: index + 1,
               context,
-              outputDir: ""
+              outputDir
             });
           }
         }
@@ -308,6 +316,7 @@ class GeminiImageGenerator {
         }
       }
     });
+    }
 
     return tasks;
   }
@@ -332,7 +341,7 @@ class GeminiImageGenerator {
         return tasks;
       }
       
-      const fileTasks = await this.findImageTasks(content, filePath);
+      const fileTasks = await this.findImageTasks(content, filePath, options);
       tasks.push(...fileTasks);
       
       if (!options.dryRun) {
@@ -374,7 +383,7 @@ class GeminiImageGenerator {
           } else if (entry.isFile() && entry.name.endsWith('.md')) {
             console.log(`Found markdown file: ${entry.name}`);
             const content = await fs.readFile(fullPath, 'utf-8');
-            const fileTasks = await this.findImageTasks(content, fullPath);
+            const fileTasks = await this.findImageTasks(content, fullPath, mergedOptions);
             console.log(`Found ${fileTasks.length} tasks in ${entry.name}`);
             
             allTasks = [...allTasks, ...fileTasks];
@@ -382,10 +391,44 @@ class GeminiImageGenerator {
             
             if (!dryRun && fileTasks.length > 0) {
               for (const task of fileTasks) {
+                // Generate appropriate filename based on task type
+                let outputFilename: string;
+                if (task.context.startsWith('Frontmatter coverImage:')) {
+                  // For frontmatter tasks, extract the expected filename from coverImage
+                  const content = await fs.readFile(fullPath, 'utf-8');
+                  const { data: frontmatter } = matter(content);
+                  
+                  if (frontmatter && frontmatter.coverImage) {
+                    let imageUrl = '';
+                    if (typeof frontmatter.coverImage === 'string') {
+                      imageUrl = frontmatter.coverImage;
+                    } else if (typeof frontmatter.coverImage === 'object') {
+                      imageUrl = frontmatter.coverImage.url;
+                    }
+                    
+                    if (imageUrl) {
+                      // Extract the filename without extension from the expected path
+                      outputFilename = path.basename(imageUrl, path.extname(imageUrl));
+                    } else {
+                      outputFilename = path.basename(fullPath, path.extname(fullPath));
+                    }
+                  } else {
+                    outputFilename = path.basename(fullPath, path.extname(fullPath));
+                  }
+                } else {
+                  // For content tasks, create a unique filename from the description
+                  const cleanDescription = task.description
+                    .toLowerCase()
+                    .replace(/[^a-z0-9\s]/g, '')
+                    .replace(/\s+/g, '_')
+                    .substring(0, 50);
+                  outputFilename = cleanDescription || `content_image_${task.line}`;
+                }
+                
                 await this.generateImage(task.description, {
                   ...mergedOptions,
                   outputDir: task.outputDir,
-                  outputFilename: path.basename(fullPath, path.extname(fullPath))
+                  outputFilename: outputFilename
                 });
               }
             }
@@ -394,7 +437,7 @@ class GeminiImageGenerator {
       } else if (target.endsWith('.md')) {
         console.log(`Target is a markdown file: ${target}`);
         const content = await fs.readFile(target, 'utf-8');
-        const fileTasks = await this.findImageTasks(content, target);
+        const fileTasks = await this.findImageTasks(content, target, mergedOptions);
         console.log(`Found ${fileTasks.length} tasks in ${path.basename(target)}`);
         
         allTasks = [...allTasks, ...fileTasks];
@@ -402,10 +445,44 @@ class GeminiImageGenerator {
         
         if (!dryRun && fileTasks.length > 0) {
           for (const task of fileTasks) {
+            // Generate appropriate filename based on task type
+            let outputFilename: string;
+            if (task.context.startsWith('Frontmatter coverImage:')) {
+              // For frontmatter tasks, extract the expected filename from coverImage
+              const content = await fs.readFile(target, 'utf-8');
+              const { data: frontmatter } = matter(content);
+              
+              if (frontmatter && frontmatter.coverImage) {
+                let imageUrl = '';
+                if (typeof frontmatter.coverImage === 'string') {
+                  imageUrl = frontmatter.coverImage;
+                } else if (typeof frontmatter.coverImage === 'object') {
+                  imageUrl = frontmatter.coverImage.url;
+                }
+                
+                if (imageUrl) {
+                  // Extract the filename without extension from the expected path
+                  outputFilename = path.basename(imageUrl, path.extname(imageUrl));
+                } else {
+                  outputFilename = path.basename(target, path.extname(target));
+                }
+              } else {
+                outputFilename = path.basename(target, path.extname(target));
+              }
+            } else {
+              // For content tasks, create a unique filename from the description
+              const cleanDescription = task.description
+                .toLowerCase()
+                .replace(/[^a-z0-9\s]/g, '')
+                .replace(/\s+/g, '_')
+                .substring(0, 50);
+              outputFilename = cleanDescription || `content_image_${task.line}`;
+            }
+            
             await this.generateImage(task.description, {
               ...mergedOptions,
               outputDir: task.outputDir,
-              outputFilename: path.basename(target, path.extname(target))
+              outputFilename: outputFilename
             });
           }
         }
@@ -449,6 +526,64 @@ class GeminiImageGenerator {
     return null;
   }
 
+  private async evaluateCoverImageStatus(filePath: string, frontmatter: Record<string, unknown>): Promise<{
+    hasValidCoverImage: boolean;
+    needsImageGeneration: boolean;
+    imageUrl: string;
+    imageAlt: string;
+    outputDir: string;
+  }> {
+    const coverImage = frontmatter.coverImage;
+    let imageUrl = '';
+    let imageAlt = `Illustration for ${path.basename(filePath, path.extname(filePath))}`;
+    
+    if (typeof coverImage === 'string') {
+      imageUrl = coverImage;
+    } else if (typeof coverImage === 'object' && coverImage !== null && 'url' in coverImage) {
+      imageUrl = (coverImage as any).url;
+      imageAlt = (coverImage as any).alt || imageAlt;
+    }
+    
+    const fileDir = path.dirname(filePath);
+    const outputDir = path.join(fileDir, 'images');
+    
+    // Check if URL is null/empty - needs image generation
+    if (!imageUrl || imageUrl === 'null') {
+      return {
+        hasValidCoverImage: false,
+        needsImageGeneration: true,
+        imageUrl,
+        imageAlt,
+        outputDir
+      };
+    }
+    
+    // Check if image file exists
+    const normalizedImageUrl = imageUrl.replace(/^\.\//, '');
+    const imagePath = path.join(fileDir, normalizedImageUrl);
+    
+    try {
+      await fs.stat(imagePath);
+      // Image exists and is valid
+      return {
+        hasValidCoverImage: true,
+        needsImageGeneration: false,
+        imageUrl,
+        imageAlt,
+        outputDir: path.dirname(imagePath)
+      };
+    } catch (error) {
+      // Image file doesn't exist - needs generation
+      return {
+        hasValidCoverImage: false,
+        needsImageGeneration: true,
+        imageUrl,
+        imageAlt,
+        outputDir: path.dirname(imagePath)
+      };
+    }
+  }
+
   async auditFrontmatterImages(directory: string): Promise<void> {
     const files = this.findMarkdownFiles(directory);
     const missingFrontmatter: FrontmatterImageInfo[] = [];
@@ -465,33 +600,28 @@ class GeminiImageGenerator {
           console.log(`\n❌ File: ${file}`);
           console.log(`   Missing coverImage in frontmatter`);
         } else {
-          // Check if the image file actually exists
-          const coverImage = info.frontmatter.coverImage;
-          let imagePath = '';
+          // Use shared logic to evaluate cover image status
+          const imageStatus = await this.evaluateCoverImageStatus(file, info.frontmatter);
           
-          if (typeof coverImage === 'string') {
-            imagePath = coverImage;
-          } else if (typeof coverImage === 'object' && coverImage !== null && 'url' in coverImage) {
-            imagePath = (coverImage as any).url;
-          }
-          
-          if (imagePath) {
-            // Resolve the image path relative to the markdown file
+          if (imageStatus.hasValidCoverImage) {
+            validImages.push({ filePath: file, coverImagePath: imageStatus.imageUrl });
+            console.log(`\n✅ File: ${file}`);
+            console.log(`   Has coverImage: ${imageStatus.imageUrl} ✓`);
+          } else if (imageStatus.imageUrl && imageStatus.imageUrl !== 'null') {
+            // Has URL but file is missing
             const fileDir = path.dirname(file);
-            const normalizedImagePath = imagePath.replace(/^\.\//, '');
+            const normalizedImagePath = imageStatus.imageUrl.replace(/^\.\//, '');
             const fullImagePath = path.join(fileDir, normalizedImagePath);
             
-            try {
-              await fs.access(fullImagePath);
-              validImages.push({ filePath: file, coverImagePath: imagePath });
-              console.log(`\n✅ File: ${file}`);
-              console.log(`   Has coverImage: ${imagePath} ✓`);
-            } catch (error) {
-              missingFiles.push({ filePath: file, coverImagePath: imagePath, fullImagePath });
-              console.log(`\n⚠️  File: ${file}`);
-              console.log(`   Has coverImage: ${imagePath}`);
-              console.log(`   But image file missing: ${fullImagePath}`);
-            }
+            missingFiles.push({ filePath: file, coverImagePath: imageStatus.imageUrl, fullImagePath });
+            console.log(`\n⚠️  File: ${file}`);
+            console.log(`   Has coverImage: ${imageStatus.imageUrl}`);
+            console.log(`   But image file missing: ${fullImagePath}`);
+          } else {
+            // URL is null or empty, treat as missing coverImage that needs fixing
+            missingFrontmatter.push(info);
+            console.log(`\n❌ File: ${file}`);
+            console.log(`   Has coverImage with null/empty URL - needs fixing`);
           }
         }
       }
@@ -634,64 +764,93 @@ export default GeminiImageGenerator;
 // Check if this is being run directly (either in CommonJS or ESM)
 if ((typeof require !== 'undefined' && require.main === module) || 
     (import.meta.url === `file://${process.argv[1]}`)) {
-  const args = process.argv.slice(2);
-  const generator = new GeminiImageGenerator();
+  
+  async function main() {
+    const args = process.argv.slice(2);
+    
+    // Load GoogleGenAI if needed
+    await loadGoogleGenAI();
+    
+    const generator = new GeminiImageGenerator();
 
-  if (args.length === 0) {
-    console.log("Usage:");
+    if (args.length === 0) {
+          console.log("Usage:");
     console.log("  Generate images from prompt:");
-    console.log("    node imageGeneration.js prompt <text> [numImages] [--dry-run]");
+    console.log("    node imageGeneration.js prompt <text> [numImages] [--dry-run] [--force]");
     console.log("  Process markdown files:");
-    console.log("    node imageGeneration.js markdown <directory> [numImages] [--dry-run]");
+    console.log("    node imageGeneration.js markdown <directory> [numImages] [--dry-run] [--frontmatter-only] [--content-only] [--force]");
     console.log("  Audit frontmatter images:");
     console.log("    node imageGeneration.js audit <directory>");
-    process.exit(1);
-  }
+    console.log("  Options:");
+    console.log("    --dry-run           Show what would be done without generating images");
+    console.log("    --frontmatter-only  Only process missing frontmatter coverImage files"); 
+    console.log("    --content-only      Only process empty image references in content");
+    console.log("    --force             Overwrite existing images");
+      process.exit(1);
+    }
 
-  const command = args[0];
-  const isDryRun = args.includes('--dry-run');
-  // Remove --dry-run from args if present
-  const cleanArgs = args.filter(arg => arg !== '--dry-run');
+    const command = args[0];
+    const isDryRun = args.includes('--dry-run');
+    const frontmatterOnly = args.includes('--frontmatter-only');
+    const contentOnly = args.includes('--content-only');
+    const isForce = args.includes('--force');
+    
+    // Remove flags from args
+    const cleanArgs = args.filter(arg => 
+      !arg.startsWith('--dry-run') && 
+      !arg.startsWith('--frontmatter-only') && 
+      !arg.startsWith('--content-only') &&
+      !arg.startsWith('--force')
+    );
+    
+    if (command === "prompt") {
+      const prompt = cleanArgs[1];
+      const numImages = parseInt(cleanArgs[2] || "3");
+      
+      if (!prompt) {
+        console.error("Please provide a prompt");
+        process.exit(1);
+      }
+
+      generator.generateImage(prompt, { numImages, dryRun: isDryRun, force: isForce })
+        .then(() => console.log("Image generation complete"))
+        .catch(console.error);
+    } else if (command === "markdown") {
+      const directory = cleanArgs[1];
+      const numImages = parseInt(cleanArgs[2] || "3");
+      
+      if (!directory) {
+        console.error("Please provide a directory");
+        process.exit(1);
+      }
+
+      generator.processMarkdownFiles(directory, { 
+        numImages, 
+        dryRun: isDryRun, 
+        frontmatterOnly,
+        contentOnly,
+        force: isForce 
+      })
+        .then(() => console.log("Markdown processing complete"))
+        .catch(console.error);
+    } else if (command === "audit") {
+      const directory = cleanArgs[1];
+      
+      if (!directory) {
+        console.error("Please provide a directory");
+        process.exit(1);
+      }
+
+      generator.auditFrontmatterImages(directory)
+        .then(() => console.log("Audit complete"))
+        .catch(console.error);
+    } else {
+      console.error("Unknown command. Use 'prompt', 'markdown', or 'audit'");
+      process.exit(1);
+    }
+  }
   
-  if (command === "prompt") {
-    const prompt = cleanArgs[1];
-    const numImages = parseInt(cleanArgs[2] || "3");
-    
-    if (!prompt) {
-      console.error("Please provide a prompt");
-      process.exit(1);
-    }
-
-    generator.generateImage(prompt, { numImages, dryRun: isDryRun })
-      .then(() => console.log("Image generation complete"))
-      .catch(console.error);
-  } else if (command === "markdown") {
-    const directory = cleanArgs[1];
-    const numImages = parseInt(cleanArgs[2] || "3");
-    
-    if (!directory) {
-      console.error("Please provide a directory");
-      process.exit(1);
-    }
-
-    generator.processMarkdownFiles(directory, { numImages, dryRun: isDryRun })
-      .then(() => console.log("Markdown processing complete"))
-      .catch(console.error);
-  } else if (command === "audit") {
-    const directory = cleanArgs[1];
-    
-    if (!directory) {
-      console.error("Please provide a directory");
-      process.exit(1);
-    }
-
-    generator.auditFrontmatterImages(directory)
-      .then(() => console.log("Audit complete"))
-      .catch(console.error);
-  } else {
-    console.error("Unknown command. Use 'prompt', 'markdown', or 'audit'");
-    process.exit(1);
-  }
+  main().catch(console.error);
 } else {
   // Module imported, not run directly
 } 

@@ -30,7 +30,10 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
       auto-rows-auto
       ${items.length === 1 ? 'max-w-[300px] mx-auto' : ''}
     `}>
-      {items.map((item) => {
+      {items.map((item, index) => {
+        // Apply priority to first 4 items (likely above the fold)
+        const itemPriority = index < 4;
+        
         if ('posts' in item) {
           const indexPost = item.indexPost;
           const coverImage = indexPost?.metadata?.coverImage ?? undefined;
@@ -43,6 +46,7 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
                 item={item}
                 section={section}
                 defaultImage={imagePath}
+                priority={itemPriority}
               />
             </div>
           );
@@ -58,6 +62,7 @@ export default function CardGrid({ items, section, getImagePath, defaultImage }:
                 section={section}
                 showDate={false}
                 imagePath={imagePath}
+                priority={itemPriority}
               />
             </div>
           );

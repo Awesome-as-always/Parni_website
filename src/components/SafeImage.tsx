@@ -11,6 +11,7 @@ interface SafeImageProps {
   className?: string;
   priority?: boolean;
   fill?: boolean;
+  sizes?: string;
 }
 
 // Default images for different content types
@@ -80,11 +81,20 @@ export default function SafeImage({
   height = 200, 
   className = '',
   priority = false,
-  fill = false
+  fill = false,
+  sizes
 }: SafeImageProps) {
   const [error, setError] = useState<boolean>(false);
   const [secondaryError, setSecondaryError] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(false);
+
+  // Auto-detect if this image should have priority based on URL patterns and context
+  const shouldHavePriority = priority || 
+    (src && src.includes('/docs/')) ||   // Any docs content image
+    (src && src.includes('/images/')) || // Any image in an images directory
+    className?.includes('hero') ||       // Hero images
+    className?.includes('featured') ||   // Featured images
+    className?.includes('cover');        // Cover images by class
   
   // If no src provided or empty string, use default image directly
   const initialSrc = !src || src.trim() === '' ? getDefaultImage(null) : src;
@@ -162,9 +172,21 @@ export default function SafeImage({
           <Image
             src={defaultImageSrc}
             alt={alt}
-            {...(fill ? { fill: true } : { width, height })}
-            className={`safe-image loaded`}
-            priority={priority}
+            {...(fill ? { 
+              fill: true,
+              sizes: sizes || "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            } : { 
+              width, 
+              height,
+              sizes: sizes || `${width}px`
+            })}
+            className="safe-image loaded"
+            priority={shouldHavePriority}
+            style={{
+              objectFit: 'cover',
+              width: fill ? '100%' : 'auto',
+              height: fill ? '100%' : 'auto'
+            }}
             onError={() => {
               // If the default image also fails, show the placeholder
               setSecondaryError(true);
@@ -182,9 +204,21 @@ export default function SafeImage({
         <Image
           src={initialSrc}
           alt={alt}
-          {...(fill ? { fill: true } : { width, height })}
+          {...(fill ? { 
+            fill: true,
+            sizes: sizes || "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          } : { 
+            width, 
+            height,
+            sizes: sizes || `${width}px`
+          })}
           className={`safe-image ${loaded ? 'loaded' : 'not-loaded'}`}
-          priority={priority}
+          priority={shouldHavePriority}
+          style={{
+            objectFit: 'cover',
+            width: fill ? '100%' : 'auto',
+            height: fill ? '100%' : 'auto'
+          }}
           onError={() => {
             setError(true);
           }}

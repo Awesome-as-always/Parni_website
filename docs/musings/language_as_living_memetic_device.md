@@ -14,7 +14,7 @@ categories:
   - Self-Reference
 author: Ian Derrington
 coverImage:
-  url: ./images/language_living_device.jpeg
+  url: ./images/language_living_device-1.png
   alt: Illustration representing language as a living memetic device
   caption: Generated illustration of language as a self-aware entity
 bullets:

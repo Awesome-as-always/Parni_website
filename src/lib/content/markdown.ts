@@ -258,8 +258,7 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
       return cachedHtml;
     }
     
-    // Only log when processing new content, not on cache hits  
-    console.log('Processing markdown with path:', filePath);
+    // Removed excessive logging - only log errors and warnings
     
     // Process custom ID syntax in markdown headers: ## Header {#custom-id}
     const processor = unified()

@@ -12,6 +12,9 @@ const linkCache = new NodeCache({
   checkperiod: 120
 });
 
+// Track processing stack to prevent infinite loops
+const processingStack = new Set<string>();
+
 interface RemarkMdLinksOptions {
   rootDir: string;
   currentFilePath: string;
@@ -26,8 +29,20 @@ const remarkMdLinks: Plugin<[RemarkMdLinksOptions], Root> = function(options) {
   const { rootDir, currentFilePath, checkFiles = false } = options;
   
   return (tree) => {
-    // Get the directory of the current file
-    const currentDir = path.dirname(currentFilePath);
+    // Normalize the file path to prevent different representations of the same file
+    const normalizedPath = path.normalize(currentFilePath);
+    
+    // Prevent infinite recursion with processing stack
+    if (processingStack.has(normalizedPath)) {
+      console.warn(`Circular reference detected in remarkMdLinks for: ${normalizedPath}`);
+      return;
+    }
+    
+    processingStack.add(normalizedPath);
+    
+    try {
+      // Get the directory of the current file
+      const currentDir = path.dirname(currentFilePath);
     
     // Visit all link nodes in the markdown AST
     visit(tree, 'link', (node: any) => {
@@ -58,7 +73,7 @@ const remarkMdLinks: Plugin<[RemarkMdLinksOptions], Root> = function(options) {
         }
         
         // Only log the first time we process this link during development
-        if (process.env.NODE_ENV !== 'production') {
+        if (process.env.NODE_ENV === 'development') {
           console.log(`Transforming link from: ${node.url}`);
         }
 
@@ -69,11 +84,14 @@ const remarkMdLinks: Plugin<[RemarkMdLinksOptions], Root> = function(options) {
         // Cache the transformed URL
         linkCache.set(cacheKey, newUrl);
         
-        if (process.env.NODE_ENV !== 'production') {
+        if (process.env.NODE_ENV === 'development') {
           console.log(`Transformed to: ${node.url}`);
         }
       }
     });
+    } finally {
+      processingStack.delete(normalizedPath);
+    }
   };
 };
 

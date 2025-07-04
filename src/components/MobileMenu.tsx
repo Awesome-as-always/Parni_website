@@ -23,8 +23,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections }) => {
   // Get current section from pathname
   const currentSection = pathname?.split('/')[1];
 
-  // Debug log
-  console.log('MobileMenu render:', { isOpen, isMobile, sections: sections.length });
+  // Remove excessive debug logging
 
   // Close menu on route change
   useEffect(() => {

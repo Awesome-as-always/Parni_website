@@ -29,7 +29,7 @@ export default function HeroImage({ src, alt, className = '' }: HeroImageProps) 
         width={1200}
         height={800}
         className={`w-full h-auto object-contain ${loaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
-        priority={true}
+        priority={true} // Hero images are always priority
         onError={() => setError(true)}
         onLoad={() => setLoaded(true)}
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"

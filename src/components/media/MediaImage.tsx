@@ -17,6 +17,14 @@ export default function MediaImage({
   const [error, setError] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
+  // Auto-detect if this image should have priority based on URL patterns and context
+  const shouldHavePriority = options.priority || 
+    url.includes('/docs/') ||   // Any docs content image
+    url.includes('/images/') || // Any image in an images directory
+    className?.includes('hero') || // Hero images
+    className?.includes('featured') || // Featured images
+    className?.includes('cover'); // Cover images by class
+
   const handleLoad = () => {
     setLoaded(true);
     onLoad?.();
@@ -60,7 +68,7 @@ export default function MediaImage({
           width={1200}
           height={800}
           className={`w-full h-auto object-contain opacity-100 transition-opacity duration-300`}
-          priority={options.priority}
+          priority={shouldHavePriority}
           quality={options.quality || 95}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
         />
@@ -78,7 +86,7 @@ export default function MediaImage({
         className={`w-full h-auto object-contain ${
           loaded ? 'opacity-100' : 'opacity-0'
         } transition-opacity duration-300`}
-        priority={options.priority}
+        priority={shouldHavePriority}
         quality={options.quality || 95}
         onError={handleError}
         onLoad={handleLoad}

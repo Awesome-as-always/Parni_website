@@ -86,7 +86,6 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
   };
 
   const handleMenuButtonClick = () => {
-    console.log('Menu button clicked:', { isOpen, isMobile });
     setShowQRCode(false);
     setShowSearch(false);
     toggleMenu();

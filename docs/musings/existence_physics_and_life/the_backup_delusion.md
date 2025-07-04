@@ -16,7 +16,7 @@ categories:
   - Reality
 author: Ian Derrington
 coverImage:
-  url: ./images/backup_delusion.jpeg
+  url: ./images/backup_delusion.png
   alt: Illustration showing the contrast between digital backup/restore vs irreversible real-world consequences
   caption: The dangerous assumption that everything can be undone
 bullets:

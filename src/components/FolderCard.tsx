@@ -25,7 +25,7 @@ interface FolderCardProps {
   defaultImage: string;
 }
 
-export default function FolderCard({ item, section, defaultImage }: FolderCardProps) {
+export default function FolderCard({ item, section, defaultImage, priority = false }: FolderCardProps & { priority?: boolean }) {
   const [excerptHtml, setExcerptHtml] = React.useState<string>('');
   const folderTitle = item.indexPost?.metadata.title || 
     item.slug.charAt(0).toUpperCase() + item.slug.slice(1).replace(/-/g, ' ');
@@ -79,9 +79,10 @@ export default function FolderCard({ item, section, defaultImage }: FolderCardPr
           <SafeImage 
             src={finalImagePath}
             alt={imageAlt || 'Collection image'}
-            width={300}
-            height={200}
+            fill={true}
             className="folder-card-image"
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
         <div className="folder-card-content">

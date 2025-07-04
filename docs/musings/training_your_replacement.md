@@ -76,7 +76,7 @@ shareBlurbs:
     
     How has understanding this changed your approach to online content?
   twitter: >-
-    Your digital twin is being built without you. Russian bots, billionaire bias, and algorithmic manipulation are shaping AI's understanding of "people like you" more than your authentic posts. The game is rigged, but you're still playing. Play authentically. #AI #DigitalTwins #Authenticity
+    Your digital twin is being built without you. Bots & algorithms shape AI's view of "people like you" more than your authentic posts. The game is rigged, but you're still playing. Play authentically. #AI #DigitalTwins #Authenticity
   twitter_thread:
     - "🧵 Your digital twin is being built without you. And you might not like it.  Your Digital agency in a manipulation machine: 1/"
     - "Russian bots are creating fake versions of 'people like you.' Elon Musk is rewriting AI training data to match his worldview. State actors have unlimited budgets to pollute datasets. Your authentic voice? One whisper in a manufactured choir. 2/"

@@ -102,7 +102,7 @@ export default function CoverMedia({ media, className = '', priority = false }: 
               alt={item.alt || ''}
               fill
               className="object-cover"
-              priority={priority}
+              priority={priority || true} // Cover images should have priority
             />
           </div>
         );

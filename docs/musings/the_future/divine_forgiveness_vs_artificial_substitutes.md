@@ -76,7 +76,7 @@ shareBlurbs:
     
     What's your experience with the power of forgiveness in building stronger teams?
   twitter: >-
-    AI Jesus platforms like jesusis.ai offer artificial guidance on forgiveness, but they miss what Jesus understood: real forgiveness transforms the forgiver, freeing mental energy to build extraordinary futures with former enemies. #Leadership #Forgiveness #Innovation
+    AI Jesus platforms like jesusis.ai offer guidance on forgiveness, but they miss what Jesus understood: real forgiveness transforms the forgiver, freeing mental energy to build extraordinary futures with former enemies. #Leadership #Forgiveness #Innovation
   twitter_thread:
     - "🧵 Thread: Why Jesus was right about forgiveness being essential for building the future (and why AI Jesus misses the point) 1/8"
     - "Recently, 'AI Jesus' installations and platforms like jesusis.ai have appeared, offering artificial guidance on forgiveness. But they fundamentally misunderstand what makes forgiveness work. 2/8"

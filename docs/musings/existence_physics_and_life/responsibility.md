@@ -11,10 +11,7 @@ categories:
   - Leadership
   - Decision Making
 author: Ian Derrington
-coverImage:
-  url: null
-  alt: Illustration for responsibility
-  caption: Generated illustration
+coverImage: images/cover.png
 bullets:
   - Understanding different dimensions of responsibility
   - Navigating moral agency and choice in complex situations

@@ -65,12 +65,17 @@ class GeminiImageGenerator {
 
   async generateImage(prompt, options = {}) {
     const mergedOptions = { ...this.defaultOptions, ...options };
-    const { outputDir, outputFilename, numImages, dryRun, force } = mergedOptions;
+    const { outputDir, outputFilename, numImages, dryRun, force, isFrontmatterCoverImage } = mergedOptions;
 
     if (dryRun) {
-      console.log(`[DRY RUN] Would generate ${numImages} images for prompt: "${prompt}"`);
+      const actualNumImages = isFrontmatterCoverImage ? 1 : numImages;
+      console.log(`[DRY RUN] Would generate ${actualNumImages} image${actualNumImages > 1 ? 's' : ''} for prompt: "${prompt}"`);
       console.log(`[DRY RUN] Would save to directory: ${outputDir}`);
-      console.log(`[DRY RUN] Would use filename pattern: ${outputFilename}-N.png`);
+      if (isFrontmatterCoverImage) {
+        console.log(`[DRY RUN] Would use filename: ${outputFilename}.png`);
+      } else {
+        console.log(`[DRY RUN] Would use filename pattern: ${outputFilename}-N.png`);
+      }
       return [];
     }
 
@@ -95,11 +100,21 @@ class GeminiImageGenerator {
     // Check for existing files unless force is true
     if (!force) {
       const existingFiles = [];
-      for (let i = 1; i <= numImages; i++) {
-        const filename = `${outputFilename}-${i}.png`;
+      if (isFrontmatterCoverImage) {
+        // For frontmatter cover images, check for the exact filename
+        const filename = `${outputFilename}.png`;
         const filepath = path.join(absoluteOutputDir, filename);
         if (fs.existsSync(filepath)) {
           existingFiles.push(filepath);
+        }
+      } else {
+        // For other images, check for numbered files
+        for (let i = 1; i <= numImages; i++) {
+          const filename = `${outputFilename}-${i}.png`;
+          const filepath = path.join(absoluteOutputDir, filename);
+          if (fs.existsSync(filepath)) {
+            existingFiles.push(filepath);
+          }
         }
       }
       
@@ -112,15 +127,21 @@ class GeminiImageGenerator {
       }
     }
 
-    console.log(`🎨 Generating ${numImages} image variations...`);
+    const actualNumImages = isFrontmatterCoverImage ? 1 : numImages;
+    console.log(`🎨 Generating ${actualNumImages} image variation${actualNumImages > 1 ? 's' : ''}...`);
     console.log(`📂 Output directory: ${absoluteOutputDir}`);
-    console.log(`📝 Filename pattern: ${outputFilename}-N.png`);
+    
+    if (isFrontmatterCoverImage) {
+      console.log(`📝 Filename: ${outputFilename}.png`);
+    } else {
+      console.log(`📝 Filename pattern: ${outputFilename}-N.png`);
+    }
 
     const generatedFiles = [];
 
-    for (let i = 0; i < numImages; i++) {
+    for (let i = 0; i < actualNumImages; i++) {
       try {
-        console.log(`Generating image ${i + 1}/${numImages}...`);
+        console.log(`Generating image ${i + 1}/${actualNumImages}...`);
         const response = await this.ai.models.generateContent({
           model: "gemini-2.0-flash-exp-image-generation",
           contents: fullPrompt,
@@ -138,7 +159,14 @@ class GeminiImageGenerator {
           if (part.inlineData?.data) {
             const imageData = part.inlineData.data;
             const buffer = Buffer.from(imageData, "base64");
-            const filename = `${outputFilename}-${i + 1}.png`;
+            
+            let filename;
+            if (isFrontmatterCoverImage) {
+              filename = `${outputFilename}.png`;
+            } else {
+              filename = `${outputFilename}-${i + 1}.png`;
+            }
+            
             const filepath = path.join(absoluteOutputDir, filename);
             if (force || !fs.existsSync(filepath)) {
               await fsPromises.writeFile(filepath, buffer);
@@ -350,10 +378,47 @@ class GeminiImageGenerator {
         
         if (!dryRun && fileTasks.length > 0) {
           for (const task of fileTasks) {
+            // Extract the expected filename from the frontmatter path
+            let outputFilename = path.basename(target, path.extname(target));
+            let isFrontmatterTask = false;
+            
+            // If this is a frontmatter coverImage task, extract the expected filename
+            if (task.context && task.context.startsWith('Frontmatter coverImage:')) {
+              isFrontmatterTask = true;
+              // Find the coverImage in the frontmatter
+              const content = await fsPromises.readFile(target, 'utf-8');
+              const { data: frontmatter } = matter(content);
+              
+              if (frontmatter && frontmatter.coverImage) {
+                let imageUrl = '';
+                if (typeof frontmatter.coverImage === 'string') {
+                  imageUrl = frontmatter.coverImage;
+                } else if (typeof frontmatter.coverImage === 'object') {
+                  imageUrl = frontmatter.coverImage.url;
+                }
+                
+                if (imageUrl) {
+                  // Extract the filename without extension from the expected path
+                  const expectedFilename = path.basename(imageUrl, path.extname(imageUrl));
+                  outputFilename = expectedFilename;
+                  console.log(`Frontmatter expects: ${imageUrl}, extracted filename: ${expectedFilename}`);
+                }
+              }
+            } else {
+              // For non-frontmatter tasks, create a meaningful filename from the description
+              const cleanDescription = task.description
+                .toLowerCase()
+                .replace(/[^a-z0-9\s]/g, '')
+                .replace(/\s+/g, '_')
+                .substring(0, 50);
+              outputFilename = cleanDescription || outputFilename;
+            }
+            
             await this.generateImage(task.description, {
               ...mergedOptions,
               outputDir: task.outputDir,
-              outputFilename: path.basename(target, path.extname(target))
+              outputFilename: outputFilename,
+              isFrontmatterCoverImage: isFrontmatterTask
             });
           }
         }

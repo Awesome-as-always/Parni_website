@@ -22,17 +22,15 @@ function PostsLoader({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     async function loadPosts() {
       try {
-        console.log('PostsLoader: Fetching posts from API...');
         const response = await fetch('/api/blog/posts?limit=500'); // Increase limit to get more posts
         const data = await response.json();
-        console.log(`PostsLoader: Loaded ${data.posts.length} posts from API`);
         setPosts(data.posts);
       } catch (error) {
         console.error('Error loading posts:', error);
       }
     }
     loadPosts();
-  }, [setPosts]);
+  }, []); // Remove setPosts dependency to prevent re-runs
 
   return <>{children}</>;
 }
@@ -56,6 +54,9 @@ function ThemeWrapper({ children }: { children: React.ReactNode }) {
 export function Providers({ children }: { children: React.ReactNode }) {
   const [posts, setPosts] = React.useState<Post[]>([]);
 
+  // Memoize the context value to prevent unnecessary re-renders
+  const contextValue = React.useMemo(() => ({ posts, setPosts }), [posts]);
+
   return (
     <ThemeProvider 
       attribute="class" 
@@ -66,7 +67,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     >
       <ThemeWrapper>
         <MobileMenuProvider>
-          <BlogContext.Provider value={{ posts, setPosts }}>
+          <BlogContext.Provider value={contextValue}>
             <PostsLoader>
               {children}
             </PostsLoader>

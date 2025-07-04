@@ -363,7 +363,7 @@ export default function BlogGrid({
                   section="blog"
                   showDate={true}
                   imagePath={imagePath}
-                  priority={index === 0}
+                  priority={index < 6} // Apply priority to first 6 posts (likely above fold)
                 />
               </div>
             );
