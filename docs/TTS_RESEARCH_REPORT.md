@@ -408,7 +408,53 @@ export class TTSCacheManager {
 
 ### Implementation Roadmap
 
-#### Month 1: Foundation
+### Phase 1: Foundation (Week 1-2)
+1. **Provider Selection**
+   - Primary: OpenAI TTS (best balance)
+   - Fallback: Azure Cognitive Services
+   - Experimental: Cartesia (for low-latency features)
+   - Open Source Option: Piper TTS for privacy-sensitive content
+
+### Hybrid Approach Recommendation
+
+For optimal cost, performance, and flexibility, consider a hybrid strategy:
+
+1. **Commercial APIs for**:
+   - High-traffic, public-facing content
+   - Content requiring premium voice quality
+   - Real-time interactive features
+   - Multi-language professional content
+
+2. **Open Source (Piper/Coqui) for**:
+   - Internal documentation
+   - Privacy-sensitive content
+   - Offline-capable applications
+   - Cost-sensitive bulk processing
+   - Experimental features
+
+3. **Implementation Strategy**:
+   ```typescript
+   // Flexible provider selection
+   interface TTSProvider {
+     name: string;
+     type: 'commercial' | 'opensource';
+     generateAudio(text: string, options: TTSOptions): Promise<AudioBuffer>;
+   }
+   
+   class TTSManager {
+     selectProvider(content: ContentMetadata): TTSProvider {
+       if (content.isPrivate || content.requiresOffline) {
+         return this.openSourceProvider; // Piper or Coqui
+       }
+       if (content.requiresLowLatency) {
+         return this.cartesiaProvider;
+       }
+       return this.openAIProvider; // Default
+     }
+   }
+   ```
+
+### Phase 2: Core Implementation (Week 3-4)
 - [ ] Implement OpenAI TTS provider
 - [ ] Add TTS metadata to content schema  
 - [ ] Create basic audio generation pipeline
@@ -554,3 +600,199 @@ export class TTSService {
 6. Gather user feedback and iterate
 
 This approach provides a solid foundation for TTS integration while maintaining flexibility for future enhancements and provider changes.
+
+### Cost Comparison
+
+Monthly costs for processing 1 million characters:
+- **OpenAI**: $15-30 (standard voices), $30-60 (HD voices)
+- **Cartesia**: $24 (basic tier with volume discounts)
+- **ElevenLabs**: $99-300 (starter to creator tier)
+- **Azure**: $15-30 (plus initial free tier)
+- **Google Cloud**: $16 (standard), $64 (Neural2/Studio)
+
+## Open Source TTS Alternatives
+
+While commercial solutions offer convenience and quality, open source alternatives provide significant advantages for privacy-conscious users, offline deployments, and cost-sensitive applications.
+
+### 1. Coqui TTS (Most Comprehensive)
+
+**Overview**: A comprehensive TTS framework maintained as a fork of the original Coqui project after the company shut down.
+
+**Key Features**:
+- Multiple model architectures: XTTS, VITS, Bark, Tortoise, YourTTS
+- Support for 1100+ languages with Fairseq models
+- Voice cloning with as little as 3 seconds of audio (XTTS)
+- Real-time streaming with <200ms latency
+- Fine-tuning capabilities
+
+**Strengths**:
+- Extensive model variety and language support
+- Active community maintenance
+- High-quality neural models
+- Comprehensive documentation
+
+**Limitations**:
+- Resource intensive (GPU recommended)
+- Complex setup for beginners
+- Some models have restrictive licenses (XTTS: non-commercial)
+
+**Installation**:
+```bash
+pip install coqui-tts
+```
+
+### 2. Piper TTS (Best for Privacy)
+
+**Overview**: Developed by Open Home Foundation for privacy-preserving home automation.
+
+**Key Features**:
+- Based on VITS architecture
+- Fast inference with ONNX runtime
+- Supports multiple languages with downloadable models
+- Lightweight and efficient
+- Works completely offline
+
+**Strengths**:
+- Excellent voice quality
+- Simple installation and usage
+- Privacy-focused (no telemetry)
+- Low resource requirements
+
+**Limitations**:
+- Limited voice customization
+- Fewer languages than Coqui
+- No voice cloning
+
+**Installation**:
+```bash
+pip install piper-tts
+```
+
+### 3. OpenVoice v2 (Best for Voice Cloning)
+
+**Overview**: Specialized in instant voice cloning with granular control.
+
+**Key Features**:
+- Voice cloning from short samples
+- Fine control over emotion, accent, rhythm
+- Zero-shot cross-lingual cloning
+- MIT licensed (commercial use allowed)
+
+**Strengths**:
+- Excellent voice cloning capabilities
+- Detailed speech control
+- Permissive licensing
+
+**Limitations**:
+- Limited language support
+- Slightly less natural than MeloTTS
+
+### 4. MeloTTS (Best Real-time Performance)
+
+**Overview**: Optimized for real-time multilingual synthesis by MyShell.ai.
+
+**Key Features**:
+- Real-time inference optimization
+- Mixed-language speech support
+- MIT licensed
+- High-quality output
+
+**Strengths**:
+- Low latency performance
+- Commercial-friendly license
+- Natural sounding voices
+
+**Limitations**:
+- No voice cloning support
+- Limited voice styles
+- Still under development
+
+### 5. Bark (Most Versatile)
+
+**Overview**: Multi-modal TTS by Suno AI, now part of Coqui ecosystem.
+
+**Key Features**:
+- Generates speech, music, and sound effects
+- Multilingual support
+- Voice cloning capabilities
+- Architecturally similar to AudioLM
+
+**Strengths**:
+- Can generate non-speech audio
+- Expressive and conversational
+- Good multilingual support
+
+**Limitations**:
+- Very slow on CPU
+- High VRAM requirements
+- Less consistent than traditional TTS
+
+### 6. eSpeak-ng (Most Lightweight)
+
+**Overview**: Formant synthesis engine with minimal resource usage.
+
+**Key Features**:
+- Supports 100+ languages
+- Tiny footprint
+- Runs on embedded systems
+- Platform independent
+
+**Strengths**:
+- Extremely lightweight
+- Massive language support
+- Works on any device
+
+**Limitations**:
+- Robotic sound quality
+- Limited customization
+- No neural synthesis
+
+### Open Source Comparison Matrix
+
+| Solution | Quality | Languages | Voice Cloning | Resource Usage | License | Best For |
+|----------|---------|-----------|---------------|----------------|---------|----------|
+| Coqui TTS | ★★★★★ | 1100+ | ✅ | High | Mixed | Full-featured apps |
+| Piper | ★★★★☆ | 30+ | ❌ | Low | MIT | Privacy/offline |
+| OpenVoice v2 | ★★★★☆ | 15+ | ✅ | Medium | MIT | Voice cloning |
+| MeloTTS | ★★★★☆ | 10+ | ❌ | Low | MIT | Real-time apps |
+| Bark | ★★★★☆ | 13+ | ✅ | Very High | MIT | Creative projects |
+| Mimic 3 | ★★★☆☆ | 25+ | ❌ | Medium | AGPL | Voice assistants |
+| eSpeak-ng | ★★☆☆☆ | 100+ | ❌ | Minimal | GPL | Embedded/accessibility |
+
+### Selection Criteria for Open Source TTS
+
+1. **Voice Quality Requirements**
+   - Natural sounding: Coqui VITS, Piper, MeloTTS
+   - Acceptable quality: Mimic 3, MaryTTS
+   - Basic intelligibility: eSpeak-ng
+
+2. **Deployment Constraints**
+   - Embedded/IoT: eSpeak-ng, Piper
+   - Mobile: Piper, MeloTTS
+   - Server: Coqui TTS, Bark, OpenVoice
+
+3. **Licensing Needs**
+   - Commercial use: Piper (MIT), MeloTTS (MIT), eSpeak-ng (GPL)
+   - Research only: XTTS (Coqui Public Model License)
+   - AGPL restrictions: Mimic 3
+
+4. **Feature Requirements**
+   - Voice cloning: OpenVoice v2, Coqui XTTS, Bark
+   - Multi-language: Coqui TTS, eSpeak-ng
+   - Real-time: MeloTTS, Piper
+   - Offline-only: Piper, eSpeak-ng, Mimic 3
+
+## Integration Architecture
+
+```mermaid
+graph TD
+    A[Markdown Content] --> B[Content Processor]
+    B --> C{TTS Decision}
+    C -->|Generate| D[TTS Service]
+    C -->|Existing| E[Audio Cache]
+    D --> F[Audio File]
+    F --> G[Media Sync Service]
+    G --> H[Supabase Storage]
+    E --> I[Audio Player Component]
+    H --> I
+```
