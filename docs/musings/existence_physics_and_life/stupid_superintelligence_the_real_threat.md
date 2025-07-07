@@ -84,7 +84,7 @@ shareBlurbs:
     - "We're not building AI from scratch - we're automating existing Distributed Super Intelligence in organizations. Question: do we amplify their intelligence or stupidity? 6/7"
     - "Solution: Thoughtful acceleration toward multi-timescale cooperative intelligence, not narrow superhuman capabilities. Build AI that understands cooperation across time. Full essay: [link] 7/7 #AISafety"
 coverImage:
-  url: ./images/stupid_superintelligence-1.png
+  url: ./images/stupid_superintelligence-2.png
   alt: Illustration showing the contrast between thoughtful cooperative intelligence and narrow overconfident intelligence
   caption: The difference between true intelligence and dangerous stupidity at scale
 ---
