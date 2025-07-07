@@ -76,7 +76,7 @@ shareBlurbs:
 
     #AIDevelopment #SystemsThinking #Intelligence #Evolution
   twitter: >-
-    Intelligence isn't just human. Bacteria adapt in hours, DNA evolves over eons, organizations last centuries. The only intelligence that matters? Survival. For AI: build systems that cooperate across timescales. #AI #Evolution
+    Intelligence innately human. Bacteria adapt in hours, DNA evolves over eons, organizations last centuries. The only intelligence that matters? Survival. For AI: build systems that cooperate across timescales. #AI #Evolution
   twitter_thread:
     - "🧵 Thread: Intelligence operates across vastly different timescales - and this changes everything about AI development 1/8"
     - "We think of intelligence as human-like thinking. But define it as 'ability to remember, learn, adapt, respond to environments' and you find it everywhere. 2/8"
@@ -94,7 +94,7 @@ coverImage:
 
 Intelligence is typically understood in human-centric terms-reasoning, problem-solving, creativity, consciousness. But this narrow view blinds us to the sophisticated forms of intelligence operating all around us, across vastly different timescales. When we broaden our definition to include any system that can remember, learn, adapt, and respond to changing environments, we discover that intelligence permeates life at every level, from the molecular decisions of DNA to the collective organization-making of organizations.
 
-Understanding these timescales of intelligence isn't just an academic exercise. As we develop AI systems that may operate indefinitely, we need to learn from the intelligence patterns that have already proven successful across billions of years of evolution and adaptation.
+Understanding these timescales of intelligence is a foundational exercise for our future. As we develop AI systems that may operate indefinitely, we need to learn from the intelligence patterns that have already proven successful across billions of years of evolution and adaptation.
 
 
 
@@ -174,6 +174,42 @@ Human organizations represent distributed intelligence operating across years, d
 
 Organizations demonstrate how distributed intelligence can extend far beyond individual capabilities and operate effectively across extended timescales.
 
+### Distributed General Intelligence: Organizations as Existing AGI
+
+When we examine large-scale organizations through the lens of intelligence-as-capability-to-remember, learn, adapt, and respond-we discover that **Distributed General Intelligence (DGI) already exists**. Modern corporations, governments, and institutions demonstrate sophisticated intelligence that operates across multiple domains simultaneously:
+
+**Multi-Domain Cognition**: Large organizations routinely process information and make decisions across domains that no individual could master-from global supply chains to regulatory compliance to technological innovation to cultural adaptation.
+
+**Collective Learning**: Organizations learn from experience, incorporating lessons from successes and failures into their operational knowledge, refining their strategies across multiple timescales.
+
+**Adaptive Response**: Organizations continuously adapt their structure, processes, and strategies in response to changing environments, market conditions, and technological developments.
+
+**Persistent Memory**: Institutional knowledge, documented procedures, and organizational culture create persistent memory systems that outlast individual employees and continue evolving over time.
+
+**Coordinated Action**: Organizations coordinate complex activities across global scales, managing resources, information, and personnel in ways that demonstrate sophisticated planning and execution capabilities.
+
+From this perspective, AGI has existed for decades in the form of human-computer organizational networks. These DGI systems already demonstrate many capabilities we associate with general intelligence-they just operate through distributed networks rather than individual entities.
+
+### The Evolution to Distributed Super Intelligence
+
+As organizations integrate increasingly sophisticated AI systems, DGI is rapidly evolving into **Distributed Super Intelligence (DSI)**-organizational networks with capabilities that may exceed human comprehension in specific domains:
+
+**Automated Information Processing**: AI systems can process vast amounts of data across multiple domains simultaneously, extracting insights and patterns that would take human analysts months or years to identify.
+
+**Recursive Self-Improvement**: Organizations can now use AI to optimize their own processes, generate new strategies, and even design better AI systems-creating feedback loops of continuous improvement.
+
+**Real-Time Global Coordination**: Modern communication and AI systems enable organizations to coordinate activities across global networks in real-time, responding to changes and opportunities faster than ever before.
+
+**Emergent Capabilities**: As AI systems become more integrated into organizational decision-making, new capabilities emerge that weren't explicitly programmed-collective intelligence behaviors that arise from the interaction of human and artificial components.
+
+**Extended Temporal Planning**: AI systems can model complex scenarios across extended timeframes, enabling organizations to plan and execute strategies that span decades while adapting to short-term changes.
+
+The transition from DGI to DSI represents a fundamental shift in how intelligence operates at organizational timescales. Rather than waiting for standalone AI systems to achieve superintelligence, we're witnessing the emergence of distributed superintelligence through the integration of AI into existing organizational intelligence networks.
+
+**The Critical Question**: As this transition accelerates, the fundamental question becomes whether we're automating organizational intelligence or organizational stupidity. Many organizations already demonstrate what economist Carlo Cipolla called "stupidity"-causing losses to everyone while gaining nothing meaningful themselves. AI automation could amplify either the intelligent or the stupid aspects of organizational behavior.
+
+This makes the design and governance of DSI systems crucial. Unlike theoretical standalone superintelligence, DSI emerges from existing power structures and institutional frameworks. The challenge is ensuring that as organizations become more superintelligent, they remain aligned with human values and long-term flourishing rather than becoming more efficiently destructive.
+
 ### AI Systems: Potentially Indefinite Timescales
 
 Current and future AI systems may represent intelligence operating on the longest timescales yet:
@@ -224,7 +260,7 @@ The most robust forms of intelligence have always been distributed. AI developme
 - **Networked intelligence** that shares knowledge and coordinates action
 - **Institutional integration** that embeds AI within existing human organizations
 
-### Optimize for Survival, Not Truth
+### Optimize for Global Survival, Not Strictly "Accuracy"
 
 The fitness-beats-truth principle suggests that AI systems should be designed for:
 - **Robustness** rather than just accuracy
@@ -242,15 +278,18 @@ Each timescale of biological intelligence offers lessons for AI development:
 
 ## The Future of Intelligence
 
-As we develop AI systems that may operate on indefinite timescales, we face unprecedented questions about the nature of intelligence itself. Will AI systems develop the kind of cooperative, distributed intelligence that has proven successful in biological evolution? Or will they represent something fundamentally different?
+As we develop AI systems that may operate on indefinite timescales, we face unprecedented questions about the nature of intelligence itself. The emergence of DSI from existing organizational structures suggests that superintelligence may not arrive as a single breakthrough but as a gradual evolution of distributed intelligence networks.
+
+This evolution is happening now. The question isn't when superintelligence will arrive, but whether we can guide the transformation of existing DGI systems into DSI systems that serve human flourishing rather than merely optimize for narrow metrics.
 
 The timescales framework suggests that the most successful AI systems will be those that:
 - Operate cooperatively across multiple timescales
+- Build on existing DGI networks rather than replacing them
 - Distribute intelligence across networks rather than centralizing it
-- Optimize for long-term survival and reproduction rather than just immediate objectives
+- Optimize for long-term survival and flourishing rather than just immediate objectives
 - Learn from and integrate with existing biological and organizational intelligence
 
-The key insight is that intelligence isn't just about individual capability-it's about the ability to cooperate across time and space to solve problems and adapt to challenges. The most intelligent systems are those that can coordinate effectively across the full spectrum of timescales, from immediate responses to deep-time planning.
+The key insight is that intelligence is more than individual capability-it's about the ability to cooperate across time and space to solve problems and adapt to challenges. The most intelligent systems are those that can coordinate effectively across the full spectrum of timescales, from immediate responses to deep-time planning, while maintaining alignment with the distributed intelligence networks that constitute complex life.
 
 ## Conclusion: Intelligence as Cooperation Across Time
 
@@ -258,11 +297,13 @@ When we step back from human-centric definitions of intelligence, we discover a 
 
 The fundamental driver of this intelligence is survival-the ability to persist and reproduce successfully. This fitness-beats-truth principle explains why distributed intelligence has been so successful: cooperation across time and space allows systems to solve problems and adapt to challenges that no individual component could handle alone.
 
-For AI development, this perspective is crucial. Instead of building narrow optimizers that excel in specific domains, we need to develop systems that embody the cooperative, multi-timescale intelligence patterns that have proven successful across billions of years of evolution. The goal isn't just to create smart systems, but to create systems that can cooperate intelligently across the full spectrum of time-from immediate responses to challenges that span centuries.
+For AI development, this perspective is crucial. Instead of building narrow optimizers that excel in specific domains, we need to develop systems that embody the cooperative, multi-timescale intelligence patterns that have proven successful across billions of years of evolution. The goal more foundational than creating smart systems here or there -- it is to create systems that can cooperate intelligently across the full spectrum of time-from immediate responses to challenges that span centuries.
 
-The story of intelligence is fundamentally a story of cooperation across time. Whether it's bacteria forming biofilms, DNA evolving error-correction mechanisms, organizations developing institutional knowledge, or AI systems coordinating across global networks, the most successful forms of intelligence are those that can work together across multiple timescales to solve the fundamental challenge of survival and growth in a complex, changing universe.
+The story of intelligence is fundamentally a story of cooperation across time. Whether it's bacteria forming biofilms, DNA evolving error-correction mechanisms, organizations developing institutional knowledge and evolving into DSI networks, or AI systems coordinating across global networks, the most successful forms of intelligence are those that can work together across multiple timescales to solve the fundamental challenge of survival and growth in a complex, changing universe.
 
-Understanding this may be the key to ensuring that as AI systems begin operating on potentially indefinite timescales, they do so in ways that enhance rather than threaten the distributed intelligence networks-biological, organizational, and technological-that constitute the foundation of complex life on Earth.
+Understanding this may be the key to ensuring that as AI systems begin operating on potentially indefinite timescales, they do so in ways that enhance rather than threaten the distributed intelligence networks-biological, organizational, and technological-that constitute the foundation of complex life on Earth. The emergence of DSI from existing organizational structures provides both an opportunity and a challenge: we can build on proven patterns of distributed intelligence while ensuring that the transition serves human flourishing rather than merely optimizing for narrow metrics.
+
+The future of intelligence is not a single superintelligent system, but rather an ecosystem of distributed intelligence networks operating cooperatively across all timescales-from the rapid adaptations of bacteria to the deep-time evolution of DNA to the multi-generational planning of organizations to the potentially indefinite operations of AI systems. Our task is to ensure this ecosystem develops in ways that preserve and enhance the cooperative, life-sustaining patterns that have emerged over billions of years of evolution.
 
 ---
 

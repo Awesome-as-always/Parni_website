@@ -25,7 +25,7 @@ shareBlurbs:
     Recently, "AI Jesus" installations like jesusis.ai have appeared in churches, 
     offering artificial spiritual guidance. But here's what they miss: the 
     transformative power of real forgiveness that Jesus taught about. Forgiveness 
-    isn't just a nice religious concept - it's a practical necessity for building 
+    is more foundational than a "nice religious concept" - it's a practical necessity for building 
     extraordinary futures together. When people genuinely forgive, they free 
     themselves from the past and gain the emotional and mental energy needed to 
     create amazing things with others. Jesus understood this 2000 years ago: 
@@ -171,7 +171,7 @@ Real forgiveness often involves both parties growing and changing. AI cannot eng
 
 ## The Practical Power of Forgiveness for Leaders
 
-Smart leaders understand that forgiveness isn't just a personal virtue - it's a practical tool for building high-performing teams and organizations:
+Smart leaders understand that forgiveness more than a personal virtue - it's a practical tool for building high-performing teams and organizations:
 
 ### 1. Model Forgiveness in Your Own Conflicts
 When leaders authentically work through their own conflicts and forgive those who have wronged them, it creates permission for others to do the same. This isn't about being weak or letting people off the hook - it's about freeing your own energy to focus on building the future.
@@ -197,7 +197,7 @@ Organizations and teams that embrace genuine forgiveness have significant advant
 
 ## Why This Matters for Building the Future
 
-The future belongs to people who can collaborate across differences, work through conflicts, and build together despite past hurts. In our increasingly complex and interconnected world, the ability to forgive and move forward together isn't just morally good - it's practically essential.
+The future belongs to people who can collaborate across differences, work through conflicts, and build together despite past hurts. In our increasingly complex and interconnected world, the ability to forgive and move forward together is both morally good and completely essential.
 
 Jesus understood that forgiveness isn't about being nice or weak. It's about freeing yourself and others to build extraordinary things together. It's about choosing the future over the past, creation over destruction, collaboration over revenge.
 

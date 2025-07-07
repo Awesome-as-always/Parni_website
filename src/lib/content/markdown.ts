@@ -19,9 +19,9 @@ import remarkMdLinks from '../remarkMdLinks';
 import NodeCache from 'node-cache';
 
 // Create a cache for processed markdown content
-// Set TTL to 1 hour (3600 seconds) in production, 10 seconds in development
+// Set TTL to 1 hour (3600 seconds) in production, 5 minutes in development
 const mdCache = new NodeCache({ 
-  stdTTL: process.env.NODE_ENV === 'production' ? 3600 : 10,
+  stdTTL: process.env.NODE_ENV === 'production' ? 3600 : 300, // 5 minutes in dev instead of 10 seconds
   checkperiod: 120,
   useClones: false
 });

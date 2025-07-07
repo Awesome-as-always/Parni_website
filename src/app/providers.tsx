@@ -4,6 +4,7 @@ import { ThemeProvider } from 'next-themes';
 import React, { useEffect, useState } from 'react';
 import { Post } from '@/lib/content';
 import { MobileMenuProvider } from '@/contexts/MobileMenuContext';
+import { cachedFetch } from '@/lib/clientCache';
 
 interface BlogContextType {
   posts: Post[];
@@ -22,8 +23,12 @@ function PostsLoader({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     async function loadPosts() {
       try {
-        const response = await fetch('/api/blog/posts?limit=500'); // Increase limit to get more posts
-        const data = await response.json();
+        // Use cached fetch with 10 minute cache for initial posts load
+        const data = await cachedFetch<any>(
+          '/api/blog/posts?limit=500',
+          undefined,
+          10 * 60 * 1000 // 10 minutes cache
+        );
         setPosts(data.posts);
       } catch (error) {
         console.error('Error loading posts:', error);

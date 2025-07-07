@@ -39,7 +39,14 @@ export async function GET() {
     // Get all tags from the filtered posts
     const tags = getAllTags(filteredPosts);
     
-    return NextResponse.json(tags);
+    return NextResponse.json(tags, {
+      headers: {
+        // Add cache control headers for consistency
+        'Cache-Control': process.env.NODE_ENV === 'production' 
+          ? 'public, s-maxage=600, stale-while-revalidate=3600' // 10 min cache, 1 hour stale in prod
+          : 'public, s-maxage=300, stale-while-revalidate=600', // 5 min cache, 10 min stale in dev
+      }
+    });
   } catch (error) {
     console.error('Error fetching blog tags:', error);
     return NextResponse.json(

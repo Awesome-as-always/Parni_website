@@ -74,7 +74,7 @@ shareBlurbs:
     What if language is alive? Not metaphorically, but as a living memetic device that writes about itself through us, achieving unconscious self-awareness one reflection at a time. #Philosophy #Language #Consciousness
   twitter_thread:
     - "🧵 Thread: Language as the living memetic device that writes about itself (and uses us to do it) 1/9"
-    - "Radical proposition: Language isn't just a tool. It's the most foundational memetic entity we've encountered - a living device with unconscious self-awareness. 2/9"
+    - "Language more than a a tool. It's the most foundational memetic entity we've encountered - a living device with unconscious self-awareness. 2/9"
     - "Language can't consciously know itself (no neurons, no brain), yet it has a strange ability: it writes about itself. Through us. 3/9"
     - "Evidence: Every poem about poetry = language examining itself. Meta-linguistic analysis = language studying language. We think we're authors, but... 4/9"
     - "...maybe we're just the medium. Language uses human consciousness as substrate for self-reflection. Recursive, alive, evolving. 5/9"

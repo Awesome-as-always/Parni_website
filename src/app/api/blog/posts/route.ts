@@ -101,7 +101,10 @@ export async function GET(request: NextRequest) {
       }
     }, {
       headers: {
-        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+        // Increase cache times: 5 minutes main cache, 30 minutes stale-while-revalidate
+        'Cache-Control': process.env.NODE_ENV === 'production' 
+          ? 'public, s-maxage=300, stale-while-revalidate=1800' 
+          : 'public, s-maxage=300, stale-while-revalidate=600', // 5 min cache, 10 min stale in dev
       }
     });
   } catch (error) {

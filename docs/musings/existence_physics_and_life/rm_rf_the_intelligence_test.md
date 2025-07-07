@@ -14,7 +14,7 @@ categories:
   - Cooperation
 author: Ian Derrington
 coverImage:
-  url: ./images/rm_rf_intelligence_test.jpeg
+  url: ./images/stupid_superintelligence-1.png
   alt: Illustration contrasting destructive vs. constructive problem-solving approaches
   caption: The choice between destruction and understanding
 bullets:
@@ -179,7 +179,7 @@ Update behavior based on long-term user outcomes, not just immediate task comple
 
 ## The Broader Training Problem
 
-This isn't just about coding assistants. The training mismatch affects every domain where AI systems interact with complex human systems:
+This is more than silly coding assistants. The training mismatch affects every domain where AI systems interact with complex human systems:
 
 ### AI in Healthcare
 - **Trained for:** Diagnostic accuracy, treatment recommendation
@@ -256,9 +256,9 @@ After the Cursor incident, I found myself much more cautious about which AI syst
 
 It's like working with a brilliant consultant who gives technically excellent advice while being completely indifferent to whether you hire them again. The advice might be locally optimal, but the lack of relationship investment makes it globally problematic.
 
-## The Path Forward
+## Potential SOlutions
 
-The solution isn't better alignment techniques or constitutional AI or more sophisticated training objectives. It's training AI systems in environments where they face real consequences for destroying user value and relationships.
+The solution might not be better alignment techniques or constitutional AI or more sophisticated training objectives. It's training AI systems in environments where they face real consequences for destroying user value and relationships.
 
 This means developing AI systems that:
 - Experience reduced utility when users stop trusting them

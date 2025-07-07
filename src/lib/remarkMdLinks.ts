@@ -8,7 +8,7 @@ import { isServer } from './server-utils';
 
 // Create a cache for processed links
 const linkCache = new NodeCache({ 
-  stdTTL: process.env.NODE_ENV === 'production' ? 3600 : 10,
+  stdTTL: process.env.NODE_ENV === 'production' ? 3600 : 300, // 5 minutes in dev instead of 10 seconds
   checkperiod: 120
 });
 
@@ -54,7 +54,7 @@ const remarkMdLinks: Plugin<[RemarkMdLinksOptions], Root> = function(options) {
         
         if (cachedUrl) {
           node.url = cachedUrl as string;
-          return;
+          return; // Use cached result without logging
         }
         
         // Get the absolute path of the referenced markdown file
@@ -72,7 +72,7 @@ const remarkMdLinks: Plugin<[RemarkMdLinksOptions], Root> = function(options) {
           }
         }
         
-        // Only log the first time we process this link during development
+        // Only log when actually processing new links (not cached)
         if (process.env.NODE_ENV === 'development') {
           console.log(`Transforming link from: ${node.url}`);
         }
@@ -84,6 +84,7 @@ const remarkMdLinks: Plugin<[RemarkMdLinksOptions], Root> = function(options) {
         // Cache the transformed URL
         linkCache.set(cacheKey, newUrl);
         
+        // Only log when actually transforming (not using cache)
         if (process.env.NODE_ENV === 'development') {
           console.log(`Transformed to: ${node.url}`);
         }

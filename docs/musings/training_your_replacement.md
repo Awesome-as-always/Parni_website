@@ -22,8 +22,8 @@ bullets:
   - Why treating your feed like code changes everything
 shareBlurbs:
   facebook: >-
-    Every post you make online isn't just sharing - it's programming. Your posts 
-    are microprompts that guide human behavior, train AI models, and shape what 
+    Every post you make online is social programming (of varying quality). Your posts 
+    are microprompts that can guide human awareness and behavior, train AI models, and shape what 
     gets built next. Understanding this recursive loop between human content 
     creation and AI training changes how we should approach every piece of content 
     we create. Are you prompting toward the future you want?
@@ -120,7 +120,6 @@ Every comment you make, every reaction you give, every pattern in your behavior 
 
 And he's not alone. Russian troll farms, state actors, and other manipulative forces are deliberately polluting the datasets that create your digital twin. Your authentic posts sit alongside manufactured content designed to skew how AI systems understand and represent people like you.
 
-**The AI studying your behavior isn't just learning from you—it's learning from everyone pretending to be you.**
 
 ## Your Digital Twin Is Being Built Without You
 

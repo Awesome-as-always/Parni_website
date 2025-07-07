@@ -5,6 +5,7 @@ import { Post } from '@/lib/content';
 import { TagInfo } from '@/lib/content/tags';
 import BlogGrid from './BlogGrid';
 import blogConfig from '@/lib/content/blog-config';
+import { cachedFetch, createCacheKey } from '@/lib/clientCache';
 
 interface BlogGridClientProps {
   initialPosts: Post[];
@@ -69,13 +70,13 @@ export default function BlogGridClient({
         });
       }
       
-      const response = await fetch(`/api/blog/posts?${queryParams.toString()}`);
+      // Use cached fetch with 5 minute cache
+      const data = await cachedFetch<any>(
+        `/api/blog/posts?${queryParams.toString()}`,
+        undefined,
+        5 * 60 * 1000 // 5 minutes cache
+      );
       
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      
-      const data = await response.json();
       setPage(nextPage);
       setHasMore(data.pagination.hasMore);
       
@@ -113,13 +114,13 @@ export default function BlogGridClient({
           queryParams.append('tags', tag);
         });
         
-        const response = await fetch(`/api/blog/posts?${queryParams.toString()}`);
+        // Use cached fetch with 5 minute cache
+        const data = await cachedFetch<any>(
+          `/api/blog/posts?${queryParams.toString()}`,
+          undefined,
+          5 * 60 * 1000 // 5 minutes cache
+        );
         
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        
-        const data = await response.json();
         setCurrentPosts(data.posts || []);
         setHasMore(data.pagination.hasMore);
         setPage(1);
