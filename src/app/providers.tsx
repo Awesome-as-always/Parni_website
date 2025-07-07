@@ -30,7 +30,7 @@ function PostsLoader({ children }: { children: React.ReactNode }) {
       }
     }
     loadPosts();
-  }, []); // Remove setPosts dependency to prevent re-runs
+  }, [setPosts]); // Include setPosts dependency
 
   return <>{children}</>;
 }

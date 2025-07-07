@@ -629,7 +629,7 @@ const SocialShare = ({
       document.removeEventListener('keydown', handleKeyDown as any);
       document.removeEventListener('keyup', handleKeyUp as any);
     };
-  }, [isMac, url]);
+  }, [isMac, url, portalContainer]);
 
   // Update currentUrl when url prop changes
   useEffect(() => {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { StoryGraph, TimelineEvent, StoryElement } from '@/types/story-graph';
 import { Clock, Users, MapPin, Zap, AlertCircle } from 'lucide-react';
 
@@ -28,14 +28,7 @@ const StoryGraphTimeline: React.FC<StoryGraphTimelineProps> = ({
   const [filter, setFilter] = useState<'all' | 'critical' | 'high' | 'medium' | 'low'>('all');
   const timelineRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (storyGraph.timeline) {
-      const grouped = groupTimelineEvents(storyGraph.timeline);
-      setGroupedTimeline(grouped);
-    }
-  }, [storyGraph.timeline]);
-
-  const groupTimelineEvents = (events: TimelineEvent[]): TimelineGroup[] => {
+  const groupTimelineEvents = useCallback((events: TimelineEvent[]): TimelineGroup[] => {
     // Group events by time periods (you can customize this logic)
     const groups: Map<string, TimelineEvent[]> = new Map();
     
@@ -54,7 +47,14 @@ const StoryGraphTimeline: React.FC<StoryGraphTimelineProps> = ({
       events: events.sort((a, b) => a.timestamp.localeCompare(b.timestamp)),
       collapsed: false
     }));
-  };
+  }, []);
+
+  useEffect(() => {
+    if (storyGraph.timeline) {
+      const grouped = groupTimelineEvents(storyGraph.timeline);
+      setGroupedTimeline(grouped);
+    }
+  }, [storyGraph.timeline, groupTimelineEvents]);
 
   const extractGroupKey = (timestamp: string): string => {
     // Extract meaningful grouping from timestamp

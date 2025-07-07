@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Post } from '@/lib/content';
 import { StoryGraphProcessor } from '@/lib/story-graph/processor';
 import { StoryGraph, StoryGraphConfig, StoryGraphAnalysis } from '@/types/story-graph';
@@ -43,7 +43,7 @@ const StoryGraphAnalyzer: React.FC<StoryGraphAnalyzerProps> = ({
     exportFormats: ['json', 'csv']
   });
 
-  const processStory = async () => {
+  const processStory = useCallback(async () => {
     if (!post.content) return;
     
     setIsProcessing(true);
@@ -62,14 +62,14 @@ const StoryGraphAnalyzer: React.FC<StoryGraphAnalyzerProps> = ({
     } finally {
       setIsProcessing(false);
     }
-  };
+  }, [post.content, post.metadata, config]);
 
   useEffect(() => {
     // Auto-process if this is a story post
     if (post.metadata.render_as === 'chat' || post.sectionId === 'fiction') {
       processStory();
     }
-  }, [post.content, post.metadata, config]);
+  }, [post.content, post.metadata, post.sectionId, config, processStory]);
 
   const elementTypeData = useMemo(() => {
     if (!analysis) return [];
