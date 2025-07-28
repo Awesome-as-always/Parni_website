@@ -33,7 +33,7 @@ mediaTypes:
   - "audio"
 coverMedia:
   - url: "https://soundcloud.com/supernalfamily/flow-type"
-    type: "audio"
+    type: "sound"
     alt: "Flow Type - A rap song about type theory and computational mathematics"
     caption: "Listen to the full track on SoundCloud"
     soundOptions:
@@ -58,7 +58,6 @@ A rap exploring the mathematical foundations of computation, from Church and Tur
 
 ### Lyrics
 
-**Verse 1:**
 ```
 Started from the bottom with some Church and Turing
 Now we typing lambda terms, complexity ensuring
@@ -71,7 +70,6 @@ Sigma types pairing values with their types so clean
 Most abstract flow that you have ever seen
 ```
 
-**Chorus:**
 ```
 I'm dependent on the flow, dependent on the flow
 Types checking every bar before I let it go
@@ -79,7 +77,6 @@ From Coq to Agda, Lean to Idris, yo
 Mathematics in my verses, watch the theorems grow
 ```
 
-**Verse 2:**
 ```
 Polymorphic with the rhymes, generic in my style
 Higher-kinded thinking got me walking extra miles
@@ -92,7 +89,6 @@ Univalence axiom breaking down the walls
 Between the computational and mathematical calls
 ```
 
-**Chorus:**
 ```
 I'm dependent on the flow, dependent on the flow
 Types checking every bar before I let it go
@@ -100,7 +96,6 @@ From Coq to Agda, Lean to Idris, yo
 Mathematics in my verses, watch the theorems grow
 ```
 
-**Verse 3:**
 ```
 Linear types got me counting every resource tight
 Affine logic in my lyrics, no waste in sight
@@ -113,7 +108,6 @@ Proof nets visualizing how the arguments connect
 Abstract machines running with algorithmic respect
 ```
 
-**Bridge:**
 ```
 Gödel showed incompleteness but I'm staying complete
 Every type inhabited, no contradiction beat
@@ -121,7 +115,6 @@ Normalization strong, my reductions always halt
 If your type system's broken, that ain't my fault
 ```
 
-**Final Chorus:**
 ```
 I'm dependent on the flow, dependent on the flow
 Types checking every bar before I let it go
