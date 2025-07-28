@@ -27,7 +27,7 @@ mediaTypes:
   - "text"
   - "audio"
 coverImage:
-  url: "./images/water_cycle_diagram.png"
+  url: "./images/water_cycle.jpeg"
   alt: "Colorful illustration of the water cycle showing evaporation from oceans, condensation in clouds, precipitation as rain and snow, and collection in rivers and lakes"
   caption: "The four stages of the water cycle"
 coverMedia:

@@ -25,7 +25,7 @@ mediaTypes:
   - "text"
   - "audio"
 coverImage:
-  url: "./images/genetics_DNA_helix.png"
+  url: "./images/how_genetics_works_for_me-2.png"
   alt: "Colorful DNA double helix with family silhouettes showing genetic inheritance from parents to children"
   caption: "Genetics inheritance visualization"
 coverMedia:

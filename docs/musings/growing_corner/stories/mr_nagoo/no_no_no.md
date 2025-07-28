@@ -20,7 +20,7 @@ tags:
   - friendship
 mediaTypes:
   - text
-coverImage: images/cover.png
+coverImage: images/cover-2.png
 ---
 
 Mr. Nagoo says "No, no, no!"

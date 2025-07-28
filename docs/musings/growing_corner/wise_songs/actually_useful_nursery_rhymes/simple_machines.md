@@ -17,7 +17,7 @@ mediaTypes:
   - "text"
   - "audio"
 coverImage:
-  url: "./images/wheels_on_the_bus-2.png"
+  url: "./images/simple_machines-2.png"
   alt: "A playful illustration showing children experimenting with colorful simple machines - levers, pulleys, and inclined planes - in a classroom setting with physics principles visualized as glowing symbols around them"
   caption: "Generated illustration"
 coverMedia:

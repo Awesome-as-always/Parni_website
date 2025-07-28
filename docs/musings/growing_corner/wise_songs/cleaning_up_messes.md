@@ -18,7 +18,7 @@ tags:
 mediaTypes:
   - "text"
 coverImage:
-  url: "./images/cleaning_up_messes.jpeg"
+  url: "./images/cleaning_up_messes-2.jpeg"
   alt: "A child learning to clean up spilled milk, showing both the mess and the cleanup process with a positive attitude"
   caption: "Generated illustration"
 coverMedia:

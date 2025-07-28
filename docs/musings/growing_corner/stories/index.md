@@ -1,7 +1,7 @@
 ---
 title: Stories from the Growing Corner
 description: A collection of stories and reflections for growth and learning.
-coverImage: images/cover.png
+coverImage: images/cover-1.png
 ---
 
 

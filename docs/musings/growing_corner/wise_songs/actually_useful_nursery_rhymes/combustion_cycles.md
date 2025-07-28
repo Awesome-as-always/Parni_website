@@ -18,7 +18,7 @@ mediaTypes:
   - "text"
   - "audio"
 coverImage:
-  url: "./images/wheels_on_the_bus-1.png"
+  url: "./images/combustion.png"
   alt: "A fantastical atomic 'bus' where protons and neutrons sit like cheerful passengers, connected by glowing strong force 'seatbelts', while electron clouds zoom around them like ethereal wheels, leaving quantum probability trails in their wake"
   caption: "Generated illustration"
 coverMedia:

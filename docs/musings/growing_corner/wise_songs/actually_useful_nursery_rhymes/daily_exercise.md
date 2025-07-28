@@ -58,7 +58,7 @@ shareBlurbs:
 hide:
   - navigation
   - toc
-coverImage: images/cover.png
+coverImage: images/daily_exercise.png
 ---
 
 Jack be nimble, Jack be quick,

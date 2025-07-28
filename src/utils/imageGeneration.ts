@@ -488,14 +488,29 @@ class GeminiImageGenerator {
         }
       }
 
-      console.log(`\nSummary for ${target}:`);
-      console.log(`Total files processed: ${allFiles.length}`);
-      console.log(`Total image tasks found: ${allTasks.length}`);
-      console.log(`Would generate ${mergedOptions.numImages} variations per image`);
-      console.log(`Total images that would be generated: ${allTasks.length * mergedOptions.numImages!}`);
-      
-      if (dryRun) {
-        console.log("\n[DRY RUN] No images will be generated. Run without --dry-run to generate images.");
+      // Only show summary if there are tasks to report
+      if (allTasks.length > 0) {
+        console.log(`\n📊 Summary for ${target}:`);
+        console.log(`📁 Files processed: ${allFiles.length}`);
+        console.log(`🎯 Image tasks found: ${allTasks.length}`);
+        
+        // Categorize tasks
+        const frontmatterTasks = allTasks.filter(task => task.context.startsWith('Frontmatter coverImage:'));
+        const contentTasks = allTasks.filter(task => !task.context.startsWith('Frontmatter coverImage:'));
+        
+        if (frontmatterTasks.length > 0) {
+          console.log(`   └─ 🖼️  Frontmatter coverImage tasks: ${frontmatterTasks.length}`);
+        }
+        if (contentTasks.length > 0) {
+          console.log(`   └─ 📝 Content image tasks: ${contentTasks.length}`);
+        }
+        
+        console.log(`🎨 Images per task: ${mergedOptions.numImages} variations`);
+        console.log(`📈 Total images to generate: ${allTasks.length * mergedOptions.numImages!}`);
+        
+        if (dryRun) {
+          console.log("\n[DRY RUN] No images will be generated. Run without --dry-run to generate images.");
+        }
       }
     } catch (error) {
       console.error(`Error processing ${target}:`, error);
