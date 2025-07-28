@@ -26,8 +26,8 @@ mediaTypes:
   - "text"
   - "audio"
 coverImage:
-  url: "./images/human_body_diagram.png"
-  alt: "Colorful illustration of a child showing different body parts labeled with educational text about their functions"
+  url: "./images/head_shoulders_body_song.png"
+  alt: "Colorful illustration of children moving their arms and legs"
   caption: "Learning about our amazing human body"
 coverMedia:
   - type: "sound"

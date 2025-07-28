@@ -120,7 +120,7 @@ This interplay of mutual forces explains why love and hate fuel each other in cy
 
 Modern American politics provides a stark illustration of how love can foster hate. As bonds within "red" and "blue" communities deepen, so does animosity toward the other side. Shared values, media, and social ties unify each group so intensely that the other side becomes not just different, but fundamentally threatening. The love within each group fuels their disdain for the other.
 
-![A powerful visualization of how strong bonds within groups create divisions between them, showing interconnected communities with both attractive and repulsive forces]()
+![A powerful visualization of how strong bonds within groups create divisions between them, showing interconnected communities with both attractive and repulsive forces](images/a_beautiful_abstract_visualization_showing_love_an-2.png)
 
 This pattern goes beyond politics. When we form strong bonds with certain groups or individuals, we often create boundaries with others. The Civil Rights Movement, for example, gained power through deep internal solidarity, which also clarified distinctions between allies and opponents. Religious communities often experience the same phenomenon: the stronger the internal faith, the more "outsiders" may be viewed as threats.
 
@@ -138,7 +138,7 @@ Even in technology and business, shared opposition creates unity. Cryptocurrency
 
 We often hear that "hate is bad" and "love is good," yet these labels lack universality. What is universal is existence. If something doesn't exist, it doesn't matter. Therefore, the goal of existence isn't to eliminate love or hate but to understand and harness these forces in ways that foster constructive coexistence.
 
-![A harmonious visualization showing how opposing forces can be channeled constructively, with elements of conflict and unity balanced in a dynamic equilibrium]()
+![A harmonious visualization showing how opposing forces can be channeled constructively, with elements of conflict and unity balanced in a dynamic equilibrium](a_powerful_visualization_of_how_strong_bonds_withi-2)
 
 A better understanding of these dynamics enables us to:
 

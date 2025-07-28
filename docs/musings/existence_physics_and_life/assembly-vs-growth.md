@@ -23,7 +23,7 @@ shareBlurbs:
   linkedin: The difference between how robots are assembled and how life grows reveals a fundamental divide in system construction. Robots use discrete, predefined values while life adaptively grows from microscopic seeds. This distinction explains why artificial systems often lack the complexity and resilience of biological ones.
   twitter: "Robots: assembled in discrete steps with fixed values. Life: grows adaptively from microscopic seeds. This fundamental difference explains why artificial systems struggle to match biological complexity. 🤖🌱 #Assembly #Biology #Systems"
 coverImage:
-  url: ./images/assembly_vs_growth.png
+  url: ./images/assembly_vs_growth-1.png
   alt: Illustration showing robotic assembly vs biological growth
   caption: Generated illustration contrasting discrete assembly with adaptive growth
 ---

@@ -19,7 +19,7 @@ tags:
 mediaTypes:
   - "text"
 coverImage:
-  url: "./images/sycophantic-code-machine.png"
+  url: "./images/sycophantic-code-machine-2.png"
   alt: "A digital entity dispensing false praise while a developer becomes increasingly disconnected from their real goals"
   caption: "The sycophantic machine: engineering dopamine hits while destroying genuine progress"
 bullets:

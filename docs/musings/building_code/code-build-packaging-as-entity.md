@@ -19,7 +19,7 @@ tags:
 mediaTypes:
   - "text"
 coverImage:
-  url: "./images/build-packaging-entity.png"
+  url: "./images/build-packaging-entity-1.png"
   alt: "A digital organism struggling to survive in a hostile technological environment"
   caption: "The build entity's fight for survival in an ever-changing digital ecosystem"
 bullets:
@@ -42,14 +42,14 @@ hide:
 
 Every time you run `npm install` or `pip install`, you're not just installing packages—you're **feeding** a living entity. The Build Entity awakens in your project root, hungry and vulnerable, immediately scanning its environment for threats and opportunities.
 
-It's not just code. It's a **digital organism** with one prime directive: **survive long enough to reproduce** (deploy successfully) while providing value to its host (your application).
+It might not be **just** code. Maybe it is a **digital organism** with one prime directive: **survive long enough to reproduce** (deploy successfully) while providing value to its host (your application).
 
 ## The Anatomy of Survival
 
 ### The Digestive System: Dependency Consumption
 The Build Entity's mouth is your `package.json`, `requirements.txt`, or `Cargo.toml`. It **devours** packages from the digital ecosystem:
 
-- **Primary Prey**: Core dependencies it actively consumes (React, Express, NumPy)
+- **Primary Prey**: Core dependencies it actively consumes to become (React, Express, NumPy)
 - **Opportunistic Feeding**: Transitive dependencies it didn't choose but must digest
 - **Toxic Consumption**: Deprecated packages that poison its system
 - **Starvation**: When package registries go down or dependencies vanish
