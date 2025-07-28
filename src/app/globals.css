@@ -1824,6 +1824,14 @@ body {
   color: #9ca3af;
 }
 
+/* Text clamp utilities for new view types */
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 /* Remove old TOC popup styles */
 .toc-popup,
 .toc-popup[data-state="open"],

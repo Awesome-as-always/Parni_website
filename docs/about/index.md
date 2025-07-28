@@ -33,6 +33,8 @@ shareBlurbs:
 hide:
   - "navigation"
   - "toc"
+defaultViewType: "cards"
+
 ---
 
 Who is Ian? 

@@ -116,6 +116,13 @@ weight: 1                             # Custom ordering weight
 # Special rendering instructions
 render_as: "default" # Options: "default", "chat", etc.
 
+# Collection Display Settings (for index.md files in folders)
+defaultViewType: "cards" # Default view for collection items: "cards", "list", "icons"
+allowedViewTypes: # Which view types to enable (if not specified, no view selector shown)
+  - "cards"
+  - "list"
+  - "icons"
+
 # Additional metadata as needed
 metadata:
   key1: "value1"

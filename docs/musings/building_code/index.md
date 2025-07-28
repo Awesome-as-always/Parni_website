@@ -33,6 +33,11 @@ shareBlurbs:
   instagram: "🚀 Software development revolution: AI-powered coding, death of SaaS, rise of bespoke solutions. The future is here."
 hide:
   - "toc"
+defaultViewType: "icons"
+allowedViewTypes:
+  - "cards"
+  - "list" 
+  - "icons"
 ---
 
 # Building Code: Modern Software Development Approaches

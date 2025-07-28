@@ -3,9 +3,10 @@ import { Post } from '@/lib/content';
 import { CombinedItem } from '@/lib/content/collectionUtils';
 import { CoverImage } from '@/lib/imageUtils';
 import { CoverMedia } from '@/lib/mediaUtils';
+import { ViewType } from './ViewTypeSelector';
 import Breadcrumb from './Breadcrumb';
 import SafeHTML from './SafeHTML';
-import CardGrid from './CardGrid';
+import CollectionViewWrapper from './CollectionViewWrapper';
 import Media from './media/Media';
 import { DEFAULT_IMAGES } from '@/lib/constants';
 import { MediaResolver } from '@/lib/utils/mediaResolver';
@@ -23,6 +24,8 @@ interface CollectionDisplayProps {
   section: string; // Current section context (e.g., for image resolution)
   breadcrumbPath: BreadcrumbItem[]; // Path for the Breadcrumb component
   defaultImage?: string; // Default image for grid items (optional, defaults to collection default)
+  defaultViewType?: ViewType; // Default view type for the collection
+  allowedViewTypes?: ViewType[]; // Which view types are allowed for this collection
   getImagePath: (
     imageSource: CoverImage | string | null | undefined,
     fallbackImage: string | null | undefined,
@@ -37,6 +40,8 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
   section,
   breadcrumbPath,
   defaultImage = DEFAULT_IMAGES.collection, // Provide a default
+  defaultViewType = 'cards',
+  allowedViewTypes,
   getImagePath
 }) => {
   // Check if this is an index post and if it has actual content
@@ -150,23 +155,23 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
         </div>
       )}
 
-      {/* Render Card Grid with consistent spacing */}
+      {/* Render Collection Items with View Switching */}
       <div className={`mt-${hasIndexContent ? '8' : '0'}`}>
-        {items.length > 0 ? (
-          <div className={`flex justify-center ${items.length === 1 ? 'max-w-[300px] mx-auto' : ''}`}>
-            <CardGrid
-              items={items}
-              section={section}
-              getImagePath={getImagePath}
-              defaultImage={defaultImage}
-            />
-          </div>
-        ) : (
-          // Optional: Render a message if there are no items to display
-          <div className="text-center text-gray-600 dark:text-gray-300 mt-8">
-            No items found in this collection.
-          </div>
-        )}
+        <CollectionViewWrapper
+          items={items}
+          section={section}
+          defaultViewType={defaultViewType}
+          allowedViewTypes={allowedViewTypes}
+          defaultImage={defaultImage}
+          itemImagePaths={items.reduce((acc, item) => {
+            const fullSlug = 'posts' in item ? item.fullSlug : item.slug;
+            const coverImage = 'posts' in item ? item.indexPost?.metadata?.coverImage : item.metadata?.coverImage;
+            const fallbackImage = 'posts' in item ? item.indexPost?.metadata?.image : item.metadata?.image;
+            const imageSlug = 'posts' in item ? `${item.fullSlug}/index` : item.slug;
+            acc[fullSlug] = getImagePath(coverImage, fallbackImage || defaultImage, section, imageSlug);
+            return acc;
+          }, {} as Record<string, string>)}
+        />
       </div>
     </div>
   );

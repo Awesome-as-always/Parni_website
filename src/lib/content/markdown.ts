@@ -91,6 +91,8 @@ export interface PostMetadata {
   hide?: string[];
   displayStyle?: string;
   render_as?: 'normal' | 'chat';
+  defaultViewType?: 'cards' | 'list' | 'icons';
+  allowedViewTypes?: ('cards' | 'list' | 'icons')[];
   storyConfig?: Partial<StoryConfig>;
   // Home page specific fields
   features?: Array<{

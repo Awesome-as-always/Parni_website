@@ -1,6 +1,4 @@
 import { notFound } from 'next/navigation';
-import { getCachedPostBySlug, getCachedChildPosts, getCachedSections, Post } from '@/lib/content';
-import { generateSlug } from '@/lib/content/slugs';
 import type { Metadata, ResolvingMetadata } from 'next';
 import { loadConfig } from '@/lib/content/resolver';
 import { DEFAULT_IMAGES } from '@/lib/constants';
@@ -8,8 +6,8 @@ import PostComponent from '@/components/PostComponent';
 import FloatingShareButton from '@/components/FloatingShareButton';
 import Breadcrumb from '@/components/Breadcrumb';
 import { resolveImagePath } from '@/lib/imageUtils';
-import { prepareGridItems, CombinedItem } from '@/lib/content/collectionUtils';
 import CollectionDisplay from '@/components/CollectionDisplay';
+import { prepareCollectionRenderData } from '@/lib/content/collectionRenderer';
 
 export const revalidate = 3600;
 
@@ -20,14 +18,7 @@ interface PageProps {
   };
 }
 
-async function getPostFromParams(params: PageProps['params']): Promise<Post | null> {
-  const { section, slug } = params;
-  const relativePath = [section, ...slug].join('/');
-  const fullSlug = generateSlug(relativePath);
-  
-  // Use the cached version to prevent duplicate processing
-  return await getCachedPostBySlug(fullSlug);
-}
+// This function is now handled by the unified collection renderer
 
 export async function generateStaticParams() {
   return [];
@@ -37,86 +28,51 @@ export default async function Page({ params }: PageProps) {
   const resolvedParams = await params;
   const { section, slug } = resolvedParams;
   
-  const post = await getPostFromParams(resolvedParams);
-
-  if (!post) {
+  // Use unified collection renderer
+  const renderData = await prepareCollectionRenderData(section, slug);
+  
+  if (!renderData.indexPost) {
     notFound();
   }
 
-  let renderAsCollection = post.isIndex;
+  // Get view configuration from index post frontmatter
+  const defaultViewType = renderData.indexPost?.metadata?.defaultViewType || 'cards';
+  const allowedViewTypes = renderData.indexPost?.metadata?.allowedViewTypes;
 
-  let allItems: CombinedItem[] = [];
-  if (renderAsCollection) {
-    const childPosts = await getCachedChildPosts(post.slug);
-    const scopeSlug = post.slug.replace(/\/index$/, '');
-    const getAllNestedPosts = async (posts: Post[]): Promise<Post[]> => {
-      const allPosts: Post[] = [];
-      for (const post of posts) {
-        allPosts.push(post);
-        if (post.isIndex || post.childSlugs?.length > 0) {
-          const nestedPosts = await getCachedChildPosts(post.slug);
-          allPosts.push(...await getAllNestedPosts(nestedPosts));
-        }
-      }
-      return allPosts;
-    };
-    const allNestedPosts = await getAllNestedPosts(childPosts);
-    allItems = await prepareGridItems(allNestedPosts, scopeSlug);
-  }
-
-  const sections = await getCachedSections();
-  const sectionInfo = sections.find(s => s.id === section);
-  const sectionName = sectionInfo?.name || section.charAt(0).toUpperCase() + section.slice(1);
-
-  let breadcrumbPath = [{ name: sectionName, href: `/${section}` }];
-
-  let currentPath = `/${section}`;
-  for (let i = 0; i < slug.length - 1; i++) {
-    const segment = slug[i];
-    currentPath += `/${segment}`;
-    const segmentName = segment.replace(/[-_]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-    breadcrumbPath.push({ name: segmentName, href: currentPath });
-  }
-
-  const finalHref = typeof post.path === 'string' && post.path 
-                    ? post.path 
-                    : `${currentPath}/${slug[slug.length - 1]}`;
-  breadcrumbPath.push({ name: post.metadata.title, href: finalHref });
-
-  // Get site config for structured data
-  const config = loadConfig();
   return (
     <>
-      {renderAsCollection ? (
+      {renderData.isCollection ? (
         <CollectionDisplay
-          indexPost={post}
-          items={allItems}
-          section={section}
-          breadcrumbPath={breadcrumbPath}
+          indexPost={renderData.indexPost}
+          items={renderData.items}
+          section={renderData.section}
+          breadcrumbPath={renderData.breadcrumbPath}
+          defaultViewType={defaultViewType as any}
+          allowedViewTypes={allowedViewTypes as any}
           getImagePath={resolveImagePath}
         />
       ) : (
         <>
           <div className="breadcrumb-container">
-            <Breadcrumb path={breadcrumbPath} />
+            <Breadcrumb path={renderData.breadcrumbPath} />
           </div>
           <div className="max-w-[1600px] mx-auto px-1 sm:px-6 py-4">
-            <PostComponent post={post} />
+            <PostComponent post={renderData.indexPost} />
           </div>
         </>
       )}
       <FloatingShareButton
-        title={post.metadata.title}
-        description={post.metadata.description || post.excerpt || ''}
-        tags={post.metadata.tags || []}
-        shareBlurbs={post.metadata.shareBlurbs}
+        title={renderData.indexPost.metadata.title}
+        description={renderData.indexPost.metadata.description || renderData.indexPost.excerpt || ''}
+        tags={renderData.indexPost.metadata.tags || []}
+        shareBlurbs={renderData.indexPost.metadata.shareBlurbs}
         isAlwaysVisible={false}
-        isCollection={renderAsCollection}
-        fullContent={post.content || ''}
-        htmlContent={post.html || ''}
-        coverImage={typeof post.metadata.coverImage === 'string' 
-          ? post.metadata.coverImage 
-          : post.metadata.coverImage?.url || ''}
+        isCollection={renderData.isCollection}
+        fullContent={renderData.indexPost.content || ''}
+        htmlContent={renderData.indexPost.html || ''}
+        coverImage={typeof renderData.indexPost.metadata.coverImage === 'string' 
+          ? renderData.indexPost.metadata.coverImage 
+          : renderData.indexPost.metadata.coverImage?.url || ''}
       />
     </>
   );
@@ -128,7 +84,9 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const resolvedParams = await params;
   
-  const post = await getPostFromParams(resolvedParams);
+  const { section, slug } = resolvedParams;
+  const renderData = await prepareCollectionRenderData(section, slug);
+  const post = renderData.indexPost;
 
   if (!post) {
     return {

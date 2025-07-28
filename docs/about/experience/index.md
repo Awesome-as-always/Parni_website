@@ -37,9 +37,6 @@ shareBlurbs:
     spans from leading AI/ML initiatives at Roche to founding Make Truth Matter Again,
     always aiming to create positive change through technology.
 
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: >-
     Leading AI/ML at Roche, pioneering GenAI adoption, and fighting disinformation
     through Make Truth Matter Again. #Innovation #AI #SocialImpact

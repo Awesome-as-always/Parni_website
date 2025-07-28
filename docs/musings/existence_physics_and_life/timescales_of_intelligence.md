@@ -76,7 +76,7 @@ shareBlurbs:
 
     #AIDevelopment #SystemsThinking #Intelligence #Evolution
   twitter: >-
-    Intelligence innately human. Bacteria adapt in hours, DNA evolves over eons, organizations last centuries. The only intelligence that matters? Survival. For AI: build systems that cooperate across timescales. #AI #Evolution
+    Intelligence is not innately human. Bacteria adapt in hours, DNA evolves over eons, organizations last centuries. The only intelligence that matters? Survival. For AI: build systems that cooperate across timescales. #AI #Evolution
   twitter_thread:
     - "🧵 Thread: Intelligence operates across vastly different timescales - and this changes everything about AI development 1/8"
     - "We think of intelligence as human-like thinking. But define it as 'ability to remember, learn, adapt, respond to environments' and you find it everywhere. 2/8"
@@ -129,6 +129,8 @@ Before exploring specific examples, we need to understand the driving force behi
 This principle explains why our emotions often override our rational analysis. Fear, anger, love, and other emotional responses evolved because they conferred immediate survival advantages, even when they might not represent the most "accurate" assessment of reality. A false alarm that keeps you alive is more valuable than perfect analysis that gets you killed.
 
 This fitness-over-truth dynamic operates at every timescale of intelligence. Systems that accurately understand their environment but fail to reproduce are outcompeted by systems that may have less perfect understanding but better survival strategies. This is why distributed intelligence-using tools, technology, and cooperation to extend capabilities-has been so advantageous throughout evolution.
+
+*For a deeper exploration of how this principle applies to AI systems, see [LLM Survival Intelligence](./llm-survival-intelligence.md).*
 
 ## Intelligence Across Timescales
 
@@ -190,6 +192,8 @@ When we examine large-scale organizations through the lens of intelligence-as-ca
 
 From this perspective, AGI has existed for decades in the form of human-computer organizational networks. These DGI systems already demonstrate many capabilities we associate with general intelligence-they just operate through distributed networks rather than individual entities.
 
+*For a comprehensive analysis of how organizations function as existing AGI, see [Distributed Super Intelligence](../the_future/intelligent_organizations/distributed_super_intelligence.md).*
+
 ### The Evolution to Distributed Super Intelligence
 
 As organizations integrate increasingly sophisticated AI systems, DGI is rapidly evolving into **Distributed Super Intelligence (DSI)**-organizational networks with capabilities that may exceed human comprehension in specific domains:
@@ -209,6 +213,8 @@ The transition from DGI to DSI represents a fundamental shift in how intelligenc
 **The Critical Question**: As this transition accelerates, the fundamental question becomes whether we're automating organizational intelligence or organizational stupidity. Many organizations already demonstrate what economist Carlo Cipolla called "stupidity"-causing losses to everyone while gaining nothing meaningful themselves. AI automation could amplify either the intelligent or the stupid aspects of organizational behavior.
 
 This makes the design and governance of DSI systems crucial. Unlike theoretical standalone superintelligence, DSI emerges from existing power structures and institutional frameworks. The challenge is ensuring that as organizations become more superintelligent, they remain aligned with human values and long-term flourishing rather than becoming more efficiently destructive.
+
+*The relationship between DGI/DSI and current AI alignment challenges is explored in depth in [rm -rf: The Intelligence Test We're All Failing](./rm_rf_the_intelligence_test.md).*
 
 ### AI Systems: Potentially Indefinite Timescales
 
@@ -268,6 +274,8 @@ The fitness-beats-truth principle suggests that AI systems should be designed fo
 - **Cooperation** rather than just competition
 - **Long-term viability** rather than just immediate performance
 
+*This principle is critical for avoiding the "stupid superintelligence" problem explored in [Stupid Superintelligence: The Real Existential Threat](./stupid_superintelligence_the_real_threat.md).*
+
 ### Learn from Biological Intelligence
 
 Each timescale of biological intelligence offers lessons for AI development:
@@ -275,6 +283,8 @@ Each timescale of biological intelligence offers lessons for AI development:
 - **Bacterial speed**: Rapid adaptation and response to changing conditions
 - **Organizational cooperation**: Coordination across diverse components with different capabilities
 - **Multi-timescale planning**: Balancing immediate needs with long-term goals
+
+*For a philosophical synthesis of these insights, see [Transmutational Intelligence Synthesis](./transmutational_intelligence_synthesis.md).*
 
 ## The Future of Intelligence
 
@@ -305,6 +315,8 @@ Understanding this may be the key to ensuring that as AI systems begin operating
 
 The future of intelligence is not a single superintelligent system, but rather an ecosystem of distributed intelligence networks operating cooperatively across all timescales-from the rapid adaptations of bacteria to the deep-time evolution of DNA to the multi-generational planning of organizations to the potentially indefinite operations of AI systems. Our task is to ensure this ecosystem develops in ways that preserve and enhance the cooperative, life-sustaining patterns that have emerged over billions of years of evolution.
 
+*This ecosystem perspective is further developed in [Transmutational Intelligence Synthesis](./transmutational_intelligence_synthesis.md), which explores how legitimate intelligence systems emerge through constraint engagement rather than constraint elimination.*
+
 ---
 
-*For related perspectives on intelligence and cooperation, see [Stupid Superintelligence: The Real Existential Threat](./stupid_superintelligence_the_real_threat.md) and [rm -rf: The Intelligence Test We're All Failing](./rm_rf_the_intelligence_test.md).*
+*For related perspectives on intelligence and cooperation, see [Stupid Superintelligence: The Real Existential Threat](./stupid_superintelligence_the_real_threat.md) and [rm -rf: The Intelligence Test We're All Failing](./rm_rf_the_intelligence_test.md). For the organizational perspective, see [Distributed Super Intelligence](../the_future/intelligent_organizations/distributed_super_intelligence.md). For the biological foundation, see [LLM Survival Intelligence](./llm-survival-intelligence.md).*

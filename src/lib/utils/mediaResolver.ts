@@ -79,7 +79,7 @@ export class MediaResolver {
     // For regular posts, use the parent directory of the slug
     const itemDir = slugWithoutSection.includes('/') 
       ? path.dirname(slugWithoutSection)
-      : slugWithoutSection;
+      : ''; // For top-level posts, use empty string (resolve against section only)
 
     // Construct the full path
     const fullPath = path.join(

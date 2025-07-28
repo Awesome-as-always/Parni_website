@@ -1,21 +1,14 @@
 import { notFound, redirect } from 'next/navigation';
 import { getCachedSectionContent, getCachedSections, Post } from '@/lib/content';
-import { getContentDirectory } from '@/lib/content/filesystem';
-import { markdownToHtml } from '@/lib/content/markdown';
 import SafeHTML from '@/components/SafeHTML';
-import ErrorBoundary from '@/components/ErrorBoundary';
-import SocialShare from '@/components/SocialShare';
-import SearchUI from '@/components/SearchUI';
 import type { Metadata, ResolvingMetadata } from 'next';
 import blogConfig from '@/lib/content/blog-config';
-import { logger } from '@/lib/logger';
 import { loadConfig } from '@/lib/content/resolver';
 import { DEFAULT_IMAGES } from '@/lib/constants';
-import Breadcrumb from '@/components/Breadcrumb';
 import FloatingShareButton from '@/components/FloatingShareButton';
-import { CoverImage, resolveImagePath } from '@/lib/imageUtils';
-import { prepareGridItems, CombinedItem } from '@/lib/content/collectionUtils';
+import { resolveImagePath } from '@/lib/imageUtils';
 import CollectionDisplay from '@/components/CollectionDisplay';
+import { prepareCollectionRenderData } from '@/lib/content/collectionRenderer';
 
 // Add static rendering with revalidation
 export const revalidate = 3600; // Revalidate content every hour
@@ -151,11 +144,10 @@ export default async function SectionPage({ params }: SectionPageProps) {
     notFound();
   }
 
-  const allPostsInSection = await getCachedSectionContent(sectionInfo.id);
-
   // Handle top-level .md file case (remains unchanged)
   const isTopLevelMd = sectionInfo.id.endsWith('.md');
   if (isTopLevelMd) {
+    const allPostsInSection = await getCachedSectionContent(sectionInfo.id);
     const baseSlug = sectionInfo.id.replace(/\.md$/, '');
     const post = allPostsInSection.find(p => p.slug === baseSlug);
     if (post) {
@@ -172,41 +164,41 @@ export default async function SectionPage({ params }: SectionPageProps) {
     }
   }
 
-  // Find the index post for this section (for potential intro content)
-  const indexPost = allPostsInSection.find(post => post.isIndex && (post.slug === section || post.slug === `${section}/index`));
+  // Use unified collection renderer
+  const renderData = await prepareCollectionRenderData(section);
+  
+  if (!renderData.indexPost) {
+    notFound();
+  }
 
-  // Prepare items for the grid using the utility
-  const allItems: CombinedItem[] = await prepareGridItems(allPostsInSection, section);
-
-  // Prepare breadcrumb path
-  const sectionDisplayName = sectionInfo.name || section.charAt(0).toUpperCase() + section.slice(1);
-  const breadcrumbPath = [{ name: sectionDisplayName, href: `/${section}` }];
+  // Get view configuration from index post frontmatter
+  const defaultViewType = renderData.indexPost?.metadata?.defaultViewType || 'cards';
+  const allowedViewTypes = renderData.indexPost?.metadata?.allowedViewTypes;
 
   return (
     <>
-      {/* Use the CollectionDisplay component - Replaces the previous JSX */}
       <CollectionDisplay
-        indexPost={indexPost}
-        items={allItems}
-        section={section}
-        breadcrumbPath={breadcrumbPath}
+        indexPost={renderData.indexPost}
+        items={renderData.items}
+        section={renderData.section}
+        breadcrumbPath={renderData.breadcrumbPath}
+        defaultViewType={defaultViewType as any}
+        allowedViewTypes={allowedViewTypes as any}
         getImagePath={resolveImagePath}
-        // defaultImage uses the component's default
       />
 
-      {/* FloatingShareButton remains outside CollectionDisplay */}
       <FloatingShareButton
-        title={indexPost?.metadata?.title || sectionDisplayName}
-        description={indexPost?.metadata?.description || ''}
-        tags={indexPost?.metadata?.tags || []}
-        shareBlurbs={indexPost?.metadata?.shareBlurbs || {}}
+        title={renderData.indexPost?.metadata?.title || renderData.breadcrumbPath[0]?.name}
+        description={renderData.indexPost?.metadata?.description || ''}
+        tags={renderData.indexPost?.metadata?.tags || []}
+        shareBlurbs={renderData.indexPost?.metadata?.shareBlurbs || {}}
         isAlwaysVisible={false}
-        isCollection={true}
-        fullContent={indexPost?.content || ''}
-        htmlContent={indexPost?.html || ''}
-        coverImage={typeof indexPost?.metadata?.coverImage === 'string' 
-          ? indexPost?.metadata?.coverImage 
-          : indexPost?.metadata?.coverImage?.url || ''}
+        isCollection={renderData.isCollection}
+        fullContent={renderData.indexPost?.content || ''}
+        htmlContent={renderData.indexPost?.html || ''}
+        coverImage={typeof renderData.indexPost?.metadata?.coverImage === 'string' 
+          ? renderData.indexPost?.metadata?.coverImage 
+          : renderData.indexPost?.metadata?.coverImage?.url || ''}
       />
     </>
   );

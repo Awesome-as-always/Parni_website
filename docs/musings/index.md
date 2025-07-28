@@ -46,6 +46,8 @@ tags:
   - future
   - markets
   - existence
+defaultViewType: cards
+allowedViewTypes: [cards, list, icons]
 ---
 
 Some thoughts, allegories, and [Gedanken experiments](https://en.wikipedia.org/wiki/Thought_experiment) on important subjects.

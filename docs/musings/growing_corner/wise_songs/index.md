@@ -27,6 +27,12 @@ coverMedia:
 hide:
   - navigation
   - toc
+
+defaultViewType: "list" # Default view for collection items: "cards", "list", "icons"
+allowedViewTypes: # Which view types to enable (if not specified, no view selector shown)
+  - "cards"
+  - "list"
+  - "icons"
 ---
 
 
