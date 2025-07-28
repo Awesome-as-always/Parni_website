@@ -27,7 +27,7 @@ mediaTypes:
   - "text"
   - "audio"
 coverImage:
-  url: "./images/black_hole_accretion_disk.png"
+  url: "./images/cosmic_door.jpeg"
   alt: "Stunning visualization of a black hole with its glowing accretion disk, showing the warping of spacetime around the event horizon"
   caption: "The cosmic door where spacetime curves to infinity"
 coverMedia:
