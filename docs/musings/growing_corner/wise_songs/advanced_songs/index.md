@@ -30,3 +30,9 @@ hide:
 ---
 
 Welcome to **Advanced Songs** - a unique collection where sophisticated scientific concepts, advanced mathematics, and complex theoretical frameworks are transformed into musical poetry.
+
+## Current Songs
+
+**Flow Type** - Type theory and computational mathematics through hip-hop flow  
+**Truth Transcends** - Gödel's incompleteness theorems and the limits of formal systems  
+**Cosmic Door** - General relativity, black holes, and the mathematical beauty of spacetime
