@@ -53,6 +53,7 @@ Unlike our foundational wise songs that teach basic concepts to children, these 
 
 Our advanced songs journey through:
 - **Theoretical Physics**: General relativity, quantum mechanics, cosmology
+- **Computer Science**: Type theory, formal verification, computational mathematics
 - **Advanced Mathematics**: Complex equations, geometric concepts, abstract mathematics
 - **Cutting-Edge Science**: Latest discoveries and theoretical frameworks
 - **Philosophical Questions**: Deep inquiries arising from scientific exploration
