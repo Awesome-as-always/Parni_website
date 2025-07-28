@@ -50,6 +50,14 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ path }) => {
     path[path.length - 1]
   ];
 
+  // Handle keyboard navigation for links
+  const handleKeyDown = (event: React.KeyboardEvent, href: string) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      window.location.href = href;
+    }
+  };
+
   return (
     <nav aria-label="Breadcrumb" className="breadcrumb-nav text-sm font-medium text-gray-500 dark:text-gray-400">
       <ol className="list-none p-0 inline-flex space-x-2 flex-wrap"> {/* Added flex-wrap for responsiveness */}
@@ -87,8 +95,20 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ path }) => {
                 // Render as a link only if it's not the last item AND href is a non-empty string
                 <Link
                   href={item.href} // We know item.href is a string here
-                  className="hover:text-gray-700 dark:hover:text-gray-300 capitalize truncate"
+                  className={`
+                    hover:text-gray-700 dark:hover:text-gray-300 
+                    focus:text-gray-700 dark:focus:text-gray-300
+                    focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50
+                    focus:bg-blue-50 dark:focus:bg-gray-700
+                    capitalize truncate rounded px-1 py-0.5 -mx-1 -my-0.5
+                    transition-all duration-200
+                    touch-manipulation
+                  `}
                   title={item.name}
+                  tabIndex={0}
+                  role="link"
+                  aria-label={`Navigate to ${item.name}`}
+                  onKeyDown={(e) => handleKeyDown(e, item.href!)}
                 >
                   {displayName}
                 </Link>

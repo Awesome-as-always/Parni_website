@@ -428,6 +428,36 @@ main:has(.breadcrumb-container) {
   .breadcrumb-nav {
     padding: 0 0.75rem;
   }
+
+  /* Enhanced focus styles for mobile breadcrumb navigation */
+  .breadcrumb-nav a:focus {
+    outline: 2px solid #3b82f6 !important;
+    outline-offset: 2px !important;
+    background-color: rgba(59, 130, 246, 0.1) !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .dark .breadcrumb-nav a:focus {
+    background-color: rgba(59, 130, 246, 0.2) !important;
+    color: #e5e7eb !important;
+  }
+
+  /* Ensure touch targets are large enough on mobile */
+  .breadcrumb-nav a {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    margin: -8px -12px !important;
+    border-radius: 6px !important;
+    touch-action: manipulation !important;
+  }
+
+  /* Improve spacing between breadcrumb items on mobile */
+  .breadcrumb-nav ol li {
+    margin: 0 2px !important;
+  }
   
   /* Make post titles smaller on mobile */
   h1.text-3xl, h1.text-4xl {
@@ -2711,5 +2741,50 @@ body.menu-open {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Apply this at the top level of the CSS for global styles */
+
+/* Enhanced keyboard navigation and focus management */
+*:focus {
+  outline: none;
+}
+
+/* Visible focus indicators for keyboard navigation */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Enhanced focus styles for mobile devices */
+@media (max-width: 768px) {
+  /* More prominent focus indicators on mobile */
+  a:focus,
+  button:focus,
+  input:focus,
+  textarea:focus,
+  select:focus,
+  [tabindex]:focus {
+    outline: 2px solid #3b82f6 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+  }
+
+  /* Ensure minimum touch target sizes */
+  a, button, input, textarea, select, [tabindex] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improve touch action for better mobile interaction */
+  a, button, [role="button"], [tabindex] {
+    touch-action: manipulation;
+  }
 }
 

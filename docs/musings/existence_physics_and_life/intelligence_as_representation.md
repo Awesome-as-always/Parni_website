@@ -1,8 +1,8 @@
 ---
 title: "Intelligence as Representation: Life's Tool for Future Existence"
-date: 2025-01-20
+date: 2025-07-20
 description: Intelligence is fundamentally the ability to represent - past, present, and future. The more sophisticated the representation, the greater the intelligence. This capacity enables life to exist into the future, making intelligence the primary tool of existence itself.
-draft: false
+draft: true
 contentType: article
 categories:
   - AI
@@ -93,7 +93,7 @@ shareBlurbs:
     - "🤖 For AI: The most advanced systems might be those that can represent themselves and their goals with DNA-like efficiency - simple yet completely general. 7/8"
     - "This reframes everything. Intelligence isn't computational power - it's representational sophistication. The future belongs to systems that can represent the future. 8/8"
 coverImage:
-  url: ./images/intelligence_as_representation.png
+  url: ./images/intelligence_as_representation-1.png
   alt: Illustration showing layers of representation from DNA to consciousness
   caption: Intelligence as the ability to represent across time
 ---
