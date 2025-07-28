@@ -681,69 +681,132 @@ const SocialShare = ({
     };
   }, [isMobile, isExpanded, portalContainer]);
 
-  const handleCopyLink = (e: React.MouseEvent) => {
+  const handleCopyLink = async (e: React.MouseEvent) => {
     // Restrict event handling to this component only
     e.preventDefault();
     
-    if (navigator.clipboard && currentUrl) {
-      // Check if document is focused to avoid clipboard errors
-      if (!document.hasFocus()) {
-        // Fallback: use old-fashioned approach
-        const textArea = document.createElement('textarea');
-        textArea.value = currentUrl;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-999999px';
-        textArea.style.top = '-999999px';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        
-        try {
-          document.execCommand('copy');
-          toast.success(`Link copied!`, {
-            position: 'top-center',
-          });
-          setTooltipText(`Link copied!`);
-          setShowTooltip(true);
-          setTimeout(() => setShowTooltip(false), 2000);
-        } catch (err) {
-          console.error('Failed to copy link: ', err);
-          toast.error('Failed to copy link');
-        } finally {
-          document.body.removeChild(textArea);
-        }
-        return;
-      }
-      
-      navigator.clipboard.writeText(currentUrl)
-        .then(() => {
-          toast.success(`Link copied!`, {
-            position: 'top-center',
-          });
-      setTooltipText(`Link copied!`);
-      setShowTooltip(true);
-      setTimeout(() => setShowTooltip(false), 2000);
-        })
-        .catch(err => {
-          console.error('Failed to copy link: ', err);
-          toast.error('Failed to copy link');
+    if (!currentUrl) {
+      toast.error('No URL to copy');
+      return;
+    }
+
+    // Try modern clipboard API first
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        toast.success(`Link copied!`, {
+          position: 'top-center',
         });
+        setTooltipText(`Link copied!`);
+        setShowTooltip(true);
+        setTimeout(() => setShowTooltip(false), 2000);
+        return;
+      } catch (err) {
+        console.warn('Clipboard API failed, trying fallback:', err);
+        // Continue to fallback approach
+      }
+    }
+
+    // Fallback approach for mobile or when clipboard API fails
+    const textArea = document.createElement('textarea');
+    textArea.value = currentUrl;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    textArea.style.top = '-999999px';
+    textArea.setAttribute('readonly', '');
+    document.body.appendChild(textArea);
+    
+    try {
+      textArea.focus();
+      textArea.select();
+      textArea.setSelectionRange(0, 99999); // For mobile devices
+      
+      const successful = document.execCommand('copy');
+      if (successful) {
+        toast.success(`Link copied!`, {
+          position: 'top-center',
+        });
+        setTooltipText(`Link copied!`);
+        setShowTooltip(true);
+        setTimeout(() => setShowTooltip(false), 2000);
+      } else {
+        throw new Error('Copy command failed');
+      }
+    } catch (err) {
+      console.error('Failed to copy link: ', err);
+      
+      // On mobile, show the URL in a prompt as last resort
+      if (isMobile) {
+        const userAgent = navigator.userAgent || navigator.vendor;
+        const isIOS = /iPad|iPhone|iPod/.test(userAgent);
+        const isAndroid = /android/i.test(userAgent);
+        
+        if (isIOS || isAndroid) {
+          // Show URL for manual copying on mobile
+          alert(`Please copy this link manually:\n\n${currentUrl}`);
+        } else {
+          toast.error('Failed to copy link - please copy manually from address bar');
+        }
+      } else {
+        toast.error('Failed to copy link');
+      }
+    } finally {
+      document.body.removeChild(textArea);
     }
   };
 
   // Handle native sharing via Web Share API
-  const handleNativeShare = (e: React.MouseEvent) => {
+  const handleNativeShare = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     
     if (navigator.share) {
-      navigator.share({
-        title: title,
-        text: description,
-        url: currentUrl,
-      }).catch((error) => {
-        console.log('Error sharing', error);
-      });
+      try {
+        await navigator.share({
+          title: title,
+          text: description,
+          url: currentUrl,
+        });
+        
+        // Show success feedback
+        toast.success('Shared successfully!', {
+          position: 'top-center',
+          duration: 2000
+        });
+      } catch (error: any) {
+        console.log('Native share error:', error);
+        
+        // Check if user cancelled (this shouldn't show an error)
+        if (error.name === 'AbortError') {
+          // User cancelled, no need to show error or fallback
+          return;
+        }
+        
+        // For other errors, show fallback options
+        toast.error('Native sharing failed. Showing share options...', {
+          position: 'top-center',
+          duration: 2000
+        });
+        
+        // Fall back to custom share menu
+        setIsExpanded(true);
+      }
+    } else {
+      // Native share not supported, show custom menu
+      setIsExpanded(true);
+    }
+  };
+
+  // New function to handle share button click with better mobile logic
+  const handleMainShareButtonClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    
+    // On mobile, try native share first but allow fallback to custom menu
+    if (isMobile && hasNativeShare) {
+      handleNativeShare(e);
+    } else {
+      // Desktop or mobile without native share support
+      setIsExpanded(!isExpanded);
     }
   };
 
@@ -1368,29 +1431,29 @@ const SocialShare = ({
             }}
           >
             <button
-              onClick={isAltPressed ? handleShareToAll : (hasNativeShare ? handleNativeShare : handleShareButtonClick)}
+              onClick={isAltPressed ? handleShareToAll : handleMainShareButtonClick}
               className={`
                 ${isCompact ? 'w-10 h-10' : 'w-12 h-12'} 
                 rounded-full shadow-lg
                 flex items-center justify-center
                 ${isAltPressed 
                   ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-400' 
-                  : hasNativeShare 
+                  : isMobile && hasNativeShare 
                     ? 'bg-blue-500 text-white' 
                     : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white'
                 }
                 border border-gray-200 dark:border-gray-700
                 hover:${isAltPressed 
                   ? 'from-purple-600 to-pink-600' 
-                  : hasNativeShare 
+                  : isMobile && hasNativeShare 
                     ? 'bg-blue-600' 
                     : 'bg-blue-50 dark:hover:bg-gray-700'
                 }
                 transition-all duration-300
-                ${isAltPressed ? 'animate-pulse' : 'animate-pulse'}
+                ${isAltPressed ? 'animate-pulse' : ''}
               `}
-              aria-label={isAltPressed ? "Share to all platforms at once" : hasNativeShare ? "Use browser share" : "Share content"}
-              title={isAltPressed ? "Share to all platforms - opens multiple tabs" : hasNativeShare ? "Use browser share feature" : "Share content"}
+              aria-label={isAltPressed ? "Share to all platforms at once" : isMobile && hasNativeShare ? "Share with native browser" : "Share content"}
+              title={isAltPressed ? "Share to all platforms - opens multiple tabs" : isMobile && hasNativeShare ? "Try native share first, fallback to options if needed" : "Share content"}
             >
               {isAltPressed ? (
                 <span className={`font-bold ${isCompact ? 'text-xs' : 'text-sm'}`}>ALL</span>
@@ -1499,7 +1562,7 @@ const SocialShare = ({
       onMouseLeave={() => setIsHovering(false)}
     >
       <button
-        onClick={isAltPressed ? handleShareToAll : handleShareButtonClick}
+        onClick={isAltPressed ? handleShareToAll : handleMainShareButtonClick}
         className={`
           ${isCircular 
             ? `rounded-full ${isCompact ? 'w-8 h-8' : 'w-12 h-12'} flex items-center justify-center` 
@@ -1527,6 +1590,22 @@ const SocialShare = ({
       </button>
 
       {renderMenu()}
+
+      {/* Mobile share options hint */}
+      {isMobile && hasNativeShare && !isExpanded && (
+        <div className="fixed bottom-20 right-4 z-40">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsExpanded(true);
+            }}
+            className="text-xs bg-gray-600 text-white px-2 py-1 rounded-full opacity-70 hover:opacity-100 transition-opacity"
+            title="More share options"
+          >
+            More options
+          </button>
+        </div>
+      )}
 
       {showTooltip && portalContainer && createPortal(
         <div 
