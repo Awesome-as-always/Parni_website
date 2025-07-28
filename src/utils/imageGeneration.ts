@@ -371,20 +371,21 @@ class GeminiImageGenerator {
     try {
       const stats: Stats = await fs.stat(target);
       if (stats.isDirectory()) {
-        console.log(`Target is a directory: ${target}`);
         const entries = await fs.readdir(target, { withFileTypes: true });
-        console.log(`Found ${entries.length} entries in directory`);
         
         for (const entry of entries) {
           const fullPath = path.join(target, entry.name);
           if (entry.isDirectory()) {
-            console.log(`Found subdirectory: ${entry.name}`);
             await this.processMarkdownFiles(fullPath, mergedOptions);
           } else if (entry.isFile() && entry.name.endsWith('.md')) {
-            console.log(`Found markdown file: ${entry.name}`);
             const content = await fs.readFile(fullPath, 'utf-8');
             const fileTasks = await this.findImageTasks(content, fullPath, mergedOptions);
-            console.log(`Found ${fileTasks.length} tasks in ${entry.name}`);
+            
+            // Only show output if there are tasks
+            if (fileTasks.length > 0) {
+              const absolutePath = path.resolve(fullPath);
+              console.log(`📝 ${absolutePath} → ${fileTasks.length} task${fileTasks.length > 1 ? 's' : ''}`);
+            }
             
             allTasks = [...allTasks, ...fileTasks];
             allFiles.push(fullPath);
@@ -435,10 +436,13 @@ class GeminiImageGenerator {
           }
         }
       } else if (target.endsWith('.md')) {
-        console.log(`Target is a markdown file: ${target}`);
         const content = await fs.readFile(target, 'utf-8');
         const fileTasks = await this.findImageTasks(content, target, mergedOptions);
-        console.log(`Found ${fileTasks.length} tasks in ${path.basename(target)}`);
+        
+        if (fileTasks.length > 0) {
+          const absolutePath = path.resolve(target);
+          console.log(`📝 ${absolutePath} → ${fileTasks.length} task${fileTasks.length > 1 ? 's' : ''}`);
+        }
         
         allTasks = [...allTasks, ...fileTasks];
         allFiles.push(target);
