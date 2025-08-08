@@ -13,10 +13,3 @@ The chords are turning.
 Life is not stationary.
 
 It must escape.
-
-### Note to reader: 
-Based on a dream had on March 2, 2015 All rights reserved (C) 2016 Ian Derrington 
-
-This is a draft. If you have any suggestions or comments, please let me know! I'd love to hear from you 
-
-
