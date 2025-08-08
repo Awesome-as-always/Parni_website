@@ -34,13 +34,18 @@ export class StoryGraphProcessor {
     };
   }
 
-  private generateId(): string {
-    return `sg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  private generateId(seed?: string): string {
+    // Deterministic-ish id: prefer provided seed; otherwise use created timestamp
+    if (seed && seed.length > 0) {
+      return `sg_${seed.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+    }
+    return `sg_${new Date().toISOString().replace(/[^0-9TZ]/g, '')}`;
   }
 
-  private generateElementId(type: string, name: string): string {
-    const sanitized = name.toLowerCase().replace(/[^a-z0-9]/g, '_');
-    return `${type}_${sanitized}_${Date.now()}`;
+  private generateElementId(type: string, name: string, scope?: { storyId?: string; universeId?: string }): string {
+    const sanitized = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const ns = [scope?.universeId, scope?.storyId, type].filter(Boolean).join(':');
+    return ns ? `${ns}:${sanitized}` : `${type}:${sanitized}`;
   }
 
   // Parse story content from markdown and extract elements
@@ -115,9 +120,17 @@ export class StoryGraphProcessor {
       title: `Scene ${index + 1}`,
       description: content.substring(0, 100) + (content.length > 100 ? '...' : ''),
       timestamp,
+      time: frontmatter.time,
+      eraId: frontmatter.eraId,
+      arcIds: frontmatter.arcIds,
+      chapter: frontmatter.chapter,
+      stage: frontmatter.stage,
+      beats: frontmatter.beats,
+      timelineId: frontmatter.timelineId || 'main',
       elements: [],
       relationships: [],
       narrative: content,
+      ratings: frontmatter.ratings,
       metadata: {
         index,
         wordCount: content.split(/\s+/).length,
@@ -279,7 +292,7 @@ export class StoryGraphProcessor {
 
     // Create new element
     const element: StoryElement = {
-      id: this.generateElementId(type, name),
+      id: this.generateElementId(type, name, { storyId: this.graph.metadata.storyId, universeId: this.graph.metadata.universeId }),
       name,
       type: type as any,
       metadata: {
@@ -327,17 +340,26 @@ export class StoryGraphProcessor {
     const timelineEvents: TimelineEvent[] = [];
 
     for (const scene of this.graph.scenes) {
-      if (scene.timestamp) {
+      const timestampLabel = scene.timestamp || scene.time?.abs || scene.time?.era || `Index ${scene.metadata.index}`;
+      if (timestampLabel) {
         const event: TimelineEvent = {
           id: `event_${scene.id}`,
           title: scene.title,
           description: scene.description,
-          timestamp: scene.timestamp,
+          timestamp: String(timestampLabel),
+          time: scene.time,
           duration: scene.duration,
           sceneId: scene.id,
           participants: scene.elements.filter(el => el.type === 'character').map(el => el.name),
           location: scene.location,
           significance: this.calculateSignificance(scene),
+          eraId: scene.eraId,
+          arcIds: scene.arcIds,
+          chapter: scene.chapter,
+          stage: scene.stage,
+          timelineId: scene.timelineId || 'main',
+          spoiler: scene.stage === 'back' ? true : undefined,
+          ratings: scene.ratings,
           metadata: {
             ...scene.metadata,
             elementCount: scene.elements.length,
@@ -350,12 +372,24 @@ export class StoryGraphProcessor {
     }
 
     // Sort timeline events by timestamp
-    timelineEvents.sort((a, b) => {
-      // Simple timestamp comparison - could be enhanced for different formats
-      return a.timestamp.localeCompare(b.timestamp);
-    });
+    timelineEvents.sort((a, b) => this.compareEventsByTime(a, b));
 
     this.graph.timeline = timelineEvents;
+  }
+
+  private compareEventsByTime(a: TimelineEvent, b: TimelineEvent): number {
+    // Prefer abs time; then order; then legacy timestamp string; finally index from metadata
+    const aAbs = a.time?.abs;
+    const bAbs = b.time?.abs;
+    if (aAbs && bAbs) {
+      return aAbs.localeCompare(bAbs);
+    }
+    const aOrder = a.time?.order ?? (a.metadata?.index as number | undefined);
+    const bOrder = b.time?.order ?? (b.metadata?.index as number | undefined);
+    if (typeof aOrder === 'number' && typeof bOrder === 'number') {
+      return aOrder - bOrder;
+    }
+    return a.timestamp.localeCompare(b.timestamp);
   }
 
   private calculateSignificance(scene: StoryScene): 'low' | 'medium' | 'high' | 'critical' {

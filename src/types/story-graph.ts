@@ -4,6 +4,7 @@ export interface StoryElement {
   name: string;
   type: 'character' | 'location' | 'technology' | 'concept' | 'theme';
   description?: string;
+  ratings?: Ratings;
   metadata: Record<string, any>;
   createdAt: string;
   updatedAt: string;
@@ -64,12 +65,26 @@ export interface StoryScene {
   id: string;
   title: string;
   description?: string;
-  timestamp?: string;
+  timestamp?: string; // legacy timestamp string
+  // Extended temporal fields
+  time?: {
+    abs?: string; // ISO date/time
+    era?: string; // human label
+    rel?: { after?: string; before?: string; offset?: string; simultaneousWith?: string };
+    order?: number; // tiebreaker within same parent
+  };
   location?: string;
   duration?: string;
+  eraId?: string;
+  arcIds?: string[];
+  chapter?: string;
+  stage?: 'front' | 'back';
+  beats?: Beat[];
+  timelineId?: string; // default 'main'
   elements: StoryElement[];
   relationships: StoryRelationship[];
   narrative?: string;
+  ratings?: Ratings;
   metadata: Record<string, any>;
   createdAt: string;
   updatedAt: string;
@@ -85,6 +100,8 @@ export interface StoryGraph {
     created: string;
     modified: string;
     tags?: string[];
+    universeId?: string;
+    storyId?: string;
   };
   elements: StoryElement[];
   relationships: StoryRelationship[];
@@ -96,12 +113,24 @@ export interface TimelineEvent {
   id: string;
   title: string;
   description?: string;
-  timestamp: string;
+  timestamp: string; // derived/resolved timestamp label for UI
+  time?: StoryScene['time'];
   duration?: string;
   sceneId: string;
   participants: string[];
   location?: string;
   significance?: 'low' | 'medium' | 'high' | 'critical';
+  eraId?: string;
+  arcIds?: string[];
+  chapter?: string;
+  stage?: 'front' | 'back';
+  category?: 'story' | 'history' | 'reveal' | 'twist' | 'setup' | 'payoff';
+  timelineId?: string;
+  setupIds?: string[];
+  payoffIds?: string[];
+  relatesTo?: string[];
+  spoiler?: boolean;
+  ratings?: Ratings;
   metadata: Record<string, any>;
 }
 
@@ -144,3 +173,23 @@ export interface StoryGraphAnalysis {
     role?: string;
   }>>;
 } 
+
+// New supporting types
+export interface Ratings {
+  canonStatus?: 'draft' | 'alpha' | 'beta' | 'canon' | 'deprecated';
+  narrativeStrength?: 1 | 2 | 3 | 4 | 5;
+  coherence?: 1 | 2 | 3 | 4 | 5;
+  novelty?: 1 | 2 | 3 | 4 | 5;
+  emotionalImpact?: 1 | 2 | 3 | 4 | 5;
+  readiness?: 1 | 2 | 3 | 4 | 5;
+  confidence?: 1 | 2 | 3 | 4 | 5;
+}
+
+export interface Beat {
+  id: string;
+  title: string;
+  stage?: 'front' | 'back';
+  timestamp?: string;
+  significance?: 'low' | 'medium' | 'high' | 'critical';
+  metadata?: Record<string, any>;
+}

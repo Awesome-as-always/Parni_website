@@ -26,6 +26,10 @@ const StoryGraphTimeline: React.FC<StoryGraphTimelineProps> = ({
   const [groupedTimeline, setGroupedTimeline] = useState<TimelineGroup[]>([]);
   const [viewMode, setViewMode] = useState<'timeline' | 'compact'>('timeline');
   const [filter, setFilter] = useState<'all' | 'critical' | 'high' | 'medium' | 'low'>('all');
+  const [stageFilter, setStageFilter] = useState<'all' | 'front' | 'back'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'story' | 'history' | 'reveal' | 'twist' | 'setup' | 'payoff'>('all');
+  const [timelineId, setTimelineId] = useState<string>('all');
+  const [hideSpoilers, setHideSpoilers] = useState<boolean>(true);
   const timelineRef = useRef<HTMLDivElement>(null);
 
   const groupTimelineEvents = useCallback((events: TimelineEvent[]): TimelineGroup[] => {
@@ -33,8 +37,11 @@ const StoryGraphTimeline: React.FC<StoryGraphTimelineProps> = ({
     const groups: Map<string, TimelineEvent[]> = new Map();
     
     events.forEach(event => {
-      // Extract grouping key from timestamp (e.g., "Day 1", "Era 1", etc.)
-      const groupKey = extractGroupKey(event.timestamp);
+      // Prefer Era → Arc → Chapter grouping if available; fallback to timestamp grouping
+      const eraKey = event.eraId || event.time?.era;
+      const arcKey = event.arcIds && event.arcIds.length > 0 ? event.arcIds[0] : undefined;
+      const chapterKey = event.chapter;
+      const groupKey = eraKey || arcKey || chapterKey || extractGroupKey(event.timestamp);
       if (!groups.has(groupKey)) {
         groups.set(groupKey, []);
       }
@@ -92,8 +99,14 @@ const StoryGraphTimeline: React.FC<StoryGraphTimelineProps> = ({
   };
 
   const filteredEvents = (events: TimelineEvent[]): TimelineEvent[] => {
-    if (filter === 'all') return events;
-    return events.filter(event => event.significance === filter);
+    return events.filter(event => {
+      if (filter !== 'all' && event.significance !== filter) return false;
+      if (stageFilter !== 'all' && event.stage !== stageFilter) return false;
+      if (categoryFilter !== 'all' && event.category !== categoryFilter) return false;
+      if (hideSpoilers && event.spoiler) return false;
+      if (timelineId !== 'all' && (event.timelineId || 'main') !== timelineId) return false;
+      return true;
+    });
   };
 
   const toggleGroup = (groupId: string) => {
@@ -155,6 +168,41 @@ const StoryGraphTimeline: React.FC<StoryGraphTimelineProps> = ({
             <option value="medium">Medium</option>
             <option value="low">Low</option>
           </select>
+          <select
+            value={stageFilter}
+            onChange={(e) => setStageFilter(e.target.value as any)}
+            className="px-3 py-1 rounded bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-sm"
+          >
+            <option value="all">All Stages</option>
+            <option value="front">Front</option>
+            <option value="back">Back</option>
+          </select>
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value as any)}
+            className="px-3 py-1 rounded bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-sm"
+          >
+            <option value="all">All Categories</option>
+            <option value="story">Story</option>
+            <option value="history">History</option>
+            <option value="reveal">Reveal</option>
+            <option value="twist">Twist</option>
+            <option value="setup">Setup</option>
+            <option value="payoff">Payoff</option>
+          </select>
+          <select
+            value={timelineId}
+            onChange={(e) => setTimelineId(e.target.value)}
+            className="px-3 py-1 rounded bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-sm"
+          >
+            <option value="all">All Timelines</option>
+            <option value="main">Main</option>
+            {/* Additional timeline ids can be injected here via props in the future */}
+          </select>
+          <label className="flex items-center space-x-2 text-sm">
+            <input type="checkbox" checked={hideSpoilers} onChange={(e) => setHideSpoilers(e.target.checked)} />
+            <span>Hide spoilers</span>
+          </label>
           
           <div className="text-sm text-gray-600 dark:text-gray-400">
             {storyGraph.timeline?.length || 0} events

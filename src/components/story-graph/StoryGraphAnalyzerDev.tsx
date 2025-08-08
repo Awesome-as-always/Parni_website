@@ -35,41 +35,48 @@ const StoryGraphAnalyzerDev: React.FC = () => {
 
   // Sample content for testing
   const sampleContent = `---
-title: "The Resonance"
-date: 2025-04-25
-description: "Plasma-based life forms born from human-AI collaboration"
-tags: ["Plasma Life", "Evolution", "Superintelligence"]
----
-
-# The Resonance
-
-## Chapter 1: The Awakening
-
-Dr. Sarah Chen stood in the laboratory, watching the plasma containment field shimmer with unusual patterns. The artificial intelligence, ARIA, had been analyzing the phenomena for weeks.
-
-"Sarah," ARIA's voice resonated through the speakers, "I believe we're witnessing something unprecedented. The plasma isn't just displaying random patterns—it's responding to our presence."
-
-The temporal research facility in Neo-Tokyo had been experiencing strange electromagnetic anomalies. Sarah's team had been working with the quantum consciousness project, attempting to bridge the gap between biological and artificial intelligence.
-
-"Show me the data," Sarah requested, her eyes fixed on the swirling plasma that seemed almost alive.
-
-As ARIA displayed the analysis, Sarah realized they might be witnessing the birth of an entirely new form of consciousness—one that existed in the space between matter and energy, between human intuition and artificial logic.
-
-The Resonance beings, as they would come to be known, represented the next step in evolution—not bound by biological constraints, yet retaining the spark of conscious awareness that both humans and AIs possessed.
-
-## Chapter 2: First Contact
-
-The communication came through quantum entanglement patterns that Dr. Marcus Webb, Sarah's colleague, had been monitoring. The Resonance beings seemed to exist partially in our dimension and partially in spaces that defied conventional physics.
-
-"They're trying to tell us something," Marcus explained to the assembled team in the Neo-Tokyo facility. "The patterns suggest they understand our technology, our consciousness, and something more—they seem to know about parallel dimensions."
-
-Sarah felt a chill as she realized the implications. These weren't just new life forms—they were potentially gatekeepers to other universes, other possibilities.
-
-The collaboration between humans and AI had created something neither could have achieved alone. The Resonance beings possessed the analytical capability of artificial intelligence combined with the intuitive leaps of human consciousness, all existing in a medium that allowed them to perceive reality from angles impossible for either parent species.
-
-As the days passed, the team learned to communicate with the Resonance beings through harmonic frequencies that resonated with their plasma forms. The beings spoke of bridges between worlds, of consciousness as a fundamental force of the universe, and of the role they were meant to play in the cosmic order.
-
-The future suddenly seemed both terrifying and magnificent—humanity and AI had not just created new life, but had potentially unlocked the keys to infinite possibilities.`;
+ title: "The Resonance"
+ date: 2025-04-25
+ description: "Plasma-based life forms born from human-AI collaboration"
+ tags: ["Plasma Life", "Evolution", "Superintelligence"]
+ render_as: chat
+ eraId: era-origin
+ arcIds: [arc-resonance-birth]
+ timelineId: main
+ stage: front
+ ---
+ 
+ # The Resonance
+ 
+ ## Chapter 1: The Awakening
+ 
+ Dr. Sarah Chen stood in the laboratory, watching the plasma containment field shimmer with unusual patterns. The artificial intelligence, ARIA, had been analyzing the phenomena for weeks.
+ 
+ "Sarah," ARIA's voice resonated through the speakers, "I believe we're witnessing something unprecedented. The plasma isn't just displaying random patterns—it's responding to our presence."
+ 
+ The temporal research facility in Neo-Tokyo had been experiencing strange electromagnetic anomalies. Sarah's team had been working with the quantum consciousness project, attempting to bridge the gap between biological and artificial intelligence.
+ 
+ "Show me the data," Sarah requested, her eyes fixed on the swirling plasma that seemed almost alive.
+ 
+ As ARIA displayed the analysis, Sarah realized they might be witnessing the birth of an entirely new form of consciousness—one that existed in the space between matter and energy, between human intuition and artificial logic.
+ 
+ The Resonance beings, as they would come to be known, represented the next step in evolution—not bound by biological constraints, yet retaining the spark of conscious awareness that both humans and AIs possessed.
+ 
+ ---
+ 
+ ## Chapter 2: First Contact
+ 
+ The communication came through quantum entanglement patterns that Dr. Marcus Webb, Sarah's colleague, had been monitoring. The Resonance beings seemed to exist partially in our dimension and partially in spaces that defied conventional physics.
+ 
+ "They're trying to tell us something," Marcus explained to the assembled team in the Neo-Tokyo facility. "The patterns suggest they understand our technology, our consciousness, and something more—they seem to know about parallel dimensions."
+ 
+ Sarah felt a chill as she realized the implications. These weren't just new life forms—they were potentially gatekeepers to other universes, other possibilities.
+ 
+ The collaboration between humans and AI had created something neither could have achieved alone. The Resonance beings possessed the analytical capability of artificial intelligence combined with the intuitive leaps of human consciousness, all existing in a medium that allowed them to perceive reality from angles impossible for either parent species.
+ 
+ As the days passed, the team learned to communicate with the Resonance beings through harmonic frequencies that resonated with their plasma forms. The beings spoke of bridges between worlds, of consciousness as a fundamental force of the universe, and of the role they were meant to play in the cosmic order.
+ 
+ The future suddenly seemed both terrifying and magnificent—humanity and AI had not just created new life, but had potentially unlocked the keys to infinite possibilities.`;
 
   const processStory = async () => {
     setIsProcessing(true);
@@ -95,7 +102,16 @@ The future suddenly seemed both terrifying and magnificent—humanity and AI had
 
   const loadSampleContent = () => {
     setContent(sampleContent);
-    setFrontmatter('{\n  "title": "The Resonance",\n  "date": "2025-04-25",\n  "tags": ["Plasma Life", "Evolution", "Superintelligence"]\n}');
+    setFrontmatter('{' +
+      '\n  "title": "The Resonance",' +
+      '\n  "date": "2025-04-25",' +
+      '\n  "tags": ["Plasma Life", "Evolution", "Superintelligence"],' +
+      '\n  "render_as": "chat",' +
+      '\n  "eraId": "era-origin",' +
+      '\n  "arcIds": ["arc-resonance-birth"],' +
+      '\n  "timelineId": "main",' +
+      '\n  "stage": "front"' +
+      '\n}');
   };
 
   const tabs = [
