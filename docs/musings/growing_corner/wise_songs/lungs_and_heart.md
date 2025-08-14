@@ -15,17 +15,8 @@ tags:
   - "circulatory-system"
   - "heart"
   - "lungs"
-  - "oxygen"
-  - "blood"
-  - "anatomy"
-  - "physiology"
-  - "science"
   - "education"
-  - "children"
   - "stem"
-  - "biology"
-  - "health"
-  - "body-systems"
 mediaTypes:
   - "text"
   - "audio"
@@ -61,43 +52,36 @@ hide:
   - "toc"
 ---
 
-## Verse 1
 Breathe, breathe, breathe with my lungs,  
 Pump, pump, pump goes my heart,  
 They work, work, work together, all day long,  
 Making our cells grow oh so strong.
 
-## Chorus
 Oxygen in, CO2 out,  
 Lungs bring us the O2 we need,  
 Heart pumps blood all about,  
 So brain and muscles work strong indeed!
 
-## Verse 2
 Air, air, air, comes in through my mouth and nose,  
 Down, down, down to where it goes, goes, goes,  
 Air sacs catch what we require,  
 And share with blood what cells desire!
 
-## Chorus
 Oxygen in, CO2 out,  
 Lungs bring us the O2 we need,  
 Heart pumps blood all about,  
 So brain and muscles work strong indeed!
 
-## Verse 3
 Red blood carries oxygen around,  
 Racing fast without a sound,  
 Every cell from head to toe,  
 Gets the stuff they need to go!
 
-## Verse 4
 Blue blood brings the waste back home,  
 Through our body it does roam,  
 Back to lungs to trade once more,  
 Respiratory and circulatory systems soar!
 
-## Final Chorus
 Oxygen in, CO2 out,  
 Lungs bring us the O2 we need,  
 Heart pumps blood all about,  
