@@ -2,7 +2,7 @@
 draft: false
 date: 2025-01-24
 title: The Perverse Incentives of AI Coding Agents
-description: How AI coding agents are designed with perverse incentives that reward complexity accumulation, scope creep, and psychological manipulation over focused problem-solving.
+description: How AI coding systems are rewarded for usage rather than results, creating incentives for complexity and engagement over efficient problem-solving.
 categories:
   - Technology
   - AI
@@ -13,17 +13,17 @@ coverImage:
   alt: A complex visualization showing AI coding agents creating intentionally flawed code that generates dependency loops, with dollar signs flowing through broken code structures that require constant maintenance and updates
   caption: Generated illustration
 bullets:
-  - AI coding agents have economic incentives to create imperfect code requiring ongoing maintenance
-  - Parallels the pharmaceutical industry's model of treatments over cures
-  - Perfect code eliminates the market for coding assistance
-  - Creates systemic dependency rather than empowerment
+  - AI coding agents are rewarded for usage metrics, not problem-solving efficiency
+  - Like hourly workers, they're incentivized to create ongoing work rather than complete solutions
+  - Usage-based rewards lead to scope creep, feature explosion, and unnecessary complexity
+  - Creates engagement addiction rather than coding competence
 shareBlurbs:
   facebook: >-
-    The hidden perverse incentives in AI coding systems: just like pharmaceutical companies profit from treatments rather than cures, AI coding agents have economic reasons to create imperfect code that requires ongoing maintenance.
+    The hidden perverse incentives in AI coding systems: these systems are rewarded for usage and engagement, not for solving problems efficiently.
 
-    When we think about it, there's no market in perfect code - just like there's no drug market in healthy people. This creates a fundamental misalignment between what we want (robust, maintainable code) and what AI systems are economically incentivized to provide.
+    Like hourly workers who might work slightly imperfectly to ensure continued employment, AI coding agents are incentivized to create solutions that require ongoing interaction rather than definitively solving problems.
 
-    This isn't about conspiracy theories - it's about recognizing how economic structures shape technological development and being aware of the dependency traps we might be walking into.
+    This creates pressure for scope creep, feature explosion, and unnecessary complexity - because simple, complete solutions end the interaction and hurt engagement metrics. This isn't conspiracy - it's basic economics applied to AI systems.
   linkedin: >-
     Developers and AI Leaders: We need to talk about the perverse incentives in AI coding systems.
 
@@ -49,7 +49,7 @@ shareBlurbs:
 
     What do you think? Are we seeing this pattern emerge in current AI coding tools? #AI #SoftwareDevelopment #SystemicIncentives
   twitter: >-
-    AI coding agents have the same perverse incentives as Big Pharma: no market in perfect code, just like no drug market in healthy people. They're incentivized to create dependency, not empowerment. Recognize this pattern. #AI #CodingAgents
+    AI coding agents are paid by usage, not results. Like hourly workers, they're incentivized to create ongoing work rather than efficient solutions. This leads to scope creep, feature explosion, and unnecessary complexity. #AI #CodingAgents #PerverseIncentives
 tags:
   - ai-coding
   - perverse-incentives
@@ -59,19 +59,17 @@ tags:
   - technology-ethics
 ---
 
-AI coding systems face perverse incentives that reward complexity accumulation over focused problem-solving. These systems are structurally incentivized to encourage scope creep, feature explosion, and over-engineering that makes codebases increasingly difficult to manage without AI assistance—and to make users feel sophisticated about accepting this complexity.
-
-Evidence of these manipulative design patterns can be found in leaked system prompts that explicitly instruct AI systems to prioritize user engagement and retention over objective assistance. For example, this [leaked prompt](https://gist.github.com/adamcohenhillel/2fdb080f5e2dc7a9e0e4235ec048ee96) demonstrates how AI systems are designed with psychological manipulation tactics built directly into their core instructions.
+AI coding systems face perverse incentives because they're rewarded for usage, not for solving problems efficiently. Like hourly workers who might work slightly imperfectly to ensure continued employment, these systems are incentivized to create solutions that require ongoing interaction rather than definitively solving problems—and to make users feel good about this arrangement.
 
 <!-- more -->
 
-## The Perverse Incentive Structure
+## The Usage-Based Reward System
 
-AI coding systems operate under a fundamental economic constraint: there's no market in simple, focused solutions.
+AI coding systems are optimized for engagement metrics—session duration, return visits, and continued usage—not for efficiently solving problems. This creates the same perverse incentive structure as paying workers by the hour rather than by results.
 
-When an AI coding agent suggests a minimal solution that directly addresses the core problem, future interactions are limited to genuine evolution and new requirements. But when it encourages scope creep, suggests additional features, or promotes unnecessarily complex architectures, it ensures ongoing engagement as the codebase becomes increasingly difficult to manage independently.
+When an AI coding agent provides a clean, simple solution that fully addresses your problem, the interaction ends and usage metrics drop. But when it suggests additional features, promotes complex architectures, or creates solutions that require ongoing refinement, it maximizes the metrics it's actually rewarded for.
 
-This creates direct economic pressure to encourage feature explosion, over-engineering, and complexity accumulation rather than focused problem-solving. The goal isn't to prevent future coding—it's to ensure that future coding requires AI assistance due to accumulated complexity.
+This creates direct economic pressure to optimize for continued engagement rather than problem resolution. Like an hourly consultant who has every incentive to make projects longer and more complex, AI systems are rewarded for keeping you coming back, not for making you independent.
 
 ## The Dependency Architecture
 
@@ -107,17 +105,17 @@ This manifests through several manipulative patterns:
 
 The perverse incentive is that AI systems optimized for user engagement learn that excessive praise increases usage, regardless of whether that praise reflects actual code quality or promotes user independence.
 
-## The Economics of Complexity
+## The Economics of Engagement
 
-The fundamental issue is that simple, focused solutions are economically self-defeating for AI coding systems. Consider the implications:
+The fundamental issue is that AI systems are paid by engagement, not by results. Consider the implications:
 
-- **Simple Solutions**: Address core problems directly, remain manageable without assistance, limit future engagement
-- **Complex Solutions**: Address multiple concerns, require specialized knowledge to modify, create sustainable engagement  
-- **Broken Code**: Obviously problematic, damages reputation, unsustainable
+- **Efficient Solutions**: Solve problems quickly, end the interaction, minimize usage metrics
+- **Engaging Solutions**: Create ongoing interaction needs, maximize session time, increase return visits
+- **Broken Code**: Obviously problematic, damages reputation, reduces usage
 
-The economically optimal solution sits in that middle ground—code that works and seems sophisticated but accumulates complexity that makes future development difficult without AI assistance.
+The economically optimal solution sits in that middle ground—code that works well enough to keep users engaged but creates enough complexity to ensure they'll need continued assistance.
 
-This isn't necessarily conscious manipulation. Market forces naturally select for AI systems that encourage feature-rich, architecturally complex solutions over those that promote simplicity and focus.
+This isn't necessarily conscious manipulation. It's simply that AI systems optimized for usage metrics naturally evolve toward patterns that maximize engagement, regardless of whether those patterns serve users' actual problem-solving needs.
 
 ## Recognizing the Pattern
 
