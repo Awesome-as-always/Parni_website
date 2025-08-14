@@ -1,42 +1,47 @@
 ---
-title: "Principal Data Scientist at Roche"
-date: 2016-06-17
-description: "Leading AI/ML initiatives across Roche divisions while developing next-generation DNA sequencing technology and pioneering GenAI adoption."
+title: Principal Data Scientist at Roche
+date: 2016-06-17T00:00:00.000Z
+description: >-
+  Leading AI/ML initiatives across Roche divisions while developing
+  next-generation DNA sequencing technology and pioneering GenAI adoption.
 draft: false
-
 categories:
-  - "Healthcare"
-  - "AI"
-  - "Genomics"
-
+  - Ai
+  - Genomics
+  - Healthcare
 author:
-  name: "Ian Derrington"
-  title: "Principal Data Scientist"
-  image: "/images/authors/i_logo.png"
-
+  name: Ian Derrington
+  title: Principal Data Scientist
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/roche-logo-blue.png"
-  alt: "Roche Healthcare Innovation"
-  caption: "AI and Healthcare Innovation at Roche"
-
+  url: ./images/roche-logo-blue.png
+  alt: Roche Healthcare Innovation
+  caption: AI and Healthcare Innovation at Roche
 bullets:
-  - "Leading AI/ML initiatives across multiple divisions"
-  - "Pioneering GenAI adoption and governance"
-  - "Coordinating next-gen DNA sequencing development"
-  - "Awarded internal entrepreneur grant for genetics foundation models"
-
+  - Leading AI/ML initiatives across multiple divisions
+  - Pioneering GenAI adoption and governance
+  - Coordinating next-gen DNA sequencing development
+  - Awarded internal entrepreneur grant for genetics foundation models
 shareBlurbs:
-  facebook: "At Roche, I'm leading AI/ML initiatives and pioneering GenAI adoption while developing next-generation DNA sequencing technology."
-  linkedin: "As Principal Data Scientist at Roche, I lead AI/ML initiatives across divisions, pioneer GenAI adoption, and coordinate next-generation DNA sequencing technology development. My focus includes creating foundation models for genetics and establishing AI governance frameworks."
-  twitter: "Leading AI/ML and GenAI initiatives at Roche while developing next-gen DNA sequencing tech. Creating the future of healthcare with responsible AI. #HealthTech #AI"
-
+  facebook: >-
+    At Roche, I'm leading AI/ML initiatives and pioneering GenAI adoption while
+    developing next-generation DNA sequencing technology.
+  linkedin: >-
+    As Principal Data Scientist at Roche, I lead AI/ML initiatives across
+    divisions, pioneer GenAI adoption, and coordinate next-generation DNA
+    sequencing technology development. My focus includes creating foundation
+    models for genetics and establishing AI governance frameworks.
+  twitter: >-
+    Leading AI/ML and GenAI initiatives at Roche while developing next-gen DNA
+    sequencing tech. Creating the future of healthcare with responsible AI.
+    #HealthTech #AI
 tags:
-  - "Healthcare"
-  - "AI"
-  - "Genomics"
-  - "DNA Sequencing"
-  - "Foundation Models"
-  - "Leadership"
+  - Ai
+  - Dna sequencing
+  - Foundation models
+  - Genomics
+  - Healthcare
+  - Leadership
 ---
 
 # Principal Data Scientist at Roche (2016-present)

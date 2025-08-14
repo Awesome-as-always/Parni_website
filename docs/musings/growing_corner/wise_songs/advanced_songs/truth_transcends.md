@@ -1,42 +1,44 @@
 ---
-title: "Truth Transcends"
-date: 2025-01-15
-description: "A mathematical logic rap chronicling the journey from Aristotelian foundations through Gödel's incompleteness theorems, exploring the limits and beauty of formal systems."
+title: Truth Transcends
+date: 2025-01-15T00:00:00.000Z
+description: >-
+  A mathematical logic rap chronicling the journey from Aristotelian foundations
+  through Gödel's incompleteness theorems, exploring the limits and beauty of
+  formal systems.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Mathematics"
-  - "Logic"
-  - "Philosophy"
-  - "Advanced Learning"
+  - Advanced learning
+  - Education
+  - Logic
+  - Mathematics
+  - Philosophy
 tags:
-  - "mathematical-logic"
-  - "godel-incompleteness"
-  - "formal-systems"
-  - "propositional-logic"
-  - "predicate-logic"
-  - "set-theory"
-  - "hilbert-program"
-  - "russell-paradox"
-  - "peano-axioms"
-  - "self-reference"
-  - "godel-numbering"
-  - "foundations-of-mathematics"
-  - "philosophy-of-mathematics"
-  - "theoretical-mathematics"
-  - "hip-hop"
-  - "rap"
-  - "music"
-  - "mathematics-education"
+  - Formal-systems
+  - Godel-incompleteness
+  - Godel-numbering
+  - Hilbert-program
+  - Hip-hop
+  - Mathematical-logic
+  - Mathematics
+  - Music
+  - Peano-axioms
+  - Predicate-logic
+  - Propositional-logic
+  - Rap
+  - Russell-paradox
+  - Self-reference
+  - Set-theory
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverMedia:
-  - url: "https://soundcloud.com/supernalfamily/truth-transcends"
-    type: "sound"
-    alt: "Truth Transcends - A rap about Gödel's incompleteness theorems and mathematical logic"
-    caption: "Listen to the full track on SoundCloud"
+  - url: 'https://soundcloud.com/supernalfamily/truth-transcends'
+    type: sound
+    alt: >-
+      Truth Transcends - A rap about Gödel's incompleteness theorems and
+      mathematical logic
+    caption: Listen to the full track on SoundCloud
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -45,12 +47,14 @@ coverMedia:
       showReposts: false
       visual: true
 coverImage:
-  url: "./images/advanced_songs.png"
-  alt: "Visual representation of Gödel's incompleteness theorems with mathematical symbols and logical structures"
-  caption: "Where mathematical truth transcends formal proof"
+  url: ./images/advanced_songs.png
+  alt: >-
+    Visual representation of Gödel's incompleteness theorems with mathematical
+    symbols and logical structures
+  caption: Where mathematical truth transcends formal proof
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 ## Truth Transcends

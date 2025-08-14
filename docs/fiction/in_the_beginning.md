@@ -1,40 +1,44 @@
 ---
-title: "In the beginning"
-date: 2025-04-29
-description: "A cosmic creation narrative exploring the emergence of fundamental forces and conscious entities in the early universe."
+title: In the beginning
+date: 2025-04-29T00:00:00.000Z
+description: >-
+  A cosmic creation narrative exploring the emergence of fundamental forces and
+  conscious entities in the early universe.
 draft: false
-
 categories:
   - Fiction
-  - Science
   - Philosophy
-
+  - Science
 author:
-  name: "Ian Derrington"
-  title: "Writer & AI Researcher"
-  image: "/images/authors/i_logo.png"
-
+  name: Ian Derrington
+  title: Writer & AI Researcher
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/in_the_beginning.png"
-  alt: "Cosmic creation visualization"
-  caption: "Artistic representation of the universe's forces"
-
+  url: ./images/in_the_beginning.png
+  alt: Cosmic creation visualization
+  caption: Artistic representation of the universe's forces
 bullets:
-  - "The universe began as a unified force field"
-  - "Fundamental forces emerged through symmetry breaking"
-  - "Conscious entities shaped the cosmic framework"
-  - "Their essence remains in the fabric of the cosmos"
-
+  - The universe began as a unified force field
+  - Fundamental forces emerged through symmetry breaking
+  - Conscious entities shaped the cosmic framework
+  - Their essence remains in the fabric of the cosmos
 shareBlurbs:
-  facebook: "What if consciousness existed before matter? 'In the beginning' reimagines cosmic creation through a blend of science and philosophy, exploring how consciousness might have shaped our universe."
-  linkedin: "'In the beginning' explores the intersection of philosophy and physics, reimagining cosmic creation through consciousness that shaped the fundamental forces of our universe. #CosmicOrigins #Philosophy #Science"
-  twitter: "What if consciousness preceded matter? 'In the beginning' reimagines cosmic creation through entities that shaped our universe. #Philosophy #Science"
-
+  facebook: >-
+    What if consciousness existed before matter? 'In the beginning' reimagines
+    cosmic creation through a blend of science and philosophy, exploring how
+    consciousness might have shaped our universe.
+  linkedin: >-
+    'In the beginning' explores the intersection of philosophy and physics,
+    reimagining cosmic creation through consciousness that shaped the
+    fundamental forces of our universe. #CosmicOrigins #Philosophy #Science
+  twitter: >-
+    What if consciousness preceded matter? 'In the beginning' reimagines cosmic
+    creation through entities that shaped our universe. #Philosophy #Science
 tags:
-  - Cosmology
-  - Science
-  - Philosophy
   - Consciousness
+  - Cosmology
+  - Philosophy
+  - Science
   - Speculative
 ---
 

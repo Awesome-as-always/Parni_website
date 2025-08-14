@@ -1,37 +1,37 @@
 ---
-title: "Subangstrom Measurements of Enzyme Function"
-date: 2024-12-28
-description: "Using the exquisite sub-angstrom precision of the MspA nanopore to directly measure sub-catalysis reaction steps for the Hel-308 helicase."
+title: Subangstrom Measurements of Enzyme Function
+date: 2024-12-28T00:00:00.000Z
+description: >-
+  Using the exquisite sub-angstrom precision of the MspA nanopore to directly
+  measure sub-catalysis reaction steps for the Hel-308 helicase.
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "Research"
-  - "Science"
-  - "Technology"
+  - Science
+  - Technology
 tags:
-  - "Enzyme Function"
-  - "Nanopore"
-  - "MspA"
-  - "Helicase"
-  - "Sub-angstrom Precision"
+  - Enzyme function
+  - Helicase
+  - Mspa
+  - Nanopore
 mediaTypes:
-  - "text"
-  - "image"
+  - text
+  - image
 author:
-  name: "Ian Derrington"
-  title: "Principal Data Scientist"
-  image: "/images/authors/i_logo.png"
+  name: Ian Derrington
+  title: Principal Data Scientist
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/subangstrom_measurement.jpeg"
-  alt: "Subangstrom measurement of enzyme function"
-  caption: "Visualization of sub-angstrom measurements using MspA nanopore"
+  url: ./images/subangstrom_measurement.jpeg
+  alt: Subangstrom measurement of enzyme function
+  caption: Visualization of sub-angstrom measurements using MspA nanopore
 bullets:
-  - "Achieved sub-angstrom precision measurements of enzyme movements"
-  - "Directly observed sub-catalysis reaction steps of Hel-308 helicase"
-  - "Demonstrated the high precision capabilities of MspA nanopore technology"
+  - Achieved sub-angstrom precision measurements of enzyme movements
+  - Directly observed sub-catalysis reaction steps of Hel-308 helicase
+  - Demonstrated the high precision capabilities of MspA nanopore technology
 hide:
-  - "navigation"
-  - "breadcrumbs"
+  - navigation
+  - breadcrumbs
 ---
 
 # Subangstrom Measurements of Enzyme Function

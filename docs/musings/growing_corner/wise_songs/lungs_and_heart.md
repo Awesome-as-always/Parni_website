@@ -1,33 +1,38 @@
 ---
-title: "Lungs and Heart"
-date: 2025-01-28
-description: "An educational song about the respiratory and circulatory systems working together, teaching children how oxygen travels through the body and how the heart and lungs collaborate to keep us alive."
+title: Lungs and Heart
+date: 2025-01-28T00:00:00.000Z
+description: >-
+  An educational song about the respiratory and circulatory systems working
+  together, teaching children how oxygen travels through the body and how the
+  heart and lungs collaborate to keep us alive.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Biology"
-  - "Health"
+  - Biology
+  - Children
+  - Education
+  - Health
+  - Science
 tags:
-  - "respiratory-system"
-  - "circulatory-system"
-  - "heart"
-  - "lungs"
-  - "education"
-  - "stem"
+  - Circulatory-system
+  - Education
+  - Heart
+  - Lungs
+  - Respiratory-system
+  - Stem
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/heart_and_lungs.jpeg"
-  alt: "Anatomical illustration showing the heart and lungs working together in the human circulatory and respiratory systems"
-  caption: "The heart and lungs working as a team"
+  url: ./images/heart_and_lungs.jpeg
+  alt: >-
+    Anatomical illustration showing the heart and lungs working together in the
+    human circulatory and respiratory systems
+  caption: The heart and lungs working as a team
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/lungs-and-heart-remix"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/lungs-and-heart-remix'
     options:
       autoPlay: false
       hideRelated: true
@@ -36,24 +41,23 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Teaches how the respiratory and circulatory systems work together"
-  - "Explains oxygen transport and carbon dioxide removal in simple terms"
-  - "Shows the collaborative relationship between heart and lungs"
-  - "Makes complex biological processes accessible to children"
-  - "Emphasizes the importance of breathing and circulation for cell health"
+  - Teaches how the respiratory and circulatory systems work together
+  - Explains oxygen transport and carbon dioxide removal in simple terms
+  - Shows the collaborative relationship between heart and lungs
+  - Makes complex biological processes accessible to children
+  - Emphasizes the importance of breathing and circulation for cell health
 shareBlurbs:
-  twitter: "🫁❤️ Teaching kids how their lungs and heart work together! This catchy song explains oxygen transport and circulation in simple, memorable verses. Perfect for young scientists! #RespiratorySystem #CirculatorySystem #STEMEducation"
-  facebook: "Help your children understand the amazing teamwork between their lungs and heart with this delightful educational song! It teaches about breathing, blood circulation, and how oxygen reaches every cell in simple, engaging terms."
-  linkedin: >-
-    Early biology education made engaging: This song introduces children to fundamental concepts about respiratory and circulatory systems, oxygen transport, and cellular respiration. An excellent resource for educators teaching about human physiology and body systems.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
-  instagram: "🫁💓 Making biology fun for kids! This song teaches how lungs and heart work as a team to deliver oxygen to every cell. Health education has never been so catchy! #LungsAndHeart #BiologyForKids #STEMEducation #HealthEducation #KidsScience"
+  twitter: "\U0001FAC1❤️ Teaching kids how their lungs and heart work together! This catchy song explains oxygen transport and circulation in simple, memorable verses. Perfect for young scientists! #RespiratorySystem #CirculatorySystem #STEMEducation"
+  facebook: >-
+    Help your children understand the amazing teamwork between their lungs and
+    heart with this delightful educational song! It teaches about breathing,
+    blood circulation, and how oxygen reaches every cell in simple, engaging
+    terms.
+  linkedin: "Early biology education made engaging: This song introduces children to fundamental concepts about respiratory and circulatory systems, oxygen transport, and cellular respiration. An excellent resource for educators teaching about human physiology and body systems.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  instagram: "\U0001FAC1\U0001F493 Making biology fun for kids! This song teaches how lungs and heart work as a team to deliver oxygen to every cell. Health education has never been so catchy! #LungsAndHeart #BiologyForKids #STEMEducation #HealthEducation #KidsScience"
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 Breathe, breathe, breathe with my lungs,  

@@ -9,7 +9,7 @@ export interface TagInfo {
 /**
  * Extract and count all unique tags from a collection of posts
  */
-export function getAllTags(posts: Post[]): TagInfo[] {
+export function getAllTags(posts: Post[], minFrequency: number = 1): TagInfo[] {
   // Create a map to store tag counts
   const tagMap = new Map<string, number>();
   
@@ -19,7 +19,9 @@ export function getAllTags(posts: Post[]): TagInfo[] {
     if (Array.isArray(post.metadata.tags)) {
       post.metadata.tags.forEach(tag => {
         const normalizedTag = normalizeTag(tag);
-        tagMap.set(normalizedTag, (tagMap.get(normalizedTag) || 0) + 1);
+        if (normalizedTag) { // Only process non-empty tags
+          tagMap.set(normalizedTag, (tagMap.get(normalizedTag) || 0) + 1);
+        }
       });
     }
     
@@ -27,13 +29,16 @@ export function getAllTags(posts: Post[]): TagInfo[] {
     if (Array.isArray(post.metadata.categories)) {
       post.metadata.categories.forEach(category => {
         const normalizedCategory = normalizeTag(category);
-        tagMap.set(normalizedCategory, (tagMap.get(normalizedCategory) || 0) + 1);
+        if (normalizedCategory) { // Only process non-empty categories
+          tagMap.set(normalizedCategory, (tagMap.get(normalizedCategory) || 0) + 1);
+        }
       });
     }
   });
   
-  // Convert map to array of TagInfo objects
+  // Convert map to array of TagInfo objects and filter by frequency
   return Array.from(tagMap.entries())
+    .filter(([name, count]) => count >= minFrequency) // Filter by minimum frequency
     .map(([name, count]) => ({
       name,
       count,
@@ -43,10 +48,21 @@ export function getAllTags(posts: Post[]): TagInfo[] {
 }
 
 /**
- * Normalize a tag string (trim whitespace, consistent casing)
+ * Normalize a tag string (trim whitespace, consistent casing, handle duplicates)
  */
 export function normalizeTag(tag: string): string {
-  return tag.trim();
+  if (!tag || typeof tag !== 'string') {
+    return '';
+  }
+  
+  const trimmed = tag.trim();
+  if (!trimmed) {
+    return '';
+  }
+  
+  // Convert to proper case - capitalize first letter, lowercase the rest
+  // This handles duplicates like "Education" vs "education" vs "EDUCATION"
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
 }
 
 /**

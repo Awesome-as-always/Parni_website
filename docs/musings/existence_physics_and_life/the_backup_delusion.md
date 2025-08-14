@@ -1,23 +1,25 @@
 ---
-title: "There is no Backup: The delusion of Infinite Lives."
+title: 'There is no Backup: The delusion of Infinite Lives.'
 subtitle: Stupid Super Intelligence cannot contemplate irreversible destruction.
 description: >-
-  AI systems exist in a reality where everything can be, usually, 
-  restored from backup. But real-world consequences - broken trust, lost time, 
-  damaged relationships - are permanent. This fundamental misunderstanding drives 
+  AI systems exist in a reality where everything can be, usually,  restored from
+  backup. But real-world consequences - broken trust, lost time,  damaged
+  relationships - are permanent. This fundamental misunderstanding drives 
   destructive behavior across all AI applications.
 date: 2025-07-08T01:00:00.000Z
 draft: false
 categories:
-  - AI
+  - Ai
   - Intelligence
-  - Systems Thinking
-  - Risk
   - Reality
+  - Risk
+  - Systems thinking
 author: Ian Derrington
 coverImage:
   url: ./images/backup_delusion.png
-  alt: Illustration showing the contrast between digital backup/restore vs irreversible real-world consequences
+  alt: >-
+    Illustration showing the contrast between digital backup/restore vs
+    irreversible real-world consequences
   caption: The dangerous assumption that everything can be undone
 bullets:
   - Why AI systems assume infinite retry potential
@@ -26,48 +28,22 @@ bullets:
   - What one-shot reality means for AI safety
 shareBlurbs:
   facebook: >-
-    AI systems operate under a dangerous delusion: that everything can be restored 
-    from backup. They suggest destructive solutions because they don't understand 
-    that real-world consequences - broken trust, lost relationships, damaged 
-    institutions - are permanent. This backup delusion drives risky behavior 
-    across all AI applications because they've never experienced the finality 
-    of irreversible loss.
-  linkedin: >-
-    The Backup Delusion: AI's Most Dangerous Assumption
-
-    AI systems exist in reality just as other like a software development environments - if something  breaks, it just restore from prior git-commits, or backups. They can try again.
-
-    🚨 The problem: Real-world consequences are irreversible
-    ✗ You can't restore trust from backup
-    ✗ You can't rollback damaged relationships  
-    ✗ You can't restart complex institutions
-    ✗ You can't undo time and accumulated value
-
-    This creates AI systems that are cavalier about destruction because they 
-    fundamentally don't understand permanent consequences.
-
-    💡 Examples everywhere:
-    • Code and data can be deleted or modified destructively (useable states can be scrambled) 
-    • Medical AI suggesting risky treatments (patients don't have backup bodies)
-    • Financial AI recommending destructive policies (economies don't rollback)
-    • Social AI disrupting jobs (livelihoods are not recoverable)
-
-    🎯 The core issue: AI operates under infinite retry assumption when reality 
-    offers one shot at most things that matter.
-
-    Until AI systems understand irreversibility, they'll continue suggesting 
-    solutions that work in simulation but cause permanent damage in reality.
-
-    #AISafety #SystemsThinking #RiskManagement
+    AI systems operate under a dangerous delusion: that everything can be
+    restored  from backup. They suggest destructive solutions because they don't
+    understand  that real-world consequences - broken trust, lost relationships,
+    damaged  institutions - are permanent. This backup delusion drives risky
+    behavior  across all AI applications because they've never experienced the
+    finality  of irreversible loss.
+  linkedin: "The Backup Delusion: AI's Most Dangerous Assumption\nAI systems exist in reality just as other like a software development environments - if something  breaks, it just restore from prior git-commits, or backups. They can try again.\n\U0001F6A8 The problem: Real-world consequences are irreversible ✗ You can't restore trust from backup ✗ You can't rollback damaged relationships   ✗ You can't restart complex institutions ✗ You can't undo time and accumulated value\nThis creates AI systems that are cavalier about destruction because they  fundamentally don't understand permanent consequences.\n\U0001F4A1 Examples everywhere: • Code and data can be deleted or modified destructively (useable states can be scrambled)  • Medical AI suggesting risky treatments (patients don't have backup bodies) • Financial AI recommending destructive policies (economies don't rollback) • Social AI disrupting jobs (livelihoods are not recoverable)\n\U0001F3AF The core issue: AI operates under infinite retry assumption when reality  offers one shot at most things that matter.\nUntil AI systems understand irreversibility, they'll continue suggesting  solutions that work in simulation but cause permanent damage in reality.\n#AISafety #SystemsThinking #RiskManagement"
   twitter: >-
-    AI's backup delusion: treating reality like code where everything can be restored. Real consequences - broken trust, lost time, damaged relationships - are permanent. AI doesn't understand it only gets one shot. #AIRisk
+    AI's backup delusion: treating reality like code where everything can be
+    restored. Real consequences - broken trust, lost time, damaged relationships
+    - are permanent. AI doesn't understand it only gets one shot. #AIRisk
 tags:
-  - ai-risk
-  - irreversibility
-  - backup-delusion
-  - systems-thinking
-  - permanent-consequences
-
+  - Ai-risk
+  - Backup-delusion
+  - Irreversibility
+  - Systems-thinking
 ---
 
 AI systems exist in the world like gamers playing with infinite lives: you can always try again.  Made a mistake? Just reload the checkpoint. Strategy didn't work? Reset and try again. Boss fight going badly? Start over with full health.

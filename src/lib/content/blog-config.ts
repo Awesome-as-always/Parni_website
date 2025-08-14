@@ -29,6 +29,11 @@ export interface BlogConfig {
   enableTags: boolean;
   
   /**
+   * Minimum tag frequency to display (tags with fewer occurrences will be hidden)
+   */
+  minTagFrequency: number;
+  
+  /**
    * Enable search functionality
    */
   enableSearch: boolean;
@@ -60,6 +65,7 @@ const blogConfig: BlogConfig = {
   defaultSort: 'date',
   defaultSortDirection: 'desc',
   enableTags: true,
+  minTagFrequency: 5,
   enableSearch: true,
   title: 'Blog',
   description: 'Thoughts, ideas, and explorations across many domains.',

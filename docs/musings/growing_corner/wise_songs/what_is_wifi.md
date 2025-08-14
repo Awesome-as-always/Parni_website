@@ -1,29 +1,31 @@
 ---
-title: "What Is WiFi?"
-date: 2024-08-09
-description: "A children's song explaining the invisible magic of WiFi and how it connects us to the internet and each other"
+title: What Is WiFi?
+date: 2024-08-09T00:00:00.000Z
+description: >-
+  A children's song explaining the invisible magic of WiFi and how it connects
+  us to the internet and each other
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Technology"
+  - Education
+  - Technology
 tags:
-  - "technology"
-  - "music"
-  - "science"
-  - "children"
+  - Children
+  - Music
+  - Science
+  - Technology
 mediaTypes:
-  - "text"
-  - "audio"
-  - "image"
+  - text
+  - audio
+  - image
 coverImage:
-  url: "./images/wifi.jpeg"
-  alt: "WiFi waves connecting devices"
-  caption: "The invisible magic of WiFi connecting our world"
+  url: ./images/wifi.jpeg
+  alt: WiFi waves connecting devices
+  caption: The invisible magic of WiFi connecting our world
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/what-is-wifi"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/what-is-wifi'
     options:
       autoPlay: false
       hideRelated: true
@@ -32,10 +34,10 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn about WiFi as invisible waves that carry information"
-  - "Understand how WiFi connects us to the internet"
-  - "Discover how WiFi enables communication with friends and family"
-  - "Explore the concept of wireless connectivity in simple terms"
+  - Learn about WiFi as invisible waves that carry information
+  - Understand how WiFi connects us to the internet
+  - Discover how WiFi enables communication with friends and family
+  - Explore the concept of wireless connectivity in simple terms
 hide:
   - navigation
   - toc

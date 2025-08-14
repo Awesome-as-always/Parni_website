@@ -36,8 +36,8 @@ export async function GET() {
       post.html.length > 0
     );
     
-    // Get all tags from the filtered posts
-    const tags = getAllTags(filteredPosts);
+    // Get all tags from the filtered posts with minimum frequency filter
+    const tags = getAllTags(filteredPosts, blogConfig.minTagFrequency);
     
     return NextResponse.json(tags, {
       headers: {

@@ -1,29 +1,31 @@
 ---
-title: "Busy Buzzy Bees"
-date: 2025-06-12
-description: "A delightful children's song about the fascinating world of bees, their hive life, and honey-making process"
+title: Busy Buzzy Bees
+date: 2025-06-12T00:00:00.000Z
+description: >-
+  A delightful children's song about the fascinating world of bees, their hive
+  life, and honey-making process
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Nature"
+  - Education
+  - Nature
 tags:
-  - "biology"
-  - "music"
-  - "insects"
-  - "children"
+  - Biology
+  - Children
+  - Insects
+  - Music
 mediaTypes:
-  - "text"
-  - "audio"
-  - "image"
+  - text
+  - audio
+  - image
 coverImage:
-  url: "./images/beez.jpeg"
-  alt: "Busy buzzing bee collecting pollen"
-  caption: "A honey bee at work"
+  url: ./images/beez.jpeg
+  alt: Busy buzzing bee collecting pollen
+  caption: A honey bee at work
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/busy-buzzy-bees"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/busy-buzzy-bees'
     options:
       autoPlay: false
       hideRelated: true
@@ -31,9 +33,9 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/busy-buzzy-bees-short"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/busy-buzzy-bees-short'
     options:
       autoPlay: false
       hideRelated: true
@@ -42,10 +44,10 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn about bee anatomy: six legs, four wings, and five eyes"
-  - "Discover how bees work together in their hexagon hive"
-  - "Understand bee communication through dance"
-  - "Learn about honey production from flower nectar"
+  - 'Learn about bee anatomy: six legs, four wings, and five eyes'
+  - Discover how bees work together in their hexagon hive
+  - Understand bee communication through dance
+  - Learn about honey production from flower nectar
 hide:
   - navigation
   - toc

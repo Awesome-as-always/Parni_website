@@ -1,31 +1,31 @@
 ---
-title: "No to Fascism"
-date: "2025-04-19"
-description: "A lyrical stand against fascism and for democratic values"
+title: No to Fascism
+date: '2025-04-19'
+description: A lyrical stand against fascism and for democratic values
 draft: false
 author:
-  name: "Ian Derrington"
-contentType: "song"
+  name: Ian Derrington
+contentType: song
 categories:
-  - "Politics"
-  - "Music"
+  - Music
+  - Politics
 tags:
-  - "politics"
-  - "music"
-  - "democracy"
-  - "activism"
-  - "resistance"
+  - Activism
+  - Democracy
+  - Music
+  - Politics
+  - Resistance
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/no_to_fascism.jpeg"
-  alt: "No to Fascism"
-  caption: "Standing against authoritarianism"
+  url: ./images/no_to_fascism.jpeg
+  alt: No to Fascism
+  caption: Standing against authoritarianism
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/ian-derrington/just-say-no-to-fascism-yo"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/ian-derrington/just-say-no-to-fascism-yo'
     options:
       autoPlay: false
       hideRelated: true
@@ -34,11 +34,13 @@ coverMedia:
       showReposts: false
       visual: true
 shareBlurbs:
-  twitter: "Just say no to fascism, yo! Check out this musical stand for democracy and freedom."
+  twitter: >-
+    Just say no to fascism, yo! Check out this musical stand for democracy and
+    freedom.
 bullets:
-  - "A musical call to reject fascism and authoritarianism"
-  - "Celebrates democratic values and people power"
-  - "Promotes unity and standing up for freedom"
+  - A musical call to reject fascism and authoritarianism
+  - Celebrates democratic values and people power
+  - Promotes unity and standing up for freedom
 hide:
   - navigation
   - toc

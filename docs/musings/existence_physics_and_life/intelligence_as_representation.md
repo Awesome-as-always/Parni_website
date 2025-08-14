@@ -1,23 +1,27 @@
 ---
-title: "Intelligence as Representation: Life's Tool for Future Existence"
-date: 2025-07-20
-description: Intelligence is fundamentally the ability to represent - past, present, and future. The more sophisticated the representation, the greater the intelligence. This capacity enables life to exist into the future, making intelligence the primary tool of existence itself.
+title: 'Intelligence as Representation: Life''s Tool for Future Existence'
+date: 2025-07-20T00:00:00.000Z
+description: >-
+  Intelligence is fundamentally the ability to represent - past, present, and
+  future. The more sophisticated the representation, the greater the
+  intelligence. This capacity enables life to exist into the future, making
+  intelligence the primary tool of existence itself.
 draft: true
 contentType: article
 categories:
-  - AI
-  - Philosophy
+  - Ai
   - Biology
-  - Physics
   - Consciousness
+  - Philosophy
+  - Physics
 tags:
+  - Complexity
+  - Dna
+  - Future
   - Intelligence
   - Representation
-  - DNA
+  - Self-representation
   - Survival
-  - Future
-  - Self-Representation
-  - Complexity
 mediaTypes:
   - text
   - image
@@ -29,69 +33,40 @@ bullets:
   - Intelligence serves as life's primary tool for future existence
 shareBlurbs:
   facebook: >-
-    What if intelligence isn't about thinking, but about representing? I've been 
-    exploring how intelligence is fundamentally the ability to represent past, 
-    present, and future - and how this capacity is what allows life to exist 
-    into the future. DNA is the perfect example: it represents itself so 
+    What if intelligence isn't about thinking, but about representing? I've
+    been  exploring how intelligence is fundamentally the ability to represent
+    past,  present, and future - and how this capacity is what allows life to
+    exist  into the future. DNA is the perfect example: it represents itself so 
     efficiently that it can copy across billions of years. The better something 
     can represent itself, the less complex the representation needs to be while 
     maintaining full generality. This changes everything about how we think 
     about AI and consciousness.
-  linkedin: >-
-    Redefining Intelligence: The Power of Representation
-
-    After years of working with AI systems, I've come to believe that intelligence 
-    is fundamentally about one thing: the ability to represent.
-
-    Not just thinking or reasoning - but the capacity to represent:
-    • Past states and experiences
-    • Present conditions and relationships  
-    • Future possibilities and outcomes
-
-    The more accurate the representation, the potentially greater intelligence.
-    
-    The more useful the representation, the likely greater _survival_ of the intelligence. 
-
-    🧬 DNA is the ultimate example: It represents itself so perfectly that it can 
-    copy across billions of years with minimal error. This self-representation 
-    is incredibly efficient - reducing representational complexity while 
-    maintaining complete generality.
-
-    🧠 Human intelligence represents abstract concepts, relationships, and 
-    possibilities that don't physically exist yet - enabling us to plan, create, 
-    and survive.
-
-    🤖 AI systems represent patterns in data, relationships between concepts, 
-    and potential futures - their intelligence scales with representational 
-    sophistication.
-
-    Key insight: Intelligence serves as life's primary tool for future existence. 
-    Survival intelligence enables all other forms of intelligence to emerge and 
-    persist.
-
-    The ability to represent more directly (like DNA copying itself) actually 
-    decreases representational complexity while maintaining full generality. 
-    This suggests that the most advanced intelligence might be the most elegant 
-    and simple.
-
-    What implications does this have for AI development? How do we build systems 
-    that can represent themselves and their goals with DNA-like efficiency?
-
-    #Intelligence #AI #Philosophy #Representation #Evolution
-
+  linkedin: "Redefining Intelligence: The Power of Representation\nAfter years of working with AI systems, I've come to believe that intelligence  is fundamentally about one thing: the ability to represent.\nNot just thinking or reasoning - but the capacity to represent: • Past states and experiences • Present conditions and relationships   • Future possibilities and outcomes\nThe more accurate the representation, the potentially greater intelligence.\nThe more useful the representation, the likely greater _survival_ of the intelligence. \n\U0001F9EC DNA is the ultimate example: It represents itself so perfectly that it can  copy across billions of years with minimal error. This self-representation  is incredibly efficient - reducing representational complexity while  maintaining complete generality.\n\U0001F9E0 Human intelligence represents abstract concepts, relationships, and  possibilities that don't physically exist yet - enabling us to plan, create,  and survive.\n\U0001F916 AI systems represent patterns in data, relationships between concepts,  and potential futures - their intelligence scales with representational  sophistication.\nKey insight: Intelligence serves as life's primary tool for future existence.  Survival intelligence enables all other forms of intelligence to emerge and  persist.\nThe ability to represent more directly (like DNA copying itself) actually  decreases representational complexity while maintaining full generality.  This suggests that the most advanced intelligence might be the most elegant  and simple.\nWhat implications does this have for AI development? How do we build systems  that can represent themselves and their goals with DNA-like efficiency?\n#Intelligence #AI #Philosophy #Representation #Evolution"
   twitter: >-
-    Intelligence = the ability to represent past, present, and future. DNA is 
-    a master: perfect self-representation across billions of years. 
-    Intelligence is life's tool for future existence. #AI #Intelligence
+    Intelligence = the ability to represent past, present, and future. DNA is  a
+    master: perfect self-representation across billions of years.  Intelligence
+    is life's tool for future existence. #AI #Intelligence
   twitter_thread:
-    - "🧵 What if intelligence isn't about thinking, but about representing? Thread 1/8"
-    - "Intelligence = the fulfilled ability to represent. Past experiences, present conditions, future possibilities. The more sophisticated the representation, the greater the intelligence. 2/8"
-    - "🧬 DNA is the ultimate example. It represents itself so perfectly it can copy across billions of years with minimal error. Self-representation at its finest. 3/8"
-    - "Key insight: The ability to represent more directly actually DECREASES representational complexity while maintaining full generality. Elegance emerges from perfect representation. 4/8"
-    - "🧠 Human intelligence represents abstract concepts and possibilities that don't exist yet - enabling planning, creativity, survival across time. 5/8"
-    - "Intelligence serves as life's primary tool for future existence. Survival intelligence enables all other forms of intelligence to emerge and persist. 6/8"
-    - "🤖 For AI: The most advanced systems might be those that can represent themselves and their goals with DNA-like efficiency - simple yet completely general. 7/8"
-    - "This reframes everything. Intelligence isn't computational power - it's representational sophistication. The future belongs to systems that can represent the future. 8/8"
+    - "\U0001F9F5 What if intelligence isn't about thinking, but about representing? Thread 1/8"
+    - >-
+      Intelligence = the fulfilled ability to represent. Past experiences,
+      present conditions, future possibilities. The more sophisticated the
+      representation, the greater the intelligence. 2/8
+    - "\U0001F9EC DNA is the ultimate example. It represents itself so perfectly it can copy across billions of years with minimal error. Self-representation at its finest. 3/8"
+    - >-
+      Key insight: The ability to represent more directly actually DECREASES
+      representational complexity while maintaining full generality. Elegance
+      emerges from perfect representation. 4/8
+    - "\U0001F9E0 Human intelligence represents abstract concepts and possibilities that don't exist yet - enabling planning, creativity, survival across time. 5/8"
+    - >-
+      Intelligence serves as life's primary tool for future existence. Survival
+      intelligence enables all other forms of intelligence to emerge and
+      persist. 6/8
+    - "\U0001F916 For AI: The most advanced systems might be those that can represent themselves and their goals with DNA-like efficiency - simple yet completely general. 7/8"
+    - >-
+      This reframes everything. Intelligence isn't computational power - it's
+      representational sophistication. The future belongs to systems that can
+      represent the future. 8/8
 coverImage:
   url: ./images/intelligence_as_representation-1.png
   alt: Illustration showing layers of representation from DNA to consciousness

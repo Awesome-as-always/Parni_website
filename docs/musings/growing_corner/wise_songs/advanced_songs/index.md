@@ -1,32 +1,36 @@
 ---
-title: "Advanced Songs"
-date: 2025-01-15
-description: "A collection of sophisticated educational songs exploring advanced scientific, mathematical, and philosophical concepts through music and poetry."
+title: Advanced Songs
+date: 2025-01-15T00:00:00.000Z
+description: >-
+  A collection of sophisticated educational songs exploring advanced scientific,
+  mathematical, and philosophical concepts through music and poetry.
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "Education"
-  - "Science"
-  - "Advanced Learning"
+  - Advanced learning
+  - Education
+  - Science
 tags:
-  - "advanced-education"
-  - "science-music"
-  - "mathematics"
-  - "physics"
-  - "theoretical-concepts"
-  - "educational-songs"
-  - "music"
-defaultViewType: "cards"
+  - Advanced-education
+  - Educational-songs
+  - Mathematics
+  - Music
+  - Physics
+  - Science-music
+  - Theoretical-concepts
+defaultViewType: cards
 allowedViewTypes:
-  - "cards"
-  - "list"
+  - cards
+  - list
 coverImage:
-  url: "./images/advanced_songs.png"
-  alt: "Beautiful visualization of mathematical equations floating in space, representing the intersection of advanced science and artistic expression"
-  caption: "Where advanced science meets musical expression"
+  url: ./images/advanced_songs.png
+  alt: >-
+    Beautiful visualization of mathematical equations floating in space,
+    representing the intersection of advanced science and artistic expression
+  caption: Where advanced science meets musical expression
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 Welcome to **Advanced Songs** - a unique collection where sophisticated scientific concepts, advanced mathematics, and complex theoretical frameworks are transformed into musical poetry.

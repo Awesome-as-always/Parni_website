@@ -111,8 +111,8 @@ export default async function BlogPage() {
     // Get initial page of posts
     const initialPosts = sortedPosts.slice(0, blogConfig.postsPerPage);
     
-    // Get tags if enabled (limit to tags that have posts)
-    const tags = blogConfig.enableTags ? getAllTags(filteredPosts) : [];
+    // Get tags if enabled (limit to tags that have posts and meet minimum frequency)
+    const tags = blogConfig.enableTags ? getAllTags(filteredPosts, blogConfig.minTagFrequency) : [];
     
     // Calculate if there are more posts
     const hasMoreInitial = initialPosts.length < sortedPosts.length;

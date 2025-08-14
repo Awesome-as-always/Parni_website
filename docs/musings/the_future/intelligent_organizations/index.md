@@ -1,42 +1,59 @@
 ---
 draft: false
-date: 2025-01-30
-title: "Intelligent Organizations"
-description: "The Next Evolution of Organizations"
+date: 2025-01-30T00:00:00.000Z
+title: Intelligent Organizations
+description: The Next Evolution of Organizations
 coverImage:
   url: ./images/intelligent_organization.jpeg
-  
-  alt: A dynamic multi-scale network where emerald growth patterns interweave with electric blue intelligence nodes, showing the evolution of organizational structures through transparent layers of increasing complexity
+  alt: >-
+    A dynamic multi-scale network where emerald growth patterns interweave with
+    electric blue intelligence nodes, showing the evolution of organizational
+    structures through transparent layers of increasing complexity
   caption: Generated illustration
 categories:
+  - Ai
   - Business
+  - Super ai
   - Technology
-  - AI
-  - Super AI
 bullets:
   - The next evolution of organizations is intelligent.
 shareBlurbs:
-  facebook: "What happens when organizations become truly intelligent? I've been exploring how AI will transform the very nature of companies, institutions, and even religions. The next evolution of organizations is intelligent - and it's coming faster than we think."
-  
-  linkedin: "Intelligent Organizations: The Next Evolution of Human Coordination
-  
-  I've been exploring a fascinating frontier: what happens when organizations themselves become intelligent entities?
-  
-  Here's what makes this so fascinating. AI integration into organizations goes way beyond automation or efficiency. We're talking about a **fundamental shift** in how humans coordinate. 
+  facebook: >-
+    What happens when organizations become truly intelligent? I've been
+    exploring how AI will transform the very nature of companies, institutions,
+    and even religions. The next evolution of organizations is intelligent - and
+    it's coming faster than we think.
+  linkedin: >-
+    Intelligent Organizations: The Next Evolution of Human Coordination
 
-From code-integrated companies to AI-native enterprises to potentially conscious organizational structures, we're witnessing the early stages of a significant transformation.
-  
-  In this collection, I examine several dimensions of this evolution:
-  - How organizations can be represented and operated as code
-  - The emergence of foundationally AI-driven companies
-  - The potential for distributed superintelligence across organizational networks
-  - The implications for governance, religion, and other coordination mechanisms
-  
-  I believe this transition will reshape our economic and social landscape in ways we're only beginning to comprehend. The organizations that thrive in the coming decades will be those that successfully integrate intelligence into their very fabric.
-  
-  What's your perspective on how AI will transform organizational structures? #FutureOfWork #AIOrganizations #OrganizationalIntelligence"
-  
-  twitter: "What happens when organizations themselves become intelligent entities? The next evolution of human coordination systems is coming - it will transform business, governance, and society. #IntelligentOrganizations #FutureOfWork"
+    I've been exploring a fascinating frontier: what happens when organizations
+    themselves become intelligent entities?
+
+    Here's what makes this so fascinating. AI integration into organizations
+    goes way beyond automation or efficiency. We're talking about a
+    **fundamental shift** in how humans coordinate. 
+
+    From code-integrated companies to AI-native enterprises to potentially
+    conscious organizational structures, we're witnessing the early stages of a
+    significant transformation.
+
+    In this collection, I examine several dimensions of this evolution: - How
+    organizations can be represented and operated as code - The emergence of
+    foundationally AI-driven companies - The potential for distributed
+    superintelligence across organizational networks - The implications for
+    governance, religion, and other coordination mechanisms
+
+    I believe this transition will reshape our economic and social landscape in
+    ways we're only beginning to comprehend. The organizations that thrive in
+    the coming decades will be those that successfully integrate intelligence
+    into their very fabric.
+
+    What's your perspective on how AI will transform organizational structures?
+    #FutureOfWork #AIOrganizations #OrganizationalIntelligence
+  twitter: >-
+    What happens when organizations themselves become intelligent entities? The
+    next evolution of human coordination systems is coming - it will transform
+    business, governance, and society. #IntelligentOrganizations #FutureOfWork
 ---
 
 ## The Next Evolution of Human Coordination

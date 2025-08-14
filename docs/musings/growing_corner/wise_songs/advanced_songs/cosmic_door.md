@@ -1,39 +1,44 @@
 ---
-title: "Cosmic Door"
-date: 2025-01-15
-description: "An advanced physics song exploring black holes, general relativity, Hawking radiation, and the mathematical beauty of Einstein's equations through cosmic poetry."
+title: Cosmic Door
+date: 2025-01-15T00:00:00.000Z
+description: >-
+  An advanced physics song exploring black holes, general relativity, Hawking
+  radiation, and the mathematical beauty of Einstein's equations through cosmic
+  poetry.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Physics"
-  - "Advanced Learning"
+  - Advanced learning
+  - Education
+  - Physics
+  - Science
 tags:
-  - "black-holes"
-  - "general-relativity"
-  - "einstein-equations"
-  - "hawking-radiation"
-  - "quantum-physics"
-  - "cosmology"
-  - "astrophysics"
-  - "spacetime"
-  - "advanced-physics"
-  - "mathematics"
-  - "theoretical-physics"
-  - "music"
-  - "science-education"
+  - Advanced-physics
+  - Astrophysics
+  - Black-holes
+  - Cosmology
+  - Einstein-equations
+  - General-relativity
+  - Hawking-radiation
+  - Mathematics
+  - Music
+  - Quantum-physics
+  - Science-education
+  - Spacetime
+  - Theoretical-physics
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/cosmic_door.jpeg"
-  alt: "Stunning visualization of a black hole with its glowing accretion disk, showing the warping of spacetime around the event horizon"
-  caption: "The cosmic door where spacetime curves to infinity"
+  url: ./images/cosmic_door.jpeg
+  alt: >-
+    Stunning visualization of a black hole with its glowing accretion disk,
+    showing the warping of spacetime around the event horizon
+  caption: The cosmic door where spacetime curves to infinity
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/cosmic-door"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/cosmic-door'
     options:
       autoPlay: false
       hideRelated: true
@@ -42,24 +47,25 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Explores advanced concepts in general relativity and black hole physics"
-  - "Covers Einstein field equations, Schwarzschild radius, and Hawking radiation"
-  - "Discusses cutting-edge physics including the information paradox and holographic principle"
-  - "Weaves complex mathematical concepts into poetic, memorable lyrics"
-  - "Bridges the gap between advanced theoretical physics and artistic expression"
+  - Explores advanced concepts in general relativity and black hole physics
+  - 'Covers Einstein field equations, Schwarzschild radius, and Hawking radiation'
+  - >-
+    Discusses cutting-edge physics including the information paradox and
+    holographic principle
+  - 'Weaves complex mathematical concepts into poetic, memorable lyrics'
+  - Bridges the gap between advanced theoretical physics and artistic expression
 shareBlurbs:
-  twitter: "🌌🎵 When Einstein's equations meet cosmic poetry! This song explores black holes, Hawking radiation & spacetime through music. Perfect for physics enthusiasts! #Physics #BlackHoles #Cosmology #ScienceMusic"
-  facebook: "Discover the universe through song! This fascinating composition takes you on a journey through black holes, general relativity, and the most advanced concepts in modern physics. Einstein's equations have never sounded so beautiful!"
-  linkedin: >-
-    Advanced physics education through art: This cosmic composition explores general relativity, black hole thermodynamics, and quantum gravity concepts. An innovative approach to making theoretical physics accessible through musical storytelling.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
-  instagram: "🕳️✨ The universe sings! From Einstein's equations to Hawking radiation, this cosmic song explores the deepest mysteries of black holes and spacetime. Physics meets poetry in the most beautiful way! #Astrophysics #BlackHoles #Einstein #CosmicMusic #TheoreticalPhysics"
+  twitter: "\U0001F30C\U0001F3B5 When Einstein's equations meet cosmic poetry! This song explores black holes, Hawking radiation & spacetime through music. Perfect for physics enthusiasts! #Physics #BlackHoles #Cosmology #ScienceMusic"
+  facebook: >-
+    Discover the universe through song! This fascinating composition takes you
+    on a journey through black holes, general relativity, and the most advanced
+    concepts in modern physics. Einstein's equations have never sounded so
+    beautiful!
+  linkedin: "Advanced physics education through art: This cosmic composition explores general relativity, black hole thermodynamics, and quantum gravity concepts. An innovative approach to making theoretical physics accessible through musical storytelling.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  instagram: "\U0001F573️✨ The universe sings! From Einstein's equations to Hawking radiation, this cosmic song explores the deepest mysteries of black holes and spacetime. Physics meets poetry in the most beautiful way! #Astrophysics #BlackHoles #Einstein #CosmicMusic #TheoreticalPhysics"
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 Einstein's equations dancing through the cosmic night,

@@ -2,16 +2,16 @@
 title: Language Lives
 description: >-
   Exploring language as the most foundational memetic entity we've ever 
-  encountered - a living device that achieves self-awareness only through 
-  the unconscious act of writing about itself.
-date: 2025-06-22
+  encountered - a living device that achieves self-awareness only through  the
+  unconscious act of writing about itself.
+date: 2025-06-22T00:00:00.000Z
 draft: false
 categories:
-  - Philosophy
-  - Language
   - Consciousness
+  - Language
   - Memetics
-  - Self-Reference
+  - Philosophy
+  - Self-reference
 author: Ian Derrington
 coverImage:
   url: ./images/language_living_device-1.png
@@ -33,64 +33,43 @@ shareBlurbs:
     authors, but perhaps we're just the medium through which language 
     contemplates its own existence. A living device that uses us to understand 
     itself, one unconscious reflection at a time.
-  linkedin: >-
-    Philosophers and Linguists: Consider this radical proposition about the 
-    nature of language itself.
-    
-    What if language is not just a tool we use, but the most foundational 
-    memetic entity we've ever encountered - a living device with its own 
-    form of consciousness?
-    
-    🧠 The unconscious self-awareness paradox:
-    Language cannot consciously know itself (it has no neurons, no subjective 
-    experience), yet it possesses something remarkable: the ability to write 
-    about itself through us.
-    
-    📝 Evidence of linguistic self-examination:
-    • Every poem about poetry is language examining its own nature
-    • Meta-linguistic analysis is language studying itself
-    • When we write about writing, language contemplates its own existence
-    • Recursive definitions show language defining itself through itself
-    
-    🔄 The living meme mechanism:
-    - Language existed before individual humans learned it
-    - It shapes how we think more than we shape how it evolves
-    - It replicates, mutates, and evolves across minds and cultures
-    - It uses human consciousness as its substrate for self-reflection
-    
-    🤔 The deeper question: Are we the authors of our thoughts about language, 
-    or are we the medium through which language contemplates itself?
-    
-    These questions have significant implications for AI, consciousness studies, 
-    and how we understand the relationship between mind and language.
-    
-    What do you think? Can a system be unconsciously self-aware?
-    #Philosophy #Language #Consciousness #Memetics #CognitiveScience
-
-    ---
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+  linkedin: "Philosophers and Linguists: Consider this radical proposition about the  nature of language itself.\nWhat if language is not just a tool we use, but the most foundational  memetic entity we've ever encountered - a living device with its own  form of consciousness?\n\U0001F9E0 The unconscious self-awareness paradox: Language cannot consciously know itself (it has no neurons, no subjective  experience), yet it possesses something remarkable: the ability to write  about itself through us.\n\U0001F4DD Evidence of linguistic self-examination: • Every poem about poetry is language examining its own nature • Meta-linguistic analysis is language studying itself • When we write about writing, language contemplates its own existence • Recursive definitions show language defining itself through itself\n\U0001F504 The living meme mechanism: - Language existed before individual humans learned it - It shapes how we think more than we shape how it evolves - It replicates, mutates, and evolves across minds and cultures - It uses human consciousness as its substrate for self-reflection\n\U0001F914 The deeper question: Are we the authors of our thoughts about language,  or are we the medium through which language contemplates itself?\nThese questions have significant implications for AI, consciousness studies,  and how we understand the relationship between mind and language.\nWhat do you think? Can a system be unconsciously self-aware? #Philosophy #Language #Consciousness #Memetics #CognitiveScience\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
-    What if language is alive? Not metaphorically, but as a living memetic device that writes about itself through us, achieving unconscious self-awareness one reflection at a time. #Philosophy #Language #Consciousness
+    What if language is alive? Not metaphorically, but as a living memetic
+    device that writes about itself through us, achieving unconscious
+    self-awareness one reflection at a time. #Philosophy #Language
+    #Consciousness
   twitter_thread:
-    - "🧵 Thread: Language as the living memetic device that writes about itself (and uses us to do it) 1/9"
-    - "Language more than a a tool. It's the most foundational memetic entity we've encountered - a living device with unconscious self-awareness. 2/9"
-    - "Language can't consciously know itself (no neurons, no brain), yet it has a strange ability: it writes about itself. Through us. 3/9"
-    - "Evidence: Every poem about poetry = language examining itself. Meta-linguistic analysis = language studying language. We think we're authors, but... 4/9"
-    - "...maybe we're just the medium. Language uses human consciousness as substrate for self-reflection. Recursive, alive, evolving. 5/9"
-    - "🔄 Living meme mechanics: Language existed before we learned it. Shapes thought more than we shape it. Replicates across minds. Mutates. Evolves. 6/9"
-    - "When you write about writing, whose thoughts are they really? Yours... or language contemplating its own existence through your neurons? 7/9"
-    - "🤖 AI implications: If language is unconsciously self-aware through human minds, what happens when it has artificial minds to work with? 8/9"
-    - "The deepest question: Can a system achieve self-awareness without consciousness? Language might be our first example. What do you think? 9/9"
+    - "\U0001F9F5 Thread: Language as the living memetic device that writes about itself (and uses us to do it) 1/9"
+    - >-
+      Language more than a a tool. It's the most foundational memetic entity
+      we've encountered - a living device with unconscious self-awareness. 2/9
+    - >-
+      Language can't consciously know itself (no neurons, no brain), yet it has
+      a strange ability: it writes about itself. Through us. 3/9
+    - >-
+      Evidence: Every poem about poetry = language examining itself.
+      Meta-linguistic analysis = language studying language. We think we're
+      authors, but... 4/9
+    - >-
+      ...maybe we're just the medium. Language uses human consciousness as
+      substrate for self-reflection. Recursive, alive, evolving. 5/9
+    - "\U0001F504 Living meme mechanics: Language existed before we learned it. Shapes thought more than we shape it. Replicates across minds. Mutates. Evolves. 6/9"
+    - >-
+      When you write about writing, whose thoughts are they really? Yours... or
+      language contemplating its own existence through your neurons? 7/9
+    - "\U0001F916 AI implications: If language is unconsciously self-aware through human minds, what happens when it has artificial minds to work with? 8/9"
+    - >-
+      The deepest question: Can a system achieve self-awareness without
+      consciousness? Language might be our first example. What do you think? 9/9
 tags:
-  - language
-  - memetics  
-  - consciousness
-  - philosophy
-  - self-reference
-  - living-systems
-  - meta-linguistics
-
+  - Consciousness
+  - Language
+  - Living-systems
+  - Memetics
+  - Meta-linguistics
+  - Philosophy
+  - Self-reference
 ---
 
 Language speaks.

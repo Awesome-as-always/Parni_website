@@ -1,38 +1,42 @@
 ---
-title: "Cellular Respiration"
-date: 2025-01-28
-description: "Educational songs teaching about cellular respiration and healthy eating habits using the rhythm of 'Little Miss Muffet'."
+title: Cellular Respiration
+date: 2025-01-28T00:00:00.000Z
+description: >-
+  Educational songs teaching about cellular respiration and healthy eating
+  habits using the rhythm of 'Little Miss Muffet'.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Biology"
-  - "Health"
+  - Biology
+  - Children
+  - Education
+  - Health
+  - Science
 tags:
-  - "education"
-  - "nursery-rhymes"
-  - "science"
-  - "learning"
-  - "children"
-  - "stem"
-  - "biology"
-  - "health"
-  - "nutrition"
+  - Biology
+  - Children
+  - Education
+  - Health
+  - Nursery-rhymes
+  - Nutrition
+  - Science
+  - Stem
 mediaTypes:
-  - "text"
+  - text
 coverImage:
-  url: "./images/little_miss_muffet-2.png"
-  alt: "A friendly mitochondrion shown as a tiny power plant, converting a sugar molecule into visible energy sparks, with ATP molecules emerging like twinkling stars"
-  caption: "Generated illustration"
+  url: ./images/little_miss_muffet-2.png
+  alt: >-
+    A friendly mitochondrion shown as a tiny power plant, converting a sugar
+    molecule into visible energy sparks, with ATP molecules emerging like
+    twinkling stars
+  caption: Generated illustration
 bullets:
-  - "Teaching cellular respiration through familiar nursery rhymes"
-  - "Promoting healthy eating habits in a fun way"
-  - "Making complex biological processes accessible to children"
+  - Teaching cellular respiration through familiar nursery rhymes
+  - Promoting healthy eating habits in a fun way
+  - Making complex biological processes accessible to children
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 

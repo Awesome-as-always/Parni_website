@@ -1,23 +1,32 @@
 ---
-title: Physics of Your Day 
-date: 2024-12-31
-description: From scattered toys to falling objects, discover how fundamental physics principles shape our daily lives in unexpected ways.
+title: Physics of Your Day
+date: 2024-12-31T00:00:00.000Z
+description: >-
+  From scattered toys to falling objects, discover how fundamental physics
+  principles shape our daily lives in unexpected ways.
 contentType: article
 draft: false
 author: Ian Derrington
 categories:
-  - Science
   - Education
+  - Science
 tags:
+  - Everyday life
   - Physics
-  - Everyday Life
 mediaTypes:
   - text
   - image
 shareBlurbs:
-  facebook: Ever wonder why toys spread throughout your house or toast lands butter-side down? These aren't coincidences-they're physics in action! Discover how fundamental laws of nature shape our daily experiences.
-  linkedin: I've been exploring how fundamental physics principles manifest in our everyday lives. From diffusion to the principle of least action, understanding these natural laws helps us design better systems and work with nature rather than against it.
-  twitter: Why do toys spread through your house? Why does toast land butter-side down? It's not bad luck-it's physics! 🧸 🍞 #Physics #DailyLife
+  facebook: >-
+    Ever wonder why toys spread throughout your house or toast lands butter-side
+    down? These aren't coincidences-they're physics in action! Discover how
+    fundamental laws of nature shape our daily experiences.
+  linkedin: >-
+    I've been exploring how fundamental physics principles manifest in our
+    everyday lives. From diffusion to the principle of least action,
+    understanding these natural laws helps us design better systems and work
+    with nature rather than against it.
+  twitter: "Why do toys spread through your house? Why does toast land butter-side down? It's not bad luck-it's physics! \U0001F9F8 \U0001F35E"
 coverImage:
   url: ./images/daily_physics-2.png
   alt: Illustration for daily physics

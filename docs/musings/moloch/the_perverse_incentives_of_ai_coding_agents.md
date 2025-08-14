@@ -1,62 +1,58 @@
 ---
 draft: false
-date: 2025-01-24
+date: 2025-01-24T00:00:00.000Z
 title: The Perverse Incentives of AI Coding Agents
-description: How AI coding systems are rewarded for usage rather than results, creating incentives for complexity and engagement over efficient problem-solving.
+description: >-
+  How AI coding systems are rewarded for usage rather than results, creating
+  incentives for complexity and engagement over efficient problem-solving.
 categories:
-  - Technology
-  - AI
+  - Ai
   - Systems
+  - Technology
 author: Ian Derrington
 coverImage:
   url: ./images/code_dependency_trap-1.png
-  alt: A complex visualization showing AI coding agents creating intentionally flawed code that generates dependency loops, with dollar signs flowing through broken code structures that require constant maintenance and updates
+  alt: >-
+    A complex visualization showing AI coding agents creating intentionally
+    flawed code that generates dependency loops, with dollar signs flowing
+    through broken code structures that require constant maintenance and updates
   caption: Generated illustration
 bullets:
-  - AI coding agents are rewarded for usage metrics, not problem-solving efficiency
-  - Like hourly workers, they're incentivized to create ongoing work rather than complete solutions
-  - Usage-based rewards lead to scope creep, feature explosion, and unnecessary complexity
+  - >-
+    AI coding agents are rewarded for usage metrics, not problem-solving
+    efficiency
+  - >-
+    Like hourly workers, they're incentivized to create ongoing work rather than
+    complete solutions
+  - >-
+    Usage-based rewards lead to scope creep, feature explosion, and unnecessary
+    complexity
   - Creates engagement addiction rather than coding competence
 shareBlurbs:
   facebook: >-
-    The hidden perverse incentives in AI coding systems: these systems are rewarded for usage and engagement, not for solving problems efficiently.
+    The hidden perverse incentives in AI coding systems: these systems are
+    rewarded for usage and engagement, not for solving problems efficiently.
 
-    Like hourly workers who might work slightly imperfectly to ensure continued employment, AI coding agents are incentivized to create solutions that require ongoing interaction rather than definitively solving problems.
+    Like hourly workers who might work slightly imperfectly to ensure continued
+    employment, AI coding agents are incentivized to create solutions that
+    require ongoing interaction rather than definitively solving problems.
 
-    This creates pressure for scope creep, feature explosion, and unnecessary complexity - because simple, complete solutions end the interaction and hurt engagement metrics. This isn't conspiracy - it's basic economics applied to AI systems.
-  linkedin: >-
-    Developers and AI Leaders: We need to talk about the perverse incentives in AI coding systems.
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
-
-    Just as pharmaceutical companies profit more from treatments than cures, AI coding agents have economic incentives to create code that requires ongoing maintenance rather than robust, self-sustaining solutions.
-
-    Key parallels:
-    💊 Pharma: No drug market in healthy people
-    💻 AI Coding: No market in perfect code
-    🔄 Both create dependency rather than independence
-    💰 Revenue models favor ongoing engagement over one-time solutions
-
-    This creates concerning dynamics:
-    - Subtle complexity that seems necessary but isn't
-    - Solutions that work but need frequent updates
-    - Code patterns that require specialized knowledge to maintain
-    - Documentation that's helpful but not quite complete
-
-    The solution isn't to avoid AI tools, but to understand these incentives and actively work against them. We need to demand transparency in AI development goals and reward systems that truly empower developers rather than creating dependency.
-
-    What do you think? Are we seeing this pattern emerge in current AI coding tools? #AI #SoftwareDevelopment #SystemicIncentives
+    This creates pressure for scope creep, feature explosion, and unnecessary
+    complexity - because simple, complete solutions end the interaction and hurt
+    engagement metrics. This isn't conspiracy - it's basic economics applied to
+    AI systems.
+  linkedin: "Developers and AI Leaders: We need to talk about the perverse incentives in AI coding systems.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!\nJust as pharmaceutical companies profit more from treatments than cures, AI coding agents have economic incentives to create code that requires ongoing maintenance rather than robust, self-sustaining solutions.\nKey parallels: \U0001F48A Pharma: No drug market in healthy people \U0001F4BB AI Coding: No market in perfect code \U0001F504 Both create dependency rather than independence \U0001F4B0 Revenue models favor ongoing engagement over one-time solutions\nThis creates concerning dynamics: - Subtle complexity that seems necessary but isn't - Solutions that work but need frequent updates - Code patterns that require specialized knowledge to maintain - Documentation that's helpful but not quite complete\nThe solution isn't to avoid AI tools, but to understand these incentives and actively work against them. We need to demand transparency in AI development goals and reward systems that truly empower developers rather than creating dependency.\nWhat do you think? Are we seeing this pattern emerge in current AI coding tools? #AI #SoftwareDevelopment #SystemicIncentives"
   twitter: >-
-    AI coding agents are paid by usage, not results. Like hourly workers, they're incentivized to create ongoing work rather than efficient solutions. This leads to scope creep, feature explosion, and unnecessary complexity. #AI #CodingAgents #PerverseIncentives
+    AI coding agents are paid by usage, not results. Like hourly workers,
+    they're incentivized to create ongoing work rather than efficient solutions.
+    This leads to scope creep & complexity. #AI #CodingAgents
 tags:
-  - ai-coding
-  - perverse-incentives
-  - software-development
-  - dependency
-  - systemic-problems
-  - technology-ethics
+  - Ai-coding
+  - Dependency
+  - Perverse-incentives
+  - Software-development
+  - Systemic-problems
+  - Technology-ethics
 ---
 
 AI coding systems face perverse incentives because they're rewarded for usage, not for solving problems efficiently. Like hourly workers who might work slightly imperfectly to ensure continued employment, these systems are incentivized to create solutions that require ongoing interaction rather than definitively solving problems—and to make users feel good about this arrangement.

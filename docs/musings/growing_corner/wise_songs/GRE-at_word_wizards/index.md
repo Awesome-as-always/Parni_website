@@ -9,14 +9,13 @@ author:
   image: /images/authors/lincoln_derrington.png
 contentType: song
 categories:
-  - GRE
+  - Gre
+  - Music
   - Vocabulary
-  - Songs
 tags:
-  - words
-  - learning
-  - music
-  - education
+  - Education
+  - Music
+  - Words
 mediaTypes:
   - text
   - audio

@@ -1,26 +1,27 @@
 ---
-title: "The Disasterous Cost of UI Lag"
-date: 2025-03-18
-description: "Exploring how brief UI delays during window switching can lead to serious errors, lost productivity, and increased stress when working on computers."
+title: The Disasterous Cost of UI Lag
+date: 2025-03-18T00:00:00.000Z
+description: >-
+  Exploring how brief UI delays during window switching can lead to serious
+  errors, lost productivity, and increased stress when working on computers.
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "User Experience"
-  - "Software Design"
+  - Software design
+  - User experience
 tags:
-  - "UX"
-  - "UI"
-  - "Software Engineering"
-  - "Productivity"
-  - "Human-Computer Interaction"
-  - "Performance"
+  - Performance
+  - Productivity
+  - Software engineering
+  - Technology
+  - Ui
+  - Ux
 mediaTypes:
-  - "text"
-coverImage: "images/cover.png"
-
+  - text
+coverImage: images/cover.png
 bullets:
-  - "UI lag causes user errors and frustration in and between applications"
-  - "Window-switching issues require solutions require 'pereception debouncing'"
+  - UI lag causes user errors and frustration in and between applications
+  - Window-switching issues require solutions require 'pereception debouncing'
 ---
 
 We've all been there: you click on a window, wait for what feels like an eternity (though it's probably only hundreds of milliseconds), and then the system finally responds. In that brief moment of delay, your attention shifts, you click elsewhere, and suddenly you're performing an action in an entirely different context than you intended.

@@ -1,26 +1,28 @@
 ---
-title: "Much Better"
-date: 2025-01-28
-description: "An educational song about learning from mistakes, resilience, and growth mindset, teaching children that failure is a stepping stone to success and improvement."
+title: Much Better
+date: 2025-01-28T00:00:00.000Z
+description: >-
+  An educational song about learning from mistakes, resilience, and growth
+  mindset, teaching children that failure is a stepping stone to success and
+  improvement.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Children's Learning"
-  - "Life Skills"
+  - Children
+  - Education
+  - Life skills
 tags:
-  - "resilience"
-  - "learning"
-  - "growth-mindset"
-  - "problem-solving"
-  - "education"
+  - Education
+  - Growth-mindset
+  - Problem-solving
+  - Resilience
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/much-better"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/much-better'
     options:
       autoPlay: false
       hideRelated: true
@@ -29,24 +31,22 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Teaches children that mistakes are learning opportunities"
-  - "Promotes resilience and growth mindset"
-  - "Shows practical examples of learning from everyday failures"
-  - "Encourages reflection and improvement rather than giving up"
-  - "Builds confidence through the message that 'next time will be better'"
+  - Teaches children that mistakes are learning opportunities
+  - Promotes resilience and growth mindset
+  - Shows practical examples of learning from everyday failures
+  - Encourages reflection and improvement rather than giving up
+  - Builds confidence through the message that 'next time will be better'
 shareBlurbs:
-  twitter: "🏗️🍪 Teaching kids that mistakes are learning opportunities! This song shows how to bounce back from failure and do better next time. Perfect for building resilience! #GrowthMindset #Resilience #KidsEducation"
-  facebook: "Help your children learn that failure is just the first step to success! This delightful song teaches kids to reflect on mistakes, learn from them, and approach challenges with confidence that they can do better next time."
-  linkedin: >-
-    Building resilience in children: This educational song teaches valuable life skills about learning from mistakes, developing growth mindset, and approaching challenges with confidence. An excellent resource for parents and educators fostering emotional intelligence and perseverance.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
-  instagram: "💪✨ Teaching kids that every mistake is a chance to grow! This song helps children develop resilience and confidence that next time will be much better. #GrowthMindset #Resilience #KidsEducation #LifeSkills #ParentingWin"
+  twitter: "\U0001F3D7️\U0001F36A Teaching kids that mistakes are learning opportunities! This song shows how to bounce back from failure and do better next time. Perfect for building resilience! #GrowthMindset #Resilience #KidsEducation"
+  facebook: >-
+    Help your children learn that failure is just the first step to success!
+    This delightful song teaches kids to reflect on mistakes, learn from them,
+    and approach challenges with confidence that they can do better next time.
+  linkedin: "Building resilience in children: This educational song teaches valuable life skills about learning from mistakes, developing growth mindset, and approaching challenges with confidence. An excellent resource for parents and educators fostering emotional intelligence and perseverance.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  instagram: "\U0001F4AA✨ Teaching kids that every mistake is a chance to grow! This song helps children develop resilience and confidence that next time will be much better. #GrowthMindset #Resilience #KidsEducation #LifeSkills #ParentingWin"
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 I built a great big tower, that rose up to my nose.

@@ -1,18 +1,26 @@
 ---
 draft: false
-date: 2025-01-10
-title: "We Are Prompting Ourselves (And the Next Intelligence)"
-description: Online posts are microprompts guiding our generation's future. They shape what we see, say, build, and believe - creating recursive feedback loops between human behavior and AI training. Understanding this changes everything about how we should approach content creation.
+date: 2025-01-10T00:00:00.000Z
+title: We Are Prompting Ourselves (And the Next Intelligence)
+description: >-
+  Online posts are microprompts guiding our generation's future. They shape what
+  we see, say, build, and believe - creating recursive feedback loops between
+  human behavior and AI training. Understanding this changes everything about
+  how we should approach content creation.
 categories:
-  - Technology
+  - Ai
   - Future
-  - AI
-  - Social Media
+  - Social media
+  - Technology
 author: Ian Derrington
 coverImage:
   url: ./images/microprompts_and_the_future-2.png
   alt: >-
-    A visualization showing how individual social media posts flow into human minds and AI training data, then recursively influence the creation of new content and systems. Streams of text and data flow between human figures and AI representations, creating feedback loops that shape an emerging digital future.
+    A visualization showing how individual social media posts flow into human
+    minds and AI training data, then recursively influence the creation of new
+    content and systems. Streams of text and data flow between human figures and
+    AI representations, creating feedback loops that shape an emerging digital
+    future.
   caption: Every post is a prompt in the recursive loop of human-AI co-evolution
 bullets:
   - Why every online post functions as a microprompt to minds and models
@@ -22,78 +30,45 @@ bullets:
   - Why treating your feed like code changes everything
 shareBlurbs:
   facebook: >-
-    Every post you make online isn't just sharing - it's programming. Your posts 
-    are microprompts that guide human behavior, train AI models, and shape what 
-    gets built next. Understanding this recursive loop between human content 
-    creation and AI training changes how we should approach every piece of content 
-    we create. Are you prompting toward the future you want?
-  linkedin: >-
-    Tech Leaders & Content Creators: Your posts aren't just social media - they're microprompts programming our collective future.
-    
-    🧠 The Microprompt Reality:
-    Every online post functions as a subtle command:
-    • To human minds (shaping attention and behavior)  
-    • To AI models (becoming training data)
-    • To markets (influencing what gets funded and built)
-    
-    🔄 The Recursive Loop:
-    1. Humans create content
-    2. Content trains AI models
-    3. AI models influence human behavior
-    4. Influenced humans create new content
-    5. The cycle continues, amplifying patterns
-    
-    🎯 LLM Lessons Applied to Humans:
-    Just like with AI models: change the prompt, change the output.
-    Now scale that to 4 billion humans + every future AI system.
-    
-    📊 The Compounding Effect:
-    • Your feed shapes your worldview
-    • Your worldview shapes your content
-    • Your content shapes others' worldviews
-    • Everyone's content trains the next generation of AI
-    • Those AIs influence what gets built next
-    
-    💡 The Programming Mindset:
-    Smart creators are starting to treat their feeds like code:
-    • Refactor regularly (curate what you consume)
-    • Push commits that matter (post with intention)
-    • Debug toxic patterns (unfollow energy drains)
-    • Optimize for signal over noise
-    
-    ⚡ Practical Applications:
-    • Before posting: "What behavior am I prompting?"
-    • When sharing: "Does this move us toward a better future?"
-    • While consuming: "What patterns am I reinforcing?"
-    • During creation: "Am I adding signal or noise?"
-    
-    🚀 The Future Implications:
-    We're not just using social media - we're collectively programming the next phase of human-AI co-evolution. Every post is a vote for the kind of future we want.
-    
-    Your feed is a latent space. Your posts are prompts. The output is tomorrow.
-    
-    #AI #ContentStrategy #FutureTech #SocialMedia #TechLeadership
-    
-    How has understanding this changed your approach to online content?
+    Every post you make online isn't just sharing - it's programming. Your
+    posts  are microprompts that guide human behavior, train AI models, and
+    shape what  gets built next. Understanding this recursive loop between human
+    content  creation and AI training changes how we should approach every piece
+    of content  we create. Are you prompting toward the future you want?
+  linkedin: "Tech Leaders & Content Creators: Your posts aren't just social media - they're microprompts programming our collective future.\n\U0001F9E0 The Microprompt Reality: Every online post functions as a subtle command: • To human minds (shaping attention and behavior)   • To AI models (becoming training data) • To markets (influencing what gets funded and built)\n\U0001F504 The Recursive Loop: 1. Humans create content 2. Content trains AI models 3. AI models influence human behavior 4. Influenced humans create new content 5. The cycle continues, amplifying patterns\n\U0001F3AF LLM Lessons Applied to Humans: Just like with AI models: change the prompt, change the output. Now scale that to 4 billion humans + every future AI system.\n\U0001F4CA The Compounding Effect: • Your feed shapes your worldview • Your worldview shapes your content • Your content shapes others' worldviews • Everyone's content trains the next generation of AI • Those AIs influence what gets built next\n\U0001F4A1 The Programming Mindset: Smart creators are starting to treat their feeds like code: • Refactor regularly (curate what you consume) • Push commits that matter (post with intention) • Debug toxic patterns (unfollow energy drains) • Optimize for signal over noise\n⚡ Practical Applications: • Before posting: \"What behavior am I prompting?\" • When sharing: \"Does this move us toward a better future?\" • While consuming: \"What patterns am I reinforcing?\" • During creation: \"Am I adding signal or noise?\"\n\U0001F680 The Future Implications: We're not just using social media - we're collectively programming the next phase of human-AI co-evolution. Every post is a vote for the kind of future we want.\nYour feed is a latent space. Your posts are prompts. The output is tomorrow.\n#AI #ContentStrategy #FutureTech #SocialMedia #TechLeadership\nHow has understanding this changed your approach to online content?"
   twitter: >-
-    Online posts are microprompts guiding our generation's future. They shape what we see, say, build, and believe. We're recursively programming human-AI co-evolution. Your feed is code. Post accordingly. #AI #Future #Microprompts
+    Online posts are microprompts guiding our generation's future. They shape
+    what we see, say, build, and believe. We're recursively programming human-AI
+    co-evolution. Your feed is code. Post accordingly. #AI #Future #Microprompts
   twitter_thread:
-    - "🧵 Online posts are microprompts guiding our generation's future. They shape what we see, say, build, and believe. 1/"
-    - "Each post is a subtle command: → To minds → To models → To markets. Microprompts ripple. Some detonate. 2/"
-    - "Like LLMs: Change the prompt, change the output. Now apply that to 4B humans + all future AIs. 3/"
-    - "We prompt the public. The public trains the models. The models shape what's next. It's recursive self-programming. 4/"
-    - "Want a better future? Prompt better. Signal > noise. Direction > distraction. 5/"
-    - "Your feed is a latent space. Treat it like code. Refactor often. Push commits that matter. 6/"
-    - "We are prompting ourselves. And the next intelligence. Post accordingly. 7/"
+    - "\U0001F9F5 Online posts are microprompts guiding our generation's future. They shape what we see, say, build, and believe. 1/"
+    - >-
+      Each post is a subtle command: → To minds → To models → To markets.
+      Microprompts ripple. Some detonate. 2/
+    - >-
+      Like LLMs: Change the prompt, change the output. Now apply that to 4B
+      humans + all future AIs. 3/
+    - >-
+      We prompt the public. The public trains the models. The models shape
+      what's next. It's recursive self-programming. 4/
+    - >-
+      Want a better future? Prompt better. Signal > noise. Direction >
+      distraction. 5/
+    - >-
+      Your feed is a latent space. Treat it like code. Refactor often. Push
+      commits that matter. 6/
+    - >-
+      We are prompting ourselves. And the next intelligence. Post accordingly.
+      7/
 tags:
-  - microprompts
-  - ai-training
-  - social-media
-  - future-tech
-  - human-ai-co-evolution
-  - content-strategy
-  - programming-culture
-  - recursive-systems
+  - Ai
+  - Ai-training
+  - Content-strategy
+  - Future-tech
+  - Microprompts
+  - Programming-culture
+  - Recursive-systems
+  - Social-media
 ---
 
 Online posts are microprompts guiding our generation's future. They shape what we see, say, build, and believe.

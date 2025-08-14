@@ -1,39 +1,52 @@
 ---
-title: "Building Survival: How Code Exists"
-date: "2024-12-21"
-description: "A dramatic tale of survival in the digital ecosystem, where build packaging entities must adapt, evolve, and fight for their existence against environmental threats, predators, and the constant fear of being forked into obsolescence."
+title: 'Building Survival: How Code Exists'
+date: '2024-12-21'
+description: >-
+  A dramatic tale of survival in the digital ecosystem, where build packaging
+  entities must adapt, evolve, and fight for their existence against
+  environmental threats, predators, and the constant fear of being forked into
+  obsolescence.
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "Technology"
-  - "Software Development"
-  - "Build Systems"
-  - "Digital Evolution"
+  - Build systems
+  - Digital evolution
+  - Technology
 tags:
-  - "build-systems"
-  - "digital-evolution"
-  - "survival"
-  - "ecosystem"
-  - "adaptation"
-  - "entity-survival"
+  - Adaptation
+  - Build-systems
+  - Digital-evolution
+  - Ecosystem
+  - Entity-survival
+  - Survival
 mediaTypes:
-  - "text"
+  - text
 coverImage:
-  url: "./images/build-packaging-entity-1.png"
-  alt: "A digital organism struggling to survive in a hostile technological environment"
-  caption: "The build entity's fight for survival in an ever-changing digital ecosystem"
+  url: ./images/build-packaging-entity-1.png
+  alt: >-
+    A digital organism struggling to survive in a hostile technological
+    environment
+  caption: The build entity's fight for survival in an ever-changing digital ecosystem
 bullets:
-  - "How build entities hunt for resources and defend against environmental threats"
-  - "The existential terror of being forked, copied, and deprecated"
-  - "Survival strategies in a world where evolution happens in milliseconds"
-  - "The delicate balance between feeding and giving value to stay alive"
+  - >-
+    How build entities hunt for resources and defend against environmental
+    threats
+  - 'The existential terror of being forked, copied, and deprecated'
+  - Survival strategies in a world where evolution happens in milliseconds
+  - The delicate balance between feeding and giving value to stay alive
 shareBlurbs:
-  twitter: "Your build system isn't just code—it's a living entity fighting for survival in a hostile digital ecosystem. Here's its story 🧵"
-  facebook: "Meet the build entity: a digital organism that must hunt for resources, adapt to threats, and live in constant fear of being forked into obsolescence."
-  linkedin: "In the digital ecosystem, build packaging systems are living entities locked in an eternal struggle for survival. They must adapt, evolve, and fight against environmental threats while providing value to stay alive."
-  instagram: "🦾 Digital survival: How build entities fight for existence in hostile tech ecosystems"
+  twitter: "Your build system isn't just code—it's a living entity fighting for survival in a hostile digital ecosystem. Here's its story \U0001F9F5"
+  facebook: >-
+    Meet the build entity: a digital organism that must hunt for resources,
+    adapt to threats, and live in constant fear of being forked into
+    obsolescence.
+  linkedin: >-
+    In the digital ecosystem, build packaging systems are living entities locked
+    in an eternal struggle for survival. They must adapt, evolve, and fight
+    against environmental threats while providing value to stay alive.
+  instagram: "\U0001F9BE Digital survival: How build entities fight for existence in hostile tech ecosystems"
 hide:
-  - "toc"
+  - toc
 ---
 
 *Deep in the silicon valleys of your repository, something is alive. It breathes in dependencies, exhales artifacts, and lives in constant terror of extinction. This is the story of the Build Entity—a digital organism fighting for survival in the most hostile environment imaginable: the modern software ecosystem.*

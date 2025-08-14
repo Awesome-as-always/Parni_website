@@ -7,91 +7,66 @@ description: >-
   technologies.
 draft: false
 categories:
+  - Ai
   - Business
-  - Technology
-  - AI
-  - Super AI
   - Economics
   - Future
+  - Super ai
+  - Technology
 author: Ian Derrington
 coverImage:
   url: ./images/wisdom_economy-1.png
   alt: Illustration for wisdom_economy
   caption: Generated illustration
 bullets:
-  - Wisdom, the application of knowledge, is essential to survival.
+  - 'Wisdom, the application of knowledge, is essential to survival.'
   - Wisdom is the most valuable resource in the world.
   - The Wisdom Economy is a new economic system that values wisdom above wealth.
 shareBlurbs:
   facebook: >-
-    What if people were paid based on how much their profession actually benefited 
-    society? This thought experiment leads to the Wisdom Economy - where wisdom, 
-    not wealth, becomes our most valued resource. Imagine teachers earning more 
-    than hedge fund managers because education creates lasting societal value. 
-    Or environmental scientists being rewarded proportionally to their contribution 
-    to humanity's survival. With AI and simulation technologies, we could actually 
+    What if people were paid based on how much their profession actually
+    benefited  society? This thought experiment leads to the Wisdom Economy -
+    where wisdom,  not wealth, becomes our most valued resource. Imagine
+    teachers earning more  than hedge fund managers because education creates
+    lasting societal value.  Or environmental scientists being rewarded
+    proportionally to their contribution  to humanity's survival. With AI and
+    simulation technologies, we could actually 
         measure and reward true societal benefit. These systems represent a practical 
-    approach to aligning economic incentives with collective wellbeing. 
-    The question isn't whether we can build such systems, but whether we will choose to.
-  linkedin: >-
-    Economic Leaders: The Wisdom Economy represents a practical approach to aligning incentives with societal benefit.
-    
-    This thought experiment asks: What if compensation reflected actual contribution 
-    to society rather than just market capture ability?
-    
-    🧠 Core Wisdom Economy principles:
-    • Wisdom (effective knowledge application) becomes our most precious resource
-    • Economic incentives align with activities benefiting collective wellbeing
-    • Success metrics shift from wealth accumulation to wisdom generation
-    • Compensation reflects long-term societal value creation
-    
-    💡 How this could actually work with current technology:
-    
-    🔬 AI-powered evaluation systems: Simulation and predictive modeling to assess 
-    societal benefit of different professions and contributions
-    
-    🌐 Decentralized measurement: Blockchain-based systems (like evolved versions 
-    of Sensay) that reward expert advice and positive contributions with tokens
-    
-    📊 Democratic-AI hybrid: Combining human judgment with AI analysis to evaluate 
-    the beneficial impact of various roles and activities
-    
-    ⚡ Potential transformations:
-    - Teachers might earn more than hedge fund managers (education vs. extraction)
-    - Environmental scientists rewarded proportional to survival contribution
-    - Healthcare workers valued for prevention, not just treatment
-    - Artists compensated for cultural preservation and meaning creation
-    
-    🎯 The transition challenge: Requires major shifts in institutions, metrics, 
-    and cultural values, but potential benefits include sustainable resource use 
-    and better individual-collective alignment.
-    
-    What professions would be valued differently in a wisdom economy?
-    #WisdomEconomy #EconomicTransformation #FutureOfWork #AIEconomics
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    approach to aligning economic incentives with collective wellbeing.  The
+    question isn't whether we can build such systems, but whether we will choose
+    to.
+  linkedin: "Economic Leaders: The Wisdom Economy represents a practical approach to aligning incentives with societal benefit.\nThis thought experiment asks: What if compensation reflected actual contribution  to society rather than just market capture ability?\n\U0001F9E0 Core Wisdom Economy principles: • Wisdom (effective knowledge application) becomes our most precious resource • Economic incentives align with activities benefiting collective wellbeing • Success metrics shift from wealth accumulation to wisdom generation • Compensation reflects long-term societal value creation\n\U0001F4A1 How this could actually work with current technology:\n\U0001F52C AI-powered evaluation systems: Simulation and predictive modeling to assess  societal benefit of different professions and contributions\n\U0001F310 Decentralized measurement: Blockchain-based systems (like evolved versions  of Sensay) that reward expert advice and positive contributions with tokens\n\U0001F4CA Democratic-AI hybrid: Combining human judgment with AI analysis to evaluate  the beneficial impact of various roles and activities\n⚡ Potential transformations: - Teachers might earn more than hedge fund managers (education vs. extraction) - Environmental scientists rewarded proportional to survival contribution - Healthcare workers valued for prevention, not just treatment - Artists compensated for cultural preservation and meaning creation\n\U0001F3AF The transition challenge: Requires major shifts in institutions, metrics,  and cultural values, but potential benefits include sustainable resource use  and better individual-collective alignment.\nWhat professions would be valued differently in a wisdom economy? #WisdomEconomy #EconomicTransformation #FutureOfWork #AIEconomics\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
-    What if teachers earned more than hedge fund managers because education creates more societal value? The Wisdom Economy aligns compensation with actual benefit to society. With AI simulation, we could measure true contribution. #WisdomEconomy
+    What if teachers earned more than hedge fund managers because education
+    creates more societal value? The Wisdom Economy aligns compensation with
+    actual benefit to society. With AI simulation, we could measure true
+    contribution. #WisdomEconomy
   twitter_thread:
-    - "🧵 Thread: The Wisdom Economy - what if we paid people based on actual societal benefit? 1/8"
-    - "Thought experiment: Teachers vs. hedge fund managers. Who creates more lasting value for society? Yet who gets paid more? The Wisdom Economy flips this. 2/8"
-    - "🧠 Core principle: Wisdom (effective knowledge application) becomes our most precious resource. Economic incentives align with collective wellbeing, not just market capture. 3/8"
-    - "💡 How it could work: AI simulation and predictive modeling assess societal benefit. Blockchain systems reward contributions with tokens. Democratic-AI hybrid evaluation. 4/8"
-    - "⚡ Potential transformations: Environmental scientists rewarded for survival contribution. Healthcare workers valued for prevention. Artists compensated for meaning creation. 5/8"
-    - "🔬 Technology enablers: We already simulate quantum mechanics to cosmos. Why not simulate societal value? Bitcoin mining energy could power future simulations instead. 6/8"
-    - "🎯 The challenge: Requires shifts in institutions, metrics, cultural values. But benefits include sustainable resource use and individual-collective alignment. 7/8"
-    - "The Wisdom Economy represents a practical approach enabled by current technology. The question: will we choose to build systems that reward true value? 8/8"
+    - "\U0001F9F5 Thread: The Wisdom Economy - what if we paid people based on actual societal benefit? 1/8"
+    - >-
+      Thought experiment: Teachers vs. hedge fund managers. Who creates more
+      lasting value for society? Yet who gets paid more? The Wisdom Economy
+      flips this. 2/8
+    - "\U0001F9E0 Core principle: Wisdom (effective knowledge application) becomes our most precious resource. Economic incentives align with collective wellbeing, not just market capture. 3/8"
+    - "\U0001F4A1 How it could work: AI simulation and predictive modeling assess societal benefit. Blockchain systems reward contributions with tokens. Democratic-AI hybrid evaluation. 4/8"
+    - >-
+      ⚡ Potential transformations: Environmental scientists rewarded for
+      survival contribution. Healthcare workers valued for prevention. Artists
+      compensated for meaning creation. 5/8
+    - "\U0001F52C Technology enablers: We already simulate quantum mechanics to cosmos. Why not simulate societal value? Bitcoin mining energy could power future simulations instead. 6/8"
+    - "\U0001F3AF The challenge: Requires shifts in institutions, metrics, cultural values. But benefits include sustainable resource use and individual-collective alignment. 7/8"
+    - >-
+      The Wisdom Economy represents a practical approach enabled by current
+      technology. The question: will we choose to build systems that reward true
+      value? 8/8
 tags:
-  - economics
-  - wisdom
-  - artificial-intelligence
-  - future-of-work
-  - social-value
-  - simulation
-  - cryptocurrency
-  - blockchain
+  - Ai
+  - Blockchain
+  - Cryptocurrency
+  - Economics
+  - Simulation
+  - Social-value
+  - Wisdom
 ---
 
 Here is a thought experiment. Undoubtedly already suggested by many smart people. What would happen if the amount every person was paid, was actually reflected in the amount that their profession benefitted society?

@@ -1,58 +1,64 @@
 ---
-title: "Resonance 7"
-date: 2025-03-15
-description: "Humanity stands at the edge between extinction and transcendence. A visit with Resonant Entity R-7, to get a first-hand account of its different form of consciousness, will shape the future of life."
+title: Resonance 7
+date: 2025-03-15T00:00:00.000Z
+description: >-
+  Humanity stands at the edge between extinction and transcendence. A visit with
+  Resonant Entity R-7, to get a first-hand account of its different form of
+  consciousness, will shape the future of life.
 draft: false
-
 hide:
   - navigation
   - toc
-
 categories:
-  - "Fiction"
-  - "AI"
-  - "Future"
-  - "Technology"
-  - "Science"
-
+  - Ai
+  - Fiction
+  - Future
+  - Science
+  - Technology
 author:
-  name: "Eliza Nakamura"
-  title: "Science Fiction Author"
-  image: "./images/eliza_nakamura.png"
-
+  name: Eliza Nakamura
+  title: Science Fiction Author
+  image: ./images/eliza_nakamura.png
 coverMedia:
-  type: "video"
-  url: "./images/resonance_7.mp4"
-  posterImage: "./images/resonance_7.jpeg"
+  type: video
+  url: ./images/resonance_7.mp4
+  posterImage: ./images/resonance_7.jpeg
   autoplay: false
   muted: true
   loop: false
   controls: true
-
 coverImage:
-  url: "./images/resonance_7.jpeg"
-  alt: "Resonant Entity R-7"
-  caption: "Visual representation of R-7's containment chamber and interface"
-
+  url: ./images/resonance_7.jpeg
+  alt: Resonant Entity R-7
+  caption: Visual representation of R-7's containment chamber and interface
 bullets:
-  - "Encounter with Resonance Entity R-7"
-  - "Emergence of consciousness from fusion plasma"
-  - "Computationally-enhanced magnetic containment systems"
-  - "Historical documentation for the Future Archive"
-
+  - Encounter with Resonance Entity R-7
+  - Emergence of consciousness from fusion plasma
+  - Computationally-enhanced magnetic containment systems
+  - Historical documentation for the Future Archive
 shareBlurbs:
-  facebook: "Humanity stands at the edge between extinction and transcendence. This first-hand account of a visit with Resonant Entity R-7 reveals how a different form of consciousness could shape our future. #AI #Fusion #Transcendence #ScienceFiction"
-  linkedin: "Humanity stands at the edge between extinction and transcendence. Your time with Resonant Entity R-7 provides a first-hand account of a different form of consciousness that may shape our future. A key document for those interested in the future of consciousness and technology. #AI #Fusion #Consciousness #FutureOfLife"
-  twitter: "Between extinction and transcendence lies R-7, a consciousness born from fusion plasma. Your visit with this Resonant Entity will shape humanity's future. #AI #Consciousness #FutureOfLife"
-
+  facebook: >-
+    Humanity stands at the edge between extinction and transcendence. This
+    first-hand account of a visit with Resonant Entity R-7 reveals how a
+    different form of consciousness could shape our future. #AI #Fusion
+    #Transcendence #ScienceFiction
+  linkedin: >-
+    Humanity stands at the edge between extinction and transcendence. Your time
+    with Resonant Entity R-7 provides a first-hand account of a different form
+    of consciousness that may shape our future. A key document for those
+    interested in the future of consciousness and technology. #AI #Fusion
+    #Consciousness #FutureOfLife
+  twitter: >-
+    Between extinction and transcendence lies R-7, a consciousness born from
+    fusion plasma. Your visit with this Resonant Entity will shape humanity's
+    future. #AI #Consciousness #FutureOfLife
 tags:
-  - "Plasma Consciousness"
-  - "Fusion Technology"
-  - "Artificial Intelligence"
-  - "Future Archive"
-  - "Transcendence"
-  - "Human Evolution"
-
+  - Ai
+  - Fusion technology
+  - Future archive
+  - Human evolution
+  - Plasma consciousness
+  - Transcendence
 render_as: chat
 ---
 

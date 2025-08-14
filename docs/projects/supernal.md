@@ -7,7 +7,7 @@ description: >-
   capabilities
 image: ./images/SAI_Logo.png
 categories:
-  - AI
+  - Ai
   - Creativity
   - Productivity
 bullets:
@@ -23,26 +23,11 @@ shareBlurbs:
     integrating with your existing workflows. Discover how Supernal AI can
     amplify your creative potential and help you solve complex problems more
     effectively.
-  linkedin: >-
-    Excited to share Supernal AI, our advanced artificial intelligence platform
-    designed to augment human creativity and problem-solving capabilities.
-    Supernal AI stands apart through its ability to provide context-aware
-    suggestions that genuinely enhance the creative process rather than simply
-    automating it. The system continuously learns from user interactions,
-    becoming increasingly aligned with individual thinking patterns and
-    preferences over time. What makes Supernal truly powerful is its seamless
-    integration with existing workflows and tools, allowing professionals to
-    incorporate AI assistance without disrupting their established processes.
-    Whether you're a designer, developer, writer, or researcher, Supernal AI
-    amplifies your capabilities while keeping you firmly in control of the
-    creative direction. #ArtificialIntelligence #CreativeTech #ProductivityTools
-    #AIInnovation
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment ��!
+  linkedin: "Excited to share Supernal AI, our advanced artificial intelligence platform designed to augment human creativity and problem-solving capabilities. Supernal AI stands apart through its ability to provide context-aware suggestions that genuinely enhance the creative process rather than simply automating it. The system continuously learns from user interactions, becoming increasingly aligned with individual thinking patterns and preferences over time. What makes Supernal truly powerful is its seamless integration with existing workflows and tools, allowing professionals to incorporate AI assistance without disrupting their established processes. Whether you're a designer, developer, writer, or researcher, Supernal AI amplifies your capabilities while keeping you firmly in control of the creative direction. #ArtificialIntelligence #CreativeTech #ProductivityTools #AIInnovation\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment ��!"
   twitter: >-
-    Meet Supernal AI: a platform that boosts creativity and problem-solving with context-aware assistance that learns your style. Amplify your abilities while staying in control. #AI #CreativeTech #Productivity
+    Meet Supernal AI: a platform that boosts creativity and problem-solving with
+    context-aware assistance that learns your style. Amplify your abilities
+    while staying in control. #AI #CreativeTech #Productivity
 coverImage:
   url: ./images/SAI_logo.png
   alt: Illustration for supernal

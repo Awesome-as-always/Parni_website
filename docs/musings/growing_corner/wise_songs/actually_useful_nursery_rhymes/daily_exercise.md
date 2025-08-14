@@ -7,16 +7,16 @@ description: >-
 draft: false
 contentType: song
 categories:
-  - Nursery Rhymes
-  - Children's Health
-  - Physical Activity
+  - Children's health
+  - Nursery rhymes
+  - Physical activity
 tags:
+  - Active play
+  - Children's fitness
   - Exercise
-  - Children's Fitness
-  - Active Play
-  - Nursery Rhymes
-  - Physical Development
-  - Health Education
+  - Health education
+  - Nursery rhymes
+  - Physical development
 mediaTypes:
   - text
   - audio
@@ -51,10 +51,7 @@ shareBlurbs:
     nursery rhymes. Our modern version of Jack Be Nimble makes exercise fun and
     memorable for young learners. #EarlyEducation #ChildDevelopment
     #PhysicalLiteracy
-  twitter: >-
-    Jack be nimble, Jack be quick, Daily exercise does the trick! 🏃‍♂️ Our
-    modern nursery rhyme helps kids understand the importance of staying active.
-    #KidsHealth #NurseryRhymes
+  twitter: "Jack be nimble, Jack be quick, Daily exercise does the trick! \U0001F3C3‍♂️ Our modern nursery rhyme helps kids understand the importance of staying active. #KidsHealth #NurseryRhymes"
 hide:
   - navigation
   - toc

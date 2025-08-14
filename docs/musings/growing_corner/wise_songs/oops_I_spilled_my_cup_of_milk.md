@@ -1,30 +1,33 @@
 ---
-title: "Oops I Spilled My Cup Of MILK"
-date: 2024-12-21
-description: "An educational song teaching children about taking responsibility, managing emotions, and problem-solving when accidents happen."
+title: Oops I Spilled My Cup Of MILK
+date: 2024-12-21T00:00:00.000Z
+description: >-
+  An educational song teaching children about taking responsibility, managing
+  emotions, and problem-solving when accidents happen.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Life Skills"
-  - "Emotional Intelligence"
+  - Education
+  - Life skills
 tags:
-  - "responsibility"
-  - "cleaning"
-  - "emotions"
-  - "problem-solving"
-  - "life-skills"
-  - "nursery-rhymes"
+  - Cleaning
+  - Emotions
+  - Life-skills
+  - Nursery-rhymes
+  - Problem-solving
+  - Responsibility
 mediaTypes:
-  - "text"
+  - text
 coverImage:
-  url: "./images/cleaning_up_messes-2.png"
-  alt: "A child learning to clean up spilled milk, showing both the mess and the cleanup process with a positive attitude"
-  caption: "Generated illustration"
+  url: ./images/cleaning_up_messes-2.png
+  alt: >-
+    A child learning to clean up spilled milk, showing both the mess and the
+    cleanup process with a positive attitude
+  caption: Generated illustration
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/oops-i-spilled-my-cup-of-milk"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/oops-i-spilled-my-cup-of-milk'
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -33,13 +36,13 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn to take responsibility for accidents"
-  - "Understand that feeling upset is normal"
-  - "Practice problem-solving and cleanup skills"
-  - "Build resilience and positive coping strategies"
+  - Learn to take responsibility for accidents
+  - Understand that feeling upset is normal
+  - Practice problem-solving and cleanup skills
+  - Build resilience and positive coping strategies
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 Oops! I spilled my cup of milk,

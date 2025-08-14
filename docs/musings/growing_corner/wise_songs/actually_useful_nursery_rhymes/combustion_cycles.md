@@ -1,30 +1,36 @@
 ---
-title: "Combustion Cycles"
-date: 2025-02-25
-description: "An educational song teaching about combustion engine mechanics and the four-stroke cycle using the rhythm of 'Wheels on the Bus'."
+title: Combustion Cycles
+date: 2025-02-25T00:00:00.000Z
+description: >-
+  An educational song teaching about combustion engine mechanics and the
+  four-stroke cycle using the rhythm of 'Wheels on the Bus'.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Engineering"
-  - "Physics"
+  - Education
+  - Engineering
+  - Physics
+  - Science
 tags:
-  - "mechanics"
-  - "combustion-engines"
-  - "education"
-  - "science"
+  - Combustion-engines
+  - Education
+  - Mechanics
+  - Science
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/combustion.png"
-  alt: "A fantastical atomic 'bus' where protons and neutrons sit like cheerful passengers, connected by glowing strong force 'seatbelts', while electron clouds zoom around them like ethereal wheels, leaving quantum probability trails in their wake"
-  caption: "Generated illustration"
+  url: ./images/combustion.png
+  alt: >-
+    A fantastical atomic 'bus' where protons and neutrons sit like cheerful
+    passengers, connected by glowing strong force 'seatbelts', while electron
+    clouds zoom around them like ethereal wheels, leaving quantum probability
+    trails in their wake
+  caption: Generated illustration
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/combustion-cycles-easy-version"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/combustion-cycles-easy-version'
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -33,12 +39,12 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn about the four-stroke combustion cycle"
-  - "Understand combustion engine mechanics"
-  - "Explore how engines convert energy to motion"
+  - Learn about the four-stroke combustion cycle
+  - Understand combustion engine mechanics
+  - Explore how engines convert energy to motion
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 ## 'Wheels on the bus' but better

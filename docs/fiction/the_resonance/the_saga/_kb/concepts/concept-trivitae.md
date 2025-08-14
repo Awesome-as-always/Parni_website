@@ -2,15 +2,20 @@
 type: concept
 draft: true
 id: concept-trivitae
-name: "TriVitae"
+name: TriVitae
 slug: trivitae
 conceptType: governance
 ratings:
   canonStatus: draft
 sources:
-  - file: docs/fiction/the_resonance/the_saga/Character Sketches/C_ Trivitae_ and block-chained anonomous governance.md
-summary: "Council with concealed membership; block-chained anonymous governance; silent votes and rotation mechanisms enforce secrecy."
-tags: [governance]
+  - file: >-
+      docs/fiction/the_resonance/the_saga/Character Sketches/C_ Trivitae_ and
+      block-chained anonomous governance.md
+summary: >-
+  Council with concealed membership; block-chained anonymous governance; silent
+  votes and rotation mechanisms enforce secrecy.
+tags:
+  - Governance
 ---
 
 ## Original Sketch (verbatim)

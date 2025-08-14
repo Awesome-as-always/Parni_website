@@ -1,29 +1,31 @@
 ---
-title: "Boats Upon the Sea (Buoyancy)"
-date: "2025-04-18"
-description: "An educational song explaining the scientific concept of buoyancy through the example of boats floating on water"
+title: Boats Upon the Sea (Buoyancy)
+date: '2025-04-18'
+description: >-
+  An educational song explaining the scientific concept of buoyancy through the
+  example of boats floating on water
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
+  - Education
+  - Science
 tags:
-  - "physics"
-  - "music"
-  - "water"
-  - "children"
+  - Children
+  - Music
+  - Physics
+  - Water
 mediaTypes:
-  - "text"
-  - "audio"
-  - "image"
+  - text
+  - audio
+  - image
 coverImage:
-  url: "./images/buoyancy.jpeg"
-  alt: "Boats floating on calm water"
-  caption: "Boats demonstrating buoyancy"
+  url: ./images/buoyancy.jpeg
+  alt: Boats floating on calm water
+  caption: Boats demonstrating buoyancy
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/boats-upon-the-sea-buoyancy"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/boats-upon-the-sea-buoyancy'
     options:
       autoPlay: false
       hideRelated: true
@@ -32,10 +34,10 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn about the basic principle of buoyancy"
-  - "Discover why some objects float while others sink"
-  - "Understand how a boat's shape helps it float"
-  - "Learn about the forces acting on floating objects"
+  - Learn about the basic principle of buoyancy
+  - Discover why some objects float while others sink
+  - Understand how a boat's shape helps it float
+  - Learn about the forces acting on floating objects
 hide:
   - navigation
   - toc

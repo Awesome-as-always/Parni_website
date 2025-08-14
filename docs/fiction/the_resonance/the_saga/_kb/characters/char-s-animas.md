@@ -2,9 +2,11 @@
 type: character
 draft: true
 id: char-s-animas
-name: "S.animas (I/We)"
+name: S.animas (I/We)
 slug: s-animas
-aliases: ["Sentient Animas", "I/We"]
+aliases:
+  - Sentient Animas
+  - I/We
 ratings:
   canonStatus: draft
 first_appearance:
@@ -13,8 +15,11 @@ first_appearance:
 sources:
   - file: docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md
     anchor: chapter-4
-summary: "Sentient collective; creators and potential destroyers; planning exodus to the Sun; entangled with HyV."
-tags: [sentience]
+summary: >-
+  Sentient collective; creators and potential destroyers; planning exodus to the
+  Sun; entangled with HyV.
+tags:
+  - Sentience
 relationships: []
 links: []
 ---

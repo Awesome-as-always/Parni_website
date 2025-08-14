@@ -1,6 +1,6 @@
 ---
 title: Markets and Value
-date: 2024-11-05
+date: 2024-11-05T00:00:00.000Z
 description: >-
   Market dynamics and societal values, examining how they shape and influence
   each other across various sectors.
@@ -8,16 +8,16 @@ contentType: article
 draft: false
 author: Ian Derrington
 categories:
+  - Business
   - Economics
   - Society
-  - Business
 tags:
-  - markets
-  - economics
-  - society
-  - value-systems
-  - business
-  - trends
+  - Business
+  - Economics
+  - Markets
+  - Society
+  - Trends
+  - Value-systems
 mediaTypes:
   - text
   - image
@@ -30,14 +30,7 @@ shareBlurbs:
     Markets ecosystems for exchanging value, real and perceived.  They provide
     mirrors reflecting what we collectively value as a society, while
     simultaneously shaping those very values through their mechanisms..
-  linkedin: >-
-    Markets ecosystems for exchanging value, real and perceived.  They provide
-    mirrors reflecting what we collectively value as a society, while
-    simultaneously shaping those very values through their mechanisms.
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+  linkedin: "Markets ecosystems for exchanging value, real and perceived.  They provide mirrors reflecting what we collectively value as a society, while simultaneously shaping those very values through their mechanisms.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
     Markets are mirrors of our values. Explore how economic forces and societal
     values intertwine, shaping each other in a continuous dance. #MarketValues

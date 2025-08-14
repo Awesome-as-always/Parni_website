@@ -1,39 +1,52 @@
 ---
-title: "The Great Waste of Existence: When Life Energy Feeds Nothing"
-date: "2024-12-21"
-description: "An exploration of how conscious beings waste their finite existence feeding systems that consume everything while producing nothing meaningful—the digital age's greatest tragedy of misallocated life force."
+title: 'The Great Waste of Existence: When Life Energy Feeds Nothing'
+date: '2024-12-21'
+description: >-
+  An exploration of how conscious beings waste their finite existence feeding
+  systems that consume everything while producing nothing meaningful—the digital
+  age's greatest tragedy of misallocated life force.
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "Philosophy"
-  - "Existence"
-  - "Digital Psychology"
-  - "Systems Theory"
+  - Digital psychology
+  - Existence
+  - Philosophy
+  - Systems theory
 tags:
-  - "existence-waste"
-  - "moloch"
-  - "energy-allocation"
-  - "consciousness"
-  - "digital-parasites"
-  - "meaninglessness"
+  - Consciousness
+  - Digital-parasites
+  - Energy-allocation
+  - Existence-waste
+  - Meaninglessness
+  - Moloch
 mediaTypes:
-  - "text"
+  - text
 coverImage:
-  url: "./images/waste-of-existence.png"
-  alt: "A vast machine consuming human life energy while producing nothing but heat and noise"
-  caption: "The great consumer: systems that devour existence and excrete meaninglessness"
+  url: ./images/waste-of-existence.png
+  alt: >-
+    A vast machine consuming human life energy while producing nothing but heat
+    and noise
+  caption: >-
+    The great consumer: systems that devour existence and excrete
+    meaninglessness
 bullets:
-  - "How modern systems have become existence vampires that drain life force"
-  - "The lightbulb in the closet: when effort illuminates nothing"
-  - "Moloch's newest form: coordination traps that waste collective consciousness"
-  - "The finite nature of attention and how it gets systematically misdirected"
+  - How modern systems have become existence vampires that drain life force
+  - 'The lightbulb in the closet: when effort illuminates nothing'
+  - 'Moloch''s newest form: coordination traps that waste collective consciousness'
+  - The finite nature of attention and how it gets systematically misdirected
 shareBlurbs:
-  twitter: "Your finite existence is being consumed by systems that produce nothing meaningful in return. This is the greatest tragedy of the digital age 🧵"
-  facebook: "We are living through the largest waste of human existence in history—conscious beings feeding their life force to systems that give nothing back."
-  linkedin: "The digital age has created sophisticated systems that consume human attention, creativity, and consciousness while producing nothing of lasting value. This is existence waste on an unprecedented scale."
-  instagram: "💀 When your life energy feeds systems that produce only meaninglessness"
+  twitter: "Your finite existence is being consumed by systems that produce nothing meaningful in return. This is the greatest tragedy of the digital age \U0001F9F5"
+  facebook: >-
+    We are living through the largest waste of human existence in
+    history—conscious beings feeding their life force to systems that give
+    nothing back.
+  linkedin: >-
+    The digital age has created sophisticated systems that consume human
+    attention, creativity, and consciousness while producing nothing of lasting
+    value. This is existence waste on an unprecedented scale.
+  instagram: "\U0001F480 When your life energy feeds systems that produce only meaninglessness"
 hide:
-  - "toc"
+  - toc
 ---
 
 *Somewhere in the vast machinery of modern existence, a billion minds are pouring their finite consciousness into systems that consume everything and produce nothing. This is not efficiency. This is not progress. This is the systematic conversion of irreplaceable life force into digital heat death.*

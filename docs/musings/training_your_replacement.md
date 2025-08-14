@@ -1,18 +1,26 @@
 ---
 draft: false
-date: 2025-01-10
-title: "Your Digital Twin Is Being Built Without You"
-description: "Your authentic posts are training AI systems, but so are Russian bots, billionaire manipulation, and algorithmic distortion. While you can't control how others shape your digital likeness, you still have one choice: contribute authentic data or let others define you entirely."
+date: 2025-01-10T00:00:00.000Z
+title: Your Digital Twin Is Being Built Without You
+description: >-
+  Your authentic posts are training AI systems, but so are Russian bots,
+  billionaire manipulation, and algorithmic distortion. While you can't control
+  how others shape your digital likeness, you still have one choice: contribute
+  authentic data or let others define you entirely.
 categories:
-  - Technology
+  - Ai
   - Future
-  - AI
-  - Social Media
+  - Social media
+  - Technology
 author: Ian Derrington
 coverImage:
   url: ./images/training_your_replacement-2.png
   alt: >-
-    A dramatic visualization showing people scrolling through social media while shadowy AI figures loom behind them, learning from every post. Dark, moody atmosphere with people unaware they're training their digital replacements. Streams of data flow from phones to towering AI systems that grow stronger with each social media interaction.
+    A dramatic visualization showing people scrolling through social media while
+    shadowy AI figures loom behind them, learning from every post. Dark, moody
+    atmosphere with people unaware they're training their digital replacements.
+    Streams of data flow from phones to towering AI systems that grow stronger
+    with each social media interaction.
   caption: Every scroll feeds the system that will eventually replace us
 bullets:
   - Why every online post functions as a microprompt to minds and models
@@ -22,78 +30,56 @@ bullets:
   - Why treating your feed like code changes everything
 shareBlurbs:
   facebook: >-
-    Every post you make online is social programming (of varying quality). Your posts 
-    are microprompts that can guide human awareness and behavior, train AI models, and shape what 
-    gets built next. Understanding this recursive loop between human content 
-    creation and AI training changes how we should approach every piece of content 
-    we create. Are you prompting toward the future you want?
-  linkedin: >-
-    Tech Leaders & Content Creators: Your posts aren't just social media - they're microprompts programming our collective future.
-    
-    🧠 The Microprompt Reality:
-    Every online post functions as a subtle command:
-    • To human minds (shaping attention and behavior)  
-    • To AI models (becoming training data)
-    • To markets (influencing what gets funded and built)
-    
-    🔄 The Recursive Loop:
-    1. Humans create content
-    2. Content trains AI models
-    3. AI models influence human behavior
-    4. Influenced humans create new content
-    5. The cycle continues, amplifying patterns
-    
-    🎯 LLM Lessons Applied to Humans:
-    Just like with AI models: change the prompt, change the output.
-    Now scale that to 4 billion humans + every future AI system.
-    
-    📊 The Compounding Effect:
-    • Your feed shapes your worldview
-    • Your worldview shapes your content
-    • Your content shapes others' worldviews
-    • Everyone's content trains the next generation of AI
-    • Those AIs influence what gets built next
-    
-    💡 The Programming Mindset:
-    Smart creators are starting to treat their feeds like code:
-    • Refactor regularly (curate what you consume)
-    • Push commits that matter (post with intention)
-    • Debug toxic patterns (unfollow energy drains)
-    • Optimize for signal over noise
-    
-    ⚡ Practical Applications:
-    • Before posting: "What behavior am I prompting?"
-    • When sharing: "Does this move us toward a better future?"
-    • While consuming: "What patterns am I reinforcing?"
-    • During creation: "Am I adding signal or noise?"
-    
-    🚀 The Future Implications:
-    We're not just using social media - we're collectively programming the next phase of human-AI co-evolution. Every post is a vote for the kind of future we want.
-    
-    Your feed is a latent space. Your posts are prompts. The output is tomorrow.
-    
-    #AI #ContentStrategy #FutureTech #SocialMedia #TechLeadership
-    
-    How has understanding this changed your approach to online content?
+    Every post you make online is social programming (of varying quality). Your
+    posts  are microprompts that can guide human awareness and behavior, train
+    AI models, and shape what  gets built next. Understanding this recursive
+    loop between human content  creation and AI training changes how we should
+    approach every piece of content  we create. Are you prompting toward the
+    future you want?
+  linkedin: "Tech Leaders & Content Creators: Your posts aren't just social media - they're microprompts programming our collective future.\n\U0001F9E0 The Microprompt Reality: Every online post functions as a subtle command: • To human minds (shaping attention and behavior)   • To AI models (becoming training data) • To markets (influencing what gets funded and built)\n\U0001F504 The Recursive Loop: 1. Humans create content 2. Content trains AI models 3. AI models influence human behavior 4. Influenced humans create new content 5. The cycle continues, amplifying patterns\n\U0001F3AF LLM Lessons Applied to Humans: Just like with AI models: change the prompt, change the output. Now scale that to 4 billion humans + every future AI system.\n\U0001F4CA The Compounding Effect: • Your feed shapes your worldview • Your worldview shapes your content • Your content shapes others' worldviews • Everyone's content trains the next generation of AI • Those AIs influence what gets built next\n\U0001F4A1 The Programming Mindset: Smart creators are starting to treat their feeds like code: • Refactor regularly (curate what you consume) • Push commits that matter (post with intention) • Debug toxic patterns (unfollow energy drains) • Optimize for signal over noise\n⚡ Practical Applications: • Before posting: \"What behavior am I prompting?\" • When sharing: \"Does this move us toward a better future?\" • While consuming: \"What patterns am I reinforcing?\" • During creation: \"Am I adding signal or noise?\"\n\U0001F680 The Future Implications: We're not just using social media - we're collectively programming the next phase of human-AI co-evolution. Every post is a vote for the kind of future we want.\nYour feed is a latent space. Your posts are prompts. The output is tomorrow.\n#AI #ContentStrategy #FutureTech #SocialMedia #TechLeadership\nHow has understanding this changed your approach to online content?"
   twitter: >-
-    Your digital twin is being built without you. Bots & algorithms shape AI's view of "people like you" more than your authentic posts. The game is rigged, but you're still playing. Play authentically. #AI #DigitalTwins #Authenticity
+    Your digital twin is being built without you. Bots & algorithms shape AI's
+    view of "people like you" more than your authentic posts. The game is
+    rigged, but you're still playing. Play authentically. #AI #DigitalTwins
+    #Authenticity
   twitter_thread:
-    - "🧵 Your digital twin is being built without you. And you might not like it.  Your Digital agency in a manipulation machine: 1/"
-    - "Russian bots are creating fake versions of 'people like you.' Elon Musk is rewriting AI training data to match his worldview. State actors have unlimited budgets to pollute datasets. Your authentic voice? One whisper in a manufactured choir. 2/"
-    - "Latest example: Musk announced Grok 4 to 'rewrite the entire corpus of human knowledge' because he disagreed with factual responses about political violence. He's asking users to submit 'politically incorrect facts' to retrain the model. 3/"
-    - "Your digital likeness isn't just learning from your posts—it's learning from everyone pretending to be you. AI trained on Russian bot content doesn't just repeat talking points; it learns to think in patterns that serve Russian interests. 4/"
-    - "What you CAN'T control: Foreign manipulation, billionaire bias, algorithmic amplification. What you CAN control: Your own authentic posts, platform choices, engagement with obvious bait. 5/"
-    - "Every genuine post is a small correction to the distorted mirror being built in your image. It won't fix the system, but it might make your digital replacement slightly more human. 6/"
-    - "The game is rigged, but you're still playing. In a world where your digital twin is shaped by billionaires and foreign actors, authenticity becomes an act of rebellion. Play authentically. 7/"
+    - "\U0001F9F5 Your digital twin is being built without you. And you might not like it.  Your Digital agency in a manipulation machine: 1/"
+    - >-
+      Russian bots are creating fake versions of 'people like you.' Elon Musk is
+      rewriting AI training data to match his worldview. State actors have
+      unlimited budgets to pollute datasets. Your authentic voice? One whisper
+      in a manufactured choir. 2/
+    - >-
+      Latest example: Musk announced Grok 4 to 'rewrite the entire corpus of
+      human knowledge' because he disagreed with factual responses about
+      political violence. He's asking users to submit 'politically incorrect
+      facts' to retrain the model. 3/
+    - >-
+      Your digital likeness isn't just learning from your posts—it's learning
+      from everyone pretending to be you. AI trained on Russian bot content
+      doesn't just repeat talking points; it learns to think in patterns that
+      serve Russian interests. 4/
+    - >-
+      What you CAN'T control: Foreign manipulation, billionaire bias,
+      algorithmic amplification. What you CAN control: Your own authentic posts,
+      platform choices, engagement with obvious bait. 5/
+    - >-
+      Every genuine post is a small correction to the distorted mirror being
+      built in your image. It won't fix the system, but it might make your
+      digital replacement slightly more human. 6/
+    - >-
+      The game is rigged, but you're still playing. In a world where your
+      digital twin is shaped by billionaires and foreign actors, authenticity
+      becomes an act of rebellion. Play authentically. 7/
 tags:
-  - microprompts
-  - ai-training
-  - social-media
-  - future-tech
-  - human-ai-co-evolution
-  - content-strategy
-  - programming-culture
-  - recursive-systems
+  - Ai
+  - Ai-training
+  - Content-strategy
+  - Future-tech
+  - Microprompts
+  - Programming-culture
+  - Recursive-systems
+  - Social-media
 ---
 
 That meme you just shared? It's teaching AI how to think.

@@ -7,16 +7,16 @@ description: >-
 draft: false
 contentType: article
 categories:
-  - Technology
   - Ethics
+  - Technology
 tags:
-  - AI
+  - Ai
+  - Ai safety
+  - Digital literacy
   - Disinformation
-  - Technology Ethics
-  - Digital Literacy
-  - AI Safety
-  - Transparency
   - Epistemology
+  - Technology ethics
+  - Transparency
 mediaTypes:
   - text
 author:

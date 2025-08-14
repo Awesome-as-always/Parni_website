@@ -2,7 +2,7 @@
 type: concept
 draft: true
 id: concept-puras
-name: "Puras"
+name: Puras
 slug: puras
 conceptType: species/faction
 ratings:
@@ -11,8 +11,11 @@ first_appearance:
   file: docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md
 sources:
   - file: docs/fiction/the_resonance/the_saga/Character Sketches/C_Puras.md
-summary: "Bioengineered human lineage; telepathic/skin-neural evolution; internal factions and governance; pivotal on Ararat."
-tags: [society]
+summary: >-
+  Bioengineered human lineage; telepathic/skin-neural evolution; internal
+  factions and governance; pivotal on Ararat.
+tags:
+  - Society
 ---
 
 ## Original Sketch (verbatim)

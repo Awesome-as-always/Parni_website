@@ -1,29 +1,34 @@
 ---
-title: "Scientific Method"
-date: 2024-07-12
-description: "An educational song teaching about the scientific method, critical thinking, and the process of discovery using the rhythm of 'Yankee Doodle'."
+title: Scientific Method
+date: 2024-07-12T00:00:00.000Z
+description: >-
+  An educational song teaching about the scientific method, critical thinking,
+  and the process of discovery using the rhythm of 'Yankee Doodle'.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
+  - Education
+  - Science
 tags:
-  - "scientific-method"
-  - "critical-thinking"
-  - "education"
+  - Critical-thinking
+  - Education
+  - Scientific-method
 mediaTypes:
-  - "text"
+  - text
 coverImage:
-  url: "./images/yankee_doodle-2.png"
-  alt: "A friendly classroom scene where glowing electric blue question marks transform into emerald microscopes and test tubes, with white sparkles showing the magic of discovery, all drawn in a playful storybook style"
-  caption: "Generated illustration"
+  url: ./images/yankee_doodle-2.png
+  alt: >-
+    A friendly classroom scene where glowing electric blue question marks
+    transform into emerald microscopes and test tubes, with white sparkles
+    showing the magic of discovery, all drawn in a playful storybook style
+  caption: Generated illustration
 bullets:
-  - "Learn the scientific method"
-  - "Practice critical thinking"
-  - "Understand the process of discovery"
+  - Learn the scientific method
+  - Practice critical thinking
+  - Understand the process of discovery
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 ### Scientific Method

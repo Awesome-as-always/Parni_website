@@ -1,40 +1,44 @@
 ---
-title: "The Multiversers"
-date: 2025-03-27
-description: "A story about those who shape reality through narrative and fiction, exploring how shared stories influence our collective future."
+title: The Multiversers
+date: 2025-03-27T00:00:00.000Z
+description: >-
+  A story about those who shape reality through narrative and fiction, exploring
+  how shared stories influence our collective future.
 draft: false
-
 categories:
   - Fiction
   - Philosophy
   - Society
-
 author:
-  name: "Ian Derrington"
-  title: "Writer & AI Researcher"
-  image: "/images/authors/i_logo.png"
-
+  name: Ian Derrington
+  title: Writer & AI Researcher
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/multiversers.jpeg"
-  alt: "The Multiversers"
-  caption: "Visual representation of reality-shaping storytellers"
-
+  url: ./images/multiversers.jpeg
+  alt: The Multiversers
+  caption: Visual representation of reality-shaping storytellers
 bullets:
-  - "Stories shape our collective reality"
-  - "Fiction becomes real through shared belief"
-  - "Narratives influence societal evolution"
-  - "The power of collective storytelling"
-
+  - Stories shape our collective reality
+  - Fiction becomes real through shared belief
+  - Narratives influence societal evolution
+  - The power of collective storytelling
 shareBlurbs:
-  facebook: "How do stories shape our reality? The Multiversers explores how the narratives we share influence our collective future, for better or worse."
-  linkedin: "Exploring how stories shape our reality through 'The Multiversers'. When enough people accept a narrative, it manifests in our actions and social structures. Every story we share contributes to our collective future. #Storytelling #Society #Philosophy"
-  twitter: "The Multiversers: How our shared stories shape reality and influence our collective future. #Storytelling #Philosophy"
-
+  facebook: >-
+    How do stories shape our reality? The Multiversers explores how the
+    narratives we share influence our collective future, for better or worse.
+  linkedin: >-
+    Exploring how stories shape our reality through 'The Multiversers'. When
+    enough people accept a narrative, it manifests in our actions and social
+    structures. Every story we share contributes to our collective future.
+    #Storytelling #Society #Philosophy
+  twitter: >-
+    The Multiversers: How our shared stories shape reality and influence our
+    collective future. #Storytelling #Philosophy
 tags:
   - Narrative
-  - Society
   - Philosophy
   - Reality
+  - Society
   - Speculative
 ---
 

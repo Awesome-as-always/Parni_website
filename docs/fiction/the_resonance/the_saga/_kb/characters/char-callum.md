@@ -2,7 +2,7 @@
 type: character
 draft: true
 id: char-callum
-name: "Callum"
+name: Callum
 slug: callum
 aliases: []
 ratings:
@@ -13,8 +13,11 @@ first_appearance:
 sources:
   - file: docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md
     anchor: chapter-1
-summary: "Protagonist entangled with HyV accusations and Isle catastrophe; ties to Chiana and Dioro."
-tags: [protagonist]
+summary: >-
+  Protagonist entangled with HyV accusations and Isle catastrophe; ties to
+  Chiana and Dioro.
+tags:
+  - Protagonist
 relationships: []
 links: []
 ---

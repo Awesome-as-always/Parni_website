@@ -1,37 +1,40 @@
 ---
-title: "How Genetics Works for Me"
-date: 2025-01-15
-description: "A cheerful educational song that teaches children about genetics, genotypes, phenotypes, and inheritance using catchy lyrics and memorable concepts."
+title: How Genetics Works for Me
+date: 2025-01-15T00:00:00.000Z
+description: >-
+  A cheerful educational song that teaches children about genetics, genotypes,
+  phenotypes, and inheritance using catchy lyrics and memorable concepts.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Biology"
+  - Biology
+  - Children
+  - Education
+  - Science
 tags:
-  - "genetics"
-  - "genotype"
-  - "phenotype"
-  - "inheritance"
-  - "science"
-  - "education"
-  - "children"
-  - "stem"
-  - "biology"
-  - "learning"
-  - "music"
+  - Biology
+  - Children
+  - Education
+  - Genetics
+  - Genotype
+  - Inheritance
+  - Music
+  - Phenotype
+  - Science
+  - Stem
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/how_genetics_works_for_me-1.png"
-  alt: "Colorful DNA double helix with family silhouettes showing genetic inheritance from parents to children"
-  caption: "Genetics inheritance visualization"
+  url: ./images/how_genetics_works_for_me-1.png
+  alt: >-
+    Colorful DNA double helix with family silhouettes showing genetic
+    inheritance from parents to children
+  caption: Genetics inheritance visualization
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/how-genetics-works-for-me-v2"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/how-genetics-works-for-me-v2'
     options:
       autoPlay: false
       hideRelated: true
@@ -39,9 +42,9 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/how-genetics-works-for-me"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/how-genetics-works-for-me'
     options:
       autoPlay: false
       hideRelated: true
@@ -50,23 +53,28 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Teaches the fundamental difference between genotype (genetic recipe) and phenotype (observable traits)"
-  - "Explains genetic inheritance from parents in an accessible way"
-  - "Makes complex biological concepts memorable through repetitive, catchy lyrics"
-  - "Covers eye color, height, and hair color as relatable examples of genetic traits"
+  - >-
+    Teaches the fundamental difference between genotype (genetic recipe) and
+    phenotype (observable traits)
+  - Explains genetic inheritance from parents in an accessible way
+  - >-
+    Makes complex biological concepts memorable through repetitive, catchy
+    lyrics
+  - >-
+    Covers eye color, height, and hair color as relatable examples of genetic
+    traits
 shareBlurbs:
-  twitter: "🧬 Teaching kids about genetics through song! This catchy tune explains genotypes vs phenotypes in a way children love. Perfect for budding scientists! #GeneticsEducation #STEMforKids #ScienceSongs"
-  facebook: "Help your children understand the amazing world of genetics with this delightful educational song! It breaks down complex concepts like genotypes and phenotypes into simple, memorable lyrics. Perfect for curious young minds learning about science and where their traits come from!"
-  linkedin: >-
-    Early STEM education made engaging: This genetics song introduces children to fundamental biological concepts including inheritance patterns, genotype vs phenotype distinctions, and trait expression. An excellent resource for educators and parents fostering scientific literacy.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
-  instagram: "🧬✨ Making genetics fun for kids! This sweet song teaches the difference between your genetic 'recipe' (genotype) and what we see (phenotype). Science education has never been so catchy! #GeneticsForKids #STEMEducation #ScienceSongs #ParentingTips #EducationalContent"
+  twitter: "\U0001F9EC Teaching kids about genetics through song! This catchy tune explains genotypes vs phenotypes in a way children love. Perfect for budding scientists! #GeneticsEducation #STEMforKids #ScienceSongs"
+  facebook: >-
+    Help your children understand the amazing world of genetics with this
+    delightful educational song! It breaks down complex concepts like genotypes
+    and phenotypes into simple, memorable lyrics. Perfect for curious young
+    minds learning about science and where their traits come from!
+  linkedin: "Early STEM education made engaging: This genetics song introduces children to fundamental biological concepts including inheritance patterns, genotype vs phenotype distinctions, and trait expression. An excellent resource for educators and parents fostering scientific literacy.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  instagram: "\U0001F9EC✨ Making genetics fun for kids! This sweet song teaches the difference between your genetic 'recipe' (genotype) and what we see (phenotype). Science education has never been so catchy! #GeneticsForKids #STEMEducation #ScienceSongs #ParentingTips #EducationalContent"
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 Inside every living thing,

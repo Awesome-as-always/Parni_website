@@ -1,30 +1,36 @@
 ---
-title: "Problem Solving"
-date: 2024-12-04
-description: "An educational song teaching about problem-solving strategies, persistence, and critical thinking using the rhythm of 'Itsy Bitsy Spider'."
+title: Problem Solving
+date: 2024-12-04T00:00:00.000Z
+description: >-
+  An educational song teaching about problem-solving strategies, persistence,
+  and critical thinking using the rhythm of 'Itsy Bitsy Spider'.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Problem Solving"
-  - "Critical Thinking"
+  - Critical thinking
+  - Education
+  - Problem solving
 tags:
-  - "problem-solving"
-  - "persistence"
-  - "critical-thinking"
-  - "education"
-  - "nursery-rhymes"
+  - Critical-thinking
+  - Education
+  - Nursery-rhymes
+  - Persistence
+  - Problem-solving
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/itsy_bitsy_spider-3.png"
-  alt: "A determined spider using problem-solving tools and scientific methods to overcome obstacles, with thought bubbles showing its step-by-step planning process"
-  caption: "Generated illustration"
+  url: ./images/itsy_bitsy_spider-3.png
+  alt: >-
+    A determined spider using problem-solving tools and scientific methods to
+    overcome obstacles, with thought bubbles showing its step-by-step planning
+    process
+  caption: Generated illustration
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/the-smart-itsy-bitsy-spider-climbed-up-the-water?si=6e276aa119324309adc3b0f634ba0938&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+  - type: sound
+    soundType: soundcloud
+    url: >-
+      https://soundcloud.com/supernalfamily/the-smart-itsy-bitsy-spider-climbed-up-the-water?si=6e276aa119324309adc3b0f634ba0938&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -33,12 +39,12 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn problem-solving strategies"
-  - "Understand the value of persistence"
-  - "Practice critical thinking skills"
+  - Learn problem-solving strategies
+  - Understand the value of persistence
+  - Practice critical thinking skills
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 ## Itsy Bitsy Spider (v1)

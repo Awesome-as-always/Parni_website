@@ -1,37 +1,38 @@
 ---
-title: "Decoding Long Nanopore Sequencing Reads"
-date: 2025-03-19
-description: "First demonstration of multi-kilobase reads of genomic DNA using the MspA nanopore, advancing long-read sequencing capabilities."
+title: Decoding Long Nanopore Sequencing Reads
+date: 2025-03-19T00:00:00.000Z
+description: >-
+  First demonstration of multi-kilobase reads of genomic DNA using the MspA
+  nanopore, advancing long-read sequencing capabilities.
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "Research"
-  - "Science"
-  - "Technology"
+  - Science
+  - Technology
 tags:
-  - "Long-read Sequencing"
-  - "Nanopore"
-  - "MspA"
-  - "Genomic DNA"
-  - "DNA Analysis"
+  - Dna analysis
+  - Genomic dna
+  - Long-read sequencing
+  - Mspa
+  - Nanopore
 mediaTypes:
-  - "text"
-  - "image"
+  - text
+  - image
 author:
-  name: "Ian Derrington"
-  title: "Principal Data Scientist"
-  image: "/images/authors/i_logo.png"
+  name: Ian Derrington
+  title: Principal Data Scientist
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/decoding_long.png"
-  alt: "Decoding long nanopore sequencing reads"
-  caption: "Visualization of long-read DNA sequencing using MspA nanopore"
+  url: ./images/decoding_long.png
+  alt: Decoding long nanopore sequencing reads
+  caption: Visualization of long-read DNA sequencing using MspA nanopore
 bullets:
-  - "First multi-kilobase DNA reads using nanopore technology"
-  - "Demonstrated scalability of the approach"
-  - "Validated long-read sequencing capabilities"
+  - First multi-kilobase DNA reads using nanopore technology
+  - Demonstrated scalability of the approach
+  - Validated long-read sequencing capabilities
 hide:
-  - "navigation"
-  - "breadcrumbs"
+  - navigation
+  - breadcrumbs
 ---
 
 # Decoding Long Nanopore Sequencing Reads

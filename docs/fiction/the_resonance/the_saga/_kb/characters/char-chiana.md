@@ -2,7 +2,7 @@
 type: character
 draft: true
 id: char-chiana
-name: "Chiana"
+name: Chiana
 slug: chiana
 aliases: []
 ratings:
@@ -13,8 +13,11 @@ first_appearance:
 sources:
   - file: docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md
     anchor: chapter-2
-summary: "Key viewpoint; connected to S.animas and HyV; relationship with Callum; central to rescue/conflict arcs."
-tags: [protagonist]
+summary: >-
+  Key viewpoint; connected to S.animas and HyV; relationship with Callum;
+  central to rescue/conflict arcs.
+tags:
+  - Protagonist
 relationships: []
 links: []
 ---

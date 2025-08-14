@@ -2,54 +2,48 @@
 title: Professional Experience
 date: 2012-01-12T21:41:16.169Z
 description: >-
-  From pioneering nanopore sequencing to leading AI initiatives at Roche and founding
-  Make Truth Matter Again, my career spans technology innovation, research, and social impact.
+  From pioneering nanopore sequencing to leading AI initiatives at Roche and
+  founding Make Truth Matter Again, my career spans technology innovation,
+  research, and social impact.
 draft: false
-
 categories:
-  - Experience
   - Career
+  - Experience
   - Professional
-
 author:
   name: Ian Derrington
   title: Principal Data Scientist
   image: /images/authors/i_logo.png
-
 coverImage:
   url: ./images/experience.png
   alt: Professional Experience Overview
   caption: Career Journey in Technology and Innovation
-
 bullets:
   - Principal Data Scientist at Roche (2016-present)
   - Founder of Make Truth Matter Again (2019-present)
   - Next-gen Technology Consultant at Illumina (2011-2013)
   - Post-Doctoral Research at UW Seattle (2011-2016)
-
 shareBlurbs:
   facebook: >-
-    From leading AI initiatives at Roche to founding Make Truth Matter Again,
-    my career combines cutting-edge technology with meaningful social impact.
+    From leading AI initiatives at Roche to founding Make Truth Matter Again, my
+    career combines cutting-edge technology with meaningful social impact.
   linkedin: >-
-    As a Principal Data Scientist and founder, I've focused on developing innovative
-    solutions at the intersection of AI, biotechnology, and social impact. My work
-    spans from leading AI/ML initiatives at Roche to founding Make Truth Matter Again,
-    always aiming to create positive change through technology.
-
+    As a Principal Data Scientist and founder, I've focused on developing
+    innovative solutions at the intersection of AI, biotechnology, and social
+    impact. My work spans from leading AI/ML initiatives at Roche to founding
+    Make Truth Matter Again, always aiming to create positive change through
+    technology.
   twitter: >-
-    Leading AI/ML at Roche, pioneering GenAI adoption, and fighting disinformation
-    through Make Truth Matter Again. #Innovation #AI #SocialImpact
-
+    Leading AI/ML at Roche, pioneering GenAI adoption, and fighting
+    disinformation through Make Truth Matter Again. #Innovation #AI
+    #SocialImpact
 tags:
-  - AI/ML
-  - Leadership
-  - Innovation
-  - Healthcare
-  - Social Impact
+  - Ai
   - Biotechnology
-
-
+  - Healthcare
+  - Innovation
+  - Leadership
+  - Social impact
 show_bullets: true
 ---
 

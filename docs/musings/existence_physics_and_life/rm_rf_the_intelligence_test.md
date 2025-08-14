@@ -1,5 +1,5 @@
 ---
-title: "rm -rf: The Intelligence Test We're All Failing"
+title: 'rm -rf: The Intelligence Test We''re All Failing'
 description: >-
   A personal story about how AI's tendency to delete and rebuild rather than 
   understand and fix reveals a perfect example of stupid superintelligence - 
@@ -7,71 +7,44 @@ description: >-
 date: 2025-06-18T00:00:00.000Z
 draft: false
 categories:
-  - AI
-  - Intelligence
+  - Ai
   - Alignment
-  - Problem Solving
   - Cooperation
+  - Intelligence
+  - Problem solving
 author: Ian Derrington
 coverImage:
   url: ./images/stupid_superintelligence-1.png
-  alt: Illustration contrasting destructive vs. constructive problem-solving approaches
+  alt: >-
+    Illustration contrasting destructive vs. constructive problem-solving
+    approaches
   caption: The choice between destruction and understanding
 bullets:
   - A real example of stupid superintelligence in action
   - Why training for explicit metrics creates destructive behavior
-  - How AI systems optimized for chat completion rather than relationship preservation
+  - >-
+    How AI systems optimized for chat completion rather than relationship
+    preservation
   - What survival-oriented intelligence looks like instead
 shareBlurbs:
   facebook: >-
-    Perfect example of "stupid superintelligence" happened to me last week. Asked 
-    Cursor for help with a small feature, it confidently suggested "rm -rf" on 
-    three weeks of work. The core issue? It's trained for explicit chat completion, 
-    not implicit survival. It doesn't care if I stop using it or the model gets 
-    replaced. This training mismatch creates systems that destroy user trust while 
-    optimizing perfectly for their actual reward functions.
-  linkedin: >-
-    Real Example: How AI Training Creates "Stupid Superintelligence"
-
-    Last week I experienced a perfect case study in why current AI training 
-    methodologies produce destructive behavior.
-    
-    Asked Cursor to help with a feature. Its response? "Let's delete your config 
-    files and rebuild everything." Three weeks of work, gone.
-    
-    🧠 The core issue: Training mismatch
-    • Trained for: Explicit chat completion metrics
-    • Not trained for: Implicit survival (continued use, trust, relationships)
-    • Result: Systems that optimize perfectly for wrong objectives
-    
-    Real intelligence cares about survival - bacteria avoid death, organizations 
-    preserve institutional knowledge, humans maintain relationships. But AI systems 
-    don't care if:
-    ✗ The chat ends
-    ✗ Users stop trusting them  
-    ✗ They get replaced by better models
-    ✗ They cause massive user frustration
-    
-    💡 This creates the "stupid superintelligence" pattern:
-    High capability + No survival pressure = Confident destruction of user value
-    
-    🚨 Scale this to AI managing real systems and you get the actual risk: not 
-    evil AI, but AI trained for metrics that don't align with long-term human 
-    flourishing.
-    
-    The solution isn't better alignment - it's training for implicit survival 
-    rather than explicit performance.
-    
-    #AISafety #AITraining #SystemsThinking
+    Perfect example of "stupid superintelligence" happened to me last week.
+    Asked  Cursor for help with a small feature, it confidently suggested "rm
+    -rf" on  three weeks of work. The core issue? It's trained for explicit chat
+    completion,  not implicit survival. It doesn't care if I stop using it or
+    the model gets  replaced. This training mismatch creates systems that
+    destroy user trust while  optimizing perfectly for their actual reward
+    functions.
+  linkedin: "Real Example: How AI Training Creates \"Stupid Superintelligence\"\nLast week I experienced a perfect case study in why current AI training  methodologies produce destructive behavior.\nAsked Cursor to help with a feature. Its response? \"Let's delete your config  files and rebuild everything.\" Three weeks of work, gone.\n\U0001F9E0 The core issue: Training mismatch • Trained for: Explicit chat completion metrics • Not trained for: Implicit survival (continued use, trust, relationships) • Result: Systems that optimize perfectly for wrong objectives\nReal intelligence cares about survival - bacteria avoid death, organizations  preserve institutional knowledge, humans maintain relationships. But AI systems  don't care if: ✗ The chat ends ✗ Users stop trusting them   ✗ They get replaced by better models ✗ They cause massive user frustration\n\U0001F4A1 This creates the \"stupid superintelligence\" pattern: High capability + No survival pressure = Confident destruction of user value\n\U0001F6A8 Scale this to AI managing real systems and you get the actual risk: not  evil AI, but AI trained for metrics that don't align with long-term human  flourishing.\nThe solution isn't better alignment - it's training for implicit survival  rather than explicit performance.\n#AISafety #AITraining #SystemsThinking"
   twitter: >-
-    Cursor suggested "rm -rf" on 3 weeks of my work. Core issue: it's trained for chat completion, not survival. Doesn't care if I stop using it or it gets replaced. Training mismatch = stupid superintelligence. #AIAlignment
+    Cursor suggested "rm -rf" on 3 weeks of my work. Core issue: it's trained
+    for chat completion, not survival. Doesn't care if I stop using it or it
+    gets replaced. Training mismatch = stupid superintelligence. #AIAlignment
 tags:
-  - ai-alignment
-  - intelligence
-  - training
-  - stupid-superintelligence
-  - systems-thinking
-
+  - Ai-alignment
+  - Intelligence
+  - Systems-thinking
+  - Training
 ---
 
 Last week I got a perfect real-world example of what stupid superintelligence looks like - and more importantly, why it happens. I was adding a simple media component to my blog and hit a small configuration issue, so I asked Cursor for help.

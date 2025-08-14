@@ -1,40 +1,47 @@
 ---
-title: "Other Interests"
-date: 2025-05-06
-description: "Creative pursuits including sci-fi writing and AI-art"
+title: Other Interests
+date: 2025-05-06T00:00:00.000Z
+description: Creative pursuits including sci-fi writing and AI-art
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "Creative"
-  - "Writing"
-  - "Art"
+  - Art
+  - Creative
+  - Writing
 tags:
-  - "SciFi"
-  - "AI-Art"
-  - "Creativity"
-  - "Future"
+  - Ai-art
+  - Creativity
+  - Future
+  - Scifi
 mediaTypes:
-  - "text"
-  - "image"
+  - text
+  - image
 author:
-  name: "Ian Derrington"
-  title: "Gen AI Engineer & Developer"
-  image: "/images/authors/i_logo.png"
+  name: Ian Derrington
+  title: Gen AI Engineer & Developer
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/other_interests.png"
-  alt: "Other Interests Visual"
-  caption: "Creative pursuits visualization"
+  url: ./images/other_interests.png
+  alt: Other Interests Visual
+  caption: Creative pursuits visualization
 bullets:
-  - "Science fiction writing as a creative outlet"
-  - "Exploring the potential of AI-assisted creative writing"
-  - "Combining AI with art to create inspiring aesthetics"
+  - Science fiction writing as a creative outlet
+  - Exploring the potential of AI-assisted creative writing
+  - Combining AI with art to create inspiring aesthetics
 shareBlurbs:
-  facebook: "Beyond my technical work, I'm passionate about sci-fi writing and AI-art, exploring creative ways to envision and shape our future."
-  linkedin: "My creative interests include science fiction writing and AI-art creation, where I explore the intersection of technology and human creativity to bring inspiring visions to life."
-  twitter: "Sci-fi writing and AI-art: my creative outlets for exploring possible futures and bringing inspiring aesthetics into our world. #SciFi #AIArt"
+  facebook: >-
+    Beyond my technical work, I'm passionate about sci-fi writing and AI-art,
+    exploring creative ways to envision and shape our future.
+  linkedin: >-
+    My creative interests include science fiction writing and AI-art creation,
+    where I explore the intersection of technology and human creativity to bring
+    inspiring visions to life.
+  twitter: >-
+    Sci-fi writing and AI-art: my creative outlets for exploring possible
+    futures and bringing inspiring aesthetics into our world. #SciFi #AIArt
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 Beyond my technical and non-profit work, I pursue several creative interests that complement and inform my professional activities.

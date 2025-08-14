@@ -2,7 +2,7 @@
 type: concept
 draft: true
 id: concept-chosen-ones
-name: "Chosen Ones"
+name: Chosen Ones
 slug: chosen-ones
 conceptType: faction/legend
 ratings:
@@ -11,8 +11,12 @@ first_appearance:
   file: docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md
 sources:
   - file: docs/fiction/the_resonance/the_saga/Character Sketches/C_ Chosen ones.md
-summary: "Shadow group alleged to manipulate histories, sacrificing humanity to enable Sentient Animas; tied to Chiana’s reincarnation lore."
-tags: [myth, faction]
+summary: >-
+  Shadow group alleged to manipulate histories, sacrificing humanity to enable
+  Sentient Animas; tied to Chiana’s reincarnation lore.
+tags:
+  - Fiction
+  - Myth
 ---
 
 ## Original Sketch (verbatim)

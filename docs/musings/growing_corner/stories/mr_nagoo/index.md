@@ -1,37 +1,35 @@
 ---
-title: "Mr. Nagoo"
-date: 2025-01-15
-description: "Mr. Nagoo is an archetype of a kid who always says no-until he learns the joy of saying yes."
+title: Mr. Nagoo
+date: 2025-01-15T00:00:00.000Z
+description: >-
+  Mr. Nagoo is an archetype of a kid who always says no-until he learns the joy
+  of saying yes.
 draft: false
-
 author:
-  name: "Lincoln Derrington"
-  title: "Children's Songwriter"
-  image: "/images/authors/lincoln_derrington.png"
-
-contentType: "story"
+  name: Lincoln Derrington
+  title: Children's Songwriter
+  image: /images/authors/lincoln_derrington.png
+contentType: story
 categories:
-  - "Children"
-  - "Archetypes"
+  - Archetypes
+  - Children
 tags:
-  - "no"
-  - "growth"
-  - "friendship"
-  - "change"
+  - Change
+  - Friendship
+  - Growth
+  - 'No'
 mediaTypes:
-  - "text"
-  - "audio"
-
+  - text
+  - audio
 coverImage:
-  url: "./images/mr_nagoo.jpeg"
-  alt: "Mr. Nagoo illustration"
-  caption: "Mr. Nagoo, the kid who always says no."
-  remote_url: ""
-
+  url: ./images/mr_nagoo.jpeg
+  alt: Mr. Nagoo illustration
+  caption: 'Mr. Nagoo, the kid who always says no.'
+  remote_url: ''
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/mr-nagoo"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/mr-nagoo'
     options:
       autoPlay: false
       hideRelated: true
@@ -39,13 +37,11 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
-
-excerpt: "Mr. Nagoo is a 'no'-kid. Can he do better?"
-customSlug: "mr-nagoo"
+excerpt: Mr. Nagoo is a 'no'-kid. Can he do better?
+customSlug: mr-nagoo
 featured: false
 weight: 1
-render_as: "default"
-
+render_as: default
 ---
 
 Mr. Nagoo is a 'no'-kid. Can he do better? 

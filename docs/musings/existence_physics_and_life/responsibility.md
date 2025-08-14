@@ -6,10 +6,10 @@ description: >-
 date: 2025-02-15T00:00:00.000Z
 draft: false
 categories:
-  - Personal Growth
+  - Decision making
   - Ethics
   - Leadership
-  - Decision Making
+  - Personal growth
 author: Ian Derrington
 coverImage: images/responsibility.png
 bullets:
@@ -27,12 +27,12 @@ shareBlurbs:
     responsibility, and what does this mean for how we approach risk,
     relationships, social interactions, and moral culpability?
 tags:
-  - responsibility
-  - moral-agency
-  - causality
-  - ethics
-  - decision-making
-  - growth
+  - Causality
+  - Decision-making
+  - Ethics
+  - Growth
+  - Moral-agency
+  - Responsibility
 hide:
   - navigation
   - toc

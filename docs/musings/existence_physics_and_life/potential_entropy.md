@@ -1,6 +1,6 @@
 ---
 title: Potential Entropy
-date: 2025-01-31
+date: 2025-01-31T00:00:00.000Z
 description: >-
   Entropy is a fundamental force that drives everything towards increasing
   disorder. Only energy keeps it in check. Thats why you're always trying to
@@ -11,13 +11,13 @@ author: Ian Derrington
 categories:
   - Physics
   - Science
-  - Systems Thinking
+  - Systems thinking
 tags:
-  - Entropy
-  - Thermodynamics
-  - Order and Chaos
   - Energy
+  - Entropy
+  - Order and chaos
   - Physics
+  - Thermodynamics
 mediaTypes:
   - text
   - image
@@ -26,3 +26,4 @@ coverImage:
   alt: Illustration for potential_entropy
   caption: Generated illustration
 ---
+

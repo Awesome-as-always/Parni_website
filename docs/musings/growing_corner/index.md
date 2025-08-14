@@ -1,12 +1,12 @@
 ---
 draft: false
-date: 2024-11-20
+date: 2024-11-20T00:00:00.000Z
 title: Growing Corner
 description: Ideas and observations about working with and raising the future
 categories:
-  - education
-  - future
-  - growth
+  - Education
+  - Future
+  - Growth
 author: Ian Derrington
 coverImage:
   url: ./images/index.jpeg
@@ -21,26 +21,17 @@ shareBlurbs:
     Explore ideas and observations about working with and raising the future
     generation. From educational strategies to developmental insights, join the
     discussion on nurturing tomorrow's leaders.
-  linkedin: >-
-    Join me in exploring ideas and observations about working with and raising
-    the future generation. This collection shares insights on education,
-    development, and strategies for nurturing tomorrow's leaders. What
-    approaches do you think are most effective in preparing the next generation?
-    #Education #FutureLeaders #Growth
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+  linkedin: "Join me in exploring ideas and observations about working with and raising the future generation. This collection shares insights on education, development, and strategies for nurturing tomorrow's leaders. What approaches do you think are most effective in preparing the next generation? #Education #FutureLeaders #Growth\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
     Ideas and observations about working with and raising the future generation.
     Let's discuss how we can best prepare tomorrow's leaders. #Education #Growth
 tags:
-  - education
-  - future
-  - growth
-  - development
-  - leadership
-  - nurturing
+  - Development
+  - Education
+  - Future
+  - Growth
+  - Leadership
+  - Nurturing
 displayStyle: collection
 hide:
   - navigation

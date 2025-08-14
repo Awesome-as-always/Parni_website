@@ -1,29 +1,31 @@
 ---
-title: "The Tortoise and the Hare"
-date: 2024-10-21
-description: "A musical retelling of Aesop's classic fable about persistence and steady progress"
+title: The Tortoise and the Hare
+date: 2024-10-21T00:00:00.000Z
+description: >-
+  A musical retelling of Aesop's classic fable about persistence and steady
+  progress
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Life Lessons"
+  - Education
+  - Life lessons
 tags:
-  - "fables"
-  - "music"
-  - "persistence"
-  - "children"
+  - Children
+  - Fables
+  - Music
+  - Persistence
 mediaTypes:
-  - "text"
-  - "audio"
-  - "image"
+  - text
+  - audio
+  - image
 coverImage:
-  url: "./images/tortoise_and_hare.png"
-  alt: "Tortoise steadily walking while hare lounges"
-  caption: "Slow and steady wins the race"
+  url: ./images/tortoise_and_hare.png
+  alt: Tortoise steadily walking while hare lounges
+  caption: Slow and steady wins the race
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/little-tortoise-slow-and-steady"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/little-tortoise-slow-and-steady'
     options:
       autoPlay: false
       hideRelated: true
@@ -32,10 +34,10 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn about the value of persistence and steady effort"
-  - "Understand that overconfidence can lead to failure"
-  - "See how consistent work beats natural talent with laziness"
-  - "Discover the importance of focus and dedication"
+  - Learn about the value of persistence and steady effort
+  - Understand that overconfidence can lead to failure
+  - See how consistent work beats natural talent with laziness
+  - Discover the importance of focus and dedication
 shareBlurbs:
   facebook: >-
     This reimagined version of 'The Tortoise and the Hare' teaches children not

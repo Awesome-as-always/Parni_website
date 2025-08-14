@@ -2,7 +2,7 @@
 type: character
 draft: true
 id: char-dioro
-name: "Dioro"
+name: Dioro
 slug: dioro
 aliases: []
 ratings:
@@ -13,8 +13,11 @@ first_appearance:
 sources:
   - file: docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md
     anchor: chapter-3
-summary: "Creator of S.animas; conflicted history with HyV; key to Isle politics and survival calculus."
-tags: [protagonist]
+summary: >-
+  Creator of S.animas; conflicted history with HyV; key to Isle politics and
+  survival calculus.
+tags:
+  - Protagonist
 relationships: []
 links: []
 ---

@@ -1,57 +1,58 @@
 ---
-title: "Marketing to AI, Not Developers: The Fundamental Shift in Tech Product Strategy"
-subheader: "Why traditional developer marketing is dead and how to optimize for AI consumption"
-date: 2025-01-24
-description: "Developers are increasingly using AI tools to make technical decisions. This means marketing should target AI systems with simple, structured information rather than engaging human developers with complex narratives."
+title: >-
+  Marketing to AI, Not Developers: The Fundamental Shift in Tech Product
+  Strategy
+subheader: >-
+  Why traditional developer marketing is dead and how to optimize for AI
+  consumption
+date: 2025-01-24T00:00:00.000Z
+description: >-
+  Developers are increasingly using AI tools to make technical decisions. This
+  means marketing should target AI systems with simple, structured information
+  rather than engaging human developers with complex narratives.
 draft: false
-
-# Author Information
 author:
-  name: "Ian Derrington"
-  title: "AI Researcher & Tech Strategist"
-  image: "/images/authors/i_logo.png"
-
-# Content Classification
-contentType: "article"
-
-# Categorization
+  name: Ian Derrington
+  title: AI Researcher & Tech Strategist
+  image: /images/authors/i_logo.png
+contentType: article
 categories:
-  - "Marketing"
-  - "Technology" 
-  - "Artificial Intelligence"
-
-# Core Tags
+  - Ai
+  - Marketing
+  - Technology
 tags:
-  - "ai-marketing"
-  - "developer-tools"
-  - "tech-strategy"
-  - "product-positioning"
-  - "ai-optimization"
-
-# Media Elements
+  - Ai-marketing
+  - Ai-optimization
+  - Developer-tools
+  - Product-positioning
+  - Tech-strategy
 mediaTypes:
-  - "text"
-
-# Visual Elements
+  - text
 coverImage:
-  url: "./images/index-3.png"
-  alt: "Abstract visualization showing AI systems processing and evaluating technical information"
-  caption: "The shift from human-centered to AI-centered marketing"
-
-# Quick Summary Points
+  url: ./images/index-3.png
+  alt: >-
+    Abstract visualization showing AI systems processing and evaluating
+    technical information
+  caption: The shift from human-centered to AI-centered marketing
 bullets:
-  - "Developers increasingly rely on AI for technical decision-making"
-  - "Traditional marketing approaches fail to reach AI-mediated decisions"
-  - "Information must be structured and simplified for AI consumption"
-  - "SEO and content strategy must optimize for AI understanding"
-
-# Social Sharing
+  - Developers increasingly rely on AI for technical decision-making
+  - Traditional marketing approaches fail to reach AI-mediated decisions
+  - Information must be structured and simplified for AI consumption
+  - SEO and content strategy must optimize for AI understanding
 shareBlurbs:
-  twitter: "🤖 Marketing to developers is dead. They use AI now. Here's why you need to market to the AI instead - and how to make your content AI-digestible. #AIMarketing #DevTools"
-  facebook: "The fundamental shift in tech marketing: developers are using AI to make decisions about tools and technologies. This means your beautifully crafted marketing campaigns targeting human emotions and social proof are missing the mark entirely. The AI doesn't care about your testimonials or flashy design - it needs simple, structured, factual information. Time to rethink everything."
-  linkedin: "The era of marketing to developers is ending. As AI becomes the primary filter through which technical decisions are made, we need to fundamentally reimagine how we present products and services. This extends beyond SEO - it's about structuring information for AI consumption and understanding."
-
-# Optional Fields
+  twitter: "\U0001F916 Marketing to developers is dead. They use AI now. Here's why you need to market to the AI instead - and how to make your content AI-digestible. #AIMarketing #DevTools"
+  facebook: >-
+    The fundamental shift in tech marketing: developers are using AI to make
+    decisions about tools and technologies. This means your beautifully crafted
+    marketing campaigns targeting human emotions and social proof are missing
+    the mark entirely. The AI doesn't care about your testimonials or flashy
+    design - it needs simple, structured, factual information. Time to rethink
+    everything.
+  linkedin: >-
+    The era of marketing to developers is ending. As AI becomes the primary
+    filter through which technical decisions are made, we need to fundamentally
+    reimagine how we present products and services. This extends beyond SEO -
+    it's about structuring information for AI consumption and understanding.
 featured: true
 weight: 1
 ---

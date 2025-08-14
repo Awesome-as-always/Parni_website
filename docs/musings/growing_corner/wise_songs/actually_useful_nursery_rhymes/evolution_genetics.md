@@ -1,37 +1,41 @@
 ---
-title: "Evolution & Genetics"
-date: 2024-09-26
-description: "Educational songs teaching about evolution and genetic inheritance using the rhythm of 'Mary Had a Little Lamb'."
+title: Evolution & Genetics
+date: 2024-09-26T00:00:00.000Z
+description: >-
+  Educational songs teaching about evolution and genetic inheritance using the
+  rhythm of 'Mary Had a Little Lamb'.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Biology"
+  - Biology
+  - Children
+  - Education
+  - Science
 tags:
-  - "education"
-  - "nursery-rhymes"
-  - "science"
-  - "learning"
-  - "children"
-  - "stem"
-  - "biology"
-  - "evolution"
-  - "genetics"
+  - Biology
+  - Children
+  - Education
+  - Evolution
+  - Genetics
+  - Nursery-rhymes
+  - Science
+  - Stem
 mediaTypes:
-  - "text"
+  - text
 coverImage:
-  url: "./images/mary_had_a_little_lamb-1.png"
-  alt: "A simple illustration of a lamb with its genetic code visible as a glowing pattern within its outline, showing how DNA instructions create and maintain its distinctive features"
-  caption: "Generated illustration"
+  url: ./images/mary_had_a_little_lamb-1.png
+  alt: >-
+    A simple illustration of a lamb with its genetic code visible as a glowing
+    pattern within its outline, showing how DNA instructions create and maintain
+    its distinctive features
+  caption: Generated illustration
 bullets:
-  - "Teaching evolution and genetic inheritance through familiar nursery rhymes"
-  - "Making natural selection concepts accessible to children"
-  - "Using repetitive verse to explain complex biological processes"
+  - Teaching evolution and genetic inheritance through familiar nursery rhymes
+  - Making natural selection concepts accessible to children
+  - Using repetitive verse to explain complex biological processes
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 

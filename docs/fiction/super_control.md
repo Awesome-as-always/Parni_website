@@ -1,41 +1,46 @@
 ---
-title: "Super Control"
-date: 2024-10-22
-description: "A cautionary tale about the consolidation of power through technological dominance and artificial intelligence."
+title: Super Control
+date: 2024-10-22T00:00:00.000Z
+description: >-
+  A cautionary tale about the consolidation of power through technological
+  dominance and artificial intelligence.
 draft: false
-
 categories:
   - Fiction
-  - Technology
   - Society
-
+  - Technology
 author:
-  name: "Ian Derrington"
-  title: "Writer & AI Researcher"
-  image: "/images/authors/i_logo.png"
-
+  name: Ian Derrington
+  title: Writer & AI Researcher
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/supreme_control.png"
-  alt: "Visualization of technological control"
-  caption: "Artistic representation of technological dominance"
-
+  url: ./images/supreme_control.png
+  alt: Visualization of technological control
+  caption: Artistic representation of technological dominance
 bullets:
-  - "Technology enables unprecedented control"
-  - "Power consolidation through AI"
-  - "The path to technological dystopia"
-  - "Overlooking obvious threats"
-
+  - Technology enables unprecedented control
+  - Power consolidation through AI
+  - The path to technological dystopia
+  - Overlooking obvious threats
 shareBlurbs:
-  facebook: "What happens when technology enables total control? 'Super Control' explores a future where technological dominance enables unprecedented power consolidation. A reminder that obvious threats can be overlooked until too late."
-  linkedin: "'Super Control' examines the dangers of unchecked technological power, where AI enables control over every aspect of human existence. What safeguards do we need as technology advances? #Technology #Society #Ethics"
-  twitter: "When technology enables total control, what remains of freedom? 'Super Control' explores how obvious threats become reality. #Technology #Society"
-
+  facebook: >-
+    What happens when technology enables total control? 'Super Control' explores
+    a future where technological dominance enables unprecedented power
+    consolidation. A reminder that obvious threats can be overlooked until too
+    late.
+  linkedin: >-
+    'Super Control' examines the dangers of unchecked technological power, where
+    AI enables control over every aspect of human existence. What safeguards do
+    we need as technology advances? #Technology #Society #Ethics
+  twitter: >-
+    When technology enables total control, what remains of freedom? 'Super
+    Control' explores how obvious threats become reality. #Technology #Society
 tags:
-  - Technology
-  - Society
+  - Ai
   - Power
-  - AI
+  - Society
   - Speculative
+  - Technology
 ---
 
 He controlled everything... almost. He controlled planets -both Earth and Mars- and movement to and from space. He controlled movement on -and below- Earth. He controlled wireless frequencies. He controlled electricity. He controlled robots. He controlled computation. He controlled people's brains. 

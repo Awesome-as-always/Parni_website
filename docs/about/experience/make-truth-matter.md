@@ -1,42 +1,47 @@
 ---
-title: "Founder of Make Truth Matter Again"
-date: 2025-02-08
-description: "Leading a non-profit organization dedicated to combating disinformation through innovative technology and community engagement."
+title: Founder of Make Truth Matter Again
+date: 2025-02-08T00:00:00.000Z
+description: >-
+  Leading a non-profit organization dedicated to combating disinformation
+  through innovative technology and community engagement.
 draft: false
-
 categories:
-  - "Social Impact"
-  - "Technology"
-  - "Leadership"
-
+  - Leadership
+  - Social impact
+  - Technology
 author:
-  name: "Ian Derrington"
-  title: "Founder & CEO"
-  image: "/images/authors/i_logo.png"
-
+  name: Ian Derrington
+  title: Founder & CEO
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/mtma.jpeg"
-  alt: "Make Truth Matter Again"
-  caption: "Fighting disinformation through innovation"
-
+  url: ./images/mtma.jpeg
+  alt: Make Truth Matter Again
+  caption: Fighting disinformation through innovation
 bullets:
-  - "Founded 501c3 non-profit organization"
-  - "Created online communities with 350-500 participants"
-  - "Launched innovative truth-detection game"
-  - "Established The Honest Majority brand"
-
+  - Founded 501c3 non-profit organization
+  - Created online communities with 350-500 participants
+  - Launched innovative truth-detection game
+  - Established The Honest Majority brand
 shareBlurbs:
-  facebook: "Make Truth Matter Again is creating innovative solutions to combat disinformation and promote truth in our digital world."
-  linkedin: "As founder of Make Truth Matter Again, I'm leading efforts to combat disinformation through technology and community engagement. From launching truth-detection games to building engaged communities, we're creating innovative solutions for a more honest digital world."
-  twitter: "Leading Make Truth Matter Again to fight disinformation through tech innovation and community building. Creating tools for a more honest digital world. #TruthMatters #Innovation"
-
+  facebook: >-
+    Make Truth Matter Again is creating innovative solutions to combat
+    disinformation and promote truth in our digital world.
+  linkedin: >-
+    As founder of Make Truth Matter Again, I'm leading efforts to combat
+    disinformation through technology and community engagement. From launching
+    truth-detection games to building engaged communities, we're creating
+    innovative solutions for a more honest digital world.
+  twitter: >-
+    Leading Make Truth Matter Again to fight disinformation through tech
+    innovation and community building. Creating tools for a more honest digital
+    world. #TruthMatters #Innovation
 tags:
-  - "Social Impact"
-  - "Innovation"
-  - "Community Building"
-  - "Technology"
-  - "Truth"
-  - "Leadership"
+  - Community building
+  - Innovation
+  - Leadership
+  - Social impact
+  - Technology
+  - Truth
 ---
 
 # Make Truth Matter Again (2019-present)

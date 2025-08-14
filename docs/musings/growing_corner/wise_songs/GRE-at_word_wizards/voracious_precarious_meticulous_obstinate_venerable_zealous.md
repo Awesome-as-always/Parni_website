@@ -11,18 +11,18 @@ author:
   image: /images/authors/lincoln_derrington.png
 contentType: song
 categories:
-  - GRE
+  - Gre
+  - Music
   - Vocabulary
-  - Songs
 tags:
-  - voracious
-  - precarious
-  - meticulous
-  - obstinate
-  - venerable
-  - zealous
-  - learning
-  - music
+  - Education
+  - Meticulous
+  - Music
+  - Obstinate
+  - Precarious
+  - Venerable
+  - Voracious
+  - Zealous
 mediaTypes:
   - text
   - audio

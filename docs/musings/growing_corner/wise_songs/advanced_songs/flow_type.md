@@ -1,41 +1,42 @@
 ---
-title: "Flow Type"
-date: 2025-01-15
-description: "A computer science rap exploring dependent types, formal verification, proof assistants, and the mathematical foundations of computation through hip-hop flow."
+title: Flow Type
+date: 2025-01-15T00:00:00.000Z
+description: >-
+  A computer science rap exploring dependent types, formal verification, proof
+  assistants, and the mathematical foundations of computation through hip-hop
+  flow.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Computer Science"
-  - "Mathematics"
-  - "Advanced Learning"
+  - Advanced learning
+  - Computer science
+  - Education
+  - Mathematics
 tags:
-  - "type-theory"
-  - "dependent-types"
-  - "formal-verification"
-  - "lambda-calculus"
-  - "curry-howard-correspondence"
-  - "proof-assistants"
-  - "coq"
-  - "agda"
-  - "lean"
-  - "idris"
-  - "homotopy-type-theory"
-  - "linear-logic"
-  - "computational-mathematics"
-  - "theoretical-computer-science"
-  - "hip-hop"
-  - "rap"
-  - "music"
-  - "computer-science-education"
+  - Agda
+  - Coq
+  - Dependent-types
+  - Education
+  - Formal-verification
+  - Hip-hop
+  - Idris
+  - Lambda-calculus
+  - Lean
+  - Linear-logic
+  - Mathematics
+  - Music
+  - Proof-assistants
+  - Rap
+  - Technology
+  - Type-theory
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverMedia:
-  - url: "https://soundcloud.com/supernalfamily/flow-type"
-    type: "sound"
-    alt: "Flow Type - A rap song about type theory and computational mathematics"
-    caption: "Listen to the full track on SoundCloud"
+  - url: 'https://soundcloud.com/supernalfamily/flow-type'
+    type: sound
+    alt: Flow Type - A rap song about type theory and computational mathematics
+    caption: Listen to the full track on SoundCloud
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -44,12 +45,14 @@ coverMedia:
       showReposts: false
       visual: true
 coverImage:
-  url: "./images/flow_type.png"
-  alt: "Visual representation of type theory concepts with mathematical symbols and code"
-  caption: "Where type theory meets hip-hop flow"
+  url: ./images/flow_type.png
+  alt: >-
+    Visual representation of type theory concepts with mathematical symbols and
+    code
+  caption: Where type theory meets hip-hop flow
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 ## Flow Type

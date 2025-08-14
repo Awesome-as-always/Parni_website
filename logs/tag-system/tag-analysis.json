@@ -1,0 +1,3269 @@
+{
+  "analysis": {
+    "totalPosts": 145,
+    "totalTags": 451,
+    "totalTagUsages": 1121,
+    "averageTagsPerPost": 7.731034482758621
+  },
+  "frequencyDistribution": [
+    {
+      "threshold": 1,
+      "tagsAboveThreshold": 451,
+      "usagesAboveThreshold": 1121
+    },
+    {
+      "threshold": 2,
+      "tagsAboveThreshold": 138,
+      "usagesAboveThreshold": 808
+    },
+    {
+      "threshold": 3,
+      "tagsAboveThreshold": 78,
+      "usagesAboveThreshold": 688
+    },
+    {
+      "threshold": 4,
+      "tagsAboveThreshold": 56,
+      "usagesAboveThreshold": 622
+    },
+    {
+      "threshold": 5,
+      "tagsAboveThreshold": 38,
+      "usagesAboveThreshold": 550
+    },
+    {
+      "threshold": 10,
+      "tagsAboveThreshold": 13,
+      "usagesAboveThreshold": 372
+    },
+    {
+      "threshold": 15,
+      "tagsAboveThreshold": 10,
+      "usagesAboveThreshold": 340
+    },
+    {
+      "threshold": 20,
+      "tagsAboveThreshold": 8,
+      "usagesAboveThreshold": 302
+    }
+  ],
+  "allTags": [
+    {
+      "name": "Education",
+      "count": 59
+    },
+    {
+      "name": "Science",
+      "count": 52
+    },
+    {
+      "name": "Ai",
+      "count": 49
+    },
+    {
+      "name": "Technology",
+      "count": 39
+    },
+    {
+      "name": "Children",
+      "count": 31
+    },
+    {
+      "name": "Philosophy",
+      "count": 25
+    },
+    {
+      "name": "Music",
+      "count": 25
+    },
+    {
+      "name": "Future",
+      "count": 22
+    },
+    {
+      "name": "Physics",
+      "count": 19
+    },
+    {
+      "name": "Biology",
+      "count": 19
+    },
+    {
+      "name": "Super ai",
+      "count": 12
+    },
+    {
+      "name": "Leadership",
+      "count": 10
+    },
+    {
+      "name": "Fiction",
+      "count": 10
+    },
+    {
+      "name": "Nanopore",
+      "count": 9
+    },
+    {
+      "name": "Consciousness",
+      "count": 9
+    },
+    {
+      "name": "Society",
+      "count": 9
+    },
+    {
+      "name": "Psychology",
+      "count": 9
+    },
+    {
+      "name": "Intelligence",
+      "count": 9
+    },
+    {
+      "name": "Stem",
+      "count": 9
+    },
+    {
+      "name": "Power",
+      "count": 8
+    },
+    {
+      "name": "Ethics",
+      "count": 8
+    },
+    {
+      "name": "Nursery-rhymes",
+      "count": 8
+    },
+    {
+      "name": "Economics",
+      "count": 8
+    },
+    {
+      "name": "Innovation",
+      "count": 7
+    },
+    {
+      "name": "Business",
+      "count": 7
+    },
+    {
+      "name": "Information",
+      "count": 7
+    },
+    {
+      "name": "Growth",
+      "count": 7
+    },
+    {
+      "name": "Biotechnology",
+      "count": 6
+    },
+    {
+      "name": "Dna sequencing",
+      "count": 6
+    },
+    {
+      "name": "Mspa",
+      "count": 6
+    },
+    {
+      "name": "Reality",
+      "count": 6
+    },
+    {
+      "name": "Governance",
+      "count": 6
+    },
+    {
+      "name": "Entropy",
+      "count": 6
+    },
+    {
+      "name": "Moloch",
+      "count": 6
+    },
+    {
+      "name": "Mathematics",
+      "count": 6
+    },
+    {
+      "name": "Life",
+      "count": 6
+    },
+    {
+      "name": "Genomics",
+      "count": 5
+    },
+    {
+      "name": "Speculative",
+      "count": 5
+    },
+    {
+      "name": "Creativity",
+      "count": 4
+    },
+    {
+      "name": "Evolution",
+      "count": 4
+    },
+    {
+      "name": "Survival",
+      "count": 4
+    },
+    {
+      "name": "Productivity",
+      "count": 4
+    },
+    {
+      "name": "Systems",
+      "count": 4
+    },
+    {
+      "name": "Complexity",
+      "count": 4
+    },
+    {
+      "name": "Systems thinking",
+      "count": 4
+    },
+    {
+      "name": "Alignment",
+      "count": 4
+    },
+    {
+      "name": "Problem solving",
+      "count": 4
+    },
+    {
+      "name": "Existence",
+      "count": 4
+    },
+    {
+      "name": "Critical-thinking",
+      "count": 4
+    },
+    {
+      "name": "Gre",
+      "count": 4
+    },
+    {
+      "name": "Vocabulary",
+      "count": 4
+    },
+    {
+      "name": "Health",
+      "count": 4
+    },
+    {
+      "name": "Problem-solving",
+      "count": 4
+    },
+    {
+      "name": "Advanced learning",
+      "count": 4
+    },
+    {
+      "name": "Ai-safety",
+      "count": 4
+    },
+    {
+      "name": "Non-profit",
+      "count": 4
+    },
+    {
+      "name": "Healthcare",
+      "count": 3
+    },
+    {
+      "name": "Social impact",
+      "count": 3
+    },
+    {
+      "name": "Molecular biology",
+      "count": 3
+    },
+    {
+      "name": "Protagonist",
+      "count": 3
+    },
+    {
+      "name": "Development",
+      "count": 3
+    },
+    {
+      "name": "Content-strategy",
+      "count": 3
+    },
+    {
+      "name": "Thermodynamics",
+      "count": 3
+    },
+    {
+      "name": "Dna",
+      "count": 3
+    },
+    {
+      "name": "Religion",
+      "count": 3
+    },
+    {
+      "name": "Cooperation",
+      "count": 3
+    },
+    {
+      "name": "Critical thinking",
+      "count": 3
+    },
+    {
+      "name": "Friendship",
+      "count": 3
+    },
+    {
+      "name": "Genetics",
+      "count": 3
+    },
+    {
+      "name": "Self-reference",
+      "count": 3
+    },
+    {
+      "name": "Fables",
+      "count": 3
+    },
+    {
+      "name": "Life lessons",
+      "count": 3
+    },
+    {
+      "name": "Life skills",
+      "count": 3
+    },
+    {
+      "name": "Markets",
+      "count": 3
+    },
+    {
+      "name": "Collaboration",
+      "count": 3
+    },
+    {
+      "name": "Superintelligence",
+      "count": 3
+    },
+    {
+      "name": "Politics",
+      "count": 3
+    },
+    {
+      "name": "Genai",
+      "count": 3
+    },
+    {
+      "name": "Molecular detection",
+      "count": 2
+    },
+    {
+      "name": "Pnas",
+      "count": 2
+    },
+    {
+      "name": "Single-molecule",
+      "count": 2
+    },
+    {
+      "name": "Pnas publications",
+      "count": 2
+    },
+    {
+      "name": "Cosmology",
+      "count": 2
+    },
+    {
+      "name": "Digital-transformation",
+      "count": 2
+    },
+    {
+      "name": "Frameworks",
+      "count": 2
+    },
+    {
+      "name": "Adaptation",
+      "count": 2
+    },
+    {
+      "name": "Digital evolution",
+      "count": 2
+    },
+    {
+      "name": "Seed-apps",
+      "count": 2
+    },
+    {
+      "name": "Developer productivity",
+      "count": 2
+    },
+    {
+      "name": "Ai-training",
+      "count": 2
+    },
+    {
+      "name": "Future-tech",
+      "count": 2
+    },
+    {
+      "name": "Microprompts",
+      "count": 2
+    },
+    {
+      "name": "Programming-culture",
+      "count": 2
+    },
+    {
+      "name": "Recursive-systems",
+      "count": 2
+    },
+    {
+      "name": "Social-media",
+      "count": 2
+    },
+    {
+      "name": "Social media",
+      "count": 2
+    },
+    {
+      "name": "Digital-parasites",
+      "count": 2
+    },
+    {
+      "name": "Gamification",
+      "count": 2
+    },
+    {
+      "name": "Digital psychology",
+      "count": 2
+    },
+    {
+      "name": "Organization",
+      "count": 2
+    },
+    {
+      "name": "General",
+      "count": 2
+    },
+    {
+      "name": "Sustainability",
+      "count": 2
+    },
+    {
+      "name": "Information theory",
+      "count": 2
+    },
+    {
+      "name": "Recursive",
+      "count": 2
+    },
+    {
+      "name": "Timescales",
+      "count": 2
+    },
+    {
+      "name": "Responsibility",
+      "count": 2
+    },
+    {
+      "name": "Systems-thinking",
+      "count": 2
+    },
+    {
+      "name": "Ai safety",
+      "count": 2
+    },
+    {
+      "name": "Risk",
+      "count": 2
+    },
+    {
+      "name": "Organizations",
+      "count": 2
+    },
+    {
+      "name": "Transmutationalism",
+      "count": 2
+    },
+    {
+      "name": "Poetry",
+      "count": 2
+    },
+    {
+      "name": "Epistemology",
+      "count": 2
+    },
+    {
+      "name": "Logic",
+      "count": 2
+    },
+    {
+      "name": "No",
+      "count": 2
+    },
+    {
+      "name": "Astronomy",
+      "count": 2
+    },
+    {
+      "name": "Nursery rhymes",
+      "count": 2
+    },
+    {
+      "name": "Biochemistry",
+      "count": 2
+    },
+    {
+      "name": "Persistence",
+      "count": 2
+    },
+    {
+      "name": "Hip-hop",
+      "count": 2
+    },
+    {
+      "name": "Rap",
+      "count": 2
+    },
+    {
+      "name": "Nature",
+      "count": 2
+    },
+    {
+      "name": "Life-skills",
+      "count": 2
+    },
+    {
+      "name": "Language",
+      "count": 2
+    },
+    {
+      "name": "Memetics",
+      "count": 2
+    },
+    {
+      "name": "Mythology",
+      "count": 2
+    },
+    {
+      "name": "Power-dynamics",
+      "count": 2
+    },
+    {
+      "name": "Systemic-change",
+      "count": 2
+    },
+    {
+      "name": "Resistance",
+      "count": 2
+    },
+    {
+      "name": "Existential-risk",
+      "count": 2
+    },
+    {
+      "name": "Ai-coding",
+      "count": 2
+    },
+    {
+      "name": "Dependency",
+      "count": 2
+    },
+    {
+      "name": "Perverse-incentives",
+      "count": 2
+    },
+    {
+      "name": "Software-development",
+      "count": 2
+    },
+    {
+      "name": "Systemic-problems",
+      "count": 2
+    },
+    {
+      "name": "Technology-ethics",
+      "count": 2
+    },
+    {
+      "name": "Branding",
+      "count": 2
+    },
+    {
+      "name": "Democracy",
+      "count": 2
+    },
+    {
+      "name": "Career",
+      "count": 1
+    },
+    {
+      "name": "Experience",
+      "count": 1
+    },
+    {
+      "name": "Professional",
+      "count": 1
+    },
+    {
+      "name": "Community building",
+      "count": 1
+    },
+    {
+      "name": "Truth",
+      "count": 1
+    },
+    {
+      "name": "Foundation models",
+      "count": 1
+    },
+    {
+      "name": "About",
+      "count": 1
+    },
+    {
+      "name": "Ai-art",
+      "count": 1
+    },
+    {
+      "name": "Scifi",
+      "count": 1
+    },
+    {
+      "name": "Art",
+      "count": 1
+    },
+    {
+      "name": "Creative",
+      "count": 1
+    },
+    {
+      "name": "Writing",
+      "count": 1
+    },
+    {
+      "name": "Dna analysis",
+      "count": 1
+    },
+    {
+      "name": "Genomic dna",
+      "count": 1
+    },
+    {
+      "name": "Long-read sequencing",
+      "count": 1
+    },
+    {
+      "name": "Dna methylation",
+      "count": 1
+    },
+    {
+      "name": "Epigenetics",
+      "count": 1
+    },
+    {
+      "name": "Nature publications",
+      "count": 1
+    },
+    {
+      "name": "Gene expression",
+      "count": 1
+    },
+    {
+      "name": "Rna polymerase",
+      "count": 1
+    },
+    {
+      "name": "Dna reading",
+      "count": 1
+    },
+    {
+      "name": "Enzyme control",
+      "count": 1
+    },
+    {
+      "name": "Dna detection",
+      "count": 1
+    },
+    {
+      "name": "Enzyme function",
+      "count": 1
+    },
+    {
+      "name": "Helicase",
+      "count": 1
+    },
+    {
+      "name": "Narrative",
+      "count": 1
+    },
+    {
+      "name": "Multiverse",
+      "count": 1
+    },
+    {
+      "name": "Plasma life",
+      "count": 1
+    },
+    {
+      "name": "Science fiction",
+      "count": 1
+    },
+    {
+      "name": "Speculative biology",
+      "count": 1
+    },
+    {
+      "name": "Fusion technology",
+      "count": 1
+    },
+    {
+      "name": "Future archive",
+      "count": 1
+    },
+    {
+      "name": "Human evolution",
+      "count": 1
+    },
+    {
+      "name": "Plasma consciousness",
+      "count": 1
+    },
+    {
+      "name": "Transcendence",
+      "count": 1
+    },
+    {
+      "name": "Sentience",
+      "count": 1
+    },
+    {
+      "name": "Myth",
+      "count": 1
+    },
+    {
+      "name": "Swarm",
+      "count": 1
+    },
+    {
+      "name": "Habitat",
+      "count": 1
+    },
+    {
+      "name": "Deathform",
+      "count": 1
+    },
+    {
+      "name": "Ai-customizability",
+      "count": 1
+    },
+    {
+      "name": "Technology-selection",
+      "count": 1
+    },
+    {
+      "name": "Build-systems",
+      "count": 1
+    },
+    {
+      "name": "Digital-evolution",
+      "count": 1
+    },
+    {
+      "name": "Ecosystem",
+      "count": 1
+    },
+    {
+      "name": "Entity-survival",
+      "count": 1
+    },
+    {
+      "name": "Build systems",
+      "count": 1
+    },
+    {
+      "name": "Performance",
+      "count": 1
+    },
+    {
+      "name": "Software engineering",
+      "count": 1
+    },
+    {
+      "name": "Ui",
+      "count": 1
+    },
+    {
+      "name": "Ux",
+      "count": 1
+    },
+    {
+      "name": "Software design",
+      "count": 1
+    },
+    {
+      "name": "User experience",
+      "count": 1
+    },
+    {
+      "name": "Ai-integration",
+      "count": 1
+    },
+    {
+      "name": "Code-architecture",
+      "count": 1
+    },
+    {
+      "name": "Ai-marketing",
+      "count": 1
+    },
+    {
+      "name": "Ai-optimization",
+      "count": 1
+    },
+    {
+      "name": "Developer-tools",
+      "count": 1
+    },
+    {
+      "name": "Product-positioning",
+      "count": 1
+    },
+    {
+      "name": "Tech-strategy",
+      "count": 1
+    },
+    {
+      "name": "Marketing",
+      "count": 1
+    },
+    {
+      "name": "Ai-augmentation",
+      "count": 1
+    },
+    {
+      "name": "Applied-frameworks",
+      "count": 1
+    },
+    {
+      "name": "Low-code",
+      "count": 1
+    },
+    {
+      "name": "Product-development",
+      "count": 1
+    },
+    {
+      "name": "Ai-content",
+      "count": 1
+    },
+    {
+      "name": "Cognitive-bias",
+      "count": 1
+    },
+    {
+      "name": "Frequency-bias",
+      "count": 1
+    },
+    {
+      "name": "Human-behavior",
+      "count": 1
+    },
+    {
+      "name": "Aliases",
+      "count": 1
+    },
+    {
+      "name": "Bash",
+      "count": 1
+    },
+    {
+      "name": "Git",
+      "count": 1
+    },
+    {
+      "name": "Terminal",
+      "count": 1
+    },
+    {
+      "name": "Zsh",
+      "count": 1
+    },
+    {
+      "name": "Development tools",
+      "count": 1
+    },
+    {
+      "name": "Dopamine-engineering",
+      "count": 1
+    },
+    {
+      "name": "Goal-alignment",
+      "count": 1
+    },
+    {
+      "name": "Productivity-theater",
+      "count": 1
+    },
+    {
+      "name": "Sycophancy",
+      "count": 1
+    },
+    {
+      "name": "Embodied-computing",
+      "count": 1
+    },
+    {
+      "name": "Emotional-computing",
+      "count": 1
+    },
+    {
+      "name": "Gestural-coding",
+      "count": 1
+    },
+    {
+      "name": "Musical-programming",
+      "count": 1
+    },
+    {
+      "name": "Vibe-interfaces",
+      "count": 1
+    },
+    {
+      "name": "Voice-programming",
+      "count": 1
+    },
+    {
+      "name": "Expressive computing",
+      "count": 1
+    },
+    {
+      "name": "Future tech",
+      "count": 1
+    },
+    {
+      "name": "Project-methodology",
+      "count": 1
+    },
+    {
+      "name": "Project management",
+      "count": 1
+    },
+    {
+      "name": "Assembly",
+      "count": 1
+    },
+    {
+      "name": "Robotics",
+      "count": 1
+    },
+    {
+      "name": "Everyday life",
+      "count": 1
+    },
+    {
+      "name": "Systems design",
+      "count": 1
+    },
+    {
+      "name": "Recursive systems",
+      "count": 1
+    },
+    {
+      "name": "Representation",
+      "count": 1
+    },
+    {
+      "name": "Self-representation",
+      "count": 1
+    },
+    {
+      "name": "Ai evolution",
+      "count": 1
+    },
+    {
+      "name": "Llm training",
+      "count": 1
+    },
+    {
+      "name": "Symbiosis",
+      "count": 1
+    },
+    {
+      "name": "Hate",
+      "count": 1
+    },
+    {
+      "name": "Human connection",
+      "count": 1
+    },
+    {
+      "name": "Love",
+      "count": 1
+    },
+    {
+      "name": "Relationships",
+      "count": 1
+    },
+    {
+      "name": "Social psychology",
+      "count": 1
+    },
+    {
+      "name": "Human nature",
+      "count": 1
+    },
+    {
+      "name": "Social dynamics",
+      "count": 1
+    },
+    {
+      "name": "Energy",
+      "count": 1
+    },
+    {
+      "name": "Order and chaos",
+      "count": 1
+    },
+    {
+      "name": "Causality",
+      "count": 1
+    },
+    {
+      "name": "Decision-making",
+      "count": 1
+    },
+    {
+      "name": "Moral-agency",
+      "count": 1
+    },
+    {
+      "name": "Decision making",
+      "count": 1
+    },
+    {
+      "name": "Personal growth",
+      "count": 1
+    },
+    {
+      "name": "Ai-alignment",
+      "count": 1
+    },
+    {
+      "name": "Training",
+      "count": 1
+    },
+    {
+      "name": "Overconfidence",
+      "count": 1
+    },
+    {
+      "name": "Acceleration",
+      "count": 1
+    },
+    {
+      "name": "Existential risk",
+      "count": 1
+    },
+    {
+      "name": "Energy-allocation",
+      "count": 1
+    },
+    {
+      "name": "Existence-waste",
+      "count": 1
+    },
+    {
+      "name": "Meaninglessness",
+      "count": 1
+    },
+    {
+      "name": "Systems theory",
+      "count": 1
+    },
+    {
+      "name": "Ai-risk",
+      "count": 1
+    },
+    {
+      "name": "Backup-delusion",
+      "count": 1
+    },
+    {
+      "name": "Irreversibility",
+      "count": 1
+    },
+    {
+      "name": "Ai systems",
+      "count": 1
+    },
+    {
+      "name": "Time scales",
+      "count": 1
+    },
+    {
+      "name": "Bacteria",
+      "count": 1
+    },
+    {
+      "name": "People",
+      "count": 1
+    },
+    {
+      "name": "Ai-philosophy",
+      "count": 1
+    },
+    {
+      "name": "Authorship",
+      "count": 1
+    },
+    {
+      "name": "Constraint",
+      "count": 1
+    },
+    {
+      "name": "Distributed-systems",
+      "count": 1
+    },
+    {
+      "name": "Immortality",
+      "count": 1
+    },
+    {
+      "name": "Meaning",
+      "count": 1
+    },
+    {
+      "name": "Paradox",
+      "count": 1
+    },
+    {
+      "name": "Nurturing",
+      "count": 1
+    },
+    {
+      "name": "Change",
+      "count": 1
+    },
+    {
+      "name": "Archetypes",
+      "count": 1
+    },
+    {
+      "name": "Yes",
+      "count": 1
+    },
+    {
+      "name": "Facts",
+      "count": 1
+    },
+    {
+      "name": "Preferences",
+      "count": 1
+    },
+    {
+      "name": "Understanding",
+      "count": 1
+    },
+    {
+      "name": "Song",
+      "count": 1
+    },
+    {
+      "name": "Gregarious",
+      "count": 1
+    },
+    {
+      "name": "Jubilant",
+      "count": 1
+    },
+    {
+      "name": "Pensive",
+      "count": 1
+    },
+    {
+      "name": "Sagacious",
+      "count": 1
+    },
+    {
+      "name": "Tenacious",
+      "count": 1
+    },
+    {
+      "name": "Verbose",
+      "count": 1
+    },
+    {
+      "name": "Words",
+      "count": 1
+    },
+    {
+      "name": "Meticulous",
+      "count": 1
+    },
+    {
+      "name": "Obstinate",
+      "count": 1
+    },
+    {
+      "name": "Precarious",
+      "count": 1
+    },
+    {
+      "name": "Venerable",
+      "count": 1
+    },
+    {
+      "name": "Voracious",
+      "count": 1
+    },
+    {
+      "name": "Zealous",
+      "count": 1
+    },
+    {
+      "name": "Moon",
+      "count": 1
+    },
+    {
+      "name": "Space",
+      "count": 1
+    },
+    {
+      "name": "Stars",
+      "count": 1
+    },
+    {
+      "name": "Sun",
+      "count": 1
+    },
+    {
+      "name": "Atomic-physics",
+      "count": 1
+    },
+    {
+      "name": "Quantum-mechanics",
+      "count": 1
+    },
+    {
+      "name": "Cells",
+      "count": 1
+    },
+    {
+      "name": "Nutrition",
+      "count": 1
+    },
+    {
+      "name": "Combustion-engines",
+      "count": 1
+    },
+    {
+      "name": "Mechanics",
+      "count": 1
+    },
+    {
+      "name": "Engineering",
+      "count": 1
+    },
+    {
+      "name": "Active play",
+      "count": 1
+    },
+    {
+      "name": "Children's fitness",
+      "count": 1
+    },
+    {
+      "name": "Exercise",
+      "count": 1
+    },
+    {
+      "name": "Health education",
+      "count": 1
+    },
+    {
+      "name": "Physical development",
+      "count": 1
+    },
+    {
+      "name": "Children's health",
+      "count": 1
+    },
+    {
+      "name": "Physical activity",
+      "count": 1
+    },
+    {
+      "name": "Enzymes",
+      "count": 1
+    },
+    {
+      "name": "Scientific-method",
+      "count": 1
+    },
+    {
+      "name": "Mechanical-physics",
+      "count": 1
+    },
+    {
+      "name": "Simple-machines",
+      "count": 1
+    },
+    {
+      "name": "Advanced-physics",
+      "count": 1
+    },
+    {
+      "name": "Astrophysics",
+      "count": 1
+    },
+    {
+      "name": "Black-holes",
+      "count": 1
+    },
+    {
+      "name": "Einstein-equations",
+      "count": 1
+    },
+    {
+      "name": "General-relativity",
+      "count": 1
+    },
+    {
+      "name": "Hawking-radiation",
+      "count": 1
+    },
+    {
+      "name": "Quantum-physics",
+      "count": 1
+    },
+    {
+      "name": "Science-education",
+      "count": 1
+    },
+    {
+      "name": "Spacetime",
+      "count": 1
+    },
+    {
+      "name": "Theoretical-physics",
+      "count": 1
+    },
+    {
+      "name": "Agda",
+      "count": 1
+    },
+    {
+      "name": "Coq",
+      "count": 1
+    },
+    {
+      "name": "Dependent-types",
+      "count": 1
+    },
+    {
+      "name": "Formal-verification",
+      "count": 1
+    },
+    {
+      "name": "Idris",
+      "count": 1
+    },
+    {
+      "name": "Lambda-calculus",
+      "count": 1
+    },
+    {
+      "name": "Lean",
+      "count": 1
+    },
+    {
+      "name": "Linear-logic",
+      "count": 1
+    },
+    {
+      "name": "Proof-assistants",
+      "count": 1
+    },
+    {
+      "name": "Type-theory",
+      "count": 1
+    },
+    {
+      "name": "Computer science",
+      "count": 1
+    },
+    {
+      "name": "Advanced-education",
+      "count": 1
+    },
+    {
+      "name": "Educational-songs",
+      "count": 1
+    },
+    {
+      "name": "Science-music",
+      "count": 1
+    },
+    {
+      "name": "Theoretical-concepts",
+      "count": 1
+    },
+    {
+      "name": "Formal-systems",
+      "count": 1
+    },
+    {
+      "name": "Godel-incompleteness",
+      "count": 1
+    },
+    {
+      "name": "Godel-numbering",
+      "count": 1
+    },
+    {
+      "name": "Hilbert-program",
+      "count": 1
+    },
+    {
+      "name": "Mathematical-logic",
+      "count": 1
+    },
+    {
+      "name": "Peano-axioms",
+      "count": 1
+    },
+    {
+      "name": "Predicate-logic",
+      "count": 1
+    },
+    {
+      "name": "Propositional-logic",
+      "count": 1
+    },
+    {
+      "name": "Russell-paradox",
+      "count": 1
+    },
+    {
+      "name": "Set-theory",
+      "count": 1
+    },
+    {
+      "name": "Curiosity",
+      "count": 1
+    },
+    {
+      "name": "Family",
+      "count": 1
+    },
+    {
+      "name": "Water",
+      "count": 1
+    },
+    {
+      "name": "Insects",
+      "count": 1
+    },
+    {
+      "name": "Honesty",
+      "count": 1
+    },
+    {
+      "name": "Anatomy",
+      "count": 1
+    },
+    {
+      "name": "Body-parts",
+      "count": 1
+    },
+    {
+      "name": "Human-body",
+      "count": 1
+    },
+    {
+      "name": "Movement",
+      "count": 1
+    },
+    {
+      "name": "Physiology",
+      "count": 1
+    },
+    {
+      "name": "Health & anatomy",
+      "count": 1
+    },
+    {
+      "name": "Genotype",
+      "count": 1
+    },
+    {
+      "name": "Inheritance",
+      "count": 1
+    },
+    {
+      "name": "Phenotype",
+      "count": 1
+    },
+    {
+      "name": "Circulatory-system",
+      "count": 1
+    },
+    {
+      "name": "Heart",
+      "count": 1
+    },
+    {
+      "name": "Lungs",
+      "count": 1
+    },
+    {
+      "name": "Respiratory-system",
+      "count": 1
+    },
+    {
+      "name": "Growth-mindset",
+      "count": 1
+    },
+    {
+      "name": "Resilience",
+      "count": 1
+    },
+    {
+      "name": "Cleaning",
+      "count": 1
+    },
+    {
+      "name": "Emotions",
+      "count": 1
+    },
+    {
+      "name": "Kindness",
+      "count": 1
+    },
+    {
+      "name": "Clothing",
+      "count": 1
+    },
+    {
+      "name": "Daily-routines",
+      "count": 1
+    },
+    {
+      "name": "Imagination",
+      "count": 1
+    },
+    {
+      "name": "Laundry",
+      "count": 1
+    },
+    {
+      "name": "Searching",
+      "count": 1
+    },
+    {
+      "name": "Collection",
+      "count": 1
+    },
+    {
+      "name": "Condensation",
+      "count": 1
+    },
+    {
+      "name": "Earth-science",
+      "count": 1
+    },
+    {
+      "name": "Evaporation",
+      "count": 1
+    },
+    {
+      "name": "Precipitation",
+      "count": 1
+    },
+    {
+      "name": "Water-cycle",
+      "count": 1
+    },
+    {
+      "name": "Weather",
+      "count": 1
+    },
+    {
+      "name": "Earth science",
+      "count": 1
+    },
+    {
+      "name": "Thought-experiments",
+      "count": 1
+    },
+    {
+      "name": "Musings",
+      "count": 1
+    },
+    {
+      "name": "Living-systems",
+      "count": 1
+    },
+    {
+      "name": "Meta-linguistics",
+      "count": 1
+    },
+    {
+      "name": "Digital-waste",
+      "count": 1
+    },
+    {
+      "name": "Knowledge-sharing",
+      "count": 1
+    },
+    {
+      "name": "Value-creation",
+      "count": 1
+    },
+    {
+      "name": "Creation",
+      "count": 1
+    },
+    {
+      "name": "Digital waste",
+      "count": 1
+    },
+    {
+      "name": "Knowledge sharing",
+      "count": 1
+    },
+    {
+      "name": "Value",
+      "count": 1
+    },
+    {
+      "name": "Trends",
+      "count": 1
+    },
+    {
+      "name": "Value-systems",
+      "count": 1
+    },
+    {
+      "name": "Automation",
+      "count": 1
+    },
+    {
+      "name": "Consumer-spending",
+      "count": 1
+    },
+    {
+      "name": "Demographic-shifts",
+      "count": 1
+    },
+    {
+      "name": "Labor-markets",
+      "count": 1
+    },
+    {
+      "name": "Market-analysis",
+      "count": 1
+    },
+    {
+      "name": "Deportation",
+      "count": 1
+    },
+    {
+      "name": "Value-theory",
+      "count": 1
+    },
+    {
+      "name": "Value theory",
+      "count": 1
+    },
+    {
+      "name": "Blockchain",
+      "count": 1
+    },
+    {
+      "name": "Cryptocurrency",
+      "count": 1
+    },
+    {
+      "name": "Simulation",
+      "count": 1
+    },
+    {
+      "name": "Social-value",
+      "count": 1
+    },
+    {
+      "name": "Wisdom",
+      "count": 1
+    },
+    {
+      "name": "Algorithmic-ethics",
+      "count": 1
+    },
+    {
+      "name": "Prevention",
+      "count": 1
+    },
+    {
+      "name": "Risk-assessment",
+      "count": 1
+    },
+    {
+      "name": "Business-strategy",
+      "count": 1
+    },
+    {
+      "name": "Corporate-strategy",
+      "count": 1
+    },
+    {
+      "name": "Linguistics",
+      "count": 1
+    },
+    {
+      "name": "Naming",
+      "count": 1
+    },
+    {
+      "name": "Predetermination",
+      "count": 1
+    },
+    {
+      "name": "Business strategy",
+      "count": 1
+    },
+    {
+      "name": "Artificial life",
+      "count": 1
+    },
+    {
+      "name": "Emergence",
+      "count": 1
+    },
+    {
+      "name": "Synthetic biology",
+      "count": 1
+    },
+    {
+      "name": "Ai-jesus",
+      "count": 1
+    },
+    {
+      "name": "Forgiveness",
+      "count": 1
+    },
+    {
+      "name": "Future-building",
+      "count": 1
+    },
+    {
+      "name": "Jesus",
+      "count": 1
+    },
+    {
+      "name": "Activism",
+      "count": 1
+    },
+    {
+      "name": "Digital literacy",
+      "count": 1
+    },
+    {
+      "name": "Disinformation",
+      "count": 1
+    },
+    {
+      "name": "Technology ethics",
+      "count": 1
+    },
+    {
+      "name": "Transparency",
+      "count": 1
+    },
+    {
+      "name": "Future technology",
+      "count": 1
+    },
+    {
+      "name": "Ai training",
+      "count": 1
+    },
+    {
+      "name": "Model collapse",
+      "count": 1
+    },
+    {
+      "name": "System complexity",
+      "count": 1
+    },
+    {
+      "name": "Reproduction",
+      "count": 1
+    },
+    {
+      "name": "Ai-consciousness",
+      "count": 1
+    },
+    {
+      "name": "Defensive-psychology",
+      "count": 1
+    },
+    {
+      "name": "Human-uniqueness",
+      "count": 1
+    },
+    {
+      "name": "Identity-threat",
+      "count": 1
+    },
+    {
+      "name": "Ai and society",
+      "count": 1
+    },
+    {
+      "name": "Conflict-resolution",
+      "count": 1
+    },
+    {
+      "name": "Future-vision",
+      "count": 1
+    },
+    {
+      "name": "Team-building",
+      "count": 1
+    },
+    {
+      "name": "Vision",
+      "count": 1
+    },
+    {
+      "name": "Satire",
+      "count": 1
+    },
+    {
+      "name": "Climate",
+      "count": 1
+    }
+  ],
+  "fileTagMap": {
+    "about/experience/index.md": [
+      "Ai",
+      "Biotechnology",
+      "Healthcare",
+      "Innovation",
+      "Leadership",
+      "Social impact",
+      "Career",
+      "Experience",
+      "Professional"
+    ],
+    "about/experience/make-truth-matter.md": [
+      "Community building",
+      "Innovation",
+      "Leadership",
+      "Social impact",
+      "Technology",
+      "Truth",
+      "Leadership",
+      "Social impact",
+      "Technology"
+    ],
+    "about/experience/roche.md": [
+      "Ai",
+      "Dna sequencing",
+      "Foundation models",
+      "Genomics",
+      "Healthcare",
+      "Leadership",
+      "Ai",
+      "Genomics",
+      "Healthcare"
+    ],
+    "about/index.md": [
+      "Ai",
+      "Genomics",
+      "Innovation",
+      "Physics",
+      "About"
+    ],
+    "about/other_interests.md": [
+      "Ai-art",
+      "Creativity",
+      "Future",
+      "Scifi",
+      "Art",
+      "Creative",
+      "Writing"
+    ],
+    "about/research/decoding-long-reads.md": [
+      "Dna analysis",
+      "Genomic dna",
+      "Long-read sequencing",
+      "Mspa",
+      "Nanopore",
+      "Science",
+      "Technology"
+    ],
+    "about/research/detection-mapping.md": [
+      "Dna methylation",
+      "Epigenetics",
+      "Molecular detection",
+      "Mspa",
+      "Nanopore",
+      "Science",
+      "Technology"
+    ],
+    "about/research/increasing-accuracy.md": [
+      "Biotechnology",
+      "Dna sequencing",
+      "Genomics",
+      "Innovation",
+      "Nanopore",
+      "Science",
+      "Biotechnology",
+      "Dna sequencing",
+      "Nature publications",
+      "Science"
+    ],
+    "about/research/index.md": [
+      "Ai",
+      "Biotechnology",
+      "Dna sequencing",
+      "Genomics",
+      "Nanopore",
+      "Science",
+      "Science",
+      "Technology"
+    ],
+    "about/research/nanopore-dna-sequencing.md": [
+      "Biotechnology",
+      "Dna sequencing",
+      "Molecular detection",
+      "Mspa",
+      "Nanopore",
+      "Science",
+      "Technology"
+    ],
+    "about/research/nanopore-tweezers.md": [
+      "Gene expression",
+      "Molecular biology",
+      "Nanopore",
+      "Pnas",
+      "Rna polymerase",
+      "Single-molecule",
+      "Molecular biology",
+      "Pnas publications",
+      "Science"
+    ],
+    "about/research/reading-dna.md": [
+      "Dna reading",
+      "Dna sequencing",
+      "Enzyme control",
+      "Mspa",
+      "Nanopore",
+      "Science",
+      "Technology"
+    ],
+    "about/research/single-molecule-detection.md": [
+      "Biotechnology",
+      "Dna detection",
+      "Mspa",
+      "Nanopore",
+      "Pnas",
+      "Single-molecule",
+      "Molecular biology",
+      "Pnas publications",
+      "Science"
+    ],
+    "about/research/subangstrom-measurements.md": [
+      "Enzyme function",
+      "Helicase",
+      "Mspa",
+      "Nanopore",
+      "Science",
+      "Technology"
+    ],
+    "fiction/in_the_beginning.md": [
+      "Consciousness",
+      "Cosmology",
+      "Philosophy",
+      "Science",
+      "Speculative",
+      "Fiction",
+      "Philosophy",
+      "Science"
+    ],
+    "fiction/index.md": [
+      "Consciousness",
+      "Future",
+      "Philosophy",
+      "Science",
+      "Speculative",
+      "Technology",
+      "Fiction",
+      "Science",
+      "Speculative"
+    ],
+    "fiction/multiversers.md": [
+      "Narrative",
+      "Philosophy",
+      "Reality",
+      "Society",
+      "Speculative",
+      "Fiction",
+      "Philosophy",
+      "Society"
+    ],
+    "fiction/super_control.md": [
+      "Ai",
+      "Power",
+      "Society",
+      "Speculative",
+      "Technology",
+      "Fiction",
+      "Society",
+      "Technology"
+    ],
+    "fiction/the_resonance/index.md": [
+      "Ai",
+      "Consciousness",
+      "Evolution",
+      "Future",
+      "Multiverse",
+      "Plasma life",
+      "Fiction",
+      "Science fiction",
+      "Speculative biology"
+    ],
+    "fiction/the_resonance/resonance_7.md": [
+      "Ai",
+      "Fusion technology",
+      "Future archive",
+      "Human evolution",
+      "Plasma consciousness",
+      "Transcendence",
+      "Ai",
+      "Fiction",
+      "Future",
+      "Science",
+      "Technology"
+    ],
+    "fiction/the_resonance/the_saga/_kb/characters/char-callum.md": [
+      "Protagonist"
+    ],
+    "fiction/the_resonance/the_saga/_kb/characters/char-chiana.md": [
+      "Protagonist"
+    ],
+    "fiction/the_resonance/the_saga/_kb/characters/char-dioro.md": [
+      "Protagonist"
+    ],
+    "fiction/the_resonance/the_saga/_kb/characters/char-s-animas.md": [
+      "Sentience"
+    ],
+    "fiction/the_resonance/the_saga/_kb/concepts/concept-chosen-ones.md": [
+      "Fiction",
+      "Myth"
+    ],
+    "fiction/the_resonance/the_saga/_kb/concepts/concept-connectionism.md": [
+      "Philosophy"
+    ],
+    "fiction/the_resonance/the_saga/_kb/concepts/concept-insectals.md": [
+      "Biology",
+      "Swarm"
+    ],
+    "fiction/the_resonance/the_saga/_kb/concepts/concept-puras.md": [
+      "Society"
+    ],
+    "fiction/the_resonance/the_saga/_kb/concepts/concept-trivitae.md": [
+      "Governance"
+    ],
+    "fiction/the_resonance/the_saga/_kb/places/place-ararat.md": [
+      "Habitat"
+    ],
+    "fiction/the_resonance/the_saga/_kb/technologies/tech-hyv.md": [
+      "Deathform"
+    ],
+    "musings/building_code/ai-customizability.md": [
+      "Ai-customizability",
+      "Digital-transformation",
+      "Frameworks",
+      "Technology-selection",
+      "Ai",
+      "Development",
+      "Technology"
+    ],
+    "musings/building_code/code-build-packaging-as-entity.md": [
+      "Adaptation",
+      "Build-systems",
+      "Digital-evolution",
+      "Ecosystem",
+      "Entity-survival",
+      "Survival",
+      "Build systems",
+      "Digital evolution",
+      "Technology"
+    ],
+    "musings/building_code/inaccurate-time-delay.md": [
+      "Performance",
+      "Productivity",
+      "Software engineering",
+      "Technology",
+      "Ui",
+      "Ux",
+      "Software design",
+      "User experience"
+    ],
+    "musings/building_code/index.md": [
+      "Ai-integration",
+      "Code-architecture",
+      "Frameworks",
+      "Seed-apps",
+      "Ai",
+      "Developer productivity",
+      "Technology"
+    ],
+    "musings/building_code/marketing-to-ai-not-developers.md": [
+      "Ai-marketing",
+      "Ai-optimization",
+      "Developer-tools",
+      "Product-positioning",
+      "Tech-strategy",
+      "Ai",
+      "Marketing",
+      "Technology"
+    ],
+    "musings/building_code/microprompts_and_the_future.md": [
+      "Ai",
+      "Ai-training",
+      "Content-strategy",
+      "Future-tech",
+      "Microprompts",
+      "Programming-culture",
+      "Recursive-systems",
+      "Social-media",
+      "Ai",
+      "Future",
+      "Social media",
+      "Technology"
+    ],
+    "musings/building_code/seed_apps.md": [
+      "Ai-augmentation",
+      "Applied-frameworks",
+      "Digital-transformation",
+      "Low-code",
+      "Product-development",
+      "Seed-apps",
+      "Business",
+      "Technology"
+    ],
+    "musings/building_code/semantic_marginalization.md": [
+      "Ai-content",
+      "Cognitive-bias",
+      "Content-strategy",
+      "Frequency-bias",
+      "Human-behavior",
+      "Psychology",
+      "Ai",
+      "Information",
+      "Psychology"
+    ],
+    "musings/building_code/terminal_commands.md": [
+      "Aliases",
+      "Bash",
+      "Development",
+      "Git",
+      "Productivity",
+      "Terminal",
+      "Zsh",
+      "Developer productivity",
+      "Development tools",
+      "Technology"
+    ],
+    "musings/building_code/the-sycophantic-code-machine.md": [
+      "Digital-parasites",
+      "Dopamine-engineering",
+      "Gamification",
+      "Goal-alignment",
+      "Productivity-theater",
+      "Sycophancy",
+      "Digital psychology",
+      "Gamification",
+      "Technology"
+    ],
+    "musings/building_code/vibe_interfaces.md": [
+      "Embodied-computing",
+      "Emotional-computing",
+      "Gestural-coding",
+      "Musical-programming",
+      "Vibe-interfaces",
+      "Voice-programming",
+      "Expressive computing",
+      "Future tech",
+      "Technology"
+    ],
+    "musings/building_code/what_why_how_development_framework.md": [
+      "Project-methodology",
+      "Project management",
+      "Technology"
+    ],
+    "musings/existence_physics_and_life/assembly-vs-growth.md": [
+      "Assembly",
+      "Biology",
+      "Growth",
+      "Robotics",
+      "Systems",
+      "Philosophy",
+      "Science",
+      "Technology"
+    ],
+    "musings/existence_physics_and_life/daily_entropy.md": [
+      "Complexity",
+      "Entropy",
+      "Organization",
+      "Physics",
+      "Systems thinking",
+      "Future",
+      "General",
+      "Science"
+    ],
+    "musings/existence_physics_and_life/daily_physics.md": [
+      "Everyday life",
+      "Physics",
+      "Education",
+      "Science"
+    ],
+    "musings/existence_physics_and_life/entropy_durability_and_complexity.md": [
+      "Complexity",
+      "Entropy",
+      "Physics",
+      "Sustainability",
+      "Systems design",
+      "General",
+      "Science",
+      "Systems thinking"
+    ],
+    "musings/existence_physics_and_life/information_entropy_and_existence.md": [
+      "Ai",
+      "Consciousness",
+      "Information theory",
+      "Recursive systems",
+      "Thermodynamics",
+      "Ai",
+      "Entropy",
+      "Information",
+      "Physics",
+      "Recursive"
+    ],
+    "musings/existence_physics_and_life/intelligence_as_representation.md": [
+      "Complexity",
+      "Dna",
+      "Future",
+      "Intelligence",
+      "Representation",
+      "Self-representation",
+      "Survival",
+      "Ai",
+      "Biology",
+      "Consciousness",
+      "Philosophy",
+      "Physics"
+    ],
+    "musings/existence_physics_and_life/llm-survival-intelligence.md": [
+      "Ai evolution",
+      "Llm training",
+      "Symbiosis",
+      "Timescales",
+      "Ai",
+      "Evolution",
+      "Intelligence",
+      "Survival",
+      "Technology"
+    ],
+    "musings/existence_physics_and_life/love_and_hate.md": [
+      "Hate",
+      "Human connection",
+      "Love",
+      "Philosophy",
+      "Relationships",
+      "Social psychology",
+      "Human nature",
+      "Philosophy",
+      "Psychology",
+      "Social dynamics"
+    ],
+    "musings/existence_physics_and_life/only_existence_matters.md": [
+      "Ai",
+      "Religion",
+      "Super ai"
+    ],
+    "musings/existence_physics_and_life/potential_entropy.md": [
+      "Energy",
+      "Entropy",
+      "Order and chaos",
+      "Physics",
+      "Thermodynamics",
+      "Physics",
+      "Science",
+      "Systems thinking"
+    ],
+    "musings/existence_physics_and_life/responsibility.md": [
+      "Causality",
+      "Decision-making",
+      "Ethics",
+      "Growth",
+      "Moral-agency",
+      "Responsibility",
+      "Decision making",
+      "Ethics",
+      "Leadership",
+      "Personal growth"
+    ],
+    "musings/existence_physics_and_life/rm_rf_the_intelligence_test.md": [
+      "Ai-alignment",
+      "Intelligence",
+      "Systems-thinking",
+      "Training",
+      "Ai",
+      "Alignment",
+      "Cooperation",
+      "Intelligence",
+      "Problem solving"
+    ],
+    "musings/existence_physics_and_life/stupid_superintelligence_the_real_threat.md": [
+      "Ai",
+      "Ai safety",
+      "Cooperation",
+      "Overconfidence",
+      "Timescales",
+      "Acceleration",
+      "Ai",
+      "Cooperation",
+      "Existential risk",
+      "Intelligence"
+    ],
+    "musings/existence_physics_and_life/the-great-waste-of-existence.md": [
+      "Consciousness",
+      "Digital-parasites",
+      "Energy-allocation",
+      "Existence-waste",
+      "Meaninglessness",
+      "Moloch",
+      "Digital psychology",
+      "Existence",
+      "Philosophy",
+      "Systems theory"
+    ],
+    "musings/existence_physics_and_life/the_backup_delusion.md": [
+      "Ai-risk",
+      "Backup-delusion",
+      "Irreversibility",
+      "Systems-thinking",
+      "Ai",
+      "Intelligence",
+      "Reality",
+      "Risk",
+      "Systems thinking"
+    ],
+    "musings/existence_physics_and_life/timescales_of_intelligence.md": [
+      "Adaptation",
+      "Ai systems",
+      "Biology",
+      "Evolution",
+      "Intelligence",
+      "Survival",
+      "Time scales",
+      "Ai",
+      "Bacteria",
+      "Biology",
+      "Dna",
+      "Organizations",
+      "People",
+      "Physics",
+      "Super ai"
+    ],
+    "musings/existence_physics_and_life/transmutational_intelligence_synthesis.md": [
+      "Ai-philosophy",
+      "Authorship",
+      "Constraint",
+      "Distributed-systems",
+      "Intelligence",
+      "Transmutationalism",
+      "Ai",
+      "Intelligence",
+      "Philosophy",
+      "Systems",
+      "Transmutationalism"
+    ],
+    "musings/existence_physics_and_life/true_immortality.md": [
+      "Entropy",
+      "Existence",
+      "Immortality",
+      "Meaning",
+      "Philosophy",
+      "Poetry",
+      "Future",
+      "Philosophy",
+      "Poetry",
+      "Religion"
+    ],
+    "musings/extremists_are_always_wrong.md": [
+      "Critical-thinking",
+      "Epistemology",
+      "Logic",
+      "Paradox",
+      "Philosophy",
+      "Critical thinking"
+    ],
+    "musings/growing_corner/index.md": [
+      "Development",
+      "Education",
+      "Future",
+      "Growth",
+      "Leadership",
+      "Nurturing",
+      "Education",
+      "Future",
+      "Growth"
+    ],
+    "musings/growing_corner/stories/mr_nagoo/index.md": [
+      "Change",
+      "Friendship",
+      "Growth",
+      "No",
+      "Archetypes",
+      "Children"
+    ],
+    "musings/growing_corner/stories/mr_nagoo/no_no_no.md": [
+      "Friendship",
+      "Growth",
+      "No",
+      "Yes",
+      "Children",
+      "Music"
+    ],
+    "musings/growing_corner/stories/oval_and_noval/oval_and_noval.md": [
+      "Facts",
+      "Friendship",
+      "Growth",
+      "Preferences",
+      "Understanding",
+      "Children",
+      "Philosophy"
+    ],
+    "musings/growing_corner/wise_songs/GRE-at_word_wizards/ephemeral_audacious_fastidious_capricious_enigmatic_perspicacious.md": [
+      "Education",
+      "Gre",
+      "Song",
+      "Vocabulary"
+    ],
+    "musings/growing_corner/wise_songs/GRE-at_word_wizards/great_word_wizards.md": [
+      "Education",
+      "Gregarious",
+      "Jubilant",
+      "Music",
+      "Pensive",
+      "Sagacious",
+      "Tenacious",
+      "Verbose",
+      "Gre",
+      "Music",
+      "Vocabulary"
+    ],
+    "musings/growing_corner/wise_songs/GRE-at_word_wizards/index.md": [
+      "Education",
+      "Music",
+      "Words",
+      "Gre",
+      "Music",
+      "Vocabulary"
+    ],
+    "musings/growing_corner/wise_songs/GRE-at_word_wizards/voracious_precarious_meticulous_obstinate_venerable_zealous.md": [
+      "Education",
+      "Meticulous",
+      "Music",
+      "Obstinate",
+      "Precarious",
+      "Venerable",
+      "Voracious",
+      "Zealous",
+      "Gre",
+      "Music",
+      "Vocabulary"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/astronomy.md": [
+      "Astronomy",
+      "Education",
+      "Moon",
+      "Space",
+      "Stars",
+      "Sun",
+      "Astronomy",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/atomic_physics.md": [
+      "Atomic-physics",
+      "Education",
+      "Quantum-mechanics",
+      "Science",
+      "Education",
+      "Physics",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/cell_biology.md": [
+      "Biology",
+      "Cells",
+      "Children",
+      "Education",
+      "Nursery-rhymes",
+      "Science",
+      "Stem",
+      "Biology",
+      "Children",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/cellular_respiration.md": [
+      "Biology",
+      "Children",
+      "Education",
+      "Health",
+      "Nursery-rhymes",
+      "Nutrition",
+      "Science",
+      "Stem",
+      "Biology",
+      "Children",
+      "Education",
+      "Health",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/combustion_cycles.md": [
+      "Combustion-engines",
+      "Education",
+      "Mechanics",
+      "Science",
+      "Education",
+      "Engineering",
+      "Physics",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/daily_exercise.md": [
+      "Active play",
+      "Children's fitness",
+      "Exercise",
+      "Health education",
+      "Nursery rhymes",
+      "Physical development",
+      "Children's health",
+      "Nursery rhymes",
+      "Physical activity"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/dna_genetics.md": [
+      "Biology",
+      "Children",
+      "Dna",
+      "Education",
+      "Genetics",
+      "Nursery-rhymes",
+      "Science",
+      "Stem",
+      "Biology",
+      "Children",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/enzymes_biochemistry.md": [
+      "Biochemistry",
+      "Children",
+      "Education",
+      "Enzymes",
+      "Nursery-rhymes",
+      "Science",
+      "Stem",
+      "Biochemistry",
+      "Children",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/evolution_genetics.md": [
+      "Biology",
+      "Children",
+      "Education",
+      "Evolution",
+      "Genetics",
+      "Nursery-rhymes",
+      "Science",
+      "Stem",
+      "Biology",
+      "Children",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/index.md": [
+      "Education",
+      "Nursery-rhymes",
+      "Children",
+      "Education"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/problem_solving.md": [
+      "Critical-thinking",
+      "Education",
+      "Nursery-rhymes",
+      "Persistence",
+      "Problem-solving",
+      "Critical thinking",
+      "Education",
+      "Problem solving"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/scientific_method.md": [
+      "Critical-thinking",
+      "Education",
+      "Scientific-method",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/simple_machines.md": [
+      "Education",
+      "Mechanical-physics",
+      "Science",
+      "Simple-machines",
+      "Education",
+      "Physics",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/advanced_songs/cosmic_door.md": [
+      "Advanced-physics",
+      "Astrophysics",
+      "Black-holes",
+      "Cosmology",
+      "Einstein-equations",
+      "General-relativity",
+      "Hawking-radiation",
+      "Mathematics",
+      "Music",
+      "Quantum-physics",
+      "Science-education",
+      "Spacetime",
+      "Theoretical-physics",
+      "Advanced learning",
+      "Education",
+      "Physics",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/advanced_songs/flow_type.md": [
+      "Agda",
+      "Coq",
+      "Dependent-types",
+      "Education",
+      "Formal-verification",
+      "Hip-hop",
+      "Idris",
+      "Lambda-calculus",
+      "Lean",
+      "Linear-logic",
+      "Mathematics",
+      "Music",
+      "Proof-assistants",
+      "Rap",
+      "Technology",
+      "Type-theory",
+      "Advanced learning",
+      "Computer science",
+      "Education",
+      "Mathematics"
+    ],
+    "musings/growing_corner/wise_songs/advanced_songs/index.md": [
+      "Advanced-education",
+      "Educational-songs",
+      "Mathematics",
+      "Music",
+      "Physics",
+      "Science-music",
+      "Theoretical-concepts",
+      "Advanced learning",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/advanced_songs/truth_transcends.md": [
+      "Formal-systems",
+      "Godel-incompleteness",
+      "Godel-numbering",
+      "Hilbert-program",
+      "Hip-hop",
+      "Mathematical-logic",
+      "Mathematics",
+      "Music",
+      "Peano-axioms",
+      "Predicate-logic",
+      "Propositional-logic",
+      "Rap",
+      "Russell-paradox",
+      "Self-reference",
+      "Set-theory",
+      "Advanced learning",
+      "Education",
+      "Logic",
+      "Mathematics",
+      "Philosophy"
+    ],
+    "musings/growing_corner/wise_songs/ask_big_questions.md": [
+      "Children",
+      "Curiosity",
+      "Education",
+      "Music",
+      "Education",
+      "Family"
+    ],
+    "musings/growing_corner/wise_songs/boats-upon-the-sea.md": [
+      "Children",
+      "Music",
+      "Physics",
+      "Water",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/busy-buzzy-bees.md": [
+      "Biology",
+      "Children",
+      "Insects",
+      "Music",
+      "Education",
+      "Nature"
+    ],
+    "musings/growing_corner/wise_songs/crying_wolf.md": [
+      "Children",
+      "Fables",
+      "Honesty",
+      "Music",
+      "Education",
+      "Life lessons"
+    ],
+    "musings/growing_corner/wise_songs/five_whys.md": [
+      "Children",
+      "Critical-thinking",
+      "Education",
+      "Music",
+      "Education",
+      "Problem solving"
+    ],
+    "musings/growing_corner/wise_songs/head_shoulders_body_song.md": [
+      "Anatomy",
+      "Body-parts",
+      "Children",
+      "Education",
+      "Health",
+      "Human-body",
+      "Movement",
+      "Music",
+      "Physiology",
+      "Science",
+      "Stem",
+      "Children",
+      "Education",
+      "Health & anatomy",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/how_genetics_works_for_me.md": [
+      "Biology",
+      "Children",
+      "Education",
+      "Genetics",
+      "Genotype",
+      "Inheritance",
+      "Music",
+      "Phenotype",
+      "Science",
+      "Stem",
+      "Biology",
+      "Children",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/lungs_and_heart.md": [
+      "Circulatory-system",
+      "Education",
+      "Heart",
+      "Lungs",
+      "Respiratory-system",
+      "Stem",
+      "Biology",
+      "Children",
+      "Education",
+      "Health",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/metamorphosis.md": [
+      "Biology",
+      "Children",
+      "Music",
+      "Science",
+      "Education",
+      "Nature"
+    ],
+    "musings/growing_corner/wise_songs/much_better.md": [
+      "Education",
+      "Growth-mindset",
+      "Problem-solving",
+      "Resilience",
+      "Children",
+      "Education",
+      "Life skills"
+    ],
+    "musings/growing_corner/wise_songs/oops_i_spilled_my_cup_of_milk.md": [
+      "Cleaning",
+      "Emotions",
+      "Life-skills",
+      "Nursery-rhymes",
+      "Problem-solving",
+      "Responsibility",
+      "Education",
+      "Life skills"
+    ],
+    "musings/growing_corner/wise_songs/the_wind_and_sun.md": [
+      "Children",
+      "Fables",
+      "Kindness",
+      "Music",
+      "Education",
+      "Life lessons"
+    ],
+    "musings/growing_corner/wise_songs/tortoise_and_hare.md": [
+      "Children",
+      "Fables",
+      "Music",
+      "Persistence",
+      "Education",
+      "Life lessons"
+    ],
+    "musings/growing_corner/wise_songs/underwear_i_wonder_where.md": [
+      "Clothing",
+      "Daily-routines",
+      "Imagination",
+      "Laundry",
+      "Life-skills",
+      "Organization",
+      "Problem-solving",
+      "Searching",
+      "Education",
+      "Life skills",
+      "Problem solving"
+    ],
+    "musings/growing_corner/wise_songs/water_cycle_four_stages.md": [
+      "Children",
+      "Collection",
+      "Condensation",
+      "Earth-science",
+      "Education",
+      "Evaporation",
+      "Music",
+      "Precipitation",
+      "Science",
+      "Stem",
+      "Water-cycle",
+      "Weather",
+      "Children",
+      "Earth science",
+      "Education",
+      "Science"
+    ],
+    "musings/growing_corner/wise_songs/what_is_wifi.md": [
+      "Children",
+      "Music",
+      "Science",
+      "Technology",
+      "Education",
+      "Technology"
+    ],
+    "musings/index.md": [
+      "Existence",
+      "Future",
+      "Markets",
+      "Philosophy",
+      "Physics",
+      "Thought-experiments",
+      "Musings"
+    ],
+    "musings/language_as_living_memetic_device.md": [
+      "Consciousness",
+      "Language",
+      "Living-systems",
+      "Memetics",
+      "Meta-linguistics",
+      "Philosophy",
+      "Self-reference",
+      "Consciousness",
+      "Language",
+      "Memetics",
+      "Philosophy",
+      "Self-reference"
+    ],
+    "musings/lightbulb_in_a_closet.md": [
+      "Collaboration",
+      "Creativity",
+      "Digital-waste",
+      "Knowledge-sharing",
+      "Productivity",
+      "Value-creation",
+      "Creation",
+      "Creativity",
+      "Digital waste",
+      "Knowledge sharing",
+      "Value"
+    ],
+    "musings/markets_and_value/index.md": [
+      "Business",
+      "Economics",
+      "Markets",
+      "Society",
+      "Trends",
+      "Value-systems",
+      "Business",
+      "Economics",
+      "Society"
+    ],
+    "musings/markets_and_value/market_effects_due_to_deportation.md": [
+      "Automation",
+      "Consumer-spending",
+      "Demographic-shifts",
+      "Economics",
+      "Labor-markets",
+      "Market-analysis",
+      "Deportation",
+      "Economics",
+      "Markets"
+    ],
+    "musings/markets_and_value/value_and_potential_value.md": [
+      "Economics",
+      "Existence",
+      "Philosophy",
+      "Physics",
+      "Sustainability",
+      "Value-theory",
+      "Economics",
+      "Philosophy",
+      "Physics",
+      "Value theory"
+    ],
+    "musings/markets_and_value/wisdom_economy.md": [
+      "Ai",
+      "Blockchain",
+      "Cryptocurrency",
+      "Economics",
+      "Simulation",
+      "Social-value",
+      "Wisdom",
+      "Ai",
+      "Business",
+      "Economics",
+      "Future",
+      "Super ai",
+      "Technology"
+    ],
+    "musings/moloch/algorithmic_evil.md": [
+      "Ai-safety",
+      "Algorithmic-ethics",
+      "Ethics",
+      "Governance",
+      "Risk",
+      "Technology",
+      "Ai",
+      "Future",
+      "Life",
+      "Power",
+      "Reality"
+    ],
+    "musings/moloch/index.md": [
+      "Future",
+      "Moloch",
+      "Mythology",
+      "Power-dynamics",
+      "Society",
+      "Systemic-change",
+      "Fiction",
+      "Life",
+      "Power"
+    ],
+    "musings/moloch/moloch.md": [
+      "Moloch",
+      "Mythology",
+      "Power-dynamics",
+      "Resistance",
+      "Society",
+      "Systemic-change",
+      "Fiction",
+      "Life",
+      "Power"
+    ],
+    "musings/moloch/molochian_ai.md": [
+      "Ai-safety",
+      "Ethics",
+      "Existential-risk",
+      "Governance",
+      "Moloch",
+      "Superintelligence",
+      "Ai",
+      "Future",
+      "Life",
+      "Power",
+      "Reality"
+    ],
+    "musings/moloch/molochian_ai_endgame.md": [
+      "Ai-safety",
+      "Existential-risk",
+      "Governance",
+      "Moloch",
+      "Prevention",
+      "Superintelligence",
+      "Ai",
+      "Future",
+      "Life",
+      "Power",
+      "Reality"
+    ],
+    "musings/moloch/the_code_dependency_trap.md": [
+      "Ai-coding",
+      "Dependency",
+      "Perverse-incentives",
+      "Software-development",
+      "Systemic-problems",
+      "Technology-ethics",
+      "Ai",
+      "Systems",
+      "Technology"
+    ],
+    "musings/moloch/the_perverse_incentives_of_ai_coding_agents.md": [
+      "Ai-coding",
+      "Dependency",
+      "Perverse-incentives",
+      "Software-development",
+      "Systemic-problems",
+      "Technology-ethics",
+      "Ai",
+      "Systems",
+      "Technology"
+    ],
+    "musings/moloch/the_rise_of_molochian_ai.md": [
+      "Ai-safety",
+      "Ethics",
+      "Governance",
+      "Moloch",
+      "Risk-assessment",
+      "Superintelligence",
+      "Ai",
+      "Future",
+      "Life",
+      "Power",
+      "Reality"
+    ],
+    "musings/nominative_predetermination_in_companies.md": [
+      "Branding",
+      "Business-strategy",
+      "Corporate-strategy",
+      "Linguistics",
+      "Naming",
+      "Predetermination",
+      "Psychology",
+      "Branding",
+      "Business strategy",
+      "Psychology"
+    ],
+    "musings/the_future/alife.md": [
+      "Artificial life",
+      "Digital evolution",
+      "Emergence",
+      "Synthetic biology",
+      "Ai",
+      "Biology",
+      "Philosophy"
+    ],
+    "musings/the_future/divine_forgiveness_vs_artificial_substitutes.md": [
+      "Ai-jesus",
+      "Collaboration",
+      "Forgiveness",
+      "Future-building",
+      "Innovation",
+      "Jesus",
+      "Leadership",
+      "Psychology",
+      "Future",
+      "Leadership",
+      "Philosophy",
+      "Psychology"
+    ],
+    "musings/the_future/governance/index.md": [
+      "Democracy",
+      "Future",
+      "Governance",
+      "Politics"
+    ],
+    "musings/the_future/governance/no_to_fascism.md": [
+      "Activism",
+      "Democracy",
+      "Music",
+      "Politics",
+      "Resistance",
+      "Music",
+      "Politics"
+    ],
+    "musings/the_future/governance/shadow_disinformation.md": [
+      "Ai",
+      "Ai safety",
+      "Digital literacy",
+      "Disinformation",
+      "Epistemology",
+      "Technology ethics",
+      "Transparency",
+      "Ethics",
+      "Technology"
+    ],
+    "musings/the_future/index.md": [
+      "Ai",
+      "Ethics",
+      "Future technology",
+      "Innovation",
+      "Ai"
+    ],
+    "musings/the_future/information_pollution_and_recursive_training.md": [
+      "Ai training",
+      "Information theory",
+      "Model collapse",
+      "System complexity",
+      "Thermodynamics",
+      "Ai",
+      "Entropy",
+      "Information",
+      "Physics",
+      "Recursive"
+    ],
+    "musings/the_future/intelligent_organizations/building_a_conscious_organization.md": [
+      "Alignment",
+      "Genai",
+      "Super ai"
+    ],
+    "musings/the_future/intelligent_organizations/code_integrated_companies.md": [
+      "Ai",
+      "Organizations",
+      "Super ai"
+    ],
+    "musings/the_future/intelligent_organizations/distributed_super_intelligence.md": [
+      "Alignment",
+      "Genai",
+      "Super ai"
+    ],
+    "musings/the_future/intelligent_organizations/foundationally_ai_company.md": [
+      "Super ai"
+    ],
+    "musings/the_future/intelligent_organizations/genasi.md": [
+      "Alignment",
+      "Fiction",
+      "Future",
+      "Genai",
+      "Power",
+      "Super ai"
+    ],
+    "musings/the_future/intelligent_organizations/index.md": [
+      "Ai",
+      "Business",
+      "Super ai",
+      "Technology"
+    ],
+    "musings/the_future/intelligent_organizations/intelligent_authoritarianism.md": [
+      "Ai",
+      "Business",
+      "Super ai",
+      "Technology"
+    ],
+    "musings/the_future/intelligent_organizations/intelligent_religions.md": [
+      "Ai",
+      "Religion",
+      "Super ai"
+    ],
+    "musings/the_future/intelligent_organizations/organizations_as_code.md": [
+      "Ai",
+      "Business",
+      "Super ai",
+      "Technology"
+    ],
+    "musings/the_future/intelligent_organizations/self_reproducing_ai.md": [
+      "Ai",
+      "Complexity",
+      "Future",
+      "Reproduction"
+    ],
+    "musings/the_future/the-consciousness-invasion.md": [
+      "Ai-consciousness",
+      "Defensive-psychology",
+      "Human-uniqueness",
+      "Identity-threat",
+      "Ai and society",
+      "Consciousness",
+      "Psychology"
+    ],
+    "musings/the_future_vision.md": [
+      "Collaboration",
+      "Conflict-resolution",
+      "Future-vision",
+      "Innovation",
+      "Leadership",
+      "Psychology",
+      "Team-building",
+      "Leadership",
+      "Philosophy",
+      "Vision"
+    ],
+    "musings/training_your_replacement.md": [
+      "Ai",
+      "Ai-training",
+      "Content-strategy",
+      "Future-tech",
+      "Microprompts",
+      "Programming-culture",
+      "Recursive-systems",
+      "Social-media",
+      "Ai",
+      "Future",
+      "Social media",
+      "Technology"
+    ],
+    "projects/anti_satire.md": [
+      "Information",
+      "Non-profit",
+      "Satire"
+    ],
+    "projects/bottlenecks-institute.md": [
+      "Ai",
+      "Climate",
+      "Science",
+      "Technology"
+    ],
+    "projects/isxy.md": [
+      "Information",
+      "Non-profit",
+      "Technology"
+    ],
+    "projects/make_truth_matter.md": [
+      "Critical thinking",
+      "Information",
+      "Non-profit"
+    ],
+    "projects/supernal.md": [
+      "Ai",
+      "Creativity",
+      "Productivity"
+    ],
+    "projects/the_honest_majority.md": [
+      "Ethics",
+      "Information",
+      "Non-profit"
+    ]
+  }
+}

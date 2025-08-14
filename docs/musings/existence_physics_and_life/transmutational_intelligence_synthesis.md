@@ -1,21 +1,24 @@
 ---
-title: "Transmutational Intelligence: A Synthesis of Timescales and Distribution"
+title: 'Transmutational Intelligence: A Synthesis of Timescales and Distribution'
 description: >-
   Synthesizing insights about intelligence across timescales and distributed 
   super intelligence through the lens of Transmutationalism - evaluating how 
-  systems transform constraints into authorship across temporal and organizational scales.
+  systems transform constraints into authorship across temporal and
+  organizational scales.
 date: 2025-06-19T00:00:00.000Z
 draft: true
 categories:
-  - AI
-  - Philosophy
+  - Ai
   - Intelligence
+  - Philosophy
   - Systems
   - Transmutationalism
 author: Ian Derrington & Jason Civalleri
 coverImage:
   url: ./images/transmutational_intelligence.jpeg
-  alt: Illustration of constraint being forged into authorship across multiple timescales
+  alt: >-
+    Illustration of constraint being forged into authorship across multiple
+    timescales
   caption: The transmutation of constraint into authorship across intelligence systems
 bullets:
   - Intelligence as constraint transmutation across timescales
@@ -25,43 +28,24 @@ bullets:
 shareBlurbs:
   facebook: >-
     Fascinating synthesis: What if intelligence isn't about raw capability, but 
-    about how systems transform constraints into authorship? Looking at intelligence 
-    from bacteria to organizations through the lens of Transmutationalism reveals 
-    why distributed, constraint-wrestling systems create more legitimate authorship 
-    than frictionless optimization. This changes everything about how we should 
-    design AI systems.
-  linkedin: >-
-    Philosophy meets AI: Evaluating intelligence systems through Transmutationalism
-    
-    Core insight: Legitimate intelligence emerges from systems that reiteratively 
-    transmute constraint into authorship, not from those that circumvent limitations.
-    
-    🔍 Key findings:
-    • Bacteria demonstrate legitimate authorship by transmuting environmental 
-      constraints into adaptive solutions
-    • DNA shows ultimate constraint transmutation across evolutionary timescales
-    • Organizations become legitimate DSI when they forge constraint into 
-      collective authorship
-    • Current AI systems often exhibit "false authorship" - frictionless output 
-      without genuine constraint wrestling
-    
-    💡 Implications for AI development:
-    The most legitimate AI systems will be those that embrace and transmute 
-    constraints rather than eliminate them. This suggests distributed, 
-    multi-timescale architectures that wrestle with real limitations.
-    
-    The question isn't "how smart is the AI?" but "how does it forge constraints 
-    into authentic authorship?" #AI #Philosophy #SystemsThinking #Intelligence
+    about how systems transform constraints into authorship? Looking at
+    intelligence  from bacteria to organizations through the lens of
+    Transmutationalism reveals  why distributed, constraint-wrestling systems
+    create more legitimate authorship  than frictionless optimization. This
+    changes everything about how we should  design AI systems.
+  linkedin: "Philosophy meets AI: Evaluating intelligence systems through Transmutationalism\nCore insight: Legitimate intelligence emerges from systems that reiteratively  transmute constraint into authorship, not from those that circumvent limitations.\n\U0001F50D Key findings: • Bacteria demonstrate legitimate authorship by transmuting environmental \n  constraints into adaptive solutions\n• DNA shows ultimate constraint transmutation across evolutionary timescales • Organizations become legitimate DSI when they forge constraint into \n  collective authorship\n• Current AI systems often exhibit \"false authorship\" - frictionless output \n  without genuine constraint wrestling\n\n\U0001F4A1 Implications for AI development: The most legitimate AI systems will be those that embrace and transmute  constraints rather than eliminate them. This suggests distributed,  multi-timescale architectures that wrestle with real limitations.\nThe question isn't \"how smart is the AI?\" but \"how does it forge constraints  into authentic authorship?\" #AI #Philosophy #SystemsThinking #Intelligence"
   twitter: >-
-    Intelligence through Transmutationalism: Legitimate systems transmute constraints into authorship. Bacteria wrestling with environments = more legitimate than frictionless AI optimization. Changes everything about AI design. #Transmutationalism #AI
+    Intelligence through Transmutationalism: Legitimate systems transmute
+    constraints into authorship. Bacteria wrestling with environments = more
+    legitimate than frictionless AI optimization. Changes everything about AI
+    design. #Transmutationalism #AI
 tags:
-  - transmutationalism
-  - intelligence
-  - constraint
-  - authorship
-  - distributed-systems
-  - ai-philosophy
-
+  - Ai-philosophy
+  - Authorship
+  - Constraint
+  - Distributed-systems
+  - Intelligence
+  - Transmutationalism
 ---
 
 ## Synthesis: Intelligence as Constraint Transmutation

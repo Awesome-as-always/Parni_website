@@ -1,29 +1,34 @@
 ---
-title: "Simple Machines"
-date: 2024-08-19
-description: "An educational song teaching about simple machines and mechanical advantage using the rhythm of 'Wheels on the Bus'."
+title: Simple Machines
+date: 2024-08-19T00:00:00.000Z
+description: >-
+  An educational song teaching about simple machines and mechanical advantage
+  using the rhythm of 'Wheels on the Bus'.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Physics"
+  - Education
+  - Physics
+  - Science
 tags:
-  - "simple-machines"
-  - "mechanical-physics"
-  - "education"
-  - "science"
+  - Education
+  - Mechanical-physics
+  - Science
+  - Simple-machines
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/simple_machines-2.png"
-  alt: "A playful illustration showing children experimenting with colorful simple machines - levers, pulleys, and inclined planes - in a classroom setting with physics principles visualized as glowing symbols around them"
-  caption: "Generated illustration"
+  url: ./images/simple_machines-2.png
+  alt: >-
+    A playful illustration showing children experimenting with colorful simple
+    machines - levers, pulleys, and inclined planes - in a classroom setting
+    with physics principles visualized as glowing symbols around them
+  caption: Generated illustration
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/simple-machines"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/simple-machines'
     options:
       autoPlay: false
       hideRelated: true
@@ -32,12 +37,12 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn about simple machines and mechanical advantage"
-  - "Understand levers, pendulums, and springs"
-  - "Explore fundamental physics concepts"
+  - Learn about simple machines and mechanical advantage
+  - 'Understand levers, pendulums, and springs'
+  - Explore fundamental physics concepts
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 

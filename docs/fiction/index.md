@@ -1,14 +1,14 @@
 ---
 title: Fiction
-date: 2024-10-28
+date: 2024-10-28T00:00:00.000Z
 description: >-
   A collection of thought-provoking speculative fiction exploring science,
   philosophy, and possible futures
 draft: false
 categories:
   - Fiction
-  - Speculative
   - Science
+  - Speculative
 author:
   name: Ian Derrington
   title: Writer & AI Researcher
@@ -28,25 +28,17 @@ shareBlurbs:
     philosophy, and speculative futures. From cosmic creation narratives to
     cautionary tales about technological power, these stories challenge your
     perception of reality while entertaining with compelling narratives.
-  linkedin: >-
-    Discover our fiction collection that explores the intersection of
-    technology, philosophy, and human experience. These speculative narratives
-    examine possible futures and the deep questions that arise as humanity evolves.
-    #SpeculativeFiction #SciFi #Philosophy
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+  linkedin: "Discover our fiction collection that explores the intersection of technology, philosophy, and human experience. These speculative narratives examine possible futures and the deep questions that arise as humanity evolves. #SpeculativeFiction #SciFi #Philosophy\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
     Explore thought-provoking fiction at the intersection of science,
-    philosophy, and speculative futures. Stories that challenge perception
-    while entertaining. #SpeculativeFiction #SciFi
+    philosophy, and speculative futures. Stories that challenge perception while
+    entertaining. #SpeculativeFiction #SciFi
 tags:
-  - Speculative
-  - Science
-  - Philosophy
-  - Technology
-  - Future
   - Consciousness
+  - Future
+  - Philosophy
+  - Science
+  - Speculative
+  - Technology
 ---
 

@@ -1,29 +1,31 @@
 ---
-title: "Scutter to Flutter"
-date: 2024-08-14
-description: "A musical journey through the amazing transformation of a butterfly, teaching children about metamorphosis and life cycles"
+title: Scutter to Flutter
+date: 2024-08-14T00:00:00.000Z
+description: >-
+  A musical journey through the amazing transformation of a butterfly, teaching
+  children about metamorphosis and life cycles
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Nature"
+  - Education
+  - Nature
 tags:
-  - "biology"
-  - "music"
-  - "science"
-  - "children"
+  - Biology
+  - Children
+  - Music
+  - Science
 mediaTypes:
-  - "text"
-  - "audio"
-  - "image"
+  - text
+  - audio
+  - image
 coverImage:
-  url: "./images/metamorphasis.jpeg"
-  alt: "Beautiful stages of butterfly metamorphosis"
-  caption: "The magical transformation from caterpillar to butterfly"
+  url: ./images/metamorphasis.jpeg
+  alt: Beautiful stages of butterfly metamorphosis
+  caption: The magical transformation from caterpillar to butterfly
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/metamorphasis"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/metamorphasis'
     options:
       autoPlay: false
       hideRelated: true
@@ -32,10 +34,10 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Learn about the four stages of butterfly metamorphosis"
-  - "Understand how caterpillars transform into butterflies"
-  - "Discover the importance of each stage in the life cycle"
-  - "Follow the complete cycle from egg back to egg"
+  - Learn about the four stages of butterfly metamorphosis
+  - Understand how caterpillars transform into butterflies
+  - Discover the importance of each stage in the life cycle
+  - Follow the complete cycle from egg back to egg
 hide:
   - navigation
   - toc

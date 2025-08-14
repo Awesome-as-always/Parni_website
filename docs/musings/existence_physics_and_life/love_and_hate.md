@@ -1,6 +1,6 @@
 ---
 title: 'Love Creates Hate, and Hate Creates Love: The Paradox of Connection'
-date: 2024-10-25
+date: 2024-10-25T00:00:00.000Z
 description: >-
   An exploration of how love and hate function as interconnected forces shaping
   human relationships, examining their dual nature across multiple dimensions of
@@ -8,59 +8,24 @@ description: >-
 contentType: article
 draft: false
 categories:
+  - Human nature
   - Philosophy
   - Psychology
-  - Social Dynamics
-  - Human Nature
+  - Social dynamics
 tags:
-  - Love
   - Hate
-  - Human Connection
-  - Social Psychology
+  - Human connection
+  - Love
   - Philosophy
   - Relationships
+  - Social psychology
 mediaTypes:
   - text
   - image
 shareBlurbs:
-  twitter: >-
-    🤔 Love and hate aren't opposites-they're two sides of the same coin,
-    shaping everything from personal bonds to political movements. A deep dive
-    into this fascinating paradox. #Philosophy #HumanNature #Psychology
-  facebook: >-
-    Have you ever noticed how the strongest bonds between people can create the
-    deepest divisions? This isn't a flaw-it's a fundamental pattern of human
-    nature.
-
-    Like yin and yang, love and hate aren't opposites but complementary forces
-    that together create the rich tapestry of human connection. From intimate
-    relationships to political movements, this pattern shapes our entire social
-    world.
-
-    Join me in exploring this fascinating paradox that lies at the heart of
-    human connection. 🤍🖤
-  linkedin: >-
-    In my latest exploration of human connection, I examine how love and hate
-    function as complementary forces shaping our relationships and social
-    structures.
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
-
-    Drawing parallels from physics to psychology, I reveal how these seemingly
-    opposing forces actually reinforce each other, creating the complex
-    architecture of human bonds-from personal relationships to organizational
-    dynamics.
-
-    Key insights: • Love and hate are two facets of a single connecting force •
-    Strong internal bonds often create external divisions • Understanding this
-    duality can help build better communities
-
-    What patterns of love and hate do you observe in your professional networks?
-    How might this understanding improve organizational dynamics?
-
-    #Philosophy #Psychology #OrganizationalDynamics #HumanNature
+  twitter: "\U0001F914 Love and hate aren't opposites-they're two sides of the same coin, shaping everything from personal bonds to political movements. A deep dive into this fascinating paradox. #Philosophy #HumanNature #Psychology"
+  facebook: "Have you ever noticed how the strongest bonds between people can create the deepest divisions? This isn't a flaw-it's a fundamental pattern of human nature.\nLike yin and yang, love and hate aren't opposites but complementary forces that together create the rich tapestry of human connection. From intimate relationships to political movements, this pattern shapes our entire social world.\nJoin me in exploring this fascinating paradox that lies at the heart of human connection. \U0001F90D\U0001F5A4"
+  linkedin: "In my latest exploration of human connection, I examine how love and hate function as complementary forces shaping our relationships and social structures.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!\nDrawing parallels from physics to psychology, I reveal how these seemingly opposing forces actually reinforce each other, creating the complex architecture of human bonds-from personal relationships to organizational dynamics.\nKey insights: • Love and hate are two facets of a single connecting force • Strong internal bonds often create external divisions • Understanding this duality can help build better communities\nWhat patterns of love and hate do you observe in your professional networks? How might this understanding improve organizational dynamics?\n#Philosophy #Psychology #OrganizationalDynamics #HumanNature"
   medium: >-
     Love and hate aren't opposites-they're complementary forces that together
     create the architecture of human connection. This piece explores their
@@ -72,19 +37,9 @@ shareBlurbs:
     into the paradoxical relationship between love and hate, and discover how
     these forces shape everything from personal relationships to global
     movements. A philosophical exploration with practical implications.
-  threads: >-
-    🧵 Let's talk about a fascinating paradox: how love creates hate, and hate
-    creates love. It's not just philosophy-it's a pattern we see everywhere,
-    from friend groups to political movements. Here's why this matters... 1/7
-  bluesky: >-
-    Exploring the yin and yang of human connection: how love and hate work
-    together to shape our relationships and communities. A fresh perspective on
-    an age-old dynamic. 🤍🖤
-  whatsapp: >-
-    Just wrote about how love and hate work together to shape our relationships
-    and communities. It's a fascinating paradox that explains so much about
-    human nature! Check it out if you're interested in understanding why strong
-    bonds sometimes create strong divisions. 🤔
+  threads: "\U0001F9F5 Let's talk about a fascinating paradox: how love creates hate, and hate creates love. It's not just philosophy-it's a pattern we see everywhere, from friend groups to political movements. Here's why this matters... 1/7"
+  bluesky: "Exploring the yin and yang of human connection: how love and hate work together to shape our relationships and communities. A fresh perspective on an age-old dynamic. \U0001F90D\U0001F5A4"
+  whatsapp: "Just wrote about how love and hate work together to shape our relationships and communities. It's a fascinating paradox that explains so much about human nature! Check it out if you're interested in understanding why strong bonds sometimes create strong divisions. \U0001F914"
 coverImage:
   url: ./images/love_and_hate-3.png
   alt: Illustration for love_and_hate

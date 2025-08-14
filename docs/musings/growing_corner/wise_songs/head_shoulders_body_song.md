@@ -1,38 +1,40 @@
 ---
-title: "Head, Shoulders, Body Song"
-date: 2025-01-15
-description: "An educational song that teaches children about different body parts and their functions, expanding on the classic 'Head, Shoulders, Knees and Toes' with anatomical learning."
+title: 'Head, Shoulders, Body Song'
+date: 2025-01-15T00:00:00.000Z
+description: >-
+  An educational song that teaches children about different body parts and their
+  functions, expanding on the classic 'Head, Shoulders, Knees and Toes' with
+  anatomical learning.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Health & Anatomy"
+  - Children
+  - Education
+  - Health & anatomy
+  - Science
 tags:
-  - "body-parts"
-  - "anatomy"
-  - "health"
-  - "physiology"
-  - "science"
-  - "education"
-  - "children"
-  - "stem"
-  - "human-body"
-  - "learning"
-  - "music"
-  - "movement"
+  - Anatomy
+  - Body-parts
+  - Children
+  - Education
+  - Health
+  - Human-body
+  - Movement
+  - Music
+  - Physiology
+  - Science
+  - Stem
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/head_shoulders_body_song.png"
-  alt: "Colorful illustration of children moving their arms and legs"
-  caption: "Learning about our amazing human body"
+  url: ./images/head_shoulders_body_song.png
+  alt: Colorful illustration of children moving their arms and legs
+  caption: Learning about our amazing human body
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/head-shoulders-body-song"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/head-shoulders-body-song'
     options:
       autoPlay: false
       hideRelated: true
@@ -41,24 +43,25 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Expands the classic 'Head, Shoulders, Knees and Toes' with educational content about body functions"
-  - "Teaches children about anatomy and physiology in an age-appropriate way"
-  - "Combines movement and music to reinforce learning about different body parts"
-  - "Explains the purpose and function of various organs and body systems"
-  - "Encourages body awareness and appreciation for how our bodies work"
+  - >-
+    Expands the classic 'Head, Shoulders, Knees and Toes' with educational
+    content about body functions
+  - Teaches children about anatomy and physiology in an age-appropriate way
+  - Combines movement and music to reinforce learning about different body parts
+  - Explains the purpose and function of various organs and body systems
+  - Encourages body awareness and appreciation for how our bodies work
 shareBlurbs:
-  twitter: "🫀👀 Teaching kids about their amazing bodies through song! From head to toes, this catchy tune explains how body parts work together. Perfect for young scientists! #BodyParts #AnatomyForKids #STEMEducation"
-  facebook: "Help your children discover the amazing machine that is their body with this delightful educational song! It teaches about different body parts and their functions in a fun, memorable way. Perfect for building body awareness and scientific curiosity!"
-  linkedin: >-
-    Early health and anatomy education made engaging: This body parts song introduces children to fundamental concepts about human physiology, organ functions, and body systems. An excellent resource for educators teaching about health, biology, and body awareness.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
-  instagram: "🦴💪 Making anatomy fun for kids! This body song teaches how all our parts work together - from thinking brains to beating hearts. Health education has never been so catchy! #AnatomyForKids #BodyAwareness #STEMEducation #HealthEducation #KidsScience"
+  twitter: "\U0001FAC0\U0001F440 Teaching kids about their amazing bodies through song! From head to toes, this catchy tune explains how body parts work together. Perfect for young scientists! #BodyParts #AnatomyForKids #STEMEducation"
+  facebook: >-
+    Help your children discover the amazing machine that is their body with this
+    delightful educational song! It teaches about different body parts and their
+    functions in a fun, memorable way. Perfect for building body awareness and
+    scientific curiosity!
+  linkedin: "Early health and anatomy education made engaging: This body parts song introduces children to fundamental concepts about human physiology, organ functions, and body systems. An excellent resource for educators teaching about health, biology, and body awareness.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  instagram: "\U0001F9B4\U0001F4AA Making anatomy fun for kids! This body song teaches how all our parts work together - from thinking brains to beating hearts. Health education has never been so catchy! #AnatomyForKids #BodyAwareness #STEMEducation #HealthEducation #KidsScience"
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 Head, shoulders, knees, and toes,

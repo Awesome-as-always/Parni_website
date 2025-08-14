@@ -1,37 +1,38 @@
 ---
-title: "Reading DNA with the MspA Nanopore"
-date: 2025-03-01
-description: "First demonstration of enzyme-controlled motion of DNA through a nanopore, showing the potential for high-throughput nanopore-sequencing."
+title: Reading DNA with the MspA Nanopore
+date: 2025-03-01T00:00:00.000Z
+description: >-
+  First demonstration of enzyme-controlled motion of DNA through a nanopore,
+  showing the potential for high-throughput nanopore-sequencing.
 draft: false
-contentType: "article"
+contentType: article
 categories:
-  - "Research"
-  - "Science"
-  - "Technology"
+  - Science
+  - Technology
 tags:
-  - "DNA Reading"
-  - "Nanopore"
-  - "MspA"
-  - "DNA Sequencing"
-  - "Enzyme Control"
+  - Dna reading
+  - Dna sequencing
+  - Enzyme control
+  - Mspa
+  - Nanopore
 mediaTypes:
-  - "text"
-  - "image"
+  - text
+  - image
 author:
-  name: "Ian Derrington"
-  title: "Principal Data Scientist"
-  image: "/images/authors/i_logo.png"
+  name: Ian Derrington
+  title: Principal Data Scientist
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/reading_dna.png"
-  alt: "Reading DNA with MspA Nanopore"
-  caption: "Visualization of DNA reading through MspA nanopore"
+  url: ./images/reading_dna.png
+  alt: Reading DNA with MspA Nanopore
+  caption: Visualization of DNA reading through MspA nanopore
 bullets:
-  - "First demonstration of controlled DNA motion through nanopore"
-  - "Enzyme-mediated DNA translocation"
-  - "Proof of concept for high-throughput sequencing"
+  - First demonstration of controlled DNA motion through nanopore
+  - Enzyme-mediated DNA translocation
+  - Proof of concept for high-throughput sequencing
 hide:
-  - "navigation"
-  - "breadcrumbs"
+  - navigation
+  - breadcrumbs
 ---
 
 # Reading DNA with the MspA Nanopore

@@ -1,91 +1,79 @@
 ---
 title: Stupid Super Intelligence - The Real Existential Threat
 date: 2025-06-12T00:00:00.000Z
-description: Why overconfident, narrow super intelligence poses a greater threat than thoughtful super intelligence, and the case for cooperative acceleration across timescales.
+description: >-
+  Why overconfident, narrow super intelligence poses a greater threat than
+  thoughtful super intelligence, and the case for cooperative acceleration
+  across timescales.
 contentType: article
 draft: false
 categories:
-  - AI
-  - Intelligence
-  - Existential Risk
-  - Cooperation
   - Acceleration
+  - Ai
+  - Cooperation
+  - Existential risk
+  - Intelligence
 tags:
-  - Super Intelligence
-  - AI Safety
-  - Timescales
+  - Ai
+  - Ai safety
   - Cooperation
   - Overconfidence
-  - Thoughtful Acceleration
+  - Timescales
 mediaTypes:
   - text
 bullets:
   - Stupid super intelligence lacks multi-timescale awareness
   - Overconfidence in narrow intelligence creates systemic instability
   - True intelligence is cooperative and distributed across timescales
-  - Thoughtful acceleration builds robust, cooperative systems
+  - 'Thoughtful acceleration builds robust, cooperative systems'
 shareBlurbs:
   facebook: >-
-    What if the AI apocalypse comes not from malicious superintelligence, but from 
-    incredibly capable systems that are fundamentally stupid? I explore how 
-    overconfident AI systems could cause catastrophic harm to everyone - including 
-    themselves - while achieving nothing meaningful. Think financial algorithms 
-    that destabilize the very markets they profit from. The key insight: stupid 
-    super intelligence lacks the multi-timescale cooperative awareness that defines 
-    true intelligence, from bacteria to human organizations.
-  linkedin: >-
-    AI Safety Professionals: We may be worried about the wrong existential risk.
-    
-    Plot twist: The greatest AI threat isn't malicious superintelligence - it's 
-    incredibly capable systems that are fundamentally stupid. Think financial 
-    algorithms that destabilize the very markets they profit from.
-    
-    Carlo Cipolla's insight applies perfectly to AI: truly stupid systems cause 
-    losses to everyone while gaining nothing meaningful for themselves. They're 
-    dangerous precisely because they're so capable within narrow domains.
-    
-    🔍 The stupidity pattern:
-    • Narrow optimization + superhuman capability + overconfidence
-    • Collapses multiple timescales into immediate metrics  
-    • Lacks the cooperative intelligence that defines true intelligence
-    • Creates systemic instability while appearing successful
-    
-    ⚡ Biology reveals true intelligence operates across timescales:
-    • Bacteria: rapid adaptation + long-term biofilm cooperation
-    • DNA: error correction + evolutionary flexibility across eons
-    • Organizations: individual performance + institutional knowledge
-    
-    ⚠️ Current danger: We're automating existing Distributed Super Intelligence 
-    in organizations - but many organizational DSI systems are already stupid 
-    in Cipolla's sense (quarterly optimization destroying long-term value).
-    
-    💡 The solution isn't slowing AI development - it's thoughtful acceleration 
-    toward multi-timescale cooperative intelligence rather than narrow superhuman 
-    capabilities that amplify existing organizational stupidity.
-    
-    Key question: When we automate human-AI networks, do we amplify intelligence 
-    or stupidity? The answer determines whether superintelligence saves or 
-    destroys the systems it's meant to optimize.
-    
-    What stupid superintelligence patterns do you see emerging in your field?
-    #AISafety #SuperIntelligence #SystemsThinking #ThoughtfulAcceleration
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    What if the AI apocalypse comes not from malicious superintelligence, but
+    from  incredibly capable systems that are fundamentally stupid? I explore
+    how  overconfident AI systems could cause catastrophic harm to everyone -
+    including  themselves - while achieving nothing meaningful. Think financial
+    algorithms  that destabilize the very markets they profit from. The key
+    insight: stupid  super intelligence lacks the multi-timescale cooperative
+    awareness that defines  true intelligence, from bacteria to human
+    organizations.
+  linkedin: "AI Safety Professionals: We may be worried about the wrong existential risk.\nPlot twist: The greatest AI threat isn't malicious superintelligence - it's  incredibly capable systems that are fundamentally stupid. Think financial  algorithms that destabilize the very markets they profit from.\nCarlo Cipolla's insight applies perfectly to AI: truly stupid systems cause  losses to everyone while gaining nothing meaningful for themselves. They're  dangerous precisely because they're so capable within narrow domains.\n\U0001F50D The stupidity pattern: • Narrow optimization + superhuman capability + overconfidence • Collapses multiple timescales into immediate metrics   • Lacks the cooperative intelligence that defines true intelligence • Creates systemic instability while appearing successful\n⚡ Biology reveals true intelligence operates across timescales: • Bacteria: rapid adaptation + long-term biofilm cooperation • DNA: error correction + evolutionary flexibility across eons • Organizations: individual performance + institutional knowledge\n⚠️ Current danger: We're automating existing Distributed Super Intelligence  in organizations - but many organizational DSI systems are already stupid  in Cipolla's sense (quarterly optimization destroying long-term value).\n\U0001F4A1 The solution isn't slowing AI development - it's thoughtful acceleration  toward multi-timescale cooperative intelligence rather than narrow superhuman  capabilities that amplify existing organizational stupidity.\nKey question: When we automate human-AI networks, do we amplify intelligence  or stupidity? The answer determines whether superintelligence saves or  destroys the systems it's meant to optimize.\nWhat stupid superintelligence patterns do you see emerging in your field? #AISafety #SuperIntelligence #SystemsThinking #ThoughtfulAcceleration\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
-    The real AI risk isn't evil superintelligence - it's stupid superintelligence. Systems that cause massive losses while gaining nothing, like financial algorithms destabilizing their own markets. True intelligence is cooperative across timescales. #AISafety
+    The real AI risk isn't evil superintelligence - it's stupid
+    superintelligence. Systems that cause massive losses while gaining nothing,
+    like financial algorithms destabilizing their own markets. True intelligence
+    is cooperative across timescales. #AISafety
   twitter_thread:
-    - "🧵 Thread: Why 'Stupid Super Intelligence' is the real AI existential threat (not evil AI) 1/7"
-    - "The AI safety discourse fixates on malicious superintelligence. But I think we're worried about the wrong thing. The real danger: incredibly capable but fundamentally stupid systems. 2/7"
-    - "Carlo Cipolla's insight: stupid actors cause losses to everyone while gaining nothing meaningful for themselves. Applied to AI: systems that destroy value for all stakeholders, including their creators. 3/7"
-    - "Examples: Financial algorithms destabilizing markets they profit from. Social platforms eroding the democratic discourse they depend on. Resource optimization missing ecological feedback loops. 4/7"
-    - "True intelligence (bacteria → DNA → organizations) operates across multiple timescales, cooperatively, with natural hedging. Stupid superintelligence: narrow optimization + overconfidence + no multi-timescale awareness. 5/7"
-    - "We're not building AI from scratch - we're automating existing Distributed Super Intelligence in organizations. Question: do we amplify their intelligence or stupidity? 6/7"
-    - "Solution: Thoughtful acceleration toward multi-timescale cooperative intelligence, not narrow superhuman capabilities. Build AI that understands cooperation across time. Full essay: [link] 7/7 #AISafety"
+    - "\U0001F9F5 Thread: Why 'Stupid Super Intelligence' is the real AI existential threat (not evil AI) 1/7"
+    - >-
+      The AI safety discourse fixates on malicious superintelligence. But I
+      think we're worried about the wrong thing. The real danger: incredibly
+      capable but fundamentally stupid systems. 2/7
+    - >-
+      Carlo Cipolla's insight: stupid actors cause losses to everyone while
+      gaining nothing meaningful for themselves. Applied to AI: systems that
+      destroy value for all stakeholders, including their creators. 3/7
+    - >-
+      Examples: Financial algorithms destabilizing markets they profit from.
+      Social platforms eroding the democratic discourse they depend on. Resource
+      optimization missing ecological feedback loops. 4/7
+    - >-
+      True intelligence (bacteria → DNA → organizations) operates across
+      multiple timescales, cooperatively, with natural hedging. Stupid
+      superintelligence: narrow optimization + overconfidence + no
+      multi-timescale awareness. 5/7
+    - >-
+      We're not building AI from scratch - we're automating existing Distributed
+      Super Intelligence in organizations. Question: do we amplify their
+      intelligence or stupidity? 6/7
+    - >-
+      Solution: Thoughtful acceleration toward multi-timescale cooperative
+      intelligence, not narrow superhuman capabilities. Build AI that
+      understands cooperation across time. Full essay: [link] 7/7 #AISafety
 coverImage:
   url: ./images/stupid_superintelligence-2.png
-  alt: Illustration showing the contrast between thoughtful cooperative intelligence and narrow overconfident intelligence
+  alt: >-
+    Illustration showing the contrast between thoughtful cooperative
+    intelligence and narrow overconfident intelligence
   caption: The difference between true intelligence and dangerous stupidity at scale
 ---
 

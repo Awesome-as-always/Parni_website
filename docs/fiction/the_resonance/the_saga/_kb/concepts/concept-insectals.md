@@ -2,15 +2,19 @@
 type: concept
 draft: true
 id: concept-insectals
-name: "Insectals"
+name: Insectals
 slug: insectals
 conceptType: species
 ratings:
   canonStatus: draft
 sources:
   - file: docs/fiction/the_resonance/the_saga/Character Sketches/C_Insectals.md
-summary: "Engineered/controlled bio-swarms forming structures; later develop hive intelligence; immune to HyV; play a role in Ararat’s downfall."
-tags: [bio, swarm]
+summary: >-
+  Engineered/controlled bio-swarms forming structures; later develop hive
+  intelligence; immune to HyV; play a role in Ararat’s downfall.
+tags:
+  - Biology
+  - Swarm
 ---
 
 ## Original Sketch (verbatim)

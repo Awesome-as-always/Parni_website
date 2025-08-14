@@ -1,29 +1,31 @@
 ---
-title: "Ask, Ask, Little One"
-date: 2024-09-06
-description: "A heartwarming song about the importance of curiosity, asking questions, and learning from those who inspire us to explore the world"
+title: 'Ask, Ask, Little One'
+date: 2024-09-06T00:00:00.000Z
+description: >-
+  A heartwarming song about the importance of curiosity, asking questions, and
+  learning from those who inspire us to explore the world
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Family"
+  - Education
+  - Family
 tags:
-  - "curiosity"
-  - "music"
-  - "learning"
-  - "children"
+  - Children
+  - Curiosity
+  - Education
+  - Music
 mediaTypes:
-  - "text"
-  - "audio"
-  - "image"
+  - text
+  - audio
+  - image
 coverImage:
-  url: "./images/Ask_ask.jpeg"
-  alt: "Child and parent exploring the wonders of the world"
-  caption: "The joy of discovering through questions"
+  url: ./images/Ask_ask.jpeg
+  alt: Child and parent exploring the wonders of the world
+  caption: The joy of discovering through questions
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/ask-ask-little-one"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/ask-ask-little-one'
     options:
       autoPlay: false
       hideRelated: true
@@ -32,10 +34,10 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Encourages children to ask big questions about the world"
-  - "Celebrates the special bond between parent and child in learning"
-  - "Promotes curiosity and wonder as paths to discovery"
-  - "Teaches that there's no question too big to ask"
+  - Encourages children to ask big questions about the world
+  - Celebrates the special bond between parent and child in learning
+  - Promotes curiosity and wonder as paths to discovery
+  - Teaches that there's no question too big to ask
 hide:
   - navigation
   - toc

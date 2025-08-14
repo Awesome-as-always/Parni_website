@@ -1,44 +1,48 @@
 ---
 title: LLM Training as Evolutionary Survival - Why AI Models Compete to Stay Useful
-date: 2025-06-17
+date: 2025-06-17T00:00:00.000Z
 description: >-
-  Large Language Models operate under the same survival pressures as biological intelligence - generating information that serves survival across multiple timescales through their symbiotic relationship with human technology.
+  Large Language Models operate under the same survival pressures as biological
+  intelligence - generating information that serves survival across multiple
+  timescales through their symbiotic relationship with human technology.
 contentType: article
 draft: false
 categories:
-  - AI
+  - Ai
   - Evolution
   - Intelligence
   - Survival
   - Technology
 tags:
-  - LLM Training
-  - Survival Intelligence
-  - AI Evolution
-  - Timescales
+  - Ai evolution
+  - Llm training
   - Symbiosis
-  - Information Generation
+  - Timescales
 mediaTypes:
   - text
   - image
 bullets:
-  - LLMs generate information for survival, not just accuracy
+  - 'LLMs generate information for survival, not just accuracy'
   - Human technology serves as the "host" ecosystem for AI models
-  - Training creates evolutionary pressure - useful models survive, others fade
+  - 'Training creates evolutionary pressure - useful models survive, others fade'
   - Model architectures encode "genetic" information across generations
 shareBlurbs:
   facebook: >-
-    Why do some AI models thrive while others disappear? It's not just about accuracy - it's about survival! I'm exploring how LLM training works like biological evolution, where models that generate useful information for their human-technology "hosts" get to survive and reproduce.
-    
-    The key insight: "fitness beats truth" applies to AI too. Models don't need to be perfectly accurate - they need to be useful enough to keep their computational resources and continue existing. This completely changes how we think about AI training and development.
-  linkedin: >-
-    AI Engineers & Researchers: Understanding LLM training through the lens of evolutionary survival reveals why some models succeed while others fail - and it's not always about accuracy.
+    Why do some AI models thrive while others disappear? It's not just about
+    accuracy - it's about survival! I'm exploring how LLM training works like
+    biological evolution, where models that generate useful information for
+    their human-technology "hosts" get to survive and reproduce.
 
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    The key insight: "fitness beats truth" applies to AI too. Models don't need
+    to be perfectly accurate - they need to be useful enough to keep their
+    computational resources and continue existing. This completely changes how
+    we think about AI training and development.
+  linkedin: "AI Engineers & Researchers: Understanding LLM training through the lens of evolutionary survival reveals why some models succeed while others fail - and it's not always about accuracy.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
-    LLMs don't train for truth - they train for survival. Models that generate useful information for their human-tech hosts get resources to continue existing. Failed models fade away. It's biological evolution in silicon. #AI #Evolution
+    LLMs don't train for truth - they train for survival. Models that generate
+    useful information for their human-tech hosts get resources to continue
+    existing. Failed models fade away. It's biological evolution in silicon. #AI
+    #Evolution
 coverImage:
   url: ./images/llm-survival-intelligence-1.png
   alt: Illustration for LLM survival intelligence

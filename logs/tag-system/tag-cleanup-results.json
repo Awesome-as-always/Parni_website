@@ -1,0 +1,1501 @@
+{
+  "timestamp": "2025-08-14T23:13:02.582Z",
+  "plan": {
+    "duplicateNormalization": {},
+    "typoCorrections": {},
+    "singleUseRemovals": {},
+    "specificToBroad": {},
+    "consolidations": {}
+  },
+  "results": [
+    {
+      "file": "TWITTER_QC_SETUP.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "about/experience/index.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"AI/ML\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "about/experience/make-truth-matter.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "about/experience/roche.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "about/index.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "about/other_interests.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "about/research/decoding-long-reads.md",
+      "modified": true,
+      "changes": [
+        "Category consolidated: \"Research\" → \"Science\""
+      ]
+    },
+    {
+      "file": "about/research/detection-mapping.md",
+      "modified": true,
+      "changes": [
+        "Category consolidated: \"Research\" → \"Science\""
+      ]
+    },
+    {
+      "file": "about/research/increasing-accuracy.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"Research\" → \"Science\"",
+        "Category consolidated: \"Research\" → \"Science\""
+      ]
+    },
+    {
+      "file": "about/research/index.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"Machine Learning\" → \"Ai\"",
+        "Consolidated: \"Research\" → \"Science\"",
+        "Category consolidated: \"Research\" → \"Science\""
+      ]
+    },
+    {
+      "file": "about/research/nanopore-dna-sequencing.md",
+      "modified": true,
+      "changes": [
+        "Category consolidated: \"Research\" → \"Science\""
+      ]
+    },
+    {
+      "file": "about/research/nanopore-tweezers.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"nanopore\" → \"Nanopore\"",
+        "Tag normalized: \"molecular biology\" → \"Molecular biology\"",
+        "Category consolidated: \"Research\" → \"Science\"",
+        "Category normalized: \"Molecular Biology\" → \"Molecular biology\""
+      ]
+    },
+    {
+      "file": "about/research/reading-dna.md",
+      "modified": true,
+      "changes": [
+        "Category consolidated: \"Research\" → \"Science\""
+      ]
+    },
+    {
+      "file": "about/research/single-molecule-detection.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"nanopore\" → \"Nanopore\"",
+        "Tag normalized: \"biotechnology\" → \"Biotechnology\"",
+        "Category consolidated: \"Research\" → \"Science\"",
+        "Category normalized: \"Molecular Biology\" → \"Molecular biology\""
+      ]
+    },
+    {
+      "file": "about/research/subangstrom-measurements.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use tag: \"Sub-angstrom Precision\"",
+        "Category consolidated: \"Research\" → \"Science\""
+      ]
+    },
+    {
+      "file": "blog/index.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "contact/index.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/MolochoV.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/in_the_beginning.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/index.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/multiversers.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/super_control.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/index.md",
+      "modified": true,
+      "changes": [
+        "Typo corrected: \"Superintelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "fiction/the_resonance/resonance_7.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"Artificial Intelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/00_Chapter_Outline.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/00_Header.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/01 Rough Draft..md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/02 Rough Draft..md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/03a Dioro.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/04 Load Ararat.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/05_ Hackball.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/06 Chiana w_ S.Animas.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/07 xxxx Callum_s escape _1.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/08 Shifted memories _Dioro_.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/09 Chiana Returns Home.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/10 Load Ararat Simulation.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/11 xx Callum Escapes.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/12 Chiana with to S.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/12 xX Chiana .md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/13_ Dioro getting shit done.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/14 Chiana goes home.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/15 XX Information Extraction.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/16 XX Dioro back with S.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/17xxxxx Callum_s Refmatting.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/18 Rapture.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/19 The Wrath of Gods.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/20 Diaspora.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/B2 Connectionism.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/Book 2/Book 2. The Isle_s funeral..md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/Book 2/Book Two_ Summary and  Ideas.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/Book 2/Book2_ Brainstorming.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/Book 2/Book_ Lets create god together.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/Book 2/README.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/CURATION_CHECKLIST.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/_index.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/char-callum.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/char-chiana.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/char-dioro.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/char-lex.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/char-s-animas.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/originals/C_Callum.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/originals/C_Chiana.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/originals/C_Dioro.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/originals/C_Lex_Catfox.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/originals/C_S.animas.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/characters/originals/README.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/concept-chosen-ones.md",
+      "modified": true,
+      "changes": [
+        "Typo corrected: \"faction\" → \"Fiction\""
+      ]
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/concept-connectionism.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"philosophy\" → \"Philosophy\""
+      ]
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/concept-insectals.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"bio\" → \"Biology\""
+      ]
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/concept-puras.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"society\" → \"Society\""
+      ]
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/concept-trivitae.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/originals/C_ Chosen ones.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/originals/C_ Trivitae_ and block-chained anonomous governance.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/originals/C_Insectals.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/originals/C_Puras.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/concepts/originals/C_the_molochov.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-01-duty-calls.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-01-task-inception.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-01-upper-sanctum.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-01-white-abyss.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-02-ararat-explosion.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-02-dancepar.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-02-dinner.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-02-the-arena.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-03-refactoring.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/events/evt-outline-ch-03-reincarnation.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/places/originals/C_ Ararat_ societal and physical structure.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/places/place-ararat.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/_kb/technologies/tech-hyv.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/authors_note.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/collaborators.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/B1_ TUF Brainstorming.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/Chat notes with masa.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/Insane ramblings.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/Masa_s comments.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/Quotes and Random Poetry.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/Symbols_and_metaphors.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/T1_ Technology and Research for TUF.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/T3_ Global History.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/T4_ Info Economy.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/notes/TUF_ Acknowledgements.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "fiction/the_resonance/the_saga/terminology.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "musings/building_code/ai-customizability.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use tag: \"development-platforms\"",
+        "Category consolidated: \"Artificial Intelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/building_code/code-build-packaging-as-entity.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"survival\" → \"Survival\"",
+        "Tag normalized: \"adaptation\" → \"Adaptation\"",
+        "Category consolidated: \"Software Development\" → \"Technology\""
+      ]
+    },
+    {
+      "file": "musings/building_code/inaccurate-time-delay.md",
+      "modified": true,
+      "changes": [
+        "Broadened: \"Human-Computer Interaction\" → \"Technology\""
+      ]
+    },
+    {
+      "file": "musings/building_code/index.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use tag: \"development-approaches\"",
+        "Category consolidated: \"Software Development\" → \"Technology\"",
+        "Category consolidated: \"Artificial Intelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/building_code/marketing-to-ai-not-developers.md",
+      "modified": true,
+      "changes": [
+        "Category consolidated: \"Artificial Intelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/building_code/microprompts_and_the_future.md",
+      "modified": true,
+      "changes": [
+        "Broadened: \"human-ai-co-evolution\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/building_code/seed_apps.md",
+      "modified": true,
+      "changes": [
+        "Category consolidated: \"Software Development\" → \"Technology\""
+      ]
+    },
+    {
+      "file": "musings/building_code/semantic_marginalization.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"psychology\" → \"Psychology\""
+      ]
+    },
+    {
+      "file": "musings/building_code/terminal_commands.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"productivity\" → \"Productivity\"",
+        "Tag normalized: \"development\" → \"Development\""
+      ]
+    },
+    {
+      "file": "musings/building_code/the-sycophantic-code-machine.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"gamification\" → \"Gamification\"",
+        "Category consolidated: \"Software Development\" → \"Technology\""
+      ]
+    },
+    {
+      "file": "musings/building_code/vibe_interfaces.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use tag: \"expressive-interfaces\"",
+        "Removed single-use tag: \"future-of-coding\"",
+        "Removed single-use tag: \"multimodal-interaction\"",
+        "Category broadened: \"Human-Computer Interaction\" → \"Technology\""
+      ]
+    },
+    {
+      "file": "musings/building_code/what_why_how_development_framework.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use tag: \"development-frameworks\"",
+        "Removed single-use tag: \"requirements-analysis\"",
+        "Removed single-use tag: \"software-architecture\"",
+        "Removed single-use tag: \"development-philosophy\"",
+        "Category consolidated: \"Software Development\" → \"Technology\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/assembly-vs-growth.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/existence_physics_and_life/daily_entropy.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/existence_physics_and_life/daily_physics.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/existence_physics_and_life/entropy_durability_and_complexity.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/existence_physics_and_life/index.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "musings/existence_physics_and_life/information_entropy_and_existence.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"Artificial Intelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/intelligence_as_representation.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"DNA\" → \"Dna\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/llm-survival-intelligence.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use tag: \"Survival Intelligence\"",
+        "Removed single-use tag: \"Information Generation\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/love_and_hate.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/existence_physics_and_life/only_existence_matters.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/existence_physics_and_life/potential_entropy.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/existence_physics_and_life/responsibility.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"ethics\" → \"Ethics\"",
+        "Tag normalized: \"growth\" → \"Growth\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/rm_rf_the_intelligence_test.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"intelligence\" → \"Intelligence\"",
+        "Removed single-use tag: \"stupid-superintelligence\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/stupid_superintelligence_the_real_threat.md",
+      "modified": true,
+      "changes": [
+        "Typo corrected: \"Super Intelligence\" → \"Ai\"",
+        "Removed single-use tag: \"Thoughtful Acceleration\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/the-great-waste-of-existence.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"consciousness\" → \"Consciousness\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/the_backup_delusion.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use tag: \"permanent-consequences\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/timescales_of_intelligence.md",
+      "modified": true,
+      "changes": [
+        "Category normalized: \"DNA\" → \"Dna\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/transmutational_intelligence_synthesis.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"transmutationalism\" → \"Transmutationalism\"",
+        "Tag normalized: \"intelligence\" → \"Intelligence\""
+      ]
+    },
+    {
+      "file": "musings/existence_physics_and_life/true_immortality.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/extremists_are_always_wrong.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"epistemology\" → \"Epistemology\"",
+        "Tag normalized: \"logic\" → \"Logic\"",
+        "Tag normalized: \"philosophy\" → \"Philosophy\"",
+        "Removed single-use tag: \"evidence-based-thinking\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/index.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"future\" → \"Future\"",
+        "Tag normalized: \"growth\" → \"Growth\"",
+        "Tag normalized: \"development\" → \"Development\"",
+        "Tag normalized: \"leadership\" → \"Leadership\"",
+        "Category normalized: \"education\" → \"Education\"",
+        "Category normalized: \"future\" → \"Future\"",
+        "Category normalized: \"growth\" → \"Growth\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/stories/index.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "musings/growing_corner/stories/mr_nagoo/index.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"growth\" → \"Growth\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/stories/mr_nagoo/no_no_no.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"growth\" → \"Growth\"",
+        "Category consolidated: \"Songs\" → \"Music\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/stories/oval_and_noval/index.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "musings/growing_corner/stories/oval_and_noval/oval_and_noval.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"growth\" → \"Growth\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/GRE-at_word_wizards/ephemeral_audacious_fastidious_capricious_enigmatic_perspicacious.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"vocabulary\" → \"Vocabulary\"",
+        "Tag normalized: \"education\" → \"Education\"",
+        "Consolidated: \"learning\" → \"Education\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/GRE-at_word_wizards/great_word_wizards.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Category consolidated: \"Songs\" → \"Music\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/GRE-at_word_wizards/index.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Tag normalized: \"education\" → \"Education\"",
+        "Category consolidated: \"Songs\" → \"Music\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/GRE-at_word_wizards/voracious_precarious_meticulous_obstinate_venerable_zealous.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Category consolidated: \"Songs\" → \"Music\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/astronomy.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"astronomy\" → \"Astronomy\"",
+        "Tag normalized: \"education\" → \"Education\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/atomic_physics.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"science\" → \"Science\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/cell_biology.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"science\" → \"Science\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\"",
+        "Tag normalized: \"biology\" → \"Biology\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/cellular_respiration.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"science\" → \"Science\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\"",
+        "Tag normalized: \"biology\" → \"Biology\"",
+        "Tag normalized: \"health\" → \"Health\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/combustion_cycles.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"science\" → \"Science\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/daily_exercise.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/dna_genetics.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"science\" → \"Science\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\"",
+        "Tag normalized: \"biology\" → \"Biology\"",
+        "Tag normalized: \"dna\" → \"Dna\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/enzymes_biochemistry.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"science\" → \"Science\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\"",
+        "Tag normalized: \"biochemistry\" → \"Biochemistry\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/evolution_genetics.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"science\" → \"Science\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\"",
+        "Tag normalized: \"biology\" → \"Biology\"",
+        "Tag normalized: \"evolution\" → \"Evolution\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/index.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/problem_solving.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/scientific_method.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/simple_machines.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"science\" → \"Science\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/advanced_songs/cosmic_door.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"cosmology\" → \"Cosmology\"",
+        "Tag normalized: \"mathematics\" → \"Mathematics\"",
+        "Tag normalized: \"music\" → \"Music\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/advanced_songs/flow_type.md",
+      "modified": true,
+      "changes": [
+        "Broadened: \"curry-howard-correspondence\" → \"Mathematics\"",
+        "Removed single-use tag: \"homotopy-type-theory\"",
+        "Removed single-use tag: \"computational-mathematics\"",
+        "Broadened: \"theoretical-computer-science\" → \"Technology\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Broadened: \"computer-science-education\" → \"Education\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/advanced_songs/index.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"mathematics\" → \"Mathematics\"",
+        "Tag normalized: \"physics\" → \"Physics\"",
+        "Tag normalized: \"music\" → \"Music\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/advanced_songs/truth_transcends.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"self-reference\" → \"Self-reference\"",
+        "Broadened: \"foundations-of-mathematics\" → \"Mathematics\"",
+        "Removed single-use tag: \"philosophy-of-mathematics\"",
+        "Removed single-use tag: \"theoretical-mathematics\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Removed single-use tag: \"mathematics-education\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/ask_big_questions.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"music\" → \"Music\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/boats-upon-the-sea.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"physics\" → \"Physics\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/busy-buzzy-bees.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"biology\" → \"Biology\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/crying_wolf.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"music\" → \"Music\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/five_whys.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"music\" → \"Music\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/head_shoulders_body_song.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"health\" → \"Health\"",
+        "Tag normalized: \"science\" → \"Science\"",
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/how_genetics_works_for_me.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"science\" → \"Science\"",
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\"",
+        "Tag normalized: \"biology\" → \"Biology\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/index.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/lungs_and_heart.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"education\" → \"Education\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/metamorphosis.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"biology\" → \"Biology\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Tag normalized: \"science\" → \"Science\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/much_better.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"education\" → \"Education\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/oops_i_spilled_my_cup_of_milk.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use category: \"Emotional Intelligence\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/the_wind_and_sun.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"music\" → \"Music\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/tortoise_and_hare.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"music\" → \"Music\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/underwear_i_wonder_where.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"organization\" → \"Organization\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/water_cycle_four_stages.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"science\" → \"Science\"",
+        "Tag normalized: \"education\" → \"Education\"",
+        "Tag normalized: \"children\" → \"Children\"",
+        "Consolidated: \"learning\" → \"Education\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Category consolidated: \"Children's Learning\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/growing_corner/wise_songs/what_is_wifi.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"technology\" → \"Technology\"",
+        "Tag normalized: \"music\" → \"Music\"",
+        "Tag normalized: \"science\" → \"Science\"",
+        "Tag normalized: \"children\" → \"Children\""
+      ]
+    },
+    {
+      "file": "musings/index.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"philosophy\" → \"Philosophy\"",
+        "Tag normalized: \"physics\" → \"Physics\"",
+        "Tag normalized: \"future\" → \"Future\"",
+        "Tag normalized: \"markets\" → \"Markets\"",
+        "Tag normalized: \"existence\" → \"Existence\""
+      ]
+    },
+    {
+      "file": "musings/language_as_living_memetic_device.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"language\" → \"Language\"",
+        "Tag normalized: \"memetics\" → \"Memetics\"",
+        "Tag normalized: \"consciousness\" → \"Consciousness\"",
+        "Tag normalized: \"philosophy\" → \"Philosophy\"",
+        "Tag normalized: \"self-reference\" → \"Self-reference\"",
+        "Category normalized: \"Self-Reference\" → \"Self-reference\""
+      ]
+    },
+    {
+      "file": "musings/lightbulb_in_a_closet.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"creativity\" → \"Creativity\"",
+        "Tag normalized: \"productivity\" → \"Productivity\""
+      ]
+    },
+    {
+      "file": "musings/markets_and_value/index.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"markets\" → \"Markets\"",
+        "Tag normalized: \"economics\" → \"Economics\"",
+        "Tag normalized: \"society\" → \"Society\"",
+        "Tag normalized: \"business\" → \"Business\""
+      ]
+    },
+    {
+      "file": "musings/markets_and_value/market_effects_due_to_deportation.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"economics\" → \"Economics\""
+      ]
+    },
+    {
+      "file": "musings/markets_and_value/value_and_potential_value.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"philosophy\" → \"Philosophy\"",
+        "Tag normalized: \"physics\" → \"Physics\"",
+        "Tag normalized: \"economics\" → \"Economics\"",
+        "Tag normalized: \"sustainability\" → \"Sustainability\"",
+        "Tag normalized: \"existence\" → \"Existence\""
+      ]
+    },
+    {
+      "file": "musings/markets_and_value/wisdom_economy.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"economics\" → \"Economics\"",
+        "Typo corrected: \"artificial-intelligence\" → \"Ai\"",
+        "Removed single-use tag: \"future-of-work\""
+      ]
+    },
+    {
+      "file": "musings/moloch/algorithmic_evil.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"technology\" → \"Technology\"",
+        "Tag normalized: \"ethics\" → \"Ethics\"",
+        "Tag normalized: \"risk\" → \"Risk\"",
+        "Category typo corrected: \"Superintelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/moloch/index.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"society\" → \"Society\"",
+        "Tag normalized: \"future\" → \"Future\""
+      ]
+    },
+    {
+      "file": "musings/moloch/moloch.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"society\" → \"Society\""
+      ]
+    },
+    {
+      "file": "musings/moloch/molochian_ai.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"superintelligence\" → \"Superintelligence\"",
+        "Tag normalized: \"ethics\" → \"Ethics\"",
+        "Category typo corrected: \"Superintelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/moloch/molochian_ai_endgame.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"superintelligence\" → \"Superintelligence\"",
+        "Category typo corrected: \"Superintelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/moloch/the_code_dependency_trap.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/moloch/the_perverse_incentives_of_ai_coding_agents.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/moloch/the_rise_of_molochian_ai.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"superintelligence\" → \"Superintelligence\"",
+        "Tag normalized: \"ethics\" → \"Ethics\"",
+        "Category typo corrected: \"Superintelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/nominative_predetermination_in_companies.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"branding\" → \"Branding\"",
+        "Tag normalized: \"psychology\" → \"Psychology\""
+      ]
+    },
+    {
+      "file": "musings/the_future/alife.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/divine_forgiveness_vs_artificial_substitutes.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"leadership\" → \"Leadership\"",
+        "Tag normalized: \"innovation\" → \"Innovation\"",
+        "Tag normalized: \"psychology\" → \"Psychology\""
+      ]
+    },
+    {
+      "file": "musings/the_future/governance/index.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"future\" → \"Future\"",
+        "Tag normalized: \"politics\" → \"Politics\""
+      ]
+    },
+    {
+      "file": "musings/the_future/governance/no_to_fascism.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"politics\" → \"Politics\"",
+        "Tag normalized: \"music\" → \"Music\""
+      ]
+    },
+    {
+      "file": "musings/the_future/governance/shadow_disinformation.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/index.md",
+      "modified": true,
+      "changes": [
+        "Consolidated: \"Artificial Intelligence\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "musings/the_future/information_pollution_and_recursive_training.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/building_a_conscious_organization.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/code_integrated_companies.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/distributed_super_intelligence.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/foundationally_ai_company.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/genasi.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/index.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/intelligent_authoritarianism.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/intelligent_religions.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/organizations_as_code.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/intelligent_organizations/self_reproducing_ai.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "musings/the_future/the-consciousness-invasion.md",
+      "modified": true,
+      "changes": [
+        "Removed single-use tag: \"existential-territory\"",
+        "Removed single-use tag: \"consciousness-studies\"",
+        "Removed single-use category: \"Existential Philosophy\""
+      ]
+    },
+    {
+      "file": "musings/the_future_vision.md",
+      "modified": true,
+      "changes": [
+        "Tag normalized: \"leadership\" → \"Leadership\"",
+        "Tag normalized: \"innovation\" → \"Innovation\"",
+        "Tag normalized: \"psychology\" → \"Psychology\""
+      ]
+    },
+    {
+      "file": "musings/training_your_replacement.md",
+      "modified": true,
+      "changes": [
+        "Broadened: \"human-ai-co-evolution\" → \"Ai\""
+      ]
+    },
+    {
+      "file": "projects/anti_satire.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "projects/bottlenecks-institute.md",
+      "modified": true,
+      "changes": [
+        "Category consolidated: \"Research\" → \"Science\""
+      ]
+    },
+    {
+      "file": "projects/index.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "projects/isxy.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "projects/make_truth_matter.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "projects/stack-grow.md",
+      "modified": false,
+      "changes": []
+    },
+    {
+      "file": "projects/supernal.md",
+      "modified": true,
+      "changes": []
+    },
+    {
+      "file": "projects/the_honest_majority.md",
+      "modified": true,
+      "changes": []
+    }
+  ],
+  "summary": {
+    "totalFiles": 222,
+    "modifiedFiles": 145,
+    "errorFiles": 0,
+    "totalChanges": 272
+  }
+}

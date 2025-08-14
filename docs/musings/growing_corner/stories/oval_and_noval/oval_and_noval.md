@@ -1,7 +1,7 @@
 ---
 title: Oval and Noval
 date: 2024-09-16T00:00:00.000Z
-description: A story about preferences, facts, and understanding differences.
+description: 'A story about preferences, facts, and understanding differences.'
 draft: false
 author:
   name: Lincoln Derrington
@@ -12,11 +12,11 @@ categories:
   - Children
   - Philosophy
 tags:
-  - preferences
-  - facts
-  - friendship
-  - understanding
-  - growth
+  - Facts
+  - Friendship
+  - Growth
+  - Preferences
+  - Understanding
 mediaTypes:
   - text
 coverImage: images/cover.png

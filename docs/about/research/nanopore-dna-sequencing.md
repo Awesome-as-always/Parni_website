@@ -1,31 +1,27 @@
 ---
-title: "Nanopore DNA Sequencing with MspA"
-date: 2024-08-30
-description: "Demonstration of MspA nanopore's sensitivity for DNA sequencing and development of methods to enable practical sequencing applications."
+title: Nanopore DNA Sequencing with MspA
+date: 2024-08-30T00:00:00.000Z
+description: >-
+  Demonstration of MspA nanopore's sensitivity for DNA sequencing and
+  development of methods to enable practical sequencing applications.
 draft: false
-
 categories:
-  - "Research"
-  - "Science"
-  - "Technology"
-
+  - Science
+  - Technology
 author:
-  name: "Ian Derrington"
-  title: "Principal Data Scientist"
-  image: "/images/authors/i_logo.png"
-
+  name: Ian Derrington
+  title: Principal Data Scientist
+  image: /images/authors/i_logo.png
 coverImage:
-  url: "./images/nanopore_dna_sequencing.png"
-  alt: "Nanopore DNA sequencing with MspA"
-  caption: "Visualization of DNA sequencing using MspA nanopore"
-
+  url: ./images/nanopore_dna_sequencing.png
+  alt: Nanopore DNA sequencing with MspA
+  caption: Visualization of DNA sequencing using MspA nanopore
 tags:
-  - "DNA Sequencing"
-  - "Nanopore"
-  - "MspA"
-  - "Molecular Detection"
-  - "Biotechnology"
-
+  - Biotechnology
+  - Dna sequencing
+  - Molecular detection
+  - Mspa
+  - Nanopore
 hide:
   - navigation
   - breadcrumbs

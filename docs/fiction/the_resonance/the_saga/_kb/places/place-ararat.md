@@ -2,19 +2,22 @@
 type: place
 draft: true
 id: place-ararat
-name: "Ararat"
+name: Ararat
 slug: ararat
-aliases: ["The Isle", "Isle"]
+aliases:
+  - The Isle
+  - Isle
 ratings:
   canonStatus: draft
 first_appearance:
   file: docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md
-  anchor:
+  anchor: null
 sources:
   - file: docs/fiction/the_resonance/the_saga/00_Chapter_Outline.md
-    anchor:
-summary: "Orbital habitat/society hub; often referred to as 'The Isle'."
-tags: [habitat]
+    anchor: null
+summary: Orbital habitat/society hub; often referred to as 'The Isle'.
+tags:
+  - Habitat
 ---
 
 ## Original Notes (verbatim)

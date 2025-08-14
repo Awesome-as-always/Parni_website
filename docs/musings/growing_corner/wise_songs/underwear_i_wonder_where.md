@@ -1,33 +1,38 @@
 ---
-title: "Underwear, I Wonder Where"
-date: 2025-01-16
-description: "A playful song about searching for missing underwear that teaches children about systematic problem-solving, organization, and the importance of laundry routines."
+title: 'Underwear, I Wonder Where'
+date: 2025-01-16T00:00:00.000Z
+description: >-
+  A playful song about searching for missing underwear that teaches children
+  about systematic problem-solving, organization, and the importance of laundry
+  routines.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Life Skills"
-  - "Problem Solving"
+  - Education
+  - Life skills
+  - Problem solving
 tags:
-  - "organization"
-  - "problem-solving"
-  - "laundry"
-  - "searching"
-  - "daily-routines"
-  - "imagination"
-  - "clothing"
-  - "life-skills"
+  - Clothing
+  - Daily-routines
+  - Imagination
+  - Laundry
+  - Life-skills
+  - Organization
+  - Problem-solving
+  - Searching
 mediaTypes:
-  - "text"
-  - "audio"
+  - text
+  - audio
 coverImage:
-  url: "./images/underwear_i_wonder_where.png"
-  alt: "A playful illustration of a child searching for missing underwear in various household locations"
-  caption: "Generated illustration"
+  url: ./images/underwear_i_wonder_where.png
+  alt: >-
+    A playful illustration of a child searching for missing underwear in various
+    household locations
+  caption: Generated illustration
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/underwear-i-wonder-where"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/underwear-i-wonder-where'
     options:
       autoPlay: false
       hideRelated: true
@@ -36,18 +41,26 @@ coverMedia:
       showReposts: false
       visual: true
 bullets:
-  - "Teaches systematic searching and problem-solving strategies"
-  - "Introduces children to common household locations and organization"
-  - "Promotes imagination through creative possibilities (flying, swimming, adventures)"
-  - "Reinforces the importance of laundry routines and cleanliness"
-  - "Encourages methodical thinking when looking for lost items"
+  - Teaches systematic searching and problem-solving strategies
+  - Introduces children to common household locations and organization
+  - >-
+    Promotes imagination through creative possibilities (flying, swimming,
+    adventures)
+  - Reinforces the importance of laundry routines and cleanliness
+  - Encourages methodical thinking when looking for lost items
 shareBlurbs:
-  twitter: "🩲🔍 Where could that underwear be? This fun song teaches kids systematic searching & problem-solving while they giggle along! Perfect for daily routines & organization skills. #ProblemSolving #KidsEducation #DailyRoutines"
-  facebook: "Ever had a child frantically searching for missing clothes? This delightful song turns the universal experience of lost underwear into a learning opportunity about systematic searching, organization, and daily routines!"
-  linkedin: "Educational content that transforms everyday experiences into learning opportunities. This song teaches children systematic problem-solving through the relatable scenario of searching for missing clothing items."
+  twitter: "\U0001FA72\U0001F50D Where could that underwear be? This fun song teaches kids systematic searching & problem-solving while they giggle along! Perfect for daily routines & organization skills. #ProblemSolving #KidsEducation #DailyRoutines"
+  facebook: >-
+    Ever had a child frantically searching for missing clothes? This delightful
+    song turns the universal experience of lost underwear into a learning
+    opportunity about systematic searching, organization, and daily routines!
+  linkedin: >-
+    Educational content that transforms everyday experiences into learning
+    opportunities. This song teaches children systematic problem-solving through
+    the relatable scenario of searching for missing clothing items.
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 Underwear, I wonder where, you right now, could be?

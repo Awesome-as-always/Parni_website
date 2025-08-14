@@ -1,37 +1,41 @@
 ---
-title: "DNA & Genetics"
-date: 2025-03-21
-description: "An educational song teaching about DNA structure and genetic principles using the rhythm of 'Three Blind Mice'."
+title: DNA & Genetics
+date: 2025-03-21T00:00:00.000Z
+description: >-
+  An educational song teaching about DNA structure and genetic principles using
+  the rhythm of 'Three Blind Mice'.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Biology"
+  - Biology
+  - Children
+  - Education
+  - Science
 tags:
-  - "education"
-  - "nursery-rhymes"
-  - "science"
-  - "learning"
-  - "children"
-  - "stem"
-  - "biology"
-  - "dna"
-  - "genetics"
+  - Biology
+  - Children
+  - Dna
+  - Education
+  - Genetics
+  - Nursery-rhymes
+  - Science
+  - Stem
 mediaTypes:
-  - "text"
+  - text
 coverImage:
-  url: "./images/three_blind_mice-1.png"
-  alt: "A mesmerizing DNA double helix dancing like a ribbon in space, its base pairs glowing like colorful musical notes on a spiral staircase, while three tiny molecular machines scurry along its length reading the genetic code"
-  caption: "Generated illustration"
+  url: ./images/three_blind_mice-1.png
+  alt: >-
+    A mesmerizing DNA double helix dancing like a ribbon in space, its base
+    pairs glowing like colorful musical notes on a spiral staircase, while three
+    tiny molecular machines scurry along its length reading the genetic code
+  caption: Generated illustration
 bullets:
-  - "Teaching DNA structure through familiar nursery rhymes"
-  - "Making genetic concepts accessible to children"
-  - "Using repetitive verse to reinforce scientific concepts"
+  - Teaching DNA structure through familiar nursery rhymes
+  - Making genetic concepts accessible to children
+  - Using repetitive verse to reinforce scientific concepts
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 # Three Blind Mice Variations

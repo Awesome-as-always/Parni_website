@@ -6,20 +6,22 @@ description: >-
 author: Lincoln Derrington
 date: '2024-03-27'
 tags:
-  - vocabulary
-  - education
-  - GRE
-  - song
-  - learning
+  - Education
+  - Gre
+  - Song
+  - Vocabulary
 image: /images/gre_vocabulary_learning.jpg
 coverImage:
-  url: "images/bubble.jpeg"
-  alt: "Beautiful ephemeral soap bubbles floating in the air, demonstrating the concept of things that are short-lived and transitory"
-  caption: "Ephemeral bubbles - here one moment, gone the next"
+  url: images/bubble.jpeg
+  alt: >-
+    Beautiful ephemeral soap bubbles floating in the air, demonstrating the
+    concept of things that are short-lived and transitory
+  caption: 'Ephemeral bubbles - here one moment, gone the next'
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/ephemeral-audacious-fastidious-capricious-enigmatic-perspicacious"
+  - type: sound
+    soundType: soundcloud
+    url: >-
+      https://soundcloud.com/supernalfamily/ephemeral-audacious-fastidious-capricious-enigmatic-perspicacious
     options:
       autoPlay: false
       hideRelated: true

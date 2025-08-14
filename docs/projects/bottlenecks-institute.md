@@ -2,42 +2,28 @@
 draft: false
 date: 2025-07-01T00:00:00.000Z
 title: Bottlenecks Institute
-description: A research organization dedicated to problem selection & prioritization across energy, climate, biotech, and AI
+description: >-
+  A research organization dedicated to problem selection & prioritization across
+  energy, climate, biotech, and AI
 categories:
-  - Research
-  - Technology
+  - Ai
   - Climate
-  - AI
+  - Science
+  - Technology
 bullets:
   - Research organization focused on problem selection & prioritization
-  - Identifies barriers to progress in energy, climate, biotech, and AI
+  - 'Identifies barriers to progress in energy, climate, biotech, and AI'
   - Makes it easy to find and support groups working to solve bottlenecks
   - AI & Technology Advisor role on the team
 shareBlurbs:
   facebook: >-
-    Bottlenecks Institute is a research organization I advise that focuses on identifying and prioritizing the barriers to progress across critical fields like energy, climate, biotech, and AI.
-  linkedin: >-
-    I serve as Co-founder AI & Technology Advisor for Bottlenecks Institute, a research organization dedicated to problem selection & prioritization. We collect data about barriers to progress across energy, climate, biotech, and AI sectors, making it easy to find and support the groups working to solve them.
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
-
-    🔍 Our approach combines expert surveys with AI-based tooling to identify bottlenecks from industry reports and sectoral roadmaps. All bottlenecks are peer-reviewed and periodically ranked for relative importance by experts.
-
-    🎯 We categorize bottlenecks across six key areas:
-    • Coordination & Information
-    • Talent (skills gaps, workforce challenges)
-    • Cultural (social structures, industry dynamics)
-    • Technical (technological limitations, research)
-    • Market (demand signals, supply chains)
-    • Regulatory (policies, legislation)
-
-    💡 By systematically identifying and prioritizing these barriers, we help direct resources and attention to the most impactful solutions for humanity's greatest challenges.
-
-    Visit bottlenecksinstitute.com to explore our bottlenecks repository and learn how you can contribute to breaking down barriers to progress. #Research #ClimateAction #Biotechnology #AI #Innovation
+    Bottlenecks Institute is a research organization I advise that focuses on
+    identifying and prioritizing the barriers to progress across critical fields
+    like energy, climate, biotech, and AI.
+  linkedin: "I serve as Co-founder AI & Technology Advisor for Bottlenecks Institute, a research organization dedicated to problem selection & prioritization. We collect data about barriers to progress across energy, climate, biotech, and AI sectors, making it easy to find and support the groups working to solve them.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!\n\U0001F50D Our approach combines expert surveys with AI-based tooling to identify bottlenecks from industry reports and sectoral roadmaps. All bottlenecks are peer-reviewed and periodically ranked for relative importance by experts.\n\U0001F3AF We categorize bottlenecks across six key areas: • Coordination & Information • Talent (skills gaps, workforce challenges) • Cultural (social structures, industry dynamics) • Technical (technological limitations, research) • Market (demand signals, supply chains) • Regulatory (policies, legislation)\n\U0001F4A1 By systematically identifying and prioritizing these barriers, we help direct resources and attention to the most impactful solutions for humanity's greatest challenges.\nVisit bottlenecksinstitute.com to explore our bottlenecks repository and learn how you can contribute to breaking down barriers to progress. #Research #ClimateAction #Biotechnology #AI #Innovation"
   twitter: >-
-    Advising @BottlenecksInst on identifying barriers to progress in climate, biotech, and AI. #BottlenecksInstitute #ClimateAction #AI
+    Advising @BottlenecksInst on identifying barriers to progress in climate,
+    biotech, and AI. #BottlenecksInstitute #ClimateAction #AI
 coverImage:
   url: ./images/bottlenecks-logo-full.png
   alt: Bottlenecks Institute Logo

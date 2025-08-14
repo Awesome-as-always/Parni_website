@@ -9,18 +9,18 @@ author:
   image: /images/authors/lincoln_derrington.png
 contentType: song
 categories:
-  - GRE
+  - Gre
+  - Music
   - Vocabulary
-  - Songs
 tags:
-  - verbose
-  - pensive
-  - jubilant
-  - tenacious
-  - sagacious
-  - gregarious
-  - learning
-  - music
+  - Education
+  - Gregarious
+  - Jubilant
+  - Music
+  - Pensive
+  - Sagacious
+  - Tenacious
+  - Verbose
 mediaTypes:
   - text
   - audio

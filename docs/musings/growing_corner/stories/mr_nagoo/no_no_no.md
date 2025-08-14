@@ -12,12 +12,12 @@ author:
 contentType: song
 categories:
   - Children
-  - Songs
+  - Music
 tags:
-  - 'no'
-  - 'yes'
-  - growth
-  - friendship
+  - Friendship
+  - Growth
+  - 'No'
+  - 'Yes'
 mediaTypes:
   - text
 coverImage: images/cover-2-1.png

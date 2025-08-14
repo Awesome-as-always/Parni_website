@@ -4,9 +4,9 @@ date: 2019-12-20T00:00:00.000Z
 title: Make Truth Matter
 description: Promoting thoughtful interaction with information and critical thinking
 categories:
-  - Non-Profit
+  - Critical thinking
   - Information
-  - Critical Thinking
+  - Non-profit
 bullets:
   - Co-founded in 2019 as a 501c3 non-profit organization
   - Promotes thoughtful interaction with information and critical thinking
@@ -16,19 +16,12 @@ shareBlurbs:
     In 2019, I co-founded Make Truth Matter, a non-profit dedicated to promoting
     critical thinking and thoughtful interaction with information in our digital
     age.
-  linkedin: >-
-    Make Truth Matter is a 501c3 non-profit I co-founded to combat epistemic
-    pollution and promote critical thinking in our information ecosystem.
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+  linkedin: "Make Truth Matter is a 501c3 non-profit I co-founded to combat epistemic pollution and promote critical thinking in our information ecosystem.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
     Make Truth Matter: fighting misinformation through critical thinking and
     better communication. #TruthMatters #CriticalThinking
 coverImage:
   url: ./images/MTM_logo.jpeg
-
   alt: Illustration for make_truth_matter
   caption: Generated illustration
 ---

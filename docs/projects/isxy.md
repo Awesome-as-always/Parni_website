@@ -4,8 +4,8 @@ date: 2021-01-01T00:00:00.000Z
 title: IsXY!?
 description: A scalable solution to help people evaluate and share online content
 categories:
-  - Non-Profit
   - Information
+  - Non-profit
   - Technology
 bullets:
   - Scalable solution for evaluating and sharing online content
@@ -16,14 +16,7 @@ shareBlurbs:
     IsXY!? is my project to help people better evaluate and share online
     content. It's a scalable solution designed to improve our information
     ecosystem.
-  linkedin: >-
-    I created IsXY!? as a scalable solution to help people evaluate and share
-    online content. Built with React/Node.js, it aims to improve information
-    quality across social media and web platforms.
-
-    - i -
-
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+  linkedin: "I created IsXY!? as a scalable solution to help people evaluate and share online content. Built with React/Node.js, it aims to improve information quality across social media and web platforms.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   twitter: >-
     IsXY!?: A scalable solution for evaluating and sharing quality online
     content. #InformationQuality #OnlineContent

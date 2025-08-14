@@ -1,36 +1,41 @@
 ---
-title: "Enzymes & Biochemistry"
-date: 2025-05-16
-description: "An educational song teaching about enzyme function and biochemical reactions using the rhythm of 'Pat-a-Cake'."
+title: Enzymes & Biochemistry
+date: 2025-05-16T00:00:00.000Z
+description: >-
+  An educational song teaching about enzyme function and biochemical reactions
+  using the rhythm of 'Pat-a-Cake'.
 draft: false
-contentType: "song"
+contentType: song
 categories:
-  - "Education"
-  - "Science"
-  - "Children's Learning"
-  - "Biochemistry"
+  - Biochemistry
+  - Children
+  - Education
+  - Science
 tags:
-  - "education"
-  - "nursery-rhymes"
-  - "science"
-  - "learning"
-  - "children"
-  - "stem"
-  - "biochemistry"
-  - "enzymes"
+  - Biochemistry
+  - Children
+  - Education
+  - Enzymes
+  - Nursery-rhymes
+  - Science
+  - Stem
 mediaTypes:
-  - "text"
+  - text
 coverImage:
-  url: "./images/pat_a_cake-3.png"
-  alt: "A whimsical enzyme-baker in a molecular kitchen, wearing a protein-fold apron, its active site glowing like a magical cookie cutter as it perfectly shapes a substrate molecule into its product, surrounded by sparkles of catalytic energy"
-  caption: "Generated illustration"
+  url: ./images/pat_a_cake-3.png
+  alt: >-
+    A whimsical enzyme-baker in a molecular kitchen, wearing a protein-fold
+    apron, its active site glowing like a magical cookie cutter as it perfectly
+    shapes a substrate molecule into its product, surrounded by sparkles of
+    catalytic energy
+  caption: Generated illustration
 bullets:
-  - "Teaching biochemistry through familiar nursery rhymes"
-  - "Making enzyme concepts accessible to children"
-  - "Using familiar baking metaphors to explain chemical reactions"
+  - Teaching biochemistry through familiar nursery rhymes
+  - Making enzyme concepts accessible to children
+  - Using familiar baking metaphors to explain chemical reactions
 hide:
-  - "navigation"
-  - "toc"
+  - navigation
+  - toc
 ---
 
 
