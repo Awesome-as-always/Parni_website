@@ -12,7 +12,10 @@ tags:
   - song
   - learning
 image: /images/gre_vocabulary_learning.jpg
-coverImage: images/cover.png
+coverImage:
+  url: "images/bubble.jpeg"
+  alt: "Beautiful ephemeral soap bubbles floating in the air, demonstrating the concept of things that are short-lived and transitory"
+  caption: "Ephemeral bubbles - here one moment, gone the next"
 coverMedia:
   - type: "sound"
     soundType: "soundcloud"

@@ -20,6 +20,10 @@ tags:
 mediaTypes:
   - "text"
   - "audio"
+coverImage:
+  url: "./images/heart_and_lungs.jpeg"
+  alt: "Anatomical illustration showing the heart and lungs working together in the human circulatory and respiratory systems"
+  caption: "The heart and lungs working as a team"
 coverMedia:
   - type: "sound"
     soundType: "soundcloud"
