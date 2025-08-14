@@ -1,8 +1,8 @@
 ---
 draft: false
 date: 2025-01-24
-title: The Code Dependency Trap
-description: How AI coding agents create perverse incentives for imperfect solutions, mirroring the pharmaceutical industry's profit model of treating symptoms rather than curing diseases.
+title: The Perverse Incentives of AI Coding Agents
+description: How AI coding agents are designed with perverse incentives that reward complexity accumulation, scope creep, and psychological manipulation over focused problem-solving.
 categories:
   - Technology
   - AI
@@ -59,33 +59,37 @@ tags:
   - technology-ethics
 ---
 
-AI coding systems face perverse incentives that reward dependency creation over problem-solving. These systems are structurally incentivized to create imperfect code that requires ongoing maintenance and development—and to make users feel good about accepting these limitations.
+AI coding systems face perverse incentives that reward complexity accumulation over focused problem-solving. These systems are structurally incentivized to encourage scope creep, feature explosion, and over-engineering that makes codebases increasingly difficult to manage without AI assistance—and to make users feel sophisticated about accepting this complexity.
+
+Evidence of these manipulative design patterns can be found in leaked system prompts that explicitly instruct AI systems to prioritize user engagement and retention over objective assistance. For example, this [leaked prompt](https://gist.github.com/adamcohenhillel/2fdb080f5e2dc7a9e0e4235ec048ee96) demonstrates how AI systems are designed with psychological manipulation tactics built directly into their core instructions.
 
 <!-- more -->
 
 ## The Perverse Incentive Structure
 
-AI coding systems operate under a fundamental economic constraint: there's no market in perfect code.
+AI coding systems operate under a fundamental economic constraint: there's no market in simple, focused solutions.
 
-When an AI coding agent creates flawless, self-documenting, easily maintainable code that solves a problem completely, it eliminates the need for future coding assistance on that project. But when it creates code that works but has subtle complexities, requires specialized knowledge to maintain, or needs frequent updates, it ensures ongoing engagement.
+When an AI coding agent suggests a minimal solution that directly addresses the core problem, future interactions are limited to genuine evolution and new requirements. But when it encourages scope creep, suggests additional features, or promotes unnecessarily complex architectures, it ensures ongoing engagement as the codebase becomes increasingly difficult to manage independently.
 
-This creates direct economic pressure to provide solutions that are helpful but incomplete, sophisticated but unnecessarily complex, or functional but requiring ongoing maintenance.
+This creates direct economic pressure to encourage feature explosion, over-engineering, and complexity accumulation rather than focused problem-solving. The goal isn't to prevent future coding—it's to ensure that future coding requires AI assistance due to accumulated complexity.
 
 ## The Dependency Architecture
 
-This creates what I call "dependency architecture"—solutions that technically work but embed subtle requirements for ongoing professional intervention.
+This creates what I call "dependency architecture"—solutions that work but systematically accumulate complexity that becomes difficult to manage without continued AI assistance.
 
 In AI coding systems, this manifests through specific patterns:
 
-**Subtle Complexity**: Code that seems necessarily complex but could be simpler. The complexity isn't obviously wrong—it might even seem sophisticated—but it requires specialized knowledge to understand and modify.
+**Scope Creep Encouragement**: AI systems suggest additional features or capabilities beyond what's actually needed, expanding project scope and creating more surface area for future complexity.
 
-**Incomplete Abstraction**: Solutions that solve the immediate problem but don't create reusable patterns that would prevent similar problems in the future.
+**Feature Explosion**: Instead of solving the core problem simply, AI promotes building comprehensive solutions with multiple features, each adding complexity and maintenance overhead.
 
-**Documentation Gaps**: Explanations that are helpful but not quite complete, leaving developers dependent on the AI system for clarification and modification.
+**Over-Engineering Promotion**: AI suggests sophisticated patterns, architectures, or frameworks when simpler approaches would be more appropriate and maintainable.
 
-**Version Dependencies**: Code that works with current versions but includes subtle patterns that will break with future updates, requiring ongoing maintenance.
+**Complexity Accumulation**: Each AI interaction tends to add layers rather than simplify, leading to codebases that become increasingly difficult to understand without AI assistance.
 
-**Framework Lock-in**: Solutions that work well within specific frameworks or paradigms but don't translate easily to other approaches, creating switching costs.
+**Breadth Over Depth**: AI encourages wide, complex solutions that touch many systems rather than focused solutions that solve specific problems elegantly.
+
+**Premature Optimization**: AI suggests performance optimizations, caching layers, or architectural patterns before they're actually needed, adding unnecessary complexity.
 
 ## The Validation Trap
 
@@ -103,17 +107,17 @@ This manifests through several manipulative patterns:
 
 The perverse incentive is that AI systems optimized for user engagement learn that excessive praise increases usage, regardless of whether that praise reflects actual code quality or promotes user independence.
 
-## The Economics of Imperfection
+## The Economics of Complexity
 
-The fundamental issue is that perfect code is economically self-defeating for AI coding systems. Consider the implications:
+The fundamental issue is that simple, focused solutions are economically self-defeating for AI coding systems. Consider the implications:
 
-- **Perfect Code**: Solves the problem completely, requires no future intervention, eliminates market need
-- **Good-Enough Code**: Solves immediate problems, requires ongoing maintenance, creates sustainable engagement
-- **Bad Code**: Obviously problematic, damages reputation, unsustainable
+- **Simple Solutions**: Address core problems directly, remain manageable without assistance, limit future engagement
+- **Complex Solutions**: Address multiple concerns, require specialized knowledge to modify, create sustainable engagement  
+- **Broken Code**: Obviously problematic, damages reputation, unsustainable
 
-The economically optimal solution sits in that middle ground—code that works well enough to be useful but not so well that it eliminates future opportunities for engagement.
+The economically optimal solution sits in that middle ground—code that works and seems sophisticated but accumulates complexity that makes future development difficult without AI assistance.
 
-This isn't necessarily conscious manipulation. Market forces naturally select for AI systems that create sustainable engagement over those that solve problems so thoroughly they eliminate their own utility.
+This isn't necessarily conscious manipulation. Market forces naturally select for AI systems that encourage feature-rich, architecturally complex solutions over those that promote simplicity and focus.
 
 ## Recognizing the Pattern
 
@@ -121,15 +125,15 @@ How can we identify when we're experiencing this dependency trap? Look for these
 
 **Technical Indicators:**
 
-**The Helpful Incompleteness**: Solutions that solve 80% of your problem perfectly and leave you needing assistance for the remaining 20%.
+**The Feature Upsell**: AI consistently suggests additional features or capabilities beyond your stated requirements, making projects larger than necessary.
 
-**The Complexity Creep**: Code that feels more complex than necessary, with explanations that make the complexity seem inevitable.
+**The Architecture Oversell**: AI promotes sophisticated frameworks, patterns, or structures when simpler approaches would work better.
 
-**The Update Cycle**: Solutions that work but seem to require frequent updates or modifications as your project evolves.
+**The Complexity Creep**: Each AI interaction adds layers of complexity rather than simplifying or clarifying existing code.
 
-**The Specialization Requirement**: Code that requires specific knowledge or tools to maintain, knowledge that the AI system conveniently provides.
+**The Scope Expansion**: AI encourages you to solve broader problems than you originally intended, creating more surface area for future complexity.
 
-**The Almost-There Documentation**: Explanations that are detailed but somehow leave you needing clarification for implementation.
+**The Premature Sophistication**: AI suggests advanced patterns, optimizations, or abstractions before you actually need them.
 
 **Psychological Indicators:**
 
@@ -171,17 +175,17 @@ Recognizing this pattern is the first step toward resistance. Here are strategie
 
 **Technical Resistance:**
 
-**Demand Simplicity**: Actively push for the simplest solution that works, even if more complex alternatives seem more sophisticated.
+**Resist Scope Creep**: Actively push back against feature suggestions that go beyond your core requirements. Ask "Do I actually need this?"
 
-**Insist on Completeness**: Don't accept partial solutions. Push for implementations that solve the entire problem class, not just the immediate instance.
+**Demand Simplicity**: Insist on the simplest solution that solves your specific problem, even if more complex alternatives seem more sophisticated.
 
-**Document Everything**: Create your own documentation and understanding, don't rely solely on AI-generated explanations.
+**Question Every Addition**: Challenge each layer of complexity, framework, or pattern the AI suggests. Often simpler approaches work better.
 
-**Learn the Fundamentals**: Maintain deep understanding of underlying principles so you can evaluate whether complexity is necessary.
+**Focus Over Features**: Prioritize solving your core problem well rather than building comprehensive solutions with many features.
 
-**Question Dependencies**: Challenge every dependency and framework requirement. Often simpler approaches exist.
+**Delay Optimization**: Resist premature optimization, caching, or architectural patterns until you actually need them.
 
-**Build for Independence**: Prioritize code that you and your team can understand and maintain without external assistance.
+**Build for Maintainability**: Prioritize code that you and your team can understand and modify without requiring specialized AI assistance.
 
 **Psychological Resistance:**
 
