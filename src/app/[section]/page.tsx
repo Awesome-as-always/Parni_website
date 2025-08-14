@@ -1,4 +1,4 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { getCachedSectionContent, getCachedSections, Post } from '@/lib/content';
 import SafeHTML from '@/components/SafeHTML';
 import type { Metadata, ResolvingMetadata } from 'next';
@@ -134,9 +134,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
   }
   const { section } = resolvedParams;
 
-  if (section === 'blog' && blogConfig.enabled) {
-    redirect('/blog');
-  }
+
 
   const sections = await getCachedSections();
   const sectionInfo = sections.find(s => s.id === section);
