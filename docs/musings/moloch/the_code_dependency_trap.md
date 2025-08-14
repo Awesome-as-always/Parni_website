@@ -49,7 +49,7 @@ shareBlurbs:
 
     What do you think? Are we seeing this pattern emerge in current AI coding tools? #AI #SoftwareDevelopment #SystemicIncentives
   twitter: >-
-    AI coding agents have the same perverse incentives as Big Pharma: there's no market in perfect code, just like there's no drug market in healthy people. They're economically incentivized to create dependency, not empowerment. We need to recognize this pattern before it's too late. #AI #CodingAgents
+    AI coding agents have the same perverse incentives as Big Pharma: no market in perfect code, just like no drug market in healthy people. They're incentivized to create dependency, not empowerment. Recognize this pattern. #AI #CodingAgents
 tags:
   - ai-coding
   - perverse-incentives
