@@ -13,39 +13,50 @@ tags:
   - learning
 image: /images/gre_vocabulary_learning.jpg
 coverImage: images/cover.png
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/ephemeral-audacious-fastidious-capricious-enigmatic-perspicacious"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
 ---
 
 ## Song
 
-Ephemeral like morning dew,
-Here today and gone so soon,
-Fleeting moments passing through,
-Like a flower's brief afternoon.
+EPHEMERAL bubbles in the air,
+EPHEMERAL rainbows bright and fair,
+Lasting just a moment's time,
+Gone before the church bells chime.
 
-Audacious bold and unafraid,
-Taking risks where others fade,
-Daring moves and choices made,
-Like a knight on a brave crusade.
+AUDACIOUS kids who climb up high,
+AUDACIOUS birds that dare to fly,
+Taking risks without a fear,
+Brave enough when danger's near.
 
-Fastidious in every way,
-Meticulous day by day,
-Every detail has its say,
-Nothing left in disarray.
+FASTIDIOUS cats that groom their fur,
+FASTIDIOUS about what things occur,
+Every detail must be right,
+Everything kept clean and bright.
 
-Capricious as the changing wind,
-Unpredictable, unplanned and twinned,
-With moods that shift and thoughts that spin,
-Never knowing what's within.
+CAPRICIOUS weather changes fast,
+CAPRICIOUS moods that never last,
+Switching feelings like the breeze,
+Changing minds with greatest ease.
 
-Enigmatic mystery deep,
-Puzzling secrets that we keep,
-Questions that make scholars weep,
-Answers hidden in the steep.
+ENIGMATIC puzzles hard to solve,
+ENIGMATIC mysteries that revolve,
+Secrets hidden from our view,
+Meanings that we can't see through.
 
-Perspicacious mind so keen,
-Seeing what remains unseen,
-Understanding what things mean,
-Like a detective on the scene.
+PERSPICACIOUS detectives find the clues,
+PERSPICACIOUS minds that never snooze,
+Seeing things that others miss,
+Sharp and smart in cases like this.
 
 
 ## Definitions
