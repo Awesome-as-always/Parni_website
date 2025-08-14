@@ -1,0 +1,104 @@
+---
+title: "Lungs and Heart"
+date: 2025-01-28
+description: "An educational song about the respiratory and circulatory systems working together, teaching children how oxygen travels through the body and how the heart and lungs collaborate to keep us alive."
+draft: false
+contentType: "song"
+categories:
+  - "Education"
+  - "Science"
+  - "Children's Learning"
+  - "Biology"
+  - "Health"
+tags:
+  - "respiratory-system"
+  - "circulatory-system"
+  - "heart"
+  - "lungs"
+  - "oxygen"
+  - "blood"
+  - "anatomy"
+  - "physiology"
+  - "science"
+  - "education"
+  - "children"
+  - "stem"
+  - "biology"
+  - "health"
+  - "body-systems"
+mediaTypes:
+  - "text"
+  - "audio"
+coverMedia:
+  - type: "sound"
+    soundType: "soundcloud"
+    url: "https://soundcloud.com/supernalfamily/lungs-and-heart-remix"
+    options:
+      autoPlay: false
+      hideRelated: true
+      showComments: false
+      showUser: true
+      showReposts: false
+      visual: true
+bullets:
+  - "Teaches how the respiratory and circulatory systems work together"
+  - "Explains oxygen transport and carbon dioxide removal in simple terms"
+  - "Shows the collaborative relationship between heart and lungs"
+  - "Makes complex biological processes accessible to children"
+  - "Emphasizes the importance of breathing and circulation for cell health"
+shareBlurbs:
+  twitter: "🫁❤️ Teaching kids how their lungs and heart work together! This catchy song explains oxygen transport and circulation in simple, memorable verses. Perfect for young scientists! #RespiratorySystem #CirculatorySystem #STEMEducation"
+  facebook: "Help your children understand the amazing teamwork between their lungs and heart with this delightful educational song! It teaches about breathing, blood circulation, and how oxygen reaches every cell in simple, engaging terms."
+  linkedin: >-
+    Early biology education made engaging: This song introduces children to fundamental concepts about respiratory and circulatory systems, oxygen transport, and cellular respiration. An excellent resource for educators teaching about human physiology and body systems.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+  instagram: "🫁💓 Making biology fun for kids! This song teaches how lungs and heart work as a team to deliver oxygen to every cell. Health education has never been so catchy! #LungsAndHeart #BiologyForKids #STEMEducation #HealthEducation #KidsScience"
+hide:
+  - "navigation"
+  - "toc"
+---
+
+## Verse 1
+Breathe, breathe, breathe with my lungs,  
+Pump, pump, pump goes my heart,  
+They work, work, work together, all day long,  
+Making our cells grow oh so strong.
+
+## Chorus
+Oxygen in, CO2 out,  
+Lungs bring us the O2 we need,  
+Heart pumps blood all about,  
+So brain and muscles work strong indeed!
+
+## Verse 2
+Air, air, air, comes in through my mouth and nose,  
+Down, down, down to where it goes, goes, goes,  
+Air sacs catch what we require,  
+And share with blood what cells desire!
+
+## Chorus
+Oxygen in, CO2 out,  
+Lungs bring us the O2 we need,  
+Heart pumps blood all about,  
+So brain and muscles work strong indeed!
+
+## Verse 3
+Red blood carries oxygen around,  
+Racing fast without a sound,  
+Every cell from head to toe,  
+Gets the stuff they need to go!
+
+## Verse 4
+Blue blood brings the waste back home,  
+Through our body it does roam,  
+Back to lungs to trade once more,  
+Respiratory and circulatory systems soar!
+
+## Final Chorus
+Oxygen in, CO2 out,  
+Lungs bring us the O2 we need,  
+Heart pumps blood all about,  
+So brain and muscles work strong indeed!
