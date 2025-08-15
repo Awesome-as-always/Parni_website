@@ -63,11 +63,19 @@ export default async function Home() {
   // Get all posts for featured sections
   const allPosts = await getAllContent();
   
-  // Organize posts by category
+  // Organize posts by category - including the new categories
   const postsByCategory: Record<string, Post[]> = {
-    fiction: allPosts.filter(post => post.slug.startsWith('fiction/')),
-    musings: allPosts.filter(post => post.slug.startsWith('musings/')),
-    projects: allPosts.filter(post => post.slug.startsWith('projects/')),
+    kids_corner: allPosts.filter(post => 
+      post.slug.includes('wise_songs') && 
+      !post.slug.includes('cerebral_songs') &&
+      !post.isIndex
+    ),
+    cerebral_songs: allPosts.filter(post => 
+      post.slug.includes('cerebral_songs') &&
+      !post.isIndex
+    ),
+    fiction: allPosts.filter(post => post.slug.startsWith('fiction/') && !post.isIndex),
+    projects: allPosts.filter(post => post.slug.startsWith('projects/') && !post.isIndex),
   };
 
   const html = await markdownToHtml(content.content || '');
@@ -85,22 +93,29 @@ export default async function Home() {
     <FeaturedPosts
       title={content.featured_posts?.title || "Featured Content"}
       categories={{
+        kids_corner: {
+          title: content.featured_posts?.kids_corner?.title || "🎵 Kids Corner: Wise Songs",
+          description: content.featured_posts?.kids_corner?.description || "Educational songs for learning",
+          display_count: content.featured_posts?.kids_corner?.display_count || 4,
+          pinned: content.featured_posts?.kids_corner?.pinned || [],
+          posts: [],
+        },
+        cerebral_songs: {
+          title: content.featured_posts?.cerebral_songs?.title || "🧠 Cerebral Songs",
+          description: content.featured_posts?.cerebral_songs?.description || "Complex topics through music",
+          display_count: content.featured_posts?.cerebral_songs?.display_count || 3,
+          pinned: content.featured_posts?.cerebral_songs?.pinned || [],
+          posts: [],
+        },
         fiction: {
-          title: content.featured_posts?.fiction?.title || "Fiction",
-          description: content.featured_posts?.fiction?.description || "Explore imaginative narratives",
+          title: content.featured_posts?.fiction?.title || "📚 Fiction & Stories",
+          description: content.featured_posts?.fiction?.description || "Speculative fiction",
           display_count: content.featured_posts?.fiction?.display_count || 3,
           pinned: content.featured_posts?.fiction?.pinned || [],
           posts: [],
         },
-        musings: {
-          title: content.featured_posts?.musings?.title || "Musings",
-          description: content.featured_posts?.musings?.description || "Thoughts and reflections",
-          display_count: content.featured_posts?.musings?.display_count || 3,
-          pinned: content.featured_posts?.musings?.pinned || [],
-          posts: [],
-        },
         projects: {
-          title: content.featured_posts?.projects?.title || "Projects",
+          title: content.featured_posts?.projects?.title || "🔬 Research & Projects",
           description: content.featured_posts?.projects?.description || "Technical implementations",
           display_count: content.featured_posts?.projects?.display_count || 3,
           pinned: content.featured_posts?.projects?.pinned || [],
@@ -161,6 +176,7 @@ export default async function Home() {
       heroProps={{
         title: content.hero?.title || content.title,
         description: content.hero?.subtitle || content.description,
+        quick_links: content.hero?.quick_links || [],
         cta: content.hero?.cta || content.cta?.button,
         background_style: content.hero?.background_style || 'dynamic',
         background_image: content.hero?.background_image

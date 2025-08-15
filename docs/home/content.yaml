@@ -2,81 +2,108 @@ title: Welcome to Ian Derrington's Space
 description: Exploring ideas at the intersection of technology, innovation, and human potential
 
 hero:
-  title: Tomorrow's Innovations
-  subtitle: Exploring ideas at the intersection of technology, innovation, and human potential
-  cta:
-    text: Get in Touch
-    link: /contact
+  title: Where Science Meets Song, Ideas Meet Innovation
+  subtitle: From quantum physics raps to cellular biology lullabies - I transform complex concepts into unforgettable learning experiences
+  quick_links:
+    - title: "🎵 Kids Corner"
+      description: "Educational Songs"
+      link: "/musings/growing_corner/wise_songs"
+      type: "music"
+    - title: "🧠 Cerebral Songs" 
+      description: "Complex Topics Through Music"
+      link: "/musings/growing_corner/wise_songs/cerebral_songs"
+      type: "music"
+    - title: "📚 Fiction"
+      description: "Speculative Stories"
+      link: "/fiction"
+      type: "writing"
+    - title: "📝 Blog"
+      description: "All My Writing & Ideas"
+      link: "/blog"
+      type: "writing"
   background_style: "dynamic" # Options: "dynamic", "image", "gradient"
   # If using "image" style, specify an image
   # background_image: "/images/hero-bg.jpg"
 
 featured_posts:
-  title: Featured Content
-  description: Latest insights and discoveries
+  title: Explore My Creative Universe
+  description: From educational songs that make learning fun to thought-provoking fiction and cutting-edge research
   # Posts will be dynamically loaded from the most recent ones
   # You can pin specific posts by adding their slugs here
-  fiction:
-    title: Fiction
-    description: Explore imaginative narratives and speculative fiction
+  kids_corner:
+    title: "🎵 Kids Corner: Wise Songs"
+    description: Educational songs that teach science, math, and life skills through memorable melodies
+    display_count: 4
+    pinned:
+      - musings/growing_corner/wise_songs/busy-buzzy-bees
+      - musings/growing_corner/wise_songs/water_cycle_four_stages
+      - musings/growing_corner/wise_songs/five_whys
+      - musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/scientific_method
+  
+  cerebral_songs:
+    title: "🧠 Cerebral Songs"
+    description: Intellectually demanding music that tackles complex topics in science, technology, and philosophy
     display_count: 3
     pinned:
-      - fiction/story-one
+      - musings/growing_corner/wise_songs/cerebral_songs/cosmic_door
+      - musings/growing_corner/wise_songs/cerebral_songs/flow_type
+      - musings/growing_corner/wise_songs/cerebral_songs/rewrite_the_rules
+  
+  fiction:
+    title: "📚 Fiction & Stories"
+    description: Speculative fiction exploring future possibilities and human experiences
+    display_count: 3
+    pinned:
+      - fiction/in_the_beginning
       # Add more pinned fiction posts as needed
   
-  musings:
-    title: Musings
-    description: Thoughts on technology, society, and the future
-    display_count: 3
-    pinned:
-      - musings/growing_corner/wise_songs/five_whys
-      # Add more pinned musings as needed
-  
   projects:
-    title: Projects
-    description: Technical implementations and open-source contributions
+    title: "🔬 Research & Projects"
+    description: Technical implementations, research findings, and innovative solutions
     display_count: 3
     pinned:
-      # Add pinned project posts as needed
+      - projects/bottlenecks-institute
+      # Add more pinned project posts as needed
 
 features:
-  title: What I do
-  description: Important focus areas for the future
+  title: How I Transform Complex Ideas Into Accessible Learning
+  description: Bridging the gap between advanced concepts and human understanding through innovative approaches
   items:
-    - title: Biotech Research & Innovation
-      description: Developing novel technologies and solutions for the future of biology 
+    - title: Educational Music Creation
+      description: Crafting songs that teach everything from cellular biology to quantum physics, making complex topics memorable and fun
       icon: lightbulb
-    - title: AI & Machine Learning
-      description: Researching and implementing Generative and Predictive AI applications
+    - title: Biotech Research & Innovation
+      description: Developing novel technologies and solutions for the future of biology and healthcare
       icon: brain
-    - title: Accurate Understanding 
-      description: Working to understand and clearly explain complex concepts and emerging technologies
+    - title: Science Communication
+      description: Translating cutting-edge research into clear, engaging content that builds real understanding
       icon: pen
-    - title: Fiction Writing
-      description: Creating speculative fiction that explores future possibilities and human experiences
+    - title: Speculative Fiction
+      description: Exploring future possibilities and their implications through imaginative storytelling
       icon: book-open
-    - title: Consulting
-      description: Expert guidance on technology strategy and implementation
+    - title: AI & Technology Strategy
+      description: Expert guidance on implementing artificial intelligence and emerging technologies thoughtfully
       icon: users
-    - title: Education
-      description: Teaching with words and songs to help minds grow quickly.
+    - title: Learning Innovation
+      description: Developing new approaches to education that harness music, story, and technology to accelerate learning
       icon: book
 
 cta:
-  title: Let's Connect
-  description: Interested in collaboration, consulting, or just want to share ideas? Reach out today.
+  title: Ready to Make Learning Unforgettable?
+  description: Whether you need educational content, research collaboration, or innovative solutions - let's create something amazing together.
   button:
-    text: Get in Touch
+    text: Start a Conversation
     link: /contact
 
 content: |
-  Welcome to my digital garden - a space where ideas grow and evolve. Here, you'll find a collection of thoughts, research, and projects at the intersection of technology and human potential.
+  Welcome to a unique intersection of science, music, and storytelling. I believe that the most powerful learning happens when complex ideas are transformed into memorable, engaging experiences.
 
-  I focus on making complex topics accessible while maintaining their depth and nuance. Whether you're here to learn, collaborate, or explore, I hope you'll find something valuable.
+  From teaching quantum physics through song to exploring the future through speculative fiction, I create content that makes the complex accessible and the abstract tangible.
 
-  Feel free to browse through my various sections:
+  **What makes this space special:**
 
-  - **Blog**: In-depth articles on technology, innovation, and research
-  - **Projects**: Hands-on implementations and open-source contributions
-  - **Research**: Academic and practical research findings
-  - **Resources**: Curated learning materials and tools 
+  - **🎵 Educational Songs**: Over 40 original songs teaching everything from cellular biology to critical thinking
+  - **🧠 Cerebral Music**: Intellectually demanding compositions that tackle complex topics in science and philosophy  
+  - **📚 Speculative Fiction**: Stories that explore future possibilities and their implications
+  - **🔬 Research Insights**: Cutting-edge findings in biotech, AI, and human potential
+  - **🚀 Innovation Projects**: Practical implementations that push boundaries 

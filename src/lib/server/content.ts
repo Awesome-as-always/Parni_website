@@ -17,7 +17,13 @@ export interface HomePageContent {
   hero: {
     title: string;
     subtitle: string;
-    cta: {
+    quick_links?: Array<{
+      title: string;
+      description: string;
+      link: string;
+      type: 'music' | 'writing';
+    }>;
+    cta?: {
       text: string;
       link: string;
     };
@@ -27,9 +33,11 @@ export interface HomePageContent {
   featured_posts: {
     title: string;
     description: string;
-    fiction: CategoryConfig;
-    musings: CategoryConfig;
-    projects: CategoryConfig;
+    kids_corner?: CategoryConfig;
+    cerebral_songs?: CategoryConfig;
+    fiction?: CategoryConfig;
+    musings?: CategoryConfig;
+    projects?: CategoryConfig;
   };
   features: {
     title: string;

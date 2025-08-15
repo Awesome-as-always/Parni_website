@@ -9,6 +9,12 @@ import Image from 'next/image';
 interface AnimatedHeroProps {
   title: ReactNode;
   description: string;
+  quick_links?: Array<{
+    title: string;
+    description: string;
+    link: string;
+    type: 'music' | 'writing';
+  }>;
   cta?: {
     text: string;
     link: string;
@@ -26,15 +32,20 @@ const PlasmaField = () => {
     // Store mountRef.current in a variable to avoid cleanup issues
     const mount = mountRef.current;
 
+    // Get container dimensions instead of window dimensions
+    const rect = mount.getBoundingClientRect();
+    const width = rect.width || window.innerWidth;
+    const height = rect.height || window.innerHeight;
+
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ 
       alpha: true,
       antialias: true,
       powerPreference: "high-performance"
     });
     
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(renderer.domElement);
 
@@ -42,7 +53,7 @@ const PlasmaField = () => {
       uniforms: {
         uTime: { value: 0 },
         uMouse: { value: new THREE.Vector2(0.5, 0.5) },
-        uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+        uResolution: { value: new THREE.Vector2(width, height) }
       },
       vertexShader: `
         varying vec2 vUv;
@@ -186,11 +197,15 @@ const PlasmaField = () => {
 
     // Handle resize
     const handleResize = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+      if (!mount) return;
+      const rect = mount.getBoundingClientRect();
+      const newWidth = rect.width || window.innerWidth;
+      const newHeight = rect.height || window.innerHeight;
       
-      renderer.setSize(width, height);
-      plasmaMaterial.uniforms.uResolution.value.set(width, height);
+      renderer.setSize(newWidth, newHeight);
+      plasmaMaterial.uniforms.uResolution.value.set(newWidth, newHeight);
+      camera.aspect = newWidth / newHeight;
+      camera.updateProjectionMatrix();
     };
 
     window.addEventListener('resize', handleResize);
@@ -203,18 +218,28 @@ const PlasmaField = () => {
     };
   }, []);
 
-  return <div ref={mountRef} className="absolute inset-0 w-full h-full" />;
+  return <div ref={mountRef} className="absolute inset-0 w-full h-full overflow-hidden" />;
 };
 
 const AnimatedHero = ({ 
   title, 
   description, 
+  quick_links,
   cta, 
   background_style = 'dynamic',
   background_image 
 }: AnimatedHeroProps) => {
+  
+  // Type indicator styling
+  const getTypeIndicator = (type: 'music' | 'writing') => {
+    const styles = {
+      music: 'bg-purple-600 text-purple-100 border-purple-500',
+      writing: 'bg-blue-600 text-blue-100 border-blue-500'
+    };
+    return styles[type];
+  };
   return (
-    <div className="relative w-full">
+    <div className="relative w-full overflow-hidden">
       {/* Hero Section */}
       <div className="relative h-screen w-full overflow-hidden mt-[-100px] pt-[64px]">
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/40 z-[1]" />
@@ -240,7 +265,7 @@ const AnimatedHero = ({
 
         {/* Hero Content */}
         <div className="absolute inset-0 z-[2] flex items-center justify-center">
-          <div className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center welcome-text">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -248,7 +273,7 @@ const AnimatedHero = ({
                 transition={{ duration: 1, ease: "easeOut" }}
                 className="relative"
               >
-                <div className="text-5xl sm:text-6xl md:text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/80 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/80 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
                   {title}
                 </div>
               </motion.div>
@@ -257,29 +282,40 @@ const AnimatedHero = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-                className="mt-6 text-lg sm:text-xl md:text-2xl text-white/90 font-medium mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
+                className="mt-6 text-base sm:text-lg md:text-xl lg:text-2xl text-white/90 font-medium max-w-4xl mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]"
               >
                 {description}
               </motion.p>
 
-              {cta && (
-                <motion.div 
+              {/* Quick Navigation Links */}
+              {quick_links && quick_links.length > 0 && (
+                <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-                  className="mt-10"
+                  className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto"
                 >
-                  <Link
-                    href={cta.link}
-                    className="group relative inline-flex items-center justify-center px-8 py-3 text-lg font-medium overflow-hidden rounded-full bg-white/10 backdrop-blur-md hover:bg-white/20 transition-all duration-500 border border-white/20 hover:border-white/40 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]"
-                  >
-                    <span className="relative text-white/90 group-hover:text-white flex items-center">
-                      {cta.text}
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                      </svg>
-                    </span>
-                  </Link>
+                  {quick_links.map((link, index) => (
+                    <motion.div
+                      key={link.title}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
+                    >
+                      <Link
+                        href={link.link}
+                        className="group block p-3 sm:p-4 bg-white/90 backdrop-blur-sm rounded-xl border border-white/30 hover:bg-white transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl h-full"
+                      >
+                        <div className="text-center h-full flex flex-col">
+                          <div className="text-lg sm:text-xl mb-2 text-gray-800 font-semibold">{link.title}</div>
+                          <div className="text-gray-600 text-xs sm:text-sm mb-3 flex-grow">{link.description}</div>
+                          <div className={`inline-block px-3 py-1 rounded-full text-xs font-semibold border ${getTypeIndicator(link.type)}`}>
+                            {link.type.toUpperCase()}
+                          </div>
+                        </div>
+                      </Link>
+                    </motion.div>
+                  ))}
                 </motion.div>
               )}
             </div>

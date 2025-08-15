@@ -33,14 +33,7 @@ export default function HomePage({
     <div className={`min-h-screen w-full bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800 ${className}`}>
       {/* Hero Section */}
       <div className="relative w-full overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-100 to-blue-50 dark:from-gray-800 dark:to-gray-900 opacity-90" />
-        </div>
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="relative pt-0 pb-20 lg:pb-28">
-            <CustomHero {...heroProps} />
-          </div>
-        </div>
+        <CustomHero {...heroProps} />
       </div>
 
       {/* Features Section - Only render if CustomFeatures is provided */}

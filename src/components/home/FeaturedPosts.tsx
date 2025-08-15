@@ -11,8 +11,9 @@ interface FeaturedPostsProps {
   title: string;
   description?: string;
   categories: {
+    kids_corner: any;
+    cerebral_songs: any;
     fiction: any;
-    musings: any;
     projects: any;
   };
   posts: Record<string, Post[]>;
@@ -86,12 +87,19 @@ const FeaturedPosts: React.FC<FeaturedPostsProps> = ({
 
     // Default images based on category - use absolute paths
     const defaults = {
+      kids_corner: '/images/default-musings.jpg',
+      cerebral_songs: '/images/default-musings.jpg',
       fiction: '/images/default-fiction.jpg',
-      musings: '/images/default-musings.jpg',
       projects: '/images/default-projects.jpg',
     };
 
     // Try to determine category from slug
+    if (post.slug.includes('wise_songs') && post.slug.includes('cerebral_songs')) {
+      return defaults.cerebral_songs;
+    } else if (post.slug.includes('wise_songs')) {
+      return defaults.kids_corner;
+    }
+    
     for (const cat of Object.keys(defaults)) {
       if (post.slug.startsWith(cat)) {
         return defaults[cat as keyof typeof defaults];
@@ -189,43 +197,69 @@ const FeaturedPosts: React.FC<FeaturedPostsProps> = ({
   );
 };
 
+// Helper function to determine content type from post slug
+const getContentType = (post: Post): 'music' | 'writing' => {
+  if (post.slug.includes('wise_songs') || post.slug.includes('cerebral_songs')) {
+    return 'music';
+  }
+  return 'writing';
+};
+
+// Helper function to get type indicator styling
+const getTypeIndicatorStyle = (type: 'music' | 'writing') => {
+  const styles = {
+    music: 'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-700/50',
+    writing: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700/50'
+  };
+  return styles[type];
+};
+
 // Post Card component
-const PostCard = ({ post, getPostImage }: { post: Post, getPostImage: (post: Post) => string }) => (
-  <Link href={`/${post.slug}`} className="group block h-full">
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow transition-all duration-300 overflow-hidden h-full border border-gray-100 dark:border-gray-700">
-      <div className="relative h-40 overflow-hidden">
-        <SafeImage
-          src={getPostImage(post)}
-          alt={post.metadata.title}
-          width={400}
-          height={250}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60" />
-      </div>
-      <div className="p-3 flex-grow flex flex-col">
-        <h4 className="text-base font-semibold text-gray-900 dark:text-white mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-          {post.metadata.title}
-        </h4>
-        {post.metadata.description && (
-          <p className="text-xs text-gray-600 dark:text-gray-300 mb-2 line-clamp-2">
-            {post.metadata.description}
-          </p>
-        )}
-        <div className="mt-auto flex justify-between items-center">
-          <span className="text-xs text-gray-500 dark:text-gray-400">
-            {post.metadata.date && new Date(post.metadata.date).toLocaleDateString('en-US', {
-              month: 'short',
-              day: 'numeric'
-            })}
-          </span>
-          <span className="text-primary-600 dark:text-primary-400 text-xs font-medium">
-            Read more
-          </span>
+const PostCard = ({ post, getPostImage }: { post: Post, getPostImage: (post: Post) => string }) => {
+  const contentType = getContentType(post);
+  
+  return (
+    <Link href={`/${post.slug}`} className="group block h-full">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow transition-all duration-300 overflow-hidden h-full border border-gray-100 dark:border-gray-700">
+        <div className="relative h-40 overflow-hidden">
+          <SafeImage
+            src={getPostImage(post)}
+            alt={post.metadata.title}
+            width={400}
+            height={250}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60" />
+        </div>
+        <div className="p-3 flex-grow flex flex-col">
+          <h4 className="text-base font-semibold text-gray-900 dark:text-white mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+            {post.metadata.title}
+          </h4>
+          {post.metadata.description && (
+            <p className="text-xs text-gray-600 dark:text-gray-300 mb-2 line-clamp-2">
+              {post.metadata.description}
+            </p>
+          )}
+          <div className="mt-auto space-y-2">
+            <div className={`inline-block px-2 py-1 rounded-full text-xs font-medium border ${getTypeIndicatorStyle(contentType)}`}>
+              {contentType.toUpperCase()}
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
+                {post.metadata.date && new Date(post.metadata.date).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric'
+                })}
+              </span>
+              <span className="text-primary-600 dark:text-primary-400 text-xs font-medium">
+                Read more
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </Link>
-);
+    </Link>
+  );
+};
 
 export default FeaturedPosts; 

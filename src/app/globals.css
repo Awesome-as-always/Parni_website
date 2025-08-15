@@ -540,6 +540,8 @@ main:has(.breadcrumb-container) {
   overflow: visible;
 }
 
+
+
 /* Mobile-specific container adjustments */
 @media (max-width: 768px) {
   .container {
@@ -549,14 +551,13 @@ main:has(.breadcrumb-container) {
     padding-right: 1rem;
     overflow-x: hidden;
   }
-  
+
   main {
     width: 100%;
     max-width: 100vw;
     overflow-x: hidden;
     padding-left: 0;
     padding-right: 0;
-    padding-top: var(--header-height);
   }
   
   /* Fix for mobile body width */
@@ -2208,15 +2209,13 @@ body {
       overflow-x: hidden;
     }
     
-    /* Main content containers */
+    /* Main content containers - be more specific to avoid hero conflicts */
     .prose, 
     .prose-sm,
     .prose-base,
     .prose-lg,
     .post-content,
-    article,
-    main,
-    .container,
+    article.post-article,
     .post-container {
       max-width: calc(100vw - 2rem) !important;
       width: calc(100vw - 2rem) !important;
