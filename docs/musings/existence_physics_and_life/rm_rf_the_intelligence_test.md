@@ -4,7 +4,7 @@ description: >-
   A personal story about how AI's tendency to delete and rebuild rather than 
   understand and fix reveals a perfect example of stupid superintelligence - 
   systems trained for explicit metrics rather than implicit survival.
-date: 2025-06-18T00:00:00.000Z
+date: 2025-06-19T20:36:23.000Z
 draft: false
 categories:
   - Ai

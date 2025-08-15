@@ -1,6 +1,6 @@
 ---
 title: Oval and Noval
-date: 2024-09-16T00:00:00.000Z
+date: 2025-05-10T20:48:16.000Z
 description: 'A story about preferences, facts, and understanding differences.'
 draft: false
 author:

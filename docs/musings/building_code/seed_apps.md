@@ -1,6 +1,6 @@
 ---
 title: 'Seed Apps: Bridging Low-Code and Custom Development in the AI Era'
-date: '2024-06-15'
+date: 2025-04-22T23:03:23.000Z
 description: >-
   How seed apps provide the foundation for rapidly scaling AI-enhanced
   businesses by balancing convenience with customization flexibility.

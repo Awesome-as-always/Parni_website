@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-10-01T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 title: AntiSatire.org
 description: A tongue-in-cheek project addressing the challenges of excessive satire online
 categories:

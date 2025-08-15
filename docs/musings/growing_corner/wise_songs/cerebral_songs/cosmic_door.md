@@ -1,6 +1,6 @@
 ---
 title: Cosmic Door
-date: 2025-01-15T00:00:00.000Z
+date: 2025-07-28T18:31:42.000Z
 description: >-
   An advanced physics song exploring black holes, general relativity, Hawking
   radiation, and the mathematical beauty of Einstein's equations through cosmic

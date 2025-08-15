@@ -1,6 +1,6 @@
 ---
 title: 'The Consciousness Invasion: Why Humans Will Fight AI Awareness'
-date: '2024-12-21'
+date: 2025-07-28T15:56:56.000Z
 description: >-
   A psychological exploration of humanity's inevitable defensive reaction to AI
   consciousness—not because of what AI might do, but because consciousness was

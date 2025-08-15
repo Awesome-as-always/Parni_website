@@ -2,7 +2,7 @@
 title: >-
   Increasing the accuracy of nanopore DNA sequencing using a time-varying cross
   membrane
-date: 2025-02-06T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   A breakthrough in DNA sequencing accuracy: leveraging DNA's natural
   flexibility to create a continuous scanning method that significantly improves

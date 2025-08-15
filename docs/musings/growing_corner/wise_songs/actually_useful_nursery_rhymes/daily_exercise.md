@@ -1,6 +1,6 @@
 ---
 title: Daily Exercise
-date: '2023-09-15'
+date: 2025-04-15T02:14:16.000Z
 description: >-
   A modern take on the classic nursery rhyme that emphasizes the importance of
   daily physical activity for children's health and wellbeing.

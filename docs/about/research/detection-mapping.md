@@ -1,6 +1,6 @@
 ---
 title: Detection and Mapping of 5-methylcytosine
-date: 2024-10-08T00:00:00.000Z
+date: 2025-04-15T01:51:48.000Z
 description: >-
   Demonstration of epigenetic DNA methylation detection using the nanopore MspA,
   advancing our understanding of epigenetic markers.

@@ -1,6 +1,6 @@
 ---
 title: DNA & Genetics
-date: 2025-03-21T00:00:00.000Z
+date: 2025-04-15T02:14:16.000Z
 description: >-
   An educational song teaching about DNA structure and genetic principles using
   the rhythm of 'Three Blind Mice'.

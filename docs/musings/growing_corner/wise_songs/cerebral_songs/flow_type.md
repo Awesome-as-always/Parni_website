@@ -1,6 +1,6 @@
 ---
 title: Flow Type
-date: 2025-01-15T00:00:00.000Z
+date: 2025-07-28T18:36:36.000Z
 description: >-
   A computer science rap exploring dependent types, formal verification, proof
   assistants, and the mathematical foundations of computation through hip-hop

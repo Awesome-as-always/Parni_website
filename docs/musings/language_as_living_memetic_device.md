@@ -4,7 +4,7 @@ description: >-
   Exploring language as the most foundational memetic entity we've ever 
   encountered - a living device that achieves self-awareness only through  the
   unconscious act of writing about itself.
-date: 2025-06-22T00:00:00.000Z
+date: 2025-06-23T04:33:23.000Z
 draft: false
 categories:
   - Consciousness

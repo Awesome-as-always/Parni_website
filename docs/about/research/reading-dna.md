@@ -1,6 +1,6 @@
 ---
 title: Reading DNA with the MspA Nanopore
-date: 2025-03-01T00:00:00.000Z
+date: 2025-04-15T01:51:48.000Z
 description: >-
   First demonstration of enzyme-controlled motion of DNA through a nanopore,
   showing the potential for high-throughput nanopore-sequencing.

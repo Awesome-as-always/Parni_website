@@ -1,6 +1,6 @@
 ---
 title: 'Entropy, Durability, and Complexity'
-date: 2024-11-12T00:00:00.000Z
+date: 2025-03-27T21:26:46.000Z
 description: >-
   Exploring the relationship between complexity, durability, and entropy - why
   complex systems are more fragile and require more energy to maintain.

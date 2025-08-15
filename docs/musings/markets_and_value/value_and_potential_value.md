@@ -1,6 +1,6 @@
 ---
 title: 'Value and Potential Value: The first principles of existance'
-date: 2023-11-15T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   Exploring the fundamental connection between physics and human values through
   the lens of persistence and existence.

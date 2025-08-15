@@ -1,6 +1,6 @@
 ---
 title: Cerebral Songs
-date: 2025-01-15T00:00:00.000Z
+date: 2025-08-15T18:03:32.000Z
 description: >-
   A collection of intellectually demanding songs that tackle complex topics
   across science, technology, philosophy, and social justice through thoughtful

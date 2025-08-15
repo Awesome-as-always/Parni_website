@@ -1,6 +1,6 @@
 ---
 title: Research
-date: 2024-10-04T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   My journey in scientific research has centered around Nanopore DNA sequencing
   technology, contributing to fundamental developments in this 'DNA-scanner'

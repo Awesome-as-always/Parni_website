@@ -1,6 +1,6 @@
 ---
 title: 'Building Survival: How Code Exists'
-date: '2024-12-21'
+date: 2025-07-28T15:56:56.000Z
 description: >-
   A dramatic tale of survival in the digital ecosystem, where build packaging
   entities must adapt, evolve, and fight for their existence against

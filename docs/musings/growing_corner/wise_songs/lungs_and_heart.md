@@ -1,6 +1,6 @@
 ---
 title: Lungs and Heart
-date: 2025-01-28T00:00:00.000Z
+date: 2025-08-14T17:29:52.000Z
 description: >-
   An educational song about the respiratory and circulatory systems working
   together, teaching children how oxygen travels through the body and how the

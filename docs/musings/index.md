@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-08-16T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 title: Musings
 description: Musings section
 categories:

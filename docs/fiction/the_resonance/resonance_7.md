@@ -1,6 +1,6 @@
 ---
 title: Resonance 7
-date: 2025-03-15T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   Humanity stands at the edge between extinction and transcendence. A visit with
   Resonant Entity R-7, to get a first-hand account of its different form of

@@ -4,7 +4,7 @@ description: >-
   What happens when our ideas, solutions, and creations never reach others?
   Exploring the hidden cost of keeping our light under a bushel in today's
   world.
-date: 2025-01-22T00:00:00.000Z
+date: 2025-03-24T19:43:58.000Z
 draft: false
 categories:
   - Creation

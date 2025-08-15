@@ -1,6 +1,6 @@
 ---
 title: Super Control
-date: 2024-10-22T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   A cautionary tale about the consolidation of power through technological
   dominance and artificial intelligence.

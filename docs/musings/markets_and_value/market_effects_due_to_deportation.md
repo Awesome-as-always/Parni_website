@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-01-28T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 title: Market Effects Due to Deportation
 description: Market effects due to deportation
 categories:

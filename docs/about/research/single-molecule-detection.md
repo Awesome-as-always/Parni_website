@@ -1,6 +1,6 @@
 ---
 title: Single Molecule DNA detection with an engineered MspA protein nanopore
-date: 2024-10-03T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   We engineered the nanopore MspA and demonstrated that this enables DNA to move
   through it

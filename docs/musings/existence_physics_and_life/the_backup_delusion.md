@@ -6,7 +6,7 @@ description: >-
   backup. But real-world consequences - broken trust, lost time,  damaged
   relationships - are permanent. This fundamental misunderstanding drives 
   destructive behavior across all AI applications.
-date: 2025-07-08T01:00:00.000Z
+date: 2025-06-29T06:19:19.000Z
 draft: false
 categories:
   - Ai

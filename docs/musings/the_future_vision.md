@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-06-24T00:00:00.000Z
+date: 2025-06-16T18:46:27.000Z
 title: >-
   The Future Vision: When Tomorrow's Possibility Makes Yesterday's Problems
   Irrelevant

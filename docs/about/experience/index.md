@@ -1,6 +1,6 @@
 ---
 title: Professional Experience
-date: 2012-01-12T21:41:16.169Z
+date: 2025-04-15T01:51:48.000Z
 description: >-
   From pioneering nanopore sequencing to leading AI initiatives at Roche and
   founding Make Truth Matter Again, my career spans technology innovation,

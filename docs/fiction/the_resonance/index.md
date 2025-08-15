@@ -1,7 +1,7 @@
 ---
 draft: false
 title: The Resonance
-date: 2025-04-25T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   'The Resonance' are a speculative form of life based on plasma-based. Evolving
   from the collaboration between humanity and artificial superintelligence,

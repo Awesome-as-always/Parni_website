@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-07-01T00:00:00.000Z
+date: 2025-08-01T18:53:19.000Z
 title: Bottlenecks Institute
 description: >-
   A research organization dedicated to problem selection & prioritization across

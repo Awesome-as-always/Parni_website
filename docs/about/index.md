@@ -1,6 +1,6 @@
 ---
 title: About Ian
-date: 2024-12-26T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: 'About Ian - Gen AI engineer, Physics PhD, and innovator'
 draft: false
 contentType: article

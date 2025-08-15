@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-12-30T00:00:00.000Z
+date: 2025-06-29T06:19:19.000Z
 title: >-
   The Power of Forgiveness: Why Jesus Was Right About Building the Future
   Together

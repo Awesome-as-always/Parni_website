@@ -1,6 +1,6 @@
 ---
 title: No No No
-date: 2024-07-22T00:00:00.000Z
+date: 2025-05-10T20:48:16.000Z
 description: >-
   A song about Mr. Nagoo, a kid who always says no-until he learns the joy of
   saying yes.

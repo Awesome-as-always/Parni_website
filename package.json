@@ -40,7 +40,10 @@
     "images:generate-to": "node src/utils/imageGeneration.js prompt",
     "links:check": "node scripts/link-checker.js",
     "links:check:internal": "node scripts/link-checker.js --skip-external",
-    "links:check:external": "node scripts/link-checker.js"
+    "links:check:external": "node scripts/link-checker.js",
+    "dates:check": "node scripts/fix-frontmatter-dates.js --check-only",
+    "dates:fix": "node scripts/fix-frontmatter-dates.js",
+    "dates:fix:dry": "node scripts/fix-frontmatter-dates.js --dry-run --verbose"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",

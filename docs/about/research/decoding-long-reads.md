@@ -1,6 +1,6 @@
 ---
 title: Decoding Long Nanopore Sequencing Reads
-date: 2025-03-19T00:00:00.000Z
+date: 2025-04-15T01:51:48.000Z
 description: >-
   First demonstration of multi-kilobase reads of genomic DNA using the MspA
   nanopore, advancing long-read sequencing capabilities.

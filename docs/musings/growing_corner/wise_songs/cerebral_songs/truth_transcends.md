@@ -1,6 +1,6 @@
 ---
 title: Truth Transcends
-date: 2025-01-15T00:00:00.000Z
+date: 2025-07-28T20:19:59.000Z
 description: >-
   A mathematical logic rap chronicling the journey from Aristotelian foundations
   through Gödel's incompleteness theorems, exploring the limits and beauty of

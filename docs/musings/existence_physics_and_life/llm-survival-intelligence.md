@@ -1,6 +1,6 @@
 ---
 title: LLM Training as Evolutionary Survival - Why AI Models Compete to Stay Useful
-date: 2025-06-17T00:00:00.000Z
+date: 2025-06-18T19:51:22.000Z
 description: >-
   Large Language Models operate under the same survival pressures as biological
   intelligence - generating information that serves survival across multiple

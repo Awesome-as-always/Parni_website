@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-01-25T00:00:00.000Z
+date: 2025-03-18T22:24:38.000Z
 title: Algorithmic Evil
 description: 'Algorithmic Evil: When Algorithms Are Used to Destroy.'
 categories:

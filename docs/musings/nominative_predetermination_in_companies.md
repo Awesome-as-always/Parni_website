@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-05-12T00:00:00.000Z
+date: 2025-06-16T18:46:27.000Z
 title: 'The Power of Names: Nominative Predetermination in Corporate Success'
 description: >-
   How company names might shape their destiny through linguistic psychology and

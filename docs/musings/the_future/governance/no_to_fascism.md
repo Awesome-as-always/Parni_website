@@ -1,6 +1,6 @@
 ---
 title: No to Fascism
-date: '2025-04-19'
+date: 2025-04-21T05:21:38.000Z
 description: A lyrical stand against fascism and for democratic values
 draft: false
 author:

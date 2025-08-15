@@ -1,6 +1,6 @@
 ---
 title: 'Assembly vs Growth: The Fundamental Divide Between Robots and Life'
-date: 2024-12-31T00:00:00.000Z
+date: 2025-07-28T15:56:56.000Z
 description: >-
   How robotic assembly and biological growth represent fundamentally different
   approaches to building complex systems - from discrete values to adaptive

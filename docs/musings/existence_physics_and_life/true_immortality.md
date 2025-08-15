@@ -1,6 +1,6 @@
 ---
 title: True Immortality
-date: 2025-02-08T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: 'True Immortality: The Eternal Battle Against the Inevitable.'
 contentType: article
 draft: true

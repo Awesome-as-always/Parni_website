@@ -1,6 +1,6 @@
 ---
 title: How Genetics Works for Me
-date: 2025-01-15T00:00:00.000Z
+date: 2025-07-28T17:56:27.000Z
 description: >-
   A cheerful educational song that teaches children about genetics, genotypes,
   phenotypes, and inheritance using catchy lyrics and memorable concepts.

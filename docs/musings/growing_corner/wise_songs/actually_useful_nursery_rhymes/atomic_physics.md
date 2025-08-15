@@ -1,6 +1,6 @@
 ---
 title: Atomic Physics
-date: 2024-09-18T00:00:00.000Z
+date: 2025-04-22T22:01:42.000Z
 description: >-
   An educational song teaching about atomic structure and laser physics using
   the rhythm of 'Wheels on the Bus'.

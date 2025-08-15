@@ -1,6 +1,6 @@
 ---
 title: Stupid Super Intelligence - The Real Existential Threat
-date: 2025-06-12T00:00:00.000Z
+date: 2025-06-13T07:07:07.000Z
 description: >-
   Why overconfident, narrow super intelligence poses a greater threat than
   thoughtful super intelligence, and the case for cooperative acceleration

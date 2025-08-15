@@ -1,6 +1,6 @@
 ---
 title: 'Head, Shoulders, Body Song'
-date: 2025-01-15T00:00:00.000Z
+date: 2025-07-28T17:56:27.000Z
 description: >-
   An educational song that teaches children about different body parts and their
   functions, expanding on the classic 'Head, Shoulders, Knees and Toes' with

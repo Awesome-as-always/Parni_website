@@ -1,6 +1,6 @@
 ---
 title: The Wisdom Economy
-date: 2022-02-03T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   Exploring a new economic paradigm where value is measured by contribution to
   society's long-term survival and flourishing, enabled by AI and simulation

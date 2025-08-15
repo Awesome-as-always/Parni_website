@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-01-24T00:00:00.000Z
+date: 2025-08-14T18:25:05.000Z
 title: The Code Dependency Trap
 description: >-
   How AI coding agents create perverse incentives for imperfect solutions,

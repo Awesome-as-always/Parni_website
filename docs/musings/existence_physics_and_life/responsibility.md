@@ -3,7 +3,7 @@ title: 'Responsibility is Causality: Beyond Risk to Relationships and Reactions'
 description: >-
   An exploration of how we assign responsibility in different contexts and what
   that reveals about our understanding of agency, choice, and moral culpability.
-date: 2025-02-15T00:00:00.000Z
+date: 2025-05-13T15:04:32.000Z
 draft: false
 categories:
   - Decision making

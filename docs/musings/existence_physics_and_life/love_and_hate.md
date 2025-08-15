@@ -1,6 +1,6 @@
 ---
 title: 'Love Creates Hate, and Hate Creates Love: The Paradox of Connection'
-date: 2024-10-25
+date: 2025-03-16T23:18:15.000Z
 description: >-
   An exploration of how love and hate function as interconnected forces shaping
   human relationships, examining their dual nature across multiple dimensions of

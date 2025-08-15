@@ -1,6 +1,6 @@
 ---
 title: Subangstrom Measurements of Enzyme Function
-date: 2024-12-28T00:00:00.000Z
+date: 2025-04-15T01:51:48.000Z
 description: >-
   Using the exquisite sub-angstrom precision of the MspA nanopore to directly
   measure sub-catalysis reaction steps for the Hel-308 helicase.

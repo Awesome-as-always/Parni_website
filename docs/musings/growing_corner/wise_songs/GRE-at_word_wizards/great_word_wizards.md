@@ -1,6 +1,6 @@
 ---
 title: Verbose Pensive Jubilant Tenacious Sagacious Gregarious
-date: 2024-11-14T00:00:00.000Z
+date: 2025-05-13T15:04:32.000Z
 description: A song to help you learn and remember advanced GRE vocabulary words.
 draft: false
 author:

@@ -1,6 +1,6 @@
 ---
 title: Much Better
-date: 2025-01-28T00:00:00.000Z
+date: 2025-08-14T17:41:22.000Z
 description: >-
   An educational song about learning from mistakes, resilience, and growth
   mindset, teaching children that failure is a stepping stone to success and

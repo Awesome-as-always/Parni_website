@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2020-01-01T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 title: The Honest Majority
 description: >-
   An initiative encouraging thoughtful and effective honesty beyond zero-sum

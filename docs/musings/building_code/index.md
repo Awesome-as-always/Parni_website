@@ -1,6 +1,6 @@
 ---
 title: 'Building Code: Modern Software Development Approaches'
-date: '2024-06-20'
+date: 2025-04-22T23:03:23.000Z
 description: >-
   Comprehensive guide to modern software development approaches, from AI-powered
   seed apps to developer productivity automation. Learn efficient strategies for

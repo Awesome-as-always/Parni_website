@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-12-14T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 title: Extremists Are Always Wrong
 description: Why that statement sounds paradoxical and how to resolve it
 categories:

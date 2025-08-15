@@ -1,6 +1,6 @@
 ---
 title: 'Information, Entropy, and Existence'
-date: 2024-06-12T00:00:00.000Z
+date: 2025-05-13T15:04:32.000Z
 description: >-
   Exploring the intersection of artificial intelligence, physics, and
   information theory through the lens of recursive systems and entropy.

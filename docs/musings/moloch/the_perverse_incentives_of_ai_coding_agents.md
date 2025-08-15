@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-01-24T00:00:00.000Z
+date: 2025-08-14T18:25:05.000Z
 title: The Perverse Incentives of AI Coding Agents
 description: >-
   How AI coding systems are rewarded for usage rather than results, creating

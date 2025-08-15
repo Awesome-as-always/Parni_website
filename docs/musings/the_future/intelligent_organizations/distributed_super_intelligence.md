@@ -1,6 +1,6 @@
 ---
 title: Distributed Super Intelligence
-date: 2024-07-18T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 draft: false
 authors:
   - ianderrington

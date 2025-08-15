@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2024-10-18T00:00:00.000Z
+date: 2025-03-18T22:24:38.000Z
 title: The Age of Moloch
 description: Exploring the concept of Moloch and its implications for our future.
 categories:

@@ -1,6 +1,6 @@
 ---
 title: Principal Data Scientist at Roche
-date: 2016-06-17T00:00:00.000Z
+date: 2025-04-15T01:51:48.000Z
 description: >-
   Leading AI/ML initiatives across Roche divisions while developing
   next-generation DNA sequencing technology and pioneering GenAI adoption.

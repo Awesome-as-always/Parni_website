@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-01-24T00:00:00.000Z
+date: 2025-08-14T23:23:54.000Z
 title: The Frequency Bias Effect
 description: >-
   How presenting the same idea through many different materials and formats

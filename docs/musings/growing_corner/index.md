@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2024-11-20T00:00:00.000Z
+date: 2025-03-24T19:43:58.000Z
 title: Growing Corner
 description: Ideas and observations about working with and raising the future
 categories:

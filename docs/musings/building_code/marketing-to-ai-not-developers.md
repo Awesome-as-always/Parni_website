@@ -5,7 +5,7 @@ title: >-
 subheader: >-
   Why traditional developer marketing is dead and how to optimize for AI
   consumption
-date: 2025-01-24T00:00:00.000Z
+date: 2025-06-18T19:51:22.000Z
 description: >-
   Developers are increasingly using AI tools to make technical decisions. This
   means marketing should target AI systems with simple, structured information

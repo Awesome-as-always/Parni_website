@@ -1,6 +1,6 @@
 ---
 title: GRE-at Word Wizards
-date: 2024-07-03T00:00:00.000Z
+date: 2025-05-13T15:04:32.000Z
 description: A collection of fun songs to help you learn and remember GRE vocabulary words.
 draft: false
 author:

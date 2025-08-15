@@ -1,6 +1,6 @@
 ---
 title: Daily Entropy
-date: 2025-06-03T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   Entropy is a fundamental force that drives everything towards increasing
   disorder. Only energy keeps it in check. Thats why you're always trying to

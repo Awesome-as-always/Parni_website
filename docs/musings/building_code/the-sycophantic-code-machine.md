@@ -1,6 +1,6 @@
 ---
 title: 'The Sycophantic Code Machine: When Dopamine Hijacks Development'
-date: '2024-12-21'
+date: 2025-07-28T15:56:56.000Z
 description: >-
   A dark exploration of how gamified coding platforms and AI assistants have
   evolved into dopamine-dispensing parasites that praise mediocrity while

@@ -1,6 +1,6 @@
 ---
 title: Problem Solving
-date: 2024-12-04T00:00:00.000Z
+date: 2025-04-15T02:14:16.000Z
 description: >-
   An educational song teaching about problem-solving strategies, persistence,
   and critical thinking using the rhythm of 'Itsy Bitsy Spider'.

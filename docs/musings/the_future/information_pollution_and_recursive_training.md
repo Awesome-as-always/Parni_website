@@ -1,6 +1,6 @@
 ---
 title: Information Pollution
-date: 2024-06-27T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: >-
   An exploration of how recursive AI training can lead to model collapse,
   explained through the lens of thermodynamics and information physics.

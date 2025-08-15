@@ -1,6 +1,6 @@
 ---
 title: Other Interests
-date: 2025-05-06T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 description: Creative pursuits including sci-fi writing and AI-art
 draft: false
 contentType: article

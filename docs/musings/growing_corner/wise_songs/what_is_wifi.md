@@ -1,6 +1,6 @@
 ---
 title: What Is WiFi?
-date: 2024-08-09T00:00:00.000Z
+date: 2025-04-15T22:01:46.000Z
 description: >-
   A children's song explaining the invisible magic of WiFi and how it connects
   us to the internet and each other

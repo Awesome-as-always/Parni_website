@@ -1,6 +1,6 @@
 ---
 draft: true
-date: 2025-01-18T00:00:00.000Z
+date: 2025-03-18T22:24:38.000Z
 title: Molochian AI Endgame
 description: 'How Molochian AI wins: The Endgame.'
 categories:

@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-01-10T00:00:00.000Z
+date: 2025-06-29T06:19:19.000Z
 title: We Are Prompting Ourselves (And the Next Intelligence)
 description: >-
   Online posts are microprompts guiding our generation's future. They shape what

@@ -1,7 +1,7 @@
 ---
 title: 'Stop wasting your fingers, and your time'
 subheader: Tools to master terminal efficiency.
-date: 2025-04-18T00:00:00.000Z
+date: 2025-06-10T03:39:11.000Z
 description: >-
   The definitive guide to terminal mastery for developers still bound to
   keyboards. Learn essential aliases and shortcuts that save 9+ hours annually -

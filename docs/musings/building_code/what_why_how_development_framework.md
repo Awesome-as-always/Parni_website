@@ -1,6 +1,6 @@
 ---
 title: 'The What/Why/How Framework: Rethinking Software Development Hierarchy'
-date: 2025-03-17T00:00:00.000Z
+date: 2025-06-16T18:46:27.000Z
 description: >-
   A fundamental framework for understanding software development: Requirements
   are what, Results provide why, Code is how. Why this hierarchy matters for

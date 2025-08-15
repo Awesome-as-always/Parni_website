@@ -1,6 +1,6 @@
 ---
 title: Mr. Nagoo
-date: 2025-01-15T00:00:00.000Z
+date: 2025-05-10T20:48:16.000Z
 description: >-
   Mr. Nagoo is an archetype of a kid who always says no-until he learns the joy
   of saying yes.

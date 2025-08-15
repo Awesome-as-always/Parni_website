@@ -1,6 +1,6 @@
 ---
 title: Simple Machines
-date: 2024-08-19T00:00:00.000Z
+date: 2025-05-18T21:20:32.000Z
 description: >-
   An educational song teaching about simple machines and mechanical advantage
   using the rhythm of 'Wheels on the Bus'.

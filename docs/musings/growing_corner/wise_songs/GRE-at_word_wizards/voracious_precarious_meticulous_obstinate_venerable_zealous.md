@@ -1,6 +1,6 @@
 ---
 title: Voracious Precarious Meticulous Obstinate Venerable Zealous
-date: 2024-08-02T00:00:00.000Z
+date: 2025-05-13T15:04:32.000Z
 description: >-
   A song to help you learn and remember advanced GRE vocabulary words through
   rhythm and rhyme.

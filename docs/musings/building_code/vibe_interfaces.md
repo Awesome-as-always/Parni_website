@@ -1,7 +1,7 @@
 ---
 title: 'Vibe Interfaces: Programming Through Pure Expression'
 subheader: 'When words, songs, movement, and emotion become the language of code'
-date: 2024-11-15T00:00:00.000Z
+date: 2025-06-13T07:07:07.000Z
 description: >-
   See the new world of vibe interfaces where programming goes beyond keyboards
   through voice, music, gesture, emotion, and pure human expression. Learn how

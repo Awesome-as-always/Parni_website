@@ -164,7 +164,23 @@ async function runPreCommitChecks() {
     // Lint script not available, skip
   }
   
-  // 6. Link check (check for broken links in markdown files)
+  // 6. Date check (check for frontmatter dates that don't match git history)
+  log(`\n📅 Running Date Checker...`, 'blue');
+  try {
+    const dateCheckResult = runCommand('node scripts/fix-frontmatter-dates.js --check-only', 'Checking frontmatter dates', false);
+    if (!dateCheckResult.success) {
+      log(`⚠️  Found frontmatter dates that don't match git commit history.`, 'yellow');
+      log(`   Run 'npm run dates:fix' to automatically fix them.`, 'cyan');
+      log(`   Run 'npm run dates:fix:dry' to see what would be changed.`, 'cyan');
+      // Don't fail the build for date issues, just warn
+    } else {
+      log(`✅ All frontmatter dates match git history!`, 'green');
+    }
+  } catch (error) {
+    log(`⚠️  Date checker not available, skipping...`, 'yellow');
+  }
+
+  // 7. Link check (check for broken links in markdown files)
   log(`\n🔗 Running Link Checker...`, 'blue');
   try {
     // Run link checker with internal links only for pre-commit (skip external to avoid timeouts)
@@ -180,10 +196,10 @@ async function runPreCommitChecks() {
     log(`⚠️  Link checker not available, skipping...`, 'yellow');
   }
 
-  // 7. Build check
+  // 8. Build check
   const buildResult = runCommand('npm run build', 'Building project', true);
   
-  // 8. Type check (if available)
+  // 9. Type check (if available)
   try {
     const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
     if (packageJson.scripts['type-check']) {

@@ -1,6 +1,6 @@
 ---
 title: 'AI Customizability: The New Essential Feature for Technology Selection'
-date: 2024-12-17T00:00:00.000Z
+date: 2025-04-22T23:03:23.000Z
 description: >-
   Why the ability to customize and integrate AI capabilities should be a primary
   consideration when selecting development platforms, frameworks, and tools.

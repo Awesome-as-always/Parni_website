@@ -4,7 +4,7 @@ description: >-
   A catchy song to help remember these challenging GRE vocabulary words through
   rhythm and rhyme
 author: Lincoln Derrington
-date: '2024-03-27'
+date: 2025-05-13T15:04:32.000Z
 tags:
   - Education
   - Gre

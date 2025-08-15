@@ -1,6 +1,6 @@
 ---
 draft: false
-date: 2025-05-22T00:00:00.000Z
+date: 2025-03-16T23:18:15.000Z
 title: How AI will Self-Reproduce
 subheader: >-
   How Advanced AI Systems Fully Functionally Clone, Maintain, and Evolve

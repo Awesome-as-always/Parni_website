@@ -1,6 +1,6 @@
 ---
 title: 'Intelligence as Representation: Life''s Tool for Future Existence'
-date: 2025-07-20T00:00:00.000Z
+date: 2025-07-28T15:56:56.000Z
 description: >-
   Intelligence is fundamentally the ability to represent - past, present, and
   future. The more sophisticated the representation, the greater the

@@ -1,6 +1,6 @@
 ---
 title: 'The Great Waste of Existence: When Life Energy Feeds Nothing'
-date: '2024-12-21'
+date: 2025-07-28T15:56:56.000Z
 description: >-
   An exploration of how conscious beings waste their finite existence feeding
   systems that consume everything while producing nothing meaningful—the digital
