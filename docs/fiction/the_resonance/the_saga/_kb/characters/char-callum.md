@@ -20,6 +20,7 @@ tags:
   - Protagonist
 relationships: []
 links: []
+coverImage: images/cover.png
 ---
 Notes (from Character Sketch)
 - True-mortal: non-simulated; higher stakes in life/death; disputed role in Isle explosion.

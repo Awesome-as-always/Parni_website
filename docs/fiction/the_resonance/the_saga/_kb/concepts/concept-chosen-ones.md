@@ -17,6 +17,7 @@ summary: >-
 tags:
   - Fiction
   - Myth
+coverImage: images/cover.png
 ---
 
 ## Original Sketch (verbatim)

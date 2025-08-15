@@ -2,15 +2,16 @@
 type: event
 draft: true
 id: evt-outline-ch-01-upper-sanctum
-title: "Upper Sanctum: Callum’s version of history; explosion of the Isle"
+title: 'Upper Sanctum: Callum’s version of history; explosion of the Isle'
 timelineId: main
 stage: front
 category: story
-eraId:
+eraId: null
 arcIds: []
-chapter: "1"
+chapter: '1'
 time: {}
-participants: [char-callum]
+participants:
+  - char-callum
 location: place-the-isle
 significance: high
 provenance:
@@ -19,6 +20,7 @@ provenance:
     anchor: chapter-1-upper-sanctum
 ratings:
   canonStatus: draft
+coverImage: images/cover.png
 ---
 
 

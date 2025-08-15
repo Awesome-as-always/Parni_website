@@ -37,7 +37,10 @@
     "media:setup": "ts-node media/scripts/create-bucket.ts",
     "images:audit": "tsx src/utils/imageGeneration.ts audit",
     "images:generate": "node src/utils/imageGeneration.js prompt",
-    "images:generate-to": "node src/utils/imageGeneration.js prompt"
+    "images:generate-to": "node src/utils/imageGeneration.js prompt",
+    "links:check": "node scripts/link-checker.js",
+    "links:check:internal": "node scripts/link-checker.js --skip-external",
+    "links:check:external": "node scripts/link-checker.js"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",

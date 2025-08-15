@@ -2,15 +2,16 @@
 type: event
 draft: true
 id: evt-outline-ch-02-dancepar
-title: "Dancepar: Chiana does dancepar with a copy of herself"
+title: 'Dancepar: Chiana does dancepar with a copy of herself'
 timelineId: main
 stage: front
 category: story
-eraId:
+eraId: null
 arcIds: []
-chapter: "2"
+chapter: '2'
 time: {}
-participants: [char-chiana]
+participants:
+  - char-chiana
 location: place-the-isle
 significance: medium
 provenance:
@@ -19,6 +20,7 @@ provenance:
     anchor: chapter-2-dancepar
 ratings:
   canonStatus: draft
+coverImage: images/cover.png
 ---
 
 

@@ -1,6 +1,7 @@
 ---
-title: "Curation Checklist"
+title: Curation Checklist
 draft: true
+coverImage: images/cover.png
 ---
 
 ## Curation Checklist

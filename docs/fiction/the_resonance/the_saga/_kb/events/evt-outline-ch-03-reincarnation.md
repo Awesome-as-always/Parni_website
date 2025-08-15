@@ -2,16 +2,17 @@
 type: event
 draft: true
 id: evt-outline-ch-03-reincarnation
-title: "Reincarnation: Refactoring of Dioro’s workmate"
+title: 'Reincarnation: Refactoring of Dioro’s workmate'
 timelineId: main
 stage: front
 category: story
-eraId:
+eraId: null
 arcIds: []
-chapter: "3"
+chapter: '3'
 time: {}
-participants: [char-dioro]
-location:
+participants:
+  - char-dioro
+location: null
 significance: medium
 provenance:
   source:
@@ -19,6 +20,7 @@ provenance:
     anchor: chapter-3-reincarnation
 ratings:
   canonStatus: draft
+coverImage: images/cover.png
 ---
 
 

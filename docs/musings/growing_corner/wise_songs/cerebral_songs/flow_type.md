@@ -8,7 +8,7 @@ description: >-
 draft: false
 contentType: song
 categories:
-  - Advanced learning
+  - Cerebral music
   - Computer science
   - Education
   - Mathematics

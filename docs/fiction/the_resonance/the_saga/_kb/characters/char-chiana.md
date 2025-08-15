@@ -20,6 +20,7 @@ tags:
   - Protagonist
 relationships: []
 links: []
+coverImage: images/cover.png
 ---
 Notes (from Character Sketch)
 - Motivation: frustrated with laws; torn between helping Ararat and Callum.

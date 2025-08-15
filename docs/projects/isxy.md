@@ -47,6 +47,6 @@ The project is built using:
 
 ## Get Involved
 
-If you're interested in contributing to this project or would like to see the current implementation, please [contact me](../contact.md). I'm actively seeking collaborators with expertise in web development, UX design, and information science.
+If you're interested in contributing to this project or would like to see the current implementation, please [contact me](../contact/index.md). I'm actively seeking collaborators with expertise in web development, UX design, and information science.
 
 Visit [IsXY!?](https://www.isxy.info) to learn more about the project and its goals.

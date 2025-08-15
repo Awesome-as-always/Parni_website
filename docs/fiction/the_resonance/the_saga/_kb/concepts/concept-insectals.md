@@ -15,6 +15,7 @@ summary: >-
 tags:
   - Biology
   - Swarm
+coverImage: images/cover.png
 ---
 
 ## Original Sketch (verbatim)

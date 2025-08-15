@@ -22,7 +22,7 @@ tags:
 mediaTypes:
   - text
 coverImage:
-  url: ./images/waste-of-existence.png
+  url: ./images/waste-of-existence-1.png
   alt: >-
     A vast machine consuming human life energy while producing nothing but heat
     and noise

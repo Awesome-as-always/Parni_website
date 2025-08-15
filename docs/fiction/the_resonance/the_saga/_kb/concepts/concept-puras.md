@@ -16,6 +16,7 @@ summary: >-
   factions and governance; pivotal on Ararat.
 tags:
   - Society
+coverImage: images/cover.png
 ---
 
 ## Original Sketch (verbatim)

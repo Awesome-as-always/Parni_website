@@ -2,15 +2,16 @@
 type: event
 draft: true
 id: evt-outline-ch-02-ararat-explosion
-title: "Ararat: Walking back home; explosion"
+title: 'Ararat: Walking back home; explosion'
 timelineId: main
 stage: front
 category: story
-eraId:
+eraId: null
 arcIds: []
-chapter: "2"
+chapter: '2'
 time: {}
-participants: [char-chiana]
+participants:
+  - char-chiana
 location: place-ararat
 significance: high
 provenance:
@@ -19,6 +20,7 @@ provenance:
     anchor: chapter-2-ararat-explosion
 ratings:
   canonStatus: draft
+coverImage: images/cover.png
 ---
 Summary
 Chiana walks home when an explosion on Ararat (The Isle) catalyzes societal lockdowns and triggers key plot threads.

@@ -15,7 +15,7 @@ author:
   title: Principal Data Scientist
   image: /images/authors/i_logo.png
 coverImage:
-  url: ./images/experience.png
+  url: ./images/experience-3.png
   alt: Professional Experience Overview
   caption: Career Journey in Technology and Innovation
 bullets:

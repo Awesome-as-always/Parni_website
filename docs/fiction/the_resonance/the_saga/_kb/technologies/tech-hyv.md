@@ -18,6 +18,7 @@ summary: >-
   control themes.
 tags:
   - Deathform
+coverImage: images/cover.png
 ---
 
 

@@ -22,6 +22,7 @@ tags:
   - Sentience
 relationships: []
 links: []
+coverImage: images/cover.png
 ---
 Notes (from Character Sketch)
 - I/We collective; simulate branches, seek true immortality via structured plasma and solar seeding.

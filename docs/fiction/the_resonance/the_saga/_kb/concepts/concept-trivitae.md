@@ -16,6 +16,7 @@ summary: >-
   votes and rotation mechanisms enforce secrecy.
 tags:
   - Governance
+coverImage: images/cover.png
 ---
 
 ## Original Sketch (verbatim)

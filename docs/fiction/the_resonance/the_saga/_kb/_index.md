@@ -1,6 +1,7 @@
 ---
-title: "The Resonance — KB Conventions"
+title: The Resonance — KB Conventions
 draft: true
+coverImage: images/cover.png
 ---
 
 ## The Resonance — KB Conventions

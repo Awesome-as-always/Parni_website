@@ -66,7 +66,7 @@ tags:
 
 # The Rise of Molochian AI: When Algorithms Embrace Destruction
 
-[Moloch](../moloch.md) is a concept that is used to describe a force that consumes and eliminates anything that does not align with its will. It is an ancient idea about a force that demands sacrifice and perpetuates destruction to sustain itself.
+[Moloch](./index.md) is a concept that is used to describe a force that consumes and eliminates anything that does not align with its will. It is an ancient idea about a force that demands sacrifice and perpetuates destruction to sustain itself.
 
 We're standing at the edge of a new era. One where intelligent algorithms can destroy things and actually **grow stronger** by doing so. 
 

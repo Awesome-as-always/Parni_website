@@ -2,15 +2,16 @@
 type: event
 draft: true
 id: evt-outline-ch-02-dinner
-title: "Dinner: Chiana fights with her mom"
+title: 'Dinner: Chiana fights with her mom'
 timelineId: main
 stage: front
 category: story
-eraId:
+eraId: null
 arcIds: []
-chapter: "2"
+chapter: '2'
 time: {}
-participants: [char-chiana]
+participants:
+  - char-chiana
 location: place-the-isle
 significance: low
 provenance:
@@ -19,6 +20,7 @@ provenance:
     anchor: chapter-2-dinner
 ratings:
   canonStatus: draft
+coverImage: images/cover.png
 ---
 
 

@@ -49,7 +49,7 @@ He controlled everything... almost. He controlled planets -both Earth and Mars- 
 
 Directly and indirectly, he could influence everything to enable his perspective. Whether immediate and reflexive or long and systematic, his manipulative power would bend anything under his command to his will. Except, happily for some, for the few disconnected countries that remained true to their color. The rest was under his desirous control.
 
-His initial power came to be due to his ruthless genius. His supreme power came to be through his personal [GENASI](./genasi.md). It was the last and final thing he needed to secure nearly complete control of what was possible with the reality they started with. A GENeral Artificial Super Intelligence was used, asked, and answered the questions he needed to extend their power nearly wherever and whenever they calculated or wanted it.
+His initial power came to be due to his ruthless genius. His supreme power came to be through his personal [GENASI](./../musings/the_future/intelligent_organizations/genasi.md). It was the last and final thing he needed to secure nearly complete control of what was possible with the reality they started with. A GENeral Artificial Super Intelligence was used, asked, and answered the questions he needed to extend their power nearly wherever and whenever they calculated or wanted it.
 
 Their reach into the digital and into the physical controlled futures short and long. With it, he could accurately delay or deny at will. They prevented information from flowing or even, if required, denying something's -or someone's- existence. 
 

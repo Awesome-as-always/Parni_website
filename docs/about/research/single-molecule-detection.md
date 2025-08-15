@@ -74,7 +74,7 @@ DOI: [10.1073/pnas.0807514106](https://doi.org/10.1073/pnas.0807514106)
 
 ## Related Publications
 
-- [Nanopore tweezers show fractional-nucleotide translocation](./nanopore-tweezers.html)
-- [Increasing the accuracy of nanopore DNA sequencing](./increasing-accuracy.html)
-- [Nanopore DNA sequencing with MspA](./nanopore-dna-sequencing.html)
+- [Nanopore tweezers show fractional-nucleotide translocation](./nanopore-tweezers.md)
+- [Increasing the accuracy of nanopore DNA sequencing](./increasing-accuracy.md)
+- [Nanopore DNA sequencing with MspA](./nanopore-dna-sequencing.md)
 - Butler, T., Pavlenok, M., Derrington, I.M., Niederweis, M., Gundlach, J. (2008). [Single Molecule DNA detection with an engineered MspA protein nanopore](http://www.ncbi.nlm.nih.gov/pubmed/19098105). PNAS. doi: 10.1073/pnas.0807514106 

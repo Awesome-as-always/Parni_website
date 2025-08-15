@@ -20,6 +20,7 @@ tags:
   - Protagonist
 relationships: []
 links: []
+coverImage: images/cover.png
 ---
 Notes (from Character Sketch)
 - Creator of Sentient Animas; contested responsibility for HyV.

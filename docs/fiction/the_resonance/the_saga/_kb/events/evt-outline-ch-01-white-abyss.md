@@ -2,15 +2,17 @@
 type: event
 draft: true
 id: evt-outline-ch-01-white-abyss
-title: "The White Abyss: Callum and Chiana see opening in the clouds"
+title: 'The White Abyss: Callum and Chiana see opening in the clouds'
 timelineId: main
 stage: front
 category: story
-eraId:
+eraId: null
 arcIds: []
-chapter: "1"
+chapter: '1'
 time: {}
-participants: [char-callum, char-chiana]
+participants:
+  - char-callum
+  - char-chiana
 location: place-the-isle
 significance: medium
 provenance:
@@ -19,6 +21,7 @@ provenance:
     anchor: chapter-1-the-white-abyss
 ratings:
   canonStatus: draft
+coverImage: images/cover.png
 ---
 Summary
 Chiana and Callum witness a break in the cloud layer from Ararat (the Isle), foreshadowing broader revelations and the inciting instability.

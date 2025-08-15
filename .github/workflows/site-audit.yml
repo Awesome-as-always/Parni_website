@@ -29,6 +29,14 @@ jobs:
     - name: Start server
       run: npm run start & npx wait-on http://localhost:3000
       
+    - name: Run link checker (internal links)
+      run: npm run links:check:internal
+      continue-on-error: true
+      
+    - name: Run link checker (external links)
+      run: npm run links:check:external
+      continue-on-error: true
+      
     - name: Run audits
       run: node audit_site.js
       

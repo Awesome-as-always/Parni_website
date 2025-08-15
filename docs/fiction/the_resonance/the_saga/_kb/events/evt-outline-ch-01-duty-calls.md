@@ -2,15 +2,16 @@
 type: event
 draft: true
 id: evt-outline-ch-01-duty-calls
-title: "Duty Calls: Callum races to work"
+title: 'Duty Calls: Callum races to work'
 timelineId: main
 stage: front
 category: story
-eraId:
+eraId: null
 arcIds: []
-chapter: "1"
+chapter: '1'
 time: {}
-participants: [char-callum]
+participants:
+  - char-callum
 location: place-the-isle
 significance: low
 provenance:
@@ -19,6 +20,7 @@ provenance:
     anchor: chapter-1-duty-calls
 ratings:
   canonStatus: draft
+coverImage: images/cover.png
 ---
 
 

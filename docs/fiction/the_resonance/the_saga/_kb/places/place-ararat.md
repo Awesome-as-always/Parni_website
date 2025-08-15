@@ -18,6 +18,7 @@ sources:
 summary: Orbital habitat/society hub; often referred to as 'The Isle'.
 tags:
   - Habitat
+coverImage: images/cover.png
 ---
 
 ## Original Notes (verbatim)

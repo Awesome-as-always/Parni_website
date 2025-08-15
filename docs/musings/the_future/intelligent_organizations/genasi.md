@@ -80,5 +80,5 @@ The future of civilization may be in the hands of General Artificial Superintell
 - The concept of GENASI
 - What is our techno-human ecosystem?
 - What is the future of civilization?
-- The concept of a [distributed super intelligence](./distributed_super_intelligence.md) and [Moloch](./moloch.md).
+- The concept of a [distributed super intelligence](./distributed_super_intelligence.md) and [Moloch](../../moloch/index.md).
 - Comparison to biological organisms like bacteria, fungi, and plants.

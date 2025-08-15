@@ -164,10 +164,26 @@ async function runPreCommitChecks() {
     // Lint script not available, skip
   }
   
-  // 6. Build check
+  // 6. Link check (check for broken links in markdown files)
+  log(`\n🔗 Running Link Checker...`, 'blue');
+  try {
+    // Run link checker with internal links only for pre-commit (skip external to avoid timeouts)
+    const linkCheckResult = runCommand('node scripts/link-checker.js --skip-external', 'Checking internal links', false);
+    if (!linkCheckResult.success) {
+      log(`⚠️  Link check found broken internal links. Consider fixing them when possible.`, 'yellow');
+      log(`   Run 'npm run links:check:internal' for detailed link check results.`, 'cyan');
+      // Don't fail the build for link issues, just warn
+    } else {
+      log(`✅ All internal links are working!`, 'green');
+    }
+  } catch (error) {
+    log(`⚠️  Link checker not available, skipping...`, 'yellow');
+  }
+
+  // 7. Build check
   const buildResult = runCommand('npm run build', 'Building project', true);
   
-  // 7. Type check (if available)
+  // 8. Type check (if available)
   try {
     const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
     if (packageJson.scripts['type-check']) {

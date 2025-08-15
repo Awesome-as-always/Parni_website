@@ -18,6 +18,7 @@ summary: >-
   simulation-believers and others.
 tags:
   - Philosophy
+coverImage: images/cover.png
 ---
 
 
