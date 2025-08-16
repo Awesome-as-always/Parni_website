@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import Image from 'next/image';
 
 interface AnimatedHeroProps {
-  title: ReactNode;
+  title?: ReactNode;
   description: string;
   quick_links?: Array<{
     title: string;
@@ -233,15 +233,15 @@ const AnimatedHero = ({
   // Type indicator styling
   const getTypeIndicator = (type: 'music' | 'writing') => {
     const styles = {
-      music: 'bg-purple-600 text-purple-100 border-purple-500',
-      writing: 'bg-blue-600 text-blue-100 border-blue-500'
+      music: 'bg-purple-600/90 text-purple-100 border-purple-400 hover:bg-purple-500/90',
+      writing: 'bg-blue-600/90 text-blue-100 border-blue-400 hover:bg-blue-500/90'
     };
     return styles[type];
   };
   return (
-    <div className="relative w-full overflow-hidden">
+    <div className="relative w-full overflow-hidden m-0 p-0">
       {/* Hero Section */}
-      <div className="relative h-screen w-full overflow-hidden mt-[-100px] pt-[64px]">
+      <div className="relative h-screen w-full overflow-hidden m-0 p-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/40 z-[1]" />
         
         {/* Dynamic background based on style */}
@@ -264,19 +264,21 @@ const AnimatedHero = ({
         )}
 
         {/* Hero Content */}
-        <div className="absolute inset-0 z-[2] flex items-center justify-center">
+        <div className="absolute inset-0 z-[2] flex items-start justify-center pt-8">
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center welcome-text">
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: "easeOut" }}
-                className="relative"
-              >
-                <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/80 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
-                  {title}
-                </div>
-              </motion.div>
+              {title && (
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1, ease: "easeOut" }}
+                  className="relative"
+                >
+                  <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/80 drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                    {title}
+                  </div>
+                </motion.div>
+              )}
               
               <motion.p 
                 initial={{ opacity: 0, y: 20 }}
@@ -293,29 +295,79 @@ const AnimatedHero = ({
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-                  className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto"
+                  className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto"
                 >
-                  {quick_links.map((link, index) => (
-                    <motion.div
-                      key={link.title}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                    >
-                      <Link
-                        href={link.link}
-                        className="group block p-3 sm:p-4 bg-white/90 backdrop-blur-sm rounded-xl border border-white/30 hover:bg-white transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl h-full"
+                  {quick_links.map((link, index) => {
+                    // Define background images for each section
+                    const getBackgroundImage = (title: string) => {
+                      if (title.includes('Educational Music') || title.includes('🎵')) {
+                        return '/images/default-musings.jpg'; // Music/educational content
+                      } else if (title.includes('Stories') || title.includes('Fiction') || title.includes('📚')) {
+                        return '/images/default-fiction.jpg'; // Fiction content
+                      } else if (title.includes('Companies') || title.includes('Projects') || title.includes('🚀')) {
+                        return '/images/default-projects.jpg'; // Projects content
+                      } else if (title.includes('Ideas') || title.includes('Insights') || title.includes('💡')) {
+                        return '/images/default-blog.jpg'; // Blog/ideas content
+                      }
+                      return '/images/default-collection.jpg'; // Fallback
+                    };
+
+                    return (
+                      <motion.div
+                        key={link.title}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
+                        className="h-80 sm:h-96"
                       >
-                        <div className="text-center h-full flex flex-col">
-                          <div className="text-lg sm:text-xl mb-2 text-gray-800 font-semibold">{link.title}</div>
-                          <div className="text-gray-600 text-xs sm:text-sm mb-3 flex-grow">{link.description}</div>
-                          <div className={`inline-block px-3 py-1 rounded-full text-xs font-semibold border ${getTypeIndicator(link.type)}`}>
-                            {link.type.toUpperCase()}
+                        <Link
+                          href={link.link}
+                          className="group block relative h-full bg-white/95 backdrop-blur-sm rounded-2xl border border-white/40 hover:bg-white transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl overflow-hidden"
+                        >
+                          {/* Background Image with Overlay */}
+                          <div className="absolute inset-0">
+                            <Image
+                              src={getBackgroundImage(link.title)}
+                              alt={`${link.title} background`}
+                              fill
+                              className="object-cover transition-transform duration-500 group-hover:scale-110"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent group-hover:from-black/70 transition-all duration-500" />
                           </div>
-                        </div>
-                      </Link>
-                    </motion.div>
-                  ))}
+
+                          {/* Content */}
+                          <div className="relative h-full flex flex-col justify-between p-6 text-white">
+                            {/* Top section with icon and title */}
+                            <div className="text-center">
+                              <div className="text-3xl sm:text-4xl mb-3 filter drop-shadow-lg">
+                                {link.title.split(' ')[0]} {/* Extract emoji */}
+                              </div>
+                              <div className="text-xl sm:text-2xl font-bold mb-2 leading-tight drop-shadow-md">
+                                {link.title.replace(/^[^\s]+\s/, '')} {/* Remove emoji */}
+                              </div>
+                            </div>
+
+                            {/* Middle section with description */}
+                            <div className="flex-grow flex items-center justify-center">
+                              <p className="text-white/90 text-sm sm:text-base text-center leading-relaxed drop-shadow">
+                                {link.description}
+                              </p>
+                            </div>
+
+                            {/* Bottom section with type indicator */}
+                            <div className="text-center">
+                              <div className={`inline-block px-4 py-2 rounded-full text-xs font-bold border-2 backdrop-blur-sm ${getTypeIndicator(link.type)} shadow-lg`}>
+                                {link.type.toUpperCase()}
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Hover effect overlay */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-blue-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
                 </motion.div>
               )}
             </div>
