@@ -170,11 +170,10 @@ export default async function Home() {
   return (
     <DefaultHomeLayout 
       hero={AnimatedHero}
-      features={CustomFeatures}
       featuredPosts={CustomFeaturedPosts}
       cta={CustomCTA}
       heroProps={{
-        title: content.hero?.title || content.title,
+        title: content.hero?.title,
         description: content.hero?.subtitle || content.description,
         quick_links: content.hero?.quick_links || [],
         cta: content.hero?.cta || content.cta?.button,

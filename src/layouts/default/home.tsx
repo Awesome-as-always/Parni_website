@@ -30,9 +30,9 @@ export default function HomePage({
   ctaProps = {},
 }: HomePageProps) {
   return (
-    <div className={`min-h-screen w-full bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-800 ${className}`}>
+    <div className={`min-h-screen w-full ${className} m-0 p-0`}>
       {/* Hero Section */}
-      <div className="relative w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden m-0 p-0">
         <CustomHero {...heroProps} />
       </div>
 

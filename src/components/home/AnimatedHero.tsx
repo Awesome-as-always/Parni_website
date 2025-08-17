@@ -241,7 +241,7 @@ const AnimatedHero = ({
   return (
     <div className="relative w-full overflow-hidden m-0 p-0">
       {/* Hero Section */}
-      <div className="relative h-screen w-full overflow-hidden m-0 p-0">
+      <div className="relative h-auto min-h-screen w-full overflow-hidden m-0 p-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/40 z-[1]" />
         
         {/* Dynamic background based on style */}
@@ -264,8 +264,8 @@ const AnimatedHero = ({
         )}
 
         {/* Hero Content */}
-        <div className="absolute inset-0 z-[2] flex items-start justify-center pt-8">
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="absolute inset-0 z-[2] flex items-center justify-center py-8" style={{ paddingTop: '4rem' }}>
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:-mt-48">
             <div className="text-center welcome-text">
               {title && (
                 <motion.div 
@@ -295,21 +295,26 @@ const AnimatedHero = ({
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-                  className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto"
+                  className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-6xl mx-auto px-3 w-full"
                 >
                   {quick_links.map((link, index) => {
-                    // Define background images for each section
+                    // Define background images for each section with new custom images
                     const getBackgroundImage = (title: string) => {
                       if (title.includes('Educational Music') || title.includes('🎵')) {
-                        return '/images/default-musings.jpg'; // Music/educational content
+                        return '/images/musings-bg.png';
                       } else if (title.includes('Stories') || title.includes('Fiction') || title.includes('📚')) {
-                        return '/images/default-fiction.jpg'; // Fiction content
+                        return '/images/fiction-bg.png';
                       } else if (title.includes('Companies') || title.includes('Projects') || title.includes('🚀')) {
-                        return '/images/default-projects.jpg'; // Projects content
+                        return '/images/projects-bg.png';
                       } else if (title.includes('Ideas') || title.includes('Insights') || title.includes('💡')) {
-                        return '/images/default-blog.jpg'; // Blog/ideas content
+                        return '/images/ideas-bg.png';
                       }
-                      return '/images/default-collection.jpg'; // Fallback
+                      return '/images/default-collection.jpg';
+                    };
+
+                    // Get watermark icon for type
+                    const getWatermarkIcon = (type: 'music' | 'writing') => {
+                      return type === 'music' ? '♪' : '✎';
                     };
 
                     return (
@@ -318,11 +323,11 @@ const AnimatedHero = ({
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                        className="h-80 sm:h-96"
+                        className="h-32 sm:h-40 lg:h-48 w-full"
                       >
                         <Link
                           href={link.link}
-                          className="group block relative h-full bg-white/95 backdrop-blur-sm rounded-2xl border border-white/40 hover:bg-white transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl overflow-hidden"
+                          className="group block relative h-full rounded-2xl border border-white/20 hover:border-white/40 transition-all duration-300 transform hover:scale-105 overflow-hidden"
                         >
                           {/* Background Image with Overlay */}
                           <div className="absolute inset-0">
@@ -330,40 +335,26 @@ const AnimatedHero = ({
                               src={getBackgroundImage(link.title)}
                               alt={`${link.title} background`}
                               fill
-                              className="object-cover transition-transform duration-500 group-hover:scale-110"
+                              sizes="(max-width: 640px) 50vw, 25vw"
+                              className="object-cover transition-transform duration-300 group-hover:scale-110"
+                              priority={index < 4}
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent group-hover:from-black/70 transition-all duration-500" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
                           </div>
 
-                          {/* Content */}
-                          <div className="relative h-full flex flex-col justify-between p-6 text-white">
-                            {/* Top section with icon and title */}
-                            <div className="text-center">
-                              <div className="text-3xl sm:text-4xl mb-3 filter drop-shadow-lg">
-                                {link.title.split(' ')[0]} {/* Extract emoji */}
-                              </div>
-                              <div className="text-xl sm:text-2xl font-bold mb-2 leading-tight drop-shadow-md">
-                                {link.title.replace(/^[^\s]+\s/, '')} {/* Remove emoji */}
-                              </div>
-                            </div>
+                          {/* Watermark Icon */}
+                          <div className="absolute top-3 right-3 text-white text-xl font-bold bg-black/40 rounded-full w-10 h-10 flex items-center justify-center backdrop-blur-sm">
+                            {getWatermarkIcon(link.type)}
+                          </div>
 
-                            {/* Middle section with description */}
-                            <div className="flex-grow flex items-center justify-center">
-                              <p className="text-white/90 text-sm sm:text-base text-center leading-relaxed drop-shadow">
-                                {link.description}
-                              </p>
-                            </div>
-
-                            {/* Bottom section with type indicator */}
+                          {/* Content - Only Title (No Emoji) */}
+                          <div className="relative h-full flex items-center justify-center p-4 text-white">
                             <div className="text-center">
-                              <div className={`inline-block px-4 py-2 rounded-full text-xs font-bold border-2 backdrop-blur-sm ${getTypeIndicator(link.type)} shadow-lg`}>
-                                {link.type.toUpperCase()}
+                              <div className="text-lg sm:text-xl lg:text-2xl font-bold leading-tight text-white drop-shadow-lg">
+                                {link.title.replace(/^[^\s]+\s/, '')} {/* Remove emoji completely */}
                               </div>
                             </div>
                           </div>
-
-                          {/* Hover effect overlay */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-blue-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                         </Link>
                       </motion.div>
                     );
@@ -374,15 +365,14 @@ const AnimatedHero = ({
           </div>
         </div>
         
-        {/* Scroll indicator */}
+        {/* Scroll indicator - Hidden on mobile */}
         <motion.div 
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-[3]"
+          className="absolute bottom-16 sm:bottom-20 left-1/2 transform -translate-x-1/2 z-[3] hidden sm:block"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
         >
           <div className="flex flex-col items-center">
-            <span className="text-white/70 text-sm font-medium mb-2">Scroll to explore</span>
             <motion.div 
               animate={{ y: [0, 10, 0] }} 
               transition={{ repeat: Infinity, duration: 2 }}

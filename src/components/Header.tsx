@@ -192,8 +192,8 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
         <div className="w-full px-4 sm:px-6 lg:px-8 py-0">
           <div className="flex justify-between items-center h-16">
             {/* Logo/Home link */}
-            <div className="flex items-center">
-              <Link href="/" className="site-title text-lg md:text-xl font-bold truncate">
+            <div className="flex items-center h-full">
+              <Link href="/" className="site-title text-lg md:text-xl font-bold truncate flex items-center h-full">
                 Ian Derrington
               </Link>
             </div>

@@ -15,7 +15,7 @@ export interface HomePageContent {
   title: string;
   description: string;
   hero: {
-    title: string;
+    title?: string;
     subtitle: string;
     quick_links?: Array<{
       title: string;
