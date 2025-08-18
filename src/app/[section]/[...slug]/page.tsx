@@ -119,6 +119,10 @@ export async function generateMetadata(
 
   const shareBlurbs = post.metadata.shareBlurbs || {};
 
+  // Use platform-specific descriptions for social sharing
+  const facebookDescription = shareBlurbs.facebook || description;
+  const twitterDescription = shareBlurbs.twitter || description;
+
   return {
     title,
     description,
@@ -128,7 +132,7 @@ export async function generateMetadata(
     },
     openGraph: {
       title: title,
-      description: description,
+      description: facebookDescription,
       url: url,
       siteName: site.title,
       images: [
@@ -146,7 +150,7 @@ export async function generateMetadata(
     twitter: {
       card: 'summary_large_image',
       title: title,
-      description: description,
+      description: twitterDescription,
       images: [absoluteImageUrl],
     },
   };

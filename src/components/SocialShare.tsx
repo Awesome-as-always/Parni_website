@@ -842,8 +842,15 @@ const SocialShare = ({
       label: 'Facebook',
       bgColor: 'bg-[#4267B2]',
       textColor: 'text-white',
-      getShareUrl: (url) => {
-        return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+      getShareUrl: (url, title, description) => {
+        // Facebook's sharer relies primarily on Open Graph meta tags for content
+        // but we can include a quote parameter for direct sharing
+        const params = new URLSearchParams();
+        params.append('u', url);
+        if (description) {
+          params.append('quote', description);
+        }
+        return `https://www.facebook.com/sharer/sharer.php?${params.toString()}`;
       }
     },
     {
