@@ -26,6 +26,36 @@ bullets:
   - Learn the scientific method
   - Practice critical thinking
   - Understand the process of discovery
+shareBlurbs:
+  facebook: >-
+    Question first, then research too,
+    Hypothesize what might be true.
+
+    Test and analyze with care,
+    Share what you discover there!
+
+    Yankee Doodle, keep in mind,
+    Science helps all humankind.
+
+    Question, test, and learn with glee,
+    That's how knowledge comes to be!
+  linkedin: >-
+    Question first, then research too,
+    Hypothesize what might be true.
+
+    Test and analyze with care,
+    Share what you discover there!
+
+    Yankee Doodle, keep in mind,
+    Science helps all humankind.
+
+    Question, test, and learn with glee,
+    That's how knowledge comes to be!
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

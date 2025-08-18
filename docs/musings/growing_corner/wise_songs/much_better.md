@@ -42,14 +42,33 @@ shareBlurbs:
     shows how to bounce back from failure and do better next time. Perfect for
     building resilience! #GrowthMindset #Resilience #KidsEducation
   facebook: >-
-    Help your children learn that failure is just the first step to success!
-    This delightful song teaches kids to reflect on mistakes, learn from them,
-    and approach challenges with confidence that they can do better next time.
+    I built a great big tower, that rose up to my nose.
+    I bumped it with my elbow, and it fell upon my toes.
+    I was so sad and upset, that I almost nearly cried.
+    I could've walked much slower or made it strong and wide.
+    But I now know much better as I saw what was to be.
+    The next time will be much better, I'll do it differently.
+
+    I tried to bake some cookies, for my friends to share at school.
+    But left them in too long and they turned hard and cruel.
+    My heart felt disappointed, when I saw them burnt and black.
+    I should've set a timer, and checked them front and back.
+    But I now know much better as I saw what was to be.
+    The next time will be much better, I'll do it differently.
   linkedin: >-
-    Building resilience in children: This educational song teaches valuable life
-    skills about learning from mistakes, developing growth mindset, and
-    approaching challenges with confidence. An excellent resource for parents
-    and educators fostering emotional intelligence and perseverance.
+    I built a great big tower, that rose up to my nose.
+    I bumped it with my elbow, and it fell upon my toes.
+    I was so sad and upset, that I almost nearly cried.
+    I could've walked much slower or made it strong and wide.
+    But I now know much better as I saw what was to be.
+    The next time will be much better, I'll do it differently.
+
+    I tried to bake some cookies, for my friends to share at school.
+    But left them in too long and they turned hard and cruel.
+    My heart felt disappointed, when I saw them burnt and black.
+    I should've set a timer, and checked them front and back.
+    But I now know much better as I saw what was to be.
+    The next time will be much better, I'll do it differently.
 
     ---
 

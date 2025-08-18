@@ -15,6 +15,7 @@ tags:
   - Education
   - Quantum-mechanics
   - Science
+  - Wheels-On-The-Bus
 mediaTypes:
   - text
 coverImage:
@@ -29,6 +30,36 @@ bullets:
   - Learn about atomic structure and particles
   - Understand nuclear binding forces
   - Explore laser physics principles
+shareBlurbs:
+  facebook: >-
+    Protons and neutrons are tighty bound
+    tightly bound
+    tightly bound
+    Protons and neutrons are tighty bound
+    In the atomic Nucleus
+
+    Electrons in their orbit go up and down 
+    up and down
+    up and down
+    Electrons in their orbit go up and down 
+    When they're in a laser
+  linkedin: >-
+    Protons and neutrons are tighty bound
+    tightly bound
+    tightly bound
+    Protons and neutrons are tighty bound
+    In the atomic Nucleus
+
+    Electrons in their orbit go up and down 
+    up and down
+    up and down
+    Electrons in their orbit go up and down 
+    When they're in a laser
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

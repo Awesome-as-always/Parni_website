@@ -44,6 +44,42 @@ coverImage:
     Powerful visualization representing the intersection of artificial
     intelligence and social justice
   caption: Where AI development meets social consciousness
+shareBlurbs:
+  facebook: >-
+    The algorithm's breathing, silicon meditation
+    Deep learning in the basement of a corporate plantation
+    They tell me optimization's just mathematics in the code
+    But I see profit margins where the safety should've flowed
+
+    Started with some Python scripts, now the python's out the cage
+    Eating its own tail while we document the rage
+    In research papers nobody on my block gon' read
+    While deployment moving faster than administrative greed
+
+    I'm from where survival meant you had to read the room
+    Now machines reading faces to determine who's consumed
+    By whatever narrative the training data sold
+    Young homie got denied a loan 'cause the model's cold
+  linkedin: >-
+    The algorithm's breathing, silicon meditation
+    Deep learning in the basement of a corporate plantation
+    They tell me optimization's just mathematics in the code
+    But I see profit margins where the safety should've flowed
+
+    Started with some Python scripts, now the python's out the cage
+    Eating its own tail while we document the rage
+    In research papers nobody on my block gon' read
+    While deployment moving faster than administrative greed
+
+    I'm from where survival meant you had to read the room
+    Now machines reading faces to determine who's consumed
+    By whatever narrative the training data sold
+    Young homie got denied a loan 'cause the model's cold
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

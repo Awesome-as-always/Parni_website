@@ -46,6 +46,52 @@ featured: false
 weight: 2
 render_as: default
 coverImage: images/cover.png
+shareBlurbs:
+  facebook: >-
+    VORACIOUS is my appetite
+    "So hungry all the day"
+    VORACIOUS means I eat a lot
+    "Can't keep that hunger away"
+
+    PRECARIOUS is where I stand
+    "Might fall at any time"
+    PRECARIOUS means not so safe
+    "Like walking a thin line"
+
+    METICULOUS describes my work
+    "So careful, that is me"
+    METICULOUS means I take care
+    "With great precision, see?"
+
+    OBSTINATE is how I feel
+    "Won't change my stubborn mind"
+    OBSTINATE means I stand firm
+    "The most stubborn you'll find"
+  linkedin: >-
+    VORACIOUS is my appetite
+    "So hungry all the day"
+    VORACIOUS means I eat a lot
+    "Can't keep that hunger away"
+
+    PRECARIOUS is where I stand
+    "Might fall at any time"
+    PRECARIOUS means not so safe
+    "Like walking a thin line"
+
+    METICULOUS describes my work
+    "So careful, that is me"
+    METICULOUS means I take care
+    "With great precision, see?"
+
+    OBSTINATE is how I feel
+    "Won't change my stubborn mind"
+    OBSTINATE means I stand firm
+    "The most stubborn you'll find"
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 ---
 
 VORACIOUS is my appetite

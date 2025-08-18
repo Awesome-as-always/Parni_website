@@ -33,6 +33,26 @@ bullets:
   - Teaching DNA structure through familiar nursery rhymes
   - Making genetic concepts accessible to children
   - Using repetitive verse to reinforce scientific concepts
+shareBlurbs:
+  facebook: >-
+    DNA, DNA,
+    See how it coils, see how it coils!
+    It's got a shape like a twisted stair,
+    Genetic code stored safely there,
+    Copied precisely with utmost care,
+    DNA, DNA.
+  linkedin: >-
+    DNA, DNA,
+    See how it coils, see how it coils!
+    It's got a shape like a twisted stair,
+    Genetic code stored safely there,
+    Copied precisely with utmost care,
+    DNA, DNA.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

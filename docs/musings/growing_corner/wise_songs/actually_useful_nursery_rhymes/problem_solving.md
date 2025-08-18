@@ -42,6 +42,32 @@ bullets:
   - Learn problem-solving strategies
   - Understand the value of persistence
   - Practice critical thinking skills
+shareBlurbs:
+  facebook: >-
+    The itsy bitsy spider climbed up the water spout. 
+    Down came the rain and washed the spider out,
+    Out came the sun and dried up all the rain,
+    So the itsy bitsy spider stopped to think again.
+
+    Instead of climbing quickly, he looked to find out why,
+    Down came the rain while he climbed up warm and dry. 
+    Out came the sun and he had a great big grin.
+    For he had solved a problem and climbed the spout again.
+  linkedin: >-
+    The itsy bitsy spider climbed up the water spout. 
+    Down came the rain and washed the spider out,
+    Out came the sun and dried up all the rain,
+    So the itsy bitsy spider stopped to think again.
+
+    Instead of climbing quickly, he looked to find out why,
+    Down came the rain while he climbed up warm and dry. 
+    Out came the sun and he had a great big grin.
+    For he had solved a problem and climbed the spout again.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

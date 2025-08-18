@@ -38,6 +38,42 @@ bullets:
   - Celebrates the special bond between parent and child in learning
   - Promotes curiosity and wonder as paths to discovery
   - Teaches that there's no question too big to ask
+shareBlurbs:
+  facebook: >-
+    Ask, ask, little one,
+    Why does the world turn?
+    How do things work?
+    What makes flowers grow?
+
+    Ask big questions, seek big answers,
+    Be like daddy, full of wonder.
+    The bigger the question,
+    The bigger the learning grows.
+
+    Curious minds that question why,
+    Discover worlds both far and nigh.
+    I love you, daddy, oh so true,
+    For teaching me to ask and do!
+  linkedin: >-
+    Ask, ask, little one,
+    Why does the world turn?
+    How do things work?
+    What makes flowers grow?
+
+    Ask big questions, seek big answers,
+    Be like daddy, full of wonder.
+    The bigger the question,
+    The bigger the learning grows.
+
+    Curious minds that question why,
+    Discover worlds both far and nigh.
+    I love you, daddy, oh so true,
+    For teaching me to ask and do!
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

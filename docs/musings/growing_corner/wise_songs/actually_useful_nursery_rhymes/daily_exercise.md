@@ -43,14 +43,28 @@ bullets:
   - Encourages active play and movement
 shareBlurbs:
   facebook: >-
-    Help your little ones develop healthy habits with our modern take on Jack Be
-    Nimble! This nursery rhyme emphasizes the importance of daily exercise in a
-    fun, memorable way. #ChildrensHealth #NurseryRhymes #PhysicalActivity
+    Jack be nimble, Jack be quick,
+    Daily exercise does the trick!
+    Running, jumping, climbing trees,
+    Keeps his heart and mind at ease.
+    Jack be nimble, Jack be quick,
+    Daily exercise does the trick!
+    Running, jumping, climbing trees,
+    Keeps his heart and mind at ease.
   linkedin: >-
-    Introducing children to the importance of physical activity through familiar
-    nursery rhymes. Our modern version of Jack Be Nimble makes exercise fun and
-    memorable for young learners. #EarlyEducation #ChildDevelopment
-    #PhysicalLiteracy
+    Jack be nimble, Jack be quick,
+    Daily exercise does the trick!
+    Running, jumping, climbing trees,
+    Keeps his heart and mind at ease.
+    Jack be nimble, Jack be quick,
+    Daily exercise does the trick!
+    Running, jumping, climbing trees,
+    Keeps his heart and mind at ease.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
   twitter: "Jack be nimble, Jack be quick, Daily exercise does the trick! \U0001F3C3‍♂️ Our modern nursery rhyme helps kids understand the importance of staying active. #KidsHealth #NurseryRhymes"
 hide:
   - navigation

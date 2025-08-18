@@ -29,6 +29,52 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
+shareBlurbs:
+  facebook: >-
+    EPHEMERAL bubbles in the air,
+    EPHEMERAL rainbows bright and fair,
+    Lasting just a moment's time,
+    Gone before the church bells chime.
+
+    AUDACIOUS kids who climb up high,
+    AUDACIOUS birds that dare to fly,
+    Taking risks without a fear,
+    Brave enough when danger's near.
+
+    FASTIDIOUS cats that groom their fur,
+    FASTIDIOUS about what things occur,
+    Every detail must be right,
+    Everything kept clean and bright.
+
+    CAPRICIOUS weather changes fast,
+    CAPRICIOUS moods that never last,
+    Switching feelings like the breeze,
+    Changing minds with greatest ease.
+  linkedin: >-
+    EPHEMERAL bubbles in the air,
+    EPHEMERAL rainbows bright and fair,
+    Lasting just a moment's time,
+    Gone before the church bells chime.
+
+    AUDACIOUS kids who climb up high,
+    AUDACIOUS birds that dare to fly,
+    Taking risks without a fear,
+    Brave enough when danger's near.
+
+    FASTIDIOUS cats that groom their fur,
+    FASTIDIOUS about what things occur,
+    Every detail must be right,
+    Everything kept clean and bright.
+
+    CAPRICIOUS weather changes fast,
+    CAPRICIOUS moods that never last,
+    Switching feelings like the breeze,
+    Changing minds with greatest ease.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 ---
 
 ## Song

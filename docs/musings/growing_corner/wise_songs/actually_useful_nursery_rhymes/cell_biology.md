@@ -33,6 +33,22 @@ bullets:
   - Teaching cell biology through familiar nursery rhymes
   - Making complex concepts accessible to children
   - Maintaining the original rhythm while introducing scientific concepts
+shareBlurbs:
+  facebook: >-
+    I'm a little cell now, small and round,
+    Inside my membrane, cytoplasm bound.
+    Mitochondria make my energy flow,
+    Helping me to live and to grow and grow.
+  linkedin: >-
+    I'm a little cell now, small and round,
+    Inside my membrane, cytoplasm bound.
+    Mitochondria make my energy flow,
+    Helping me to live and to grow and grow.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

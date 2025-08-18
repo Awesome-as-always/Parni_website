@@ -48,6 +48,42 @@ bullets:
   - Discover how bees work together in their hexagon hive
   - Understand bee communication through dance
   - Learn about honey production from flower nectar
+shareBlurbs:
+  facebook: >-
+    Busy buzzy bees, busy buzzy bees,
+    Six legs, four wings, busy buzzy bees!
+    Five eyes to see with, body striped with gold,
+    Busy buzzy bees are wonders to behold!
+
+    Insect, insect, flying all around,
+    Collecting flower pollen that they've found!
+    Insect, insect, tiny but so strong,
+    Working as a team all the day long!
+
+    Hive, hive, hexagon home,
+    Where the busy bees will roam!
+    Hive, hive, built with beeswax neat,
+    Where the queen and workers meet!
+  linkedin: >-
+    Busy buzzy bees, busy buzzy bees,
+    Six legs, four wings, busy buzzy bees!
+    Five eyes to see with, body striped with gold,
+    Busy buzzy bees are wonders to behold!
+
+    Insect, insect, flying all around,
+    Collecting flower pollen that they've found!
+    Insect, insect, tiny but so strong,
+    Working as a team all the day long!
+
+    Hive, hive, hexagon home,
+    Where the busy bees will roam!
+    Hive, hive, built with beeswax neat,
+    Where the queen and workers meet!
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

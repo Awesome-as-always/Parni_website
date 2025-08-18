@@ -33,6 +33,52 @@ bullets:
   - Teaching evolution and genetic inheritance through familiar nursery rhymes
   - Making natural selection concepts accessible to children
   - Using repetitive verse to explain complex biological processes
+shareBlurbs:
+  facebook: >-
+    Creatures have genetic code,
+    Genetic code, genetic code.
+    Creatures have genetic code,
+    That passes down the line.
+
+    Genes mutate as time goes by,
+    Some survive, some say goodbye.
+    Helpful traits will spread each day,
+    That is nature's clever way.
+
+    Species adapt through many years,
+    Many years, many years.
+    Species adapt through many years,
+    To environmental change.
+
+    Natural selection works each day,
+    Favorable traits will find their way.
+    Species adapt through many years,
+    That's how life evolves today!
+  linkedin: >-
+    Creatures have genetic code,
+    Genetic code, genetic code.
+    Creatures have genetic code,
+    That passes down the line.
+
+    Genes mutate as time goes by,
+    Some survive, some say goodbye.
+    Helpful traits will spread each day,
+    That is nature's clever way.
+
+    Species adapt through many years,
+    Many years, many years.
+    Species adapt through many years,
+    To environmental change.
+
+    Natural selection works each day,
+    Favorable traits will find their way.
+    Species adapt through many years,
+    That's how life evolves today!
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

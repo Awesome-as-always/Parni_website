@@ -34,6 +34,32 @@ bullets:
   - Teaching cellular respiration through familiar nursery rhymes
   - Promoting healthy eating habits in a fun way
   - Making complex biological processes accessible to children
+shareBlurbs:
+  facebook: >-
+    Little mitochondria deep inside the cell,
+    Turning sugar into ATP quite well,
+    Glucose goes in, energy comes out,
+    Keeping all the cells running about!
+
+    Little Miss Muffet sat on a tuffet,
+    Eating her veggies and whey.
+    Along came a spider, who sat down beside her
+    And said, "Veggies make strong kids they say!"
+  linkedin: >-
+    Little mitochondria deep inside the cell,
+    Turning sugar into ATP quite well,
+    Glucose goes in, energy comes out,
+    Keeping all the cells running about!
+
+    Little Miss Muffet sat on a tuffet,
+    Eating her veggies and whey.
+    Along came a spider, who sat down beside her
+    And said, "Veggies make strong kids they say!"
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

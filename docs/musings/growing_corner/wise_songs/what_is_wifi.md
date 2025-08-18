@@ -38,6 +38,52 @@ bullets:
   - Understand how WiFi connects us to the internet
   - Discover how WiFi enables communication with friends and family
   - Explore the concept of wireless connectivity in simple terms
+shareBlurbs:
+  facebook: >-
+    What is WiFi? What is WiFi?
+    An invisible light so bright!
+    What is WiFi? What is WiFi?
+    An invisible light that's right!
+
+    It carries our information through the air,
+    In waves that travel everywhere.
+    It helps us browse and helps us share,
+    Though we cannot see it there.
+
+    What is WiFi? What is WiFi?
+    It connects us to the internet!
+    What is WiFi? What is WiFi?
+    Helps us talk with friends we've met!
+
+    We call our family far away,
+    Send pictures of our special day.
+    All because of WiFi's rays,
+    Connecting us in magic ways!
+  linkedin: >-
+    What is WiFi? What is WiFi?
+    An invisible light so bright!
+    What is WiFi? What is WiFi?
+    An invisible light that's right!
+
+    It carries our information through the air,
+    In waves that travel everywhere.
+    It helps us browse and helps us share,
+    Though we cannot see it there.
+
+    What is WiFi? What is WiFi?
+    It connects us to the internet!
+    What is WiFi? What is WiFi?
+    Helps us talk with friends we've met!
+
+    We call our family far away,
+    Send pictures of our special day.
+    All because of WiFi's rays,
+    Connecting us in magic ways!
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

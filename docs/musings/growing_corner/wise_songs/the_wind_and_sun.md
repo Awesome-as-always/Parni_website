@@ -40,16 +40,53 @@ bullets:
   - Discover the value of kindness over confrontation
 shareBlurbs:
   facebook: >-
-    This reimagined version of 'The Wind and the Sun' teaches children about how
-    gentleness and kindness can be more effective than force. A perfect bedtime
-    story with timeless wisdom!
+    Wind and Sun up in the sky,
+    Had a contest they would try.
+    Who can make that man we spy,
+    Remove his coat as we watch from high?
+
+    Gentle ways work better than might,
+    Kindness shines warm and bright.
+    Gentle ways work better than might,
+    Remember this day and night!
+
+    Wind blew hard with all his power,
+    Made the man shrink and cower.
+    Tighter wrapped his coat around,
+    Holding fast with grip profound.
+
+    Sun then shone with warming rays,
+    Gentle heat, no forceful ways.
+    Soon the man grew warm inside,
+    Took his coat off, satisfied.
   twitter: >-
     Gentle ways work better than might! This modern take on The Wind and the Sun
     teaches kids about kindness and persuasion. #NurseryRhymes #ParentingWisdom
   linkedin: >-
-    Rethinking classic fables for the modern world: How 'The Wind and the Sun'
-    can teach children about the importance of gentleness, kindness, and the
-    power of warm persuasion over forceful approaches.
+    Wind and Sun up in the sky,
+    Had a contest they would try.
+    Who can make that man we spy,
+    Remove his coat as we watch from high?
+
+    Gentle ways work better than might,
+    Kindness shines warm and bright.
+    Gentle ways work better than might,
+    Remember this day and night!
+
+    Wind blew hard with all his power,
+    Made the man shrink and cower.
+    Tighter wrapped his coat around,
+    Holding fast with grip profound.
+
+    Sun then shone with warming rays,
+    Gentle heat, no forceful ways.
+    Soon the man grew warm inside,
+    Took his coat off, satisfied.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

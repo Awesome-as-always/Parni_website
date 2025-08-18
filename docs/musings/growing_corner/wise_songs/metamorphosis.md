@@ -38,6 +38,48 @@ bullets:
   - Understand how caterpillars transform into butterflies
   - Discover the importance of each stage in the life cycle
   - Follow the complete cycle from egg back to egg
+shareBlurbs:
+  facebook: >-
+    Listen to the story of a butterfly's life,
+    From tiny egg to adult, through changes and strife!
+
+    Scutter to flutter, watch and see,
+    Changing from what used to be!
+    Caterpillar to chrysalis,
+    Then butterfly from metamorphosis!
+
+    First comes an egg so small and round,
+    Stuck to a leaf, not making a sound.
+    Then hatches a caterpillar with hungry jaws,
+    Munching on leaves without any pause.
+
+    Growing and growing day after day,
+    Shedding its skin along the way.
+    When it's ready, it hangs upside down,
+    Forming a shell of green or brown.
+  linkedin: >-
+    Listen to the story of a butterfly's life,
+    From tiny egg to adult, through changes and strife!
+
+    Scutter to flutter, watch and see,
+    Changing from what used to be!
+    Caterpillar to chrysalis,
+    Then butterfly from metamorphosis!
+
+    First comes an egg so small and round,
+    Stuck to a leaf, not making a sound.
+    Then hatches a caterpillar with hungry jaws,
+    Munching on leaves without any pause.
+
+    Growing and growing day after day,
+    Shedding its skin along the way.
+    When it's ready, it hangs upside down,
+    Forming a shell of green or brown.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

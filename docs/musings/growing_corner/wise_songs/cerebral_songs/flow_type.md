@@ -50,6 +50,42 @@ coverImage:
     Visual representation of type theory concepts with mathematical symbols and
     code
   caption: Where type theory meets hip-hop flow
+shareBlurbs:
+  facebook: >-
+    Started from the bottom with some Church and Turing
+    Now we typing lambda terms, complexity ensuring
+    Curry-Howard correspondence got me spitting fire
+    Proofs are programs, baby, logic takes me higher
+
+    Got dependent types, they flex with the data
+    Pi types wrapping functions like a computational strata
+    Sigma types pairing values with their types so clean
+    Most abstract flow that you have ever seen
+
+    I'm dependent on the flow, dependent on the flow
+    Types checking every bar before I let it go
+    From Coq to Agda, Lean to Idris, yo
+    Mathematics in my verses, watch the theorems grow
+  linkedin: >-
+    Started from the bottom with some Church and Turing
+    Now we typing lambda terms, complexity ensuring
+    Curry-Howard correspondence got me spitting fire
+    Proofs are programs, baby, logic takes me higher
+
+    Got dependent types, they flex with the data
+    Pi types wrapping functions like a computational strata
+    Sigma types pairing values with their types so clean
+    Most abstract flow that you have ever seen
+
+    I'm dependent on the flow, dependent on the flow
+    Types checking every bar before I let it go
+    From Coq to Agda, Lean to Idris, yo
+    Mathematics in my verses, watch the theorems grow
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

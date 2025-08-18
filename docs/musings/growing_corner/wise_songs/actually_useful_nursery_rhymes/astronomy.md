@@ -54,6 +54,54 @@ bullets:
   - Learn about nuclear fusion in stars
   - Understand how the moon reflects sunlight
   - Discover why we see the sun during day
+shareBlurbs:
+  facebook: >-
+    Twinkle twinkle little star, 
+    How I wonder what you are.
+    Up above us fusing gas,
+    making light and losing mass.
+    Twinkle twinkle little star, 
+    Now I know just what you are.
+
+    Shining Shining moon above
+    I wonder what you are made of
+    Up above rocks shining white, 
+    reflecting brightness of sunlight.
+    Shining shining moon above,
+    now I know what you're made of.
+
+    Gleaming gleaming sun at play
+    I wonder why you shine at day 
+    Up above close star very bright, 
+    Not blocked by Earth like when it's night. 
+    Gleaming, gleaming sun at play 
+    Now I know what makes the day.
+  linkedin: >-
+    Twinkle twinkle little star, 
+    How I wonder what you are.
+    Up above us fusing gas,
+    making light and losing mass.
+    Twinkle twinkle little star, 
+    Now I know just what you are.
+
+    Shining Shining moon above
+    I wonder what you are made of
+    Up above rocks shining white, 
+    reflecting brightness of sunlight.
+    Shining shining moon above,
+    now I know what you're made of.
+
+    Gleaming gleaming sun at play
+    I wonder why you shine at day 
+    Up above close star very bright, 
+    Not blocked by Earth like when it's night. 
+    Gleaming, gleaming sun at play 
+    Now I know what makes the day.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

@@ -40,17 +40,54 @@ bullets:
   - Discover the importance of focus and dedication
 shareBlurbs:
   facebook: >-
-    This reimagined version of 'The Tortoise and the Hare' teaches children not
-    just about racing, but about how consistent effort and persistence can
-    overcome natural advantages. A perfect bedtime story with practical wisdom!
+    Little tortoise, slow and steady,
+    For the race, he gets ready.
+    Hare is quick and full of pride,
+    "I'll win easily!" he cried.
+
+    Slow and steady, day by day,
+    That's how tortoise finds his way.
+    Slow and steady wins the race,
+    Hurrying won't keep the pace!
+
+    Hare runs fast, then takes a rest,
+    Thinks that he is still the best.
+    Tortoise keeps his steady pace,
+    Slowly winning in the race.
+
+    When the hare wakes up to see,
+    Tortoise at the victory tree.
+    Now the lesson's plain as day:
+    Steady effort is the way!
   twitter: >-
     Slow and steady wins the race! This modern take on The Tortoise and the Hare
     teaches kids about persistence and the value of consistent effort.
     #NurseryRhymes #ParentingWisdom
   linkedin: >-
-    Rethinking classic fables for the modern world: How 'The Tortoise and the
-    Hare' can teach children about the importance of persistence, patience, and
-    the power of steady progress over raw talent.
+    Little tortoise, slow and steady,
+    For the race, he gets ready.
+    Hare is quick and full of pride,
+    "I'll win easily!" he cried.
+
+    Slow and steady, day by day,
+    That's how tortoise finds his way.
+    Slow and steady wins the race,
+    Hurrying won't keep the pace!
+
+    Hare runs fast, then takes a rest,
+    Thinks that he is still the best.
+    Tortoise keeps his steady pace,
+    Slowly winning in the race.
+
+    When the hare wakes up to see,
+    Tortoise at the victory tree.
+    Now the lesson's plain as day:
+    Steady effort is the way!
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc

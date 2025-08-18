@@ -42,6 +42,60 @@ bullets:
   - Learn about the four-stroke combustion cycle
   - Understand combustion engine mechanics
   - Explore how engines convert energy to motion
+shareBlurbs:
+  facebook: >-
+    Combustion cycles have four stages
+    have four stages,
+    have four stages.
+    Combustion cycles have four stages,
+    In an engine.
+
+    The first stage is to intake air
+    intake air
+    intake air.
+    The first stage is to intake air
+    And then compression
+
+    The second stage is compression,
+    compression,
+    Compression.
+    The second stage is compression,
+    And then combustion
+
+    The third stage is combustion
+    combustion
+    combustion,
+    The third stage is combustion,
+    and finally exhaust.
+  linkedin: >-
+    Combustion cycles have four stages
+    have four stages,
+    have four stages.
+    Combustion cycles have four stages,
+    In an engine.
+
+    The first stage is to intake air
+    intake air
+    intake air.
+    The first stage is to intake air
+    And then compression
+
+    The second stage is compression,
+    compression,
+    Compression.
+    The second stage is compression,
+    And then combustion
+
+    The third stage is combustion
+    combustion
+    combustion,
+    The third stage is combustion,
+    and finally exhaust.
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc
