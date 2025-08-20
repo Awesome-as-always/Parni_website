@@ -567,8 +567,12 @@ const SocialShare = ({
   const shareButtonRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   
-  // Show menu based on isAlwaysVisible prop or hover/expanded state or on mobile when expanded
-  const showMenu = isAlwaysVisible || isExpanded || (isHovering && !isMobile);
+  // Show menu based on isAlwaysVisible prop or hover/expanded state
+  // On desktop: show on hover or when expanded (normal behavior)
+  // On mobile: show when expanded (simple toggle behavior)
+  const showMenu = isAlwaysVisible || 
+    (!isMobile && (isExpanded || isHovering)) || 
+    (isMobile && isExpanded);
   
   useEffect(() => {
     // Create portal container
@@ -797,17 +801,12 @@ const SocialShare = ({
     }
   };
 
-  // New function to handle share button click with better mobile logic
+  // Simple function to handle share button click - just toggle the menu
   const handleMainShareButtonClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     
-    // On mobile, try native share first but allow fallback to custom menu
-    if (isMobile && hasNativeShare) {
-      handleNativeShare(e);
-    } else {
-      // Desktop or mobile without native share support
-      setIsExpanded(!isExpanded);
-    }
+    // Simple toggle behavior for both desktop and mobile
+    setIsExpanded(!isExpanded);
   };
 
   // Regular platforms always shown
@@ -1445,22 +1444,18 @@ const SocialShare = ({
                 flex items-center justify-center
                 ${isAltPressed 
                   ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-400' 
-                  : isMobile && hasNativeShare 
-                    ? 'bg-blue-500 text-white' 
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white'
+                  : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-white'
                 }
                 border border-gray-200 dark:border-gray-700
                 hover:${isAltPressed 
                   ? 'from-purple-600 to-pink-600' 
-                  : isMobile && hasNativeShare 
-                    ? 'bg-blue-600' 
-                    : 'bg-blue-50 dark:hover:bg-gray-700'
+                  : 'bg-blue-50 dark:hover:bg-gray-700'
                 }
                 transition-all duration-300
                 ${isAltPressed ? 'animate-pulse' : ''}
               `}
-              aria-label={isAltPressed ? "Share to all platforms at once" : isMobile && hasNativeShare ? "Share with native browser" : "Share content"}
-              title={isAltPressed ? "Share to all platforms - opens multiple tabs" : isMobile && hasNativeShare ? "Try native share first, fallback to options if needed" : "Share content"}
+              aria-label={isAltPressed ? "Share to all platforms at once" : "Share content"}
+              title={isAltPressed ? "Share to all platforms - opens multiple tabs" : "Share content"}
             >
               {isAltPressed ? (
                 <span className={`font-bold ${isCompact ? 'text-xs' : 'text-sm'}`}>ALL</span>
@@ -1598,21 +1593,7 @@ const SocialShare = ({
 
       {renderMenu()}
 
-      {/* Mobile share options hint */}
-      {isMobile && hasNativeShare && !isExpanded && (
-        <div className="fixed bottom-20 right-4 z-40">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsExpanded(true);
-            }}
-            className="text-xs bg-gray-600 text-white px-2 py-1 rounded-full opacity-70 hover:opacity-100 transition-opacity"
-            title="More share options"
-          >
-            More options
-          </button>
-        </div>
-      )}
+
 
       {showTooltip && portalContainer && createPortal(
         <div 

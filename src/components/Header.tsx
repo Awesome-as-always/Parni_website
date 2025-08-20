@@ -193,8 +193,19 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
           <div className="flex justify-between items-center h-16">
             {/* Logo/Home link */}
             <div className="flex items-center h-full">
-              <Link href="/" className="site-title text-lg md:text-xl font-bold truncate flex items-center h-full">
-                Ian Derrington
+              <Link href="/" className="site-title flex items-center h-full">
+                {/* Mobile: Show logo only */}
+                <div className="md:hidden flex items-center">
+                  <img 
+                    src="/i_logo.png" 
+                    alt="Ian Derrington" 
+                    className="h-8 w-8"
+                  />
+                </div>
+                {/* Desktop: Show full text */}
+                <span className="hidden md:block text-lg md:text-xl font-bold truncate">
+                  Ian Derrington
+                </span>
               </Link>
             </div>
 

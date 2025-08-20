@@ -2,9 +2,7 @@
 title: 'Building Code: Modern Software Development Approaches'
 date: 2025-04-22T23:03:23.000Z
 description: >-
-  Comprehensive guide to modern software development approaches, from AI-powered
-  seed apps to developer productivity automation. Learn efficient strategies for
-  building scalable applications in the AI era.
+  Thoughts on AI-powered coding
 draft: false
 contentType: article
 categories:

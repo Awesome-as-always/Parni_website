@@ -41,9 +41,14 @@ shareBlurbs:
     Physics goes way beyond equations. It's really about understanding the fundamental nature of existence itself. Explore the fascinating intersection of physics, philosophy, and life in this collection of essays. #Physics #Philosophy #Existence
 coverImage:
   url: ./images/existence_physics_life.jpeg
-
+                
   alt: Illustration for index
   caption: Generated illustration
+defaultViewType: cards
+allowedViewTypes:
+  - cards
+  
+  - icons
 ---
 
 

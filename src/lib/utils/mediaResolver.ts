@@ -6,6 +6,7 @@ interface MediaContext {
   section: string;
   slug: string;
   contentDir?: string;
+  isIndex?: boolean;
 }
 
 export class MediaResolver {
@@ -75,11 +76,13 @@ export class MediaResolver {
     // Clean the media path (remove ./ prefix)
     const cleanMediaPath = mediaPath.replace(/^\.\//, '');
 
-    // For collection index posts, use the slug as the directory
+    // For collection index posts, use the full slug as the directory
     // For regular posts, use the parent directory of the slug
-    const itemDir = slugWithoutSection.includes('/') 
-      ? path.dirname(slugWithoutSection)
-      : ''; // For top-level posts, use empty string (resolve against section only)
+    const itemDir = context.isIndex
+      ? slugWithoutSection  // Index files: use full slug as directory
+      : slugWithoutSection.includes('/') 
+        ? path.dirname(slugWithoutSection)  // Regular posts: use parent directory
+        : '';  // Top-level posts: use section only
 
     // Construct the full path
     const fullPath = path.join(

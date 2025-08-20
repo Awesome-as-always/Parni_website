@@ -36,6 +36,11 @@ displayStyle: collection
 hide:
   - navigation
   - toc
+defaultViewType: cards
+allowedViewTypes:
+  - cards
+  
+  - icons
 ---
 
 Have Ideas? Contact me ^

@@ -55,6 +55,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
   const mediaContext = {
     section,
     slug: indexPost?.slug || '',
+    isIndex: indexPost?.isIndex || false,
   };
 
   // Process media if it exists

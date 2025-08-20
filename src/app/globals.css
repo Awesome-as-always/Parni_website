@@ -849,6 +849,24 @@ header .mobile-nav-button {
     visibility: visible !important;
   }
   
+  /* Ensure mobile-share-visible class works properly */
+  .mobile-share-visible .card-share-button {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+  
+  /* Force share buttons to be visible on all mobile cards */
+  .post-card .card-share-button,
+  .folder-card .card-share-button,
+  .card-wrapper .card-share-button {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+  
   /* Make cards wider on mobile with better spacing */
   .grid.grid-cols-1.sm\:grid-cols-2.md\:grid-cols-3.lg\:grid-cols-4.xl\:grid-cols-5 > div,
   .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 > div,
@@ -2040,6 +2058,135 @@ body {
 
 /* Enhanced mobile styles */
 @media (max-width: 768px) {
+  /* Reduce general text size on mobile */
+  .prose {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+  
+  .prose p {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+  
+  .prose h1 {
+    font-size: 1.2rem !important;
+    line-height: 1.2 !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  
+  .prose h2 {
+    font-size: 1.1rem !important;
+    line-height: 1.2 !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  
+  .prose h3 {
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  
+  .prose h4, .prose h5, .prose h6 {
+    font-size: 0.9rem !important;
+    line-height: 1.2 !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  
+  .prose ul, .prose ol {
+    font-size: 0.9rem !important;
+  }
+  
+  .prose li {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+  
+  .prose blockquote {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+  
+  /* Reduce text size in general content areas */
+  .text-base {
+    font-size: 0.9rem !important;
+  }
+  
+  .text-lg {
+    font-size: 1rem !important;
+  }
+  
+  .text-xl {
+    font-size: 1.1rem !important;
+  }
+  
+  /* ONLY target main content areas - NOT header or navigation */
+  main .prose {
+    padding-left: 0.25rem !important;
+    padding-right: 0.25rem !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  
+  main .prose > * {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  
+  main .prose > *:first-child {
+    margin-top: 0 !important;
+  }
+  
+  main .prose > *:last-child {
+    margin-bottom: 0 !important;
+  }
+  
+  /* ONLY target post content containers */
+  main .post-container {
+    padding: 0.5rem 0.25rem !important;
+    margin: 0 !important;
+  }
+  
+  /* ONLY target main content grid containers */
+  main .container.mx-auto.px-4.sm\:px-6.py-4.pb-8,
+  main .container.mx-auto.px-4.sm\:px-6.py-8 {
+    padding: 0.5rem 0.25rem 1rem 0.25rem !important;
+  }
+  
+  /* ONLY target main content grids */
+  main .grid {
+    gap: 0.5rem !important;
+    padding: 0.5rem 0.25rem !important;
+  }
+  
+  /* ONLY target card content in main */
+  main .post-card .content,
+  main .post-card-content, 
+  main .folder-card-content {
+    padding: 0.5rem !important;
+  }
+  
+  /* ONLY target main content titles - NOT header */
+  main h1 {
+    font-size: 1.2rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.25rem !important;
+    margin-top: 0.25rem !important;
+  }
+  
+  /* ONLY target card titles in main content */
+  main .post-card .title, 
+  main .post-card-title, 
+  main .folder-card-title {
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.25rem !important;
+  }
+
   .mobile-nav {
     height: calc(100vh - var(--header-height));
     overflow-y: auto;
@@ -2637,6 +2784,97 @@ body.menu-open {
 
 .animation-delay-4000 {
   animation-delay: 4s;
+}
+
+/* Enhanced blur transition utilities */
+.blur-edge-gradient {
+  position: relative;
+}
+
+.blur-edge-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1) 0%,
+    transparent 20%,
+    transparent 80%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.blur-transition-smooth {
+  transition: backdrop-filter 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.blur-transition-smooth:hover {
+  backdrop-filter: blur(8px);
+  filter: brightness(1.05);
+}
+
+/* Gradient blur masks for section transitions */
+.section-blur-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--background), 0.9) 0%,
+    rgba(var(--background), 0.6) 50%,
+    transparent 100%
+  );
+  backdrop-filter: blur(4px);
+}
+
+.section-blur-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(var(--background), 0.9) 0%,
+    rgba(var(--background), 0.6) 50%,
+    transparent 100%
+  );
+  backdrop-filter: blur(4px);
+}
+
+/* Enhanced card blur effects */
+.card-blur-enhanced {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .card-blur-enhanced {
+  background: rgba(31, 41, 55, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-blur-enhanced:hover {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.dark .card-blur-enhanced:hover {
+  background: rgba(31, 41, 55, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Hero description link styling */
+.hero-description a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: all 0.3s ease;
+}
+
+.hero-description a:hover {
+  color: #93c5fd;
+  text-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
 }
 
 /* Mobile menu overlay */
