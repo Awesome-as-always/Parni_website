@@ -30,53 +30,37 @@ coverImage:
   caption: Bottlenecks Institute official logo
 ---
 
-# Bottlenecks Institute
 
-I serve as AI & Technology Advisor for [Bottlenecks Institute](https://www.bottlenecksinstitute.com/), a research organization dedicated to problem selection and prioritization across critical domains including energy, climate, biotech, and AI.
 
-## Mission & Approach
+I like to point out problems. To the chagrin of my wife and co-founder, Parnian, the problems I identify often relate to things we can do better – around the house, with our kids, with our work. The problems I point out also relate to how we, as a human society, can do better. We all know that not all problems are worth solving, and many might be impossible to “solve”. We live in a world where countless issues compete for our attention, resources, and energy. The challenge isn't finding problems to work on; it's identifying which barriers, when removed, would create the most meaningful progress for humanity. So, when Parnian invited me to help create an Institute that scientifically identifies barriers to progress, I was like 'of course!'.
 
-Bottlenecks Institute addresses one of the most fundamental challenges in advancing human progress: identifying and prioritizing the right problems to solve. Our mission is to:
+At Bottlenecks.org we're taking a focused approach to world improvement by creating frameworks and data networks that help to identify and prioritize the most critical roadblocks to human flourishing. Think of it as applied systems thinking—mapping out where the real chokepoints are in our path toward a better world.
 
-1. **Collect comprehensive data** about barriers to progress across different fields
-2. **Make it easy to find** the most impactful bottlenecks to address
-3. **Support groups** working to solve these identified barriers
+The key is being both principled and measurable in how we approach this. We focus on learning about and reporting challenges that can be addressed to create real change, not just hyped up headlines. We're developing methods to carefully evaluate barriers and how, if they were removed, they could create branching, spreading positive effects. 
 
-## Methodology
+Experts in their own fields are often keen to share the problems they see. Working with opinions, publications, reports, and measurements, we can address questions like "What visible or hidden bottlenecks hold back progress?" "How do we know the bottlenecks have been addressed?" "What would it take to 'solve' the bottleneck?" 
 
-Our approach combines rigorous research methods:
+By taking a comprehensive approach to problem identification, investigation, and prioritization, we can ensure that limited resources—whether time, money, or human talent—get directed toward the solutions that matter most. Because pointing out problems is easy. Solving the right ones, that is hard.
 
-- **Expert surveys** to gather insights from domain specialists
-- **AI-based tooling** that identifies bottlenecks from industry reports and sectoral roadmaps
-- **Peer review process** ensuring quality and accuracy
-- **Periodic ranking** by experts for relative importance assessment
+## About Bottlenecks Institute
 
-## Bottleneck Categories
+The Bottlenecks Institute focuses on identifying and addressing the most critical barriers to human progress through systematic analysis and prioritization. Rather than taking a scattered approach to problem-solving, the institute develops frameworks to evaluate which interventions would create the most meaningful impact.
 
-We organize barriers to progress across six key dimensions:
+## My Role
 
-### Coordination & Information
-Standards, protocols, and pooling resources for collective benefit
+I contribute to the institute's mission by building the tech stack to make it possible. Because of the importance of AI in our future, we're making bottlenecks AI-ready, combining the expertise of humans and AI for a more powerful system. Together, we can identify and analyze systemic barriers to progress, applying systems thinking to map out where the chokepoints exist in our path toward a better world.
 
-### Talent
-Skills gap, workforce challenges, and the identification and support of outliers
 
-### Cultural  
-Social structures, societal norms, and industry dynamics that influence adoption and implementation
+## My Hope
+My hope is that our work helps redirect our collective energy toward solutions that create real, lasting change—not just for today, but for the world our children will inherit. If we can get this right, we might finally stop spinning our wheels on problems that don't matter and start making real progress on the ones that do.
+Do you like finding, fixing or funding problems (and solutions)? 
 
-### Technical
-Technological limitations, engineering challenges, and basic research
+Explore the project: [www.bottlenecksinstitute.com](https://www.bottlenecksinstitute.com)
 
-### Market
-Demand signals, supply chains, and research commercialization  
+Listen + subscribe: [Substack](bottlenecksinstitute.substack.com)
 
-### Regulatory
-Policies, legislation, and legal requirements
+Fill out a Bottlenecks [Contributor Form](https://airtable.com/apps1pbOj5r9kxwFl/pag2xdBzUojACmZ8h/form) if you’d like to bring more visibility to a constraint affecting your field 
 
-## Impact & Vision
+Funders: reach out to info@bottlenecksinstitute.com if you're ready to aim your support where it matters most
 
-By systematically identifying and prioritizing bottlenecks, we help direct limited resources and attention toward the most impactful interventions. This work is essential for accelerating progress on humanity's greatest challenges, from climate change to advancing AI safety and capability.
 
-## Get Involved
-
-Visit the [Bottlenecks Repository](https://www.bottlenecksinstitute.com/) to explore our curated collection of barriers to progress, suggest new bottlenecks, or learn how you can contribute to breaking down the obstacles that limit human flourishing.

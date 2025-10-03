@@ -18,7 +18,7 @@ author:
   title: Gen AI Engineer & Developer
   image: ''
 coverImage:
-  url: /images/authors/i_logo.png
+  url: ./images/authors/i_logo.png
   alt: Illustration for index
   caption: Generated illustration
 bullets:

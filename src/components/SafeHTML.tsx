@@ -1,6 +1,15 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import * as ReactDOM from 'react-dom/client';
+import dynamic from 'next/dynamic';
+import Warning from './Warning';
+
+// Dynamically import MermaidDiagram with SSR disabled
+const MermaidDiagram = dynamic(() => import('./MermaidDiagram'), { 
+  ssr: false,
+  loading: () => <div className="my-4 p-4 bg-gray-100 dark:bg-gray-800 rounded text-center">Loading diagram...</div>
+});
 
 interface SafeHTMLProps {
   html: string;
@@ -9,13 +18,62 @@ interface SafeHTMLProps {
 
 export default function SafeHTML({ html, className = '' }: SafeHTMLProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mermaidRootsRef = useRef<Array<{ root: ReactDOM.Root; container: HTMLElement }>>([]);
+  const warningRootsRef = useRef<Array<{ root: ReactDOM.Root; container: HTMLElement }>>([]);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    // Clean up previous React roots
+    mermaidRootsRef.current.forEach(({ root }) => {
+      try {
+        root.unmount();
+      } catch (e) {
+        console.warn('Error unmounting Mermaid root:', e);
+      }
+    });
+    warningRootsRef.current.forEach(({ root }) => {
+      try {
+        root.unmount();
+      } catch (e) {
+        console.warn('Error unmounting Warning root:', e);
+      }
+    });
+    mermaidRootsRef.current = [];
+    warningRootsRef.current = [];
+
     // Set the HTML content
     container.innerHTML = html;
+
+    // Handle Mermaid diagrams
+    const mermaidElements = container.querySelectorAll('[data-mermaid]');
+    mermaidElements.forEach((element) => {
+      const chart = decodeURIComponent(element.getAttribute('data-mermaid') || '');
+      if (!chart) return;
+
+      const mermaidContainer = document.createElement('div');
+      element.replaceWith(mermaidContainer);
+
+      const root = ReactDOM.createRoot(mermaidContainer);
+      root.render(<MermaidDiagram chart={chart} />);
+      mermaidRootsRef.current.push({ root, container: mermaidContainer });
+    });
+
+    // Handle warning blockquotes
+    const warningElements = container.querySelectorAll('blockquote[data-warning-type]');
+    warningElements.forEach((element) => {
+      const type = element.getAttribute('data-warning-type');
+      const content = element.innerHTML;
+      if (!type) return;
+
+      const warningContainer = document.createElement('div');
+      element.replaceWith(warningContainer);
+
+      const root = ReactDOM.createRoot(warningContainer);
+      root.render(<Warning type={type as any}><div dangerouslySetInnerHTML={{ __html: content }} /></Warning>);
+      warningRootsRef.current.push({ root, container: warningContainer });
+    });
 
     // Find all scripts
     const scripts = Array.from(container.getElementsByTagName('script'));
@@ -69,6 +127,24 @@ export default function SafeHTML({ html, className = '' }: SafeHTMLProps) {
     };
     
     executeScripts().catch(console.error);
+
+    // Cleanup function
+    return () => {
+      mermaidRootsRef.current.forEach(({ root }) => {
+        try {
+          root.unmount();
+        } catch (e) {
+          console.warn('Error unmounting Mermaid root during cleanup:', e);
+        }
+      });
+      warningRootsRef.current.forEach(({ root }) => {
+        try {
+          root.unmount();
+        } catch (e) {
+          console.warn('Error unmounting Warning root during cleanup:', e);
+        }
+      });
+    };
   }, [html]);
 
   return <div ref={containerRef} className={className} />;

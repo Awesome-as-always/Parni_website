@@ -7,6 +7,7 @@ description: >-
   organizational scales.
 date: 2025-06-19T00:00:00.000Z
 draft: true
+coverImage: ./images/transmutational_intelligence-2.png
 categories:
   - Ai
   - Intelligence
@@ -14,17 +15,6 @@ categories:
   - Systems
   - Transmutationalism
 author: Ian Derrington & Jason Civalleri
-coverImage:
-  url: ./images/transmutational_intelligence.jpeg
-  alt: >-
-    Illustration of constraint being forged into authorship across multiple
-    timescales
-  caption: The transmutation of constraint into authorship across intelligence systems
-bullets:
-  - Intelligence as constraint transmutation across timescales
-  - Distributed systems as authorship amplifiers
-  - Legitimacy through reiterative constraint metabolism
-  - False authorship in narrow optimization systems
 shareBlurbs:
   facebook: >-
     Fascinating synthesis: What if intelligence isn't about raw capability, but 

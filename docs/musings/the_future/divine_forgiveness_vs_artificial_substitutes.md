@@ -16,6 +16,7 @@ categories:
 author: Ian Derrington
 coverImage:
   url: ./images/divine_forgiveness_vs_artificial_substitutes.png
+                
   alt: >-
     Two scenes side by side: on the left, people embracing and working together
     on building something magnificent, their faces showing genuine peace and

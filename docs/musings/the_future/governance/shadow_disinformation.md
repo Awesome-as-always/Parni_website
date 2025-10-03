@@ -25,7 +25,7 @@ bullets:
   - Shadow banning is already difficult to detect in current systems
   - Shadow misunderstanding represents a deeper epistemological threat
   - We need transparent frameworks for how AI systems filter information
-coverImage: images/shado_disinformation-3.png
+coverImage: images/shadow_disinformation-3.png
 ---
 
 ## Shadow Misunderstanding: The New Frontier of AI-enabled propaganda

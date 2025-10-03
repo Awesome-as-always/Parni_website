@@ -1,5 +1,5 @@
 ---
-title: 'AI Customizability: The New Essential Feature for Technology Selection'
+title: 'AI Customizability is Essential Feature for Platforms'
 date: 2025-04-22T23:03:23.000Z
 description: >-
   Why the ability to customize and integrate AI capabilities should be a primary
@@ -258,4 +258,4 @@ This AI customizability framework connects with other development strategies:
 
 ---
 
-*Ready to evaluate your tech stack's AI potential? Start with our seed apps guide for practical implementation approaches, then optimize your development workflow with proven terminal automation techniques.* 
+*Check out [seed apps](./seed_apps.md) guide for practical implementation approaches, then optimize your development workflows. Also [supernal coding](https://code.supernal.ai).* 

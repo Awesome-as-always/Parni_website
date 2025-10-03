@@ -19,7 +19,7 @@ mediaTypes:
   - text
   - audio
 coverImage:
-  url: ./images/no_to_fascism.jpeg
+  url: ./images/no_to_fascism.png
   alt: No to Fascism
   caption: Standing against authoritarianism
 coverMedia:

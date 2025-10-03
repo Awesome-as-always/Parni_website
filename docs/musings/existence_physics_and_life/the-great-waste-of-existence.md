@@ -213,7 +213,7 @@ For any activity consuming your consciousness:
 - **Value depth** over breadth
 - **Seek genuine feedback** over artificial validation
 
-## The Path Forward: Existence Conservation
+## Existence Conservation
 
 ### The Finite Pool
 Your consciousness is a **finite pool**. Unlike money, which can be earned again, or time, which keeps coming, consciousness spent is consciousness gone forever. Each moment of awareness you spend feeding meaningless systems is irreplaceable life force that can never be recovered.

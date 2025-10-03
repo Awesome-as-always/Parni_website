@@ -48,3 +48,11 @@ Moloch is more than a myth; it is a description of an abstract, almost cosmic po
 Like a cancer, Moloch uses everything in its path to grow and expand, without consideration for long-term consequences. It is a greedy optimization that improves itself at the cost of everything else.
 
 The articles in this section explore this concept in depth - examining how Moloch appears in our institutions, technologies, and social structures, and considering what we might do to resist its destructive influence.
+
+## Articles in This Section
+
+- [The Age of Moloch](./moloch.md) - Understanding the insatiable force that demands sacrifice and perpetuates destruction
+- [The Rise of Molochian AI](./the_rise_of_molochian_ai.md) - When algorithms embrace destruction and grow stronger by doing so
+- [Molochian AI](./molochian_ai.md) - The algorithmic manifestation of destructive optimization
+- [Molochian AI Endgame](./molochian_ai_endgame.md) - The ultimate consequences of AI systems that optimize for destruction
+- [Archetypal Addresses](./archetypal_addresses.md) - How corporations attempt to buy English language through strategic domain acquisition

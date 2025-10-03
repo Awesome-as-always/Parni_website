@@ -188,6 +188,19 @@ export function parseFrontmatter(content: string): {
   }
 }
 
+// Custom plugin to process Mermaid diagrams
+const remarkProcessMermaid = () => {
+  return (tree: Node) => {
+    visit(tree, 'code', (node: any) => {
+      if (node.lang === 'mermaid') {
+        // Convert Mermaid code block to a div with data-mermaid attribute
+        node.type = 'html';
+        node.value = `<div data-mermaid="${encodeURIComponent(node.value)}"></div>`;
+      }
+    });
+  };
+};
+
 // Custom plugin to process heading IDs
 const remarkProcessHeadingIds = () => {
   return (tree: Node) => {
@@ -266,6 +279,7 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
     const processor = unified()
       .use(remarkParse)
       .use(remarkGfm)
+      .use(remarkProcessMermaid) // Process Mermaid diagrams
       .use(remarkProcessHeadingIds) // Process custom heading IDs
       // Add remarkMdLinks to convert markdown links from .md to .html
       .use(remarkMdLinks, { 
