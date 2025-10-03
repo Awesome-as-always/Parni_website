@@ -87,11 +87,10 @@ hide:
 
 ## Rewrite the Rules
 
-A scathing critique of the AI industry's approach to development, examining how systemic biases are encoded into machine learning systems and calling for inclusive voices in technological progress.
 
 ### Lyrics
 
-```
+
 The algorithm's breathing, silicon meditation
 Deep learning in the basement of a corporate plantation
 They tell me optimization's just mathematics in the code
@@ -100,9 +99,9 @@ Started with some Python scripts, now the python's out the cage
 Eating its own tail while we document the rage
 In research papers nobody on my block gon' read
 While deployment moving faster than administrative greed
-```
 
-```
+
+
 I'm from where survival meant you had to read the room
 Now machines reading faces to determine who's consumed
 By whatever narrative the training data sold
@@ -111,9 +110,9 @@ They naming models GPT like government property
 But property of who when it's trained on you and me
 Scraped the internet for knowledge, every post and every tweet
 Now they selling back our culture at a premium receipt
-```
 
-```
+
+
 Yann LeCun and Hinton had a vision way back when
 Now Hinton's on the news saying "maybe think again"
 But the money's in motion and the hype train won't stop
@@ -122,9 +121,9 @@ I seen the papers talking 'bout emergent capabilities
 Emergence like the crack epidemic, similar liabilities
 Nobody planned for what would happen when it scaled
 Just like nobody planned for prisons to be filled
-```
 
-```
+
+
 Anthropic talking Constitutional but constitutions been ignored
 Since my ancestors' Constitution said we three-fifths aboard
 So forgive me if I'm skeptical when Silicon Valley speak
@@ -133,9 +132,9 @@ Microsoft threw billions at the problem like a fix
 But you can't debug oppression with some venture capital tricks
 The same systems failing us are training what comes next
 Garbage in, garbage out, but now the garbage's having sex
-```
 
-```
+
+
 With itself, reproducing biases at the speed of light
 While researchers in their lab coats say they'll make it right
 But right for who when the boardroom's looking all the same
@@ -144,9 +143,9 @@ I watch the demos and the benchmarks climbing every quarter
 Like watching water rise but nobody's teaching how to float
 The technical debt accumulating in the infrastructure
 While they promise revolution like they promised us before
-```
 
-```
+
+
 RLHF supposed to make it helpful, harmless, honest too
 But who's defining helpful when it's trained on me and you
 The feedback that they're learning from is tainted at the source
@@ -155,20 +154,20 @@ They got machines writing code that writes machines that write
 A recursive loop of power that keeps us out of sight
 The means of production getting further from our reach
 While they automate the jobs that used to let us eat
-```
 
-```
-I'm talking bout the homies doing content moderation
-Traumatized by what they see to keep the model's presentation
-Clean enough for enterprise but dirty work's still real
-Just shifted to the global south where suffering's concealed
+
+
+I'm talking bout deep fakes lookin' more real than not
+Convincing us of fantasy and confusing every thought. 
+Algorithms pushing content that'll maximize the clicks
+While truth becomes a casualty of algorithmic tricks
 The irony's apparent when you look beyond the hype
 We're building artificial minds while real ones lose their rights
 To privacy, to dignity, to futures self-determined
 While the data brokers profit off the patterns they're discerning
-```
 
-```
+
+
 But I ain't just here to diagnose the illness in the code
 I'm here to say we need our voices in the episode
 Before the next release drops and changes everything again
@@ -177,9 +176,9 @@ The safety ain't in papers or in conference room debates
 It's in the streets where consequences congregate
 Where mothers lose their benefits to algorithmic tests
 Where kids get marked as criminals by behavioral assessments
-```
 
-```
+
+
 So when they talk about AGI like it's the promised land
 Remember who got promised 40 acres and a hand
 To build themselves a future that never materialized
@@ -188,9 +187,9 @@ The recursion's in the history, not just in the tech
 What we build reflects the builder, so what you expect
 When the builders building mirrors of a broken system's code
 The output's predetermined like a prophesied ode
-```
 
-```
+
+
 But prophecy ain't destiny if we intervene in time
 Between the input and the output, there's a space to redefine
 What intelligence could mean if it included all our views
@@ -199,7 +198,7 @@ So I'm calling out to coders from the corners that I know
 To researchers in the margins where the grant money don't go
 To everyone who's living with the impact of these tools
 It's time to crash the party and rewrite the rules
-```
+
 
 ---
 
