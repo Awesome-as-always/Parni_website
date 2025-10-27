@@ -258,4 +258,4 @@ This AI customizability framework connects with other development strategies:
 
 ---
 
-*Check out [seed apps](./seed_apps.md) guide for practical implementation approaches, then optimize your development workflows. Also [supernal coding](https://code.supernal.ai).* 
+*Check out [seed apps](./seed_apps.md) guide for practical implementation approaches, then optimize your development workflows. Also [supernal coding](https://coding.supernal.ai).* 

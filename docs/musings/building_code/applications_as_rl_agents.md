@@ -21,6 +21,12 @@ author: Ian Derrington
 contentType: article
 mediaTypes:
   - text
+  - image
+
+coverImage:
+  url: "./images/applications_as_rl_agents-1.png"
+  alt: "Software applications as reinforcement learning agents continuously optimizing through feedback loops"
+  caption: "Applications designed as RL agents that self-optimize through real-time feedback"
 bullets:
   - Software applications as continuous optimization agents
   - Real-time feedback loops for dynamic improvement

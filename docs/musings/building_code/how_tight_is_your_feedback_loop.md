@@ -21,6 +21,12 @@ author: Ian Derrington
 contentType: article
 mediaTypes:
   - text
+  - image
+
+coverImage:
+  url: "./images/feedback_loop_tightness-1.png"
+  alt: "Infographic showing feedback loop tightness spectrum from nanoseconds to decades with specific examples like CPU branch prediction, high-frequency trading, video game input, web responses, human conversation, software development, manufacturing QC, daily standups, business reviews, and long-term planning. Visual metaphors like tightening spirals or concentric circles demonstrate how faster feedback loops enable better optimization quality across all domains."
+  caption: "The universal optimization principle: tighter feedback loops across all timescales enable better outcomes"
 bullets:
   - Feedback loop speed determines optimization quality across all domains
   - Examples from microseconds to decades across different systems

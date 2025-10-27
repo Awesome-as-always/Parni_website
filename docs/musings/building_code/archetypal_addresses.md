@@ -16,15 +16,13 @@ author: Ian Derrington
 coverImage:
   url: ./images/archetypal_addresses-1.png
   alt: >-
-    A conceptual visualization showing corporate entities attempting to claim
-    ownership of fundamental English language concepts. Abstract corporate logos
-    and brand symbols reaching toward floating linguistic elements like "music,"
-    "buy," "meta," and other core English words. The composition suggests a
-    digital land grab where companies try to establish proprietary associations
-    with universal concepts, creating a sense of linguistic colonization and
-    corporate overreach. Dark, corporate colors contrasted with bright,
-    vulnerable linguistic elements being claimed.
-  caption: The corporate acquisition of linguistic territory
+    Digital linguistic real estate visualization showing fundamental English words 
+    like 'music', 'buy', 'meta', 'apple', and 'google' as valuable digital 
+    territories with corporate logos as buildings or flags claiming ownership. 
+    Depicts the concept of companies strategically acquiring archetypal domain 
+    names and brand positions as digital real estate investments, creating a 
+    modern cityscape where language concepts become proprietary corporate assets.
+  caption: The corporate acquisition of linguistic territory as digital real estate
 bullets:
   - How "html-ators" like realtors stake claims on digital linguistic real estate
   - The extreme value gains from holding archetypal addresses for years
