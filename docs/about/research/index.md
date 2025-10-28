@@ -61,6 +61,13 @@ hide:
   - navigation
   - breadcrumbs
 show_bullets: true
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 My research has revolutionized DNA sequencing through pioneering work on nanopore technology. I've developed methods that achieve sub-angstrom precision in molecular measurements, enabling unprecedented insights into DNA structure and enzyme function. My publications in top journals like Nature Biotechnology and PNAS have established new paradigms for high-throughput genomic analysis.

@@ -23,6 +23,13 @@ coverImage:
   url: ./images/antisatire_logo.jpg
   alt: Illustration for anti_satire
   caption: Generated illustration
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # AntiSatire.org

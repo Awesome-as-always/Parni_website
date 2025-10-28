@@ -40,6 +40,13 @@ tags:
   - Reality
   - Society
   - Speculative
+tts:
+  enabled: true
+  provider: openai
+  voice: fable
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: https://tts.supernal.ai
 ---
 
 The Multiversers wrote fiction. Some, even, wrote reality.

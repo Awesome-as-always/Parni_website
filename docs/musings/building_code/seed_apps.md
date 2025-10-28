@@ -72,6 +72,13 @@ bullets:
   - Reduce technical debt while preserving AI customizability
 hide:
   - navigation
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 

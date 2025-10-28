@@ -42,43 +42,31 @@ bullets:
   - Explore fundamental physics concepts
 shareBlurbs:
   facebook: >-
-    A ramp up the hill goes at a slant, at a slant, at a slant,
-    A ramp up the hill goes at a slant, making loads feel light.
+    A ramp up the hill goes at a slant, at a slant, at a slant, A ramp up the
+    hill goes at a slant, making loads feel light.
 
-    A wedge in wood goes splitting through, splitting through, splitting through,
-    A wedge in wood goes splitting through, just like axes do.
+    A wedge in wood goes splitting through, splitting through, splitting
+    through, A wedge in wood goes splitting through, just like axes do.
 
-    A lever on a pivot can move things up, move things up, move things up,
-    A lever on a pivot can move things up, like a see-saw going up.
+    A lever on a pivot can move things up, move things up, move things up, A
+    lever on a pivot can move things up, like a see-saw going up.
 
-    A wheel moves around to reduce friction, reduce friction, reduce friction,
-    A wheel moves around to reduce friction, that's its rolling mission.
+    A wheel moves around to reduce friction, reduce friction, reduce friction, A
+    wheel moves around to reduce friction, that's its rolling mission.
 
-    A pulley with a rope can lift a load, lift a load, lift a load,
-    A pulley with a rope can lift a load, makes work easier by code.
-  linkedin: >-
-    A ramp up the hill goes at a slant, at a slant, at a slant,
-    A ramp up the hill goes at a slant, making loads feel light.
-
-    A wedge in wood goes splitting through, splitting through, splitting through,
-    A wedge in wood goes splitting through, just like axes do.
-
-    A lever on a pivot can move things up, move things up, move things up,
-    A lever on a pivot can move things up, like a see-saw going up.
-
-    A wheel moves around to reduce friction, reduce friction, reduce friction,
-    A wheel moves around to reduce friction, that's its rolling mission.
-
-    A pulley with a rope can lift a load, lift a load, lift a load,
-    A pulley with a rope can lift a load, makes work easier by code.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    A pulley with a rope can lift a load, lift a load, lift a load, A pulley
+    with a rope can lift a load, makes work easier by code.
+  linkedin: "A ramp up the hill goes at a slant, at a slant, at a slant, A ramp up the hill goes at a slant, making loads feel light.\nA wedge in wood goes splitting through, splitting through, splitting through, A wedge in wood goes splitting through, just like axes do.\nA lever on a pivot can move things up, move things up, move things up, A lever on a pivot can move things up, like a see-saw going up.\nA wheel moves around to reduce friction, reduce friction, reduce friction, A wheel moves around to reduce friction, that's its rolling mission.\nA pulley with a rope can lift a load, lift a load, lift a load, A pulley with a rope can lift a load, makes work easier by code.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 

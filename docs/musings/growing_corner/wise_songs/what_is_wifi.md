@@ -40,53 +40,28 @@ bullets:
   - Explore the concept of wireless connectivity in simple terms
 shareBlurbs:
   facebook: >-
-    What is WiFi? What is WiFi?
-    An invisible light so bright!
-    What is WiFi? What is WiFi?
-    An invisible light that's right!
+    What is WiFi? What is WiFi? An invisible light so bright! What is WiFi? What
+    is WiFi? An invisible light that's right!
 
-    It carries our information through the air,
-    In waves that travel everywhere.
-    It helps us browse and helps us share,
-    Though we cannot see it there.
+    It carries our information through the air, In waves that travel everywhere.
+    It helps us browse and helps us share, Though we cannot see it there.
 
-    What is WiFi? What is WiFi?
-    It connects us to the internet!
-    What is WiFi? What is WiFi?
-    Helps us talk with friends we've met!
+    What is WiFi? What is WiFi? It connects us to the internet! What is WiFi?
+    What is WiFi? Helps us talk with friends we've met!
 
-    We call our family far away,
-    Send pictures of our special day.
-    All because of WiFi's rays,
-    Connecting us in magic ways!
-  linkedin: >-
-    What is WiFi? What is WiFi?
-    An invisible light so bright!
-    What is WiFi? What is WiFi?
-    An invisible light that's right!
-
-    It carries our information through the air,
-    In waves that travel everywhere.
-    It helps us browse and helps us share,
-    Though we cannot see it there.
-
-    What is WiFi? What is WiFi?
-    It connects us to the internet!
-    What is WiFi? What is WiFi?
-    Helps us talk with friends we've met!
-
-    We call our family far away,
-    Send pictures of our special day.
-    All because of WiFi's rays,
-    Connecting us in magic ways!
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    We call our family far away, Send pictures of our special day. All because
+    of WiFi's rays, Connecting us in magic ways!
+  linkedin: "What is WiFi? What is WiFi? An invisible light so bright! What is WiFi? What is WiFi? An invisible light that's right!\nIt carries our information through the air, In waves that travel everywhere. It helps us browse and helps us share, Though we cannot see it there.\nWhat is WiFi? What is WiFi? It connects us to the internet! What is WiFi? What is WiFi? Helps us talk with friends we've met!\nWe call our family far away, Send pictures of our special day. All because of WiFi's rays, Connecting us in magic ways!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 What is WiFi? What is WiFi?
 An invisible light so bright!

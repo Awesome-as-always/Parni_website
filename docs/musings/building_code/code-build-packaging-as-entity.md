@@ -47,6 +47,13 @@ shareBlurbs:
   instagram: "\U0001F9BE Digital survival: How build entities fight for existence in hostile tech ecosystems"
 hide:
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 *Deep in the silicon valleys of your repository, something is alive. It breathes in dependencies, exhales artifacts, and lives in constant terror of extinction. This is the story of the Build Entity—a digital organism fighting for survival in the most hostile environment imaginable: the modern software ecosystem.*

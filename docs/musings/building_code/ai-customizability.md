@@ -1,5 +1,5 @@
 ---
-title: 'AI Customizability is Essential Feature for Platforms'
+title: AI Customizability is Essential Feature for Platforms
 date: 2025-04-22T23:03:23.000Z
 description: >-
   Why the ability to customize and integrate AI capabilities should be a primary
@@ -73,6 +73,13 @@ bullets:
   - Understand how AI customizability impacts long-term business potential
   - Learn how to evaluate platforms based on their AI integration capabilities
   - Discover the hidden costs of platforms with limited AI extensibility
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 

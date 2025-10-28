@@ -29,7 +29,9 @@ mediaTypes:
 coverMedia:
   - url: 'https://soundcloud.com/supernalfamily/rewrite-the-rules'
     type: sound
-    alt: Rewrite the Rules - A critical analysis of AI development and social justice
+    alt: >-
+      Rewrite the Rules - A critical analysis of AI development and social
+      justice
     caption: Listen to the full track on SoundCloud
     soundOptions:
       autoPlay: false
@@ -46,43 +48,28 @@ coverImage:
   caption: Where AI development meets social consciousness
 shareBlurbs:
   facebook: >-
-    The algorithm's breathing, silicon meditation
-    Deep learning in the basement of a corporate plantation
-    They tell me optimization's just mathematics in the code
-    But I see profit margins where the safety should've flowed
+    The algorithm's breathing, silicon meditation Deep learning in the basement
+    of a corporate plantation They tell me optimization's just mathematics in
+    the code But I see profit margins where the safety should've flowed
 
-    Started with some Python scripts, now the python's out the cage
-    Eating its own tail while we document the rage
-    In research papers nobody on my block gon' read
-    While deployment moving faster than administrative greed
+    Started with some Python scripts, now the python's out the cage Eating its
+    own tail while we document the rage In research papers nobody on my block
+    gon' read While deployment moving faster than administrative greed
 
-    I'm from where survival meant you had to read the room
-    Now machines reading faces to determine who's consumed
-    By whatever narrative the training data sold
-    Young homie got denied a loan 'cause the model's cold
-  linkedin: >-
-    The algorithm's breathing, silicon meditation
-    Deep learning in the basement of a corporate plantation
-    They tell me optimization's just mathematics in the code
-    But I see profit margins where the safety should've flowed
-
-    Started with some Python scripts, now the python's out the cage
-    Eating its own tail while we document the rage
-    In research papers nobody on my block gon' read
-    While deployment moving faster than administrative greed
-
-    I'm from where survival meant you had to read the room
-    Now machines reading faces to determine who's consumed
-    By whatever narrative the training data sold
-    Young homie got denied a loan 'cause the model's cold
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    I'm from where survival meant you had to read the room Now machines reading
+    faces to determine who's consumed By whatever narrative the training data
+    sold Young homie got denied a loan 'cause the model's cold
+  linkedin: "The algorithm's breathing, silicon meditation Deep learning in the basement of a corporate plantation They tell me optimization's just mathematics in the code But I see profit margins where the safety should've flowed\nStarted with some Python scripts, now the python's out the cage Eating its own tail while we document the rage In research papers nobody on my block gon' read While deployment moving faster than administrative greed\nI'm from where survival meant you had to read the room Now machines reading faces to determine who's consumed By whatever narrative the training data sold Young homie got denied a loan 'cause the model's cold\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 ## Rewrite the Rules

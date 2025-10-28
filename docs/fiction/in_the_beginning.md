@@ -44,12 +44,6 @@ tts:
   enabled: true
   provider: openai
   voice: fable
-  voices:
-    - fable
-    - nova
-    - onyx
-    - shimmer
-  speed: 1.0
   enableSpeed: true
   enableProgress: true
   apiUrl: https://tts.supernal.ai

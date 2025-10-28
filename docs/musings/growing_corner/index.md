@@ -39,8 +39,14 @@ hide:
 defaultViewType: cards
 allowedViewTypes:
   - cards
-  
   - icons
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Have Ideas? Contact me ^

@@ -42,6 +42,13 @@ customSlug: mr-nagoo
 featured: false
 weight: 1
 render_as: default
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Mr. Nagoo is a 'no'-kid. Can he do better? 

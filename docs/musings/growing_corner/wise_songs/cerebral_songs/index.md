@@ -36,6 +36,13 @@ coverImage:
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Welcome to **Cerebral Songs** - a unique collection where complex ideas across science, technology, philosophy, and social justice are explored through intellectually demanding musical expression.

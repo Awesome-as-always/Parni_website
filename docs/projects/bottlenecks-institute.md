@@ -28,6 +28,13 @@ coverImage:
   url: ./images/bottlenecks-logo-full.png
   alt: Bottlenecks Institute Logo
   caption: Bottlenecks Institute official logo
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 

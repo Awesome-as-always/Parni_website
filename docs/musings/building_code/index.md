@@ -1,8 +1,7 @@
 ---
 title: 'Building Code: Modern Software Development Approaches'
 date: 2025-04-22T23:03:23.000Z
-description: >-
-  Thoughts on AI-powered coding
+description: Thoughts on AI-powered coding
 draft: false
 contentType: article
 categories:
@@ -46,6 +45,13 @@ allowedViewTypes:
   - cards
   - list
   - icons
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Building Code: Modern Software Development Approaches

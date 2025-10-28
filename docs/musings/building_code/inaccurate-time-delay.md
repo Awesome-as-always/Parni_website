@@ -22,6 +22,13 @@ coverImage: images/cover.png
 bullets:
   - UI lag causes user errors and frustration in and between applications
   - Window-switching issues require solutions require 'pereception debouncing'
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 We've all been there: you click on a window, wait for what feels like an eternity (though it's probably only hundreds of milliseconds), and then the system finally responds. In that brief moment of delay, your attention shifts, you click elsewhere, and suddenly you're performing an action in an entirely different context than you intended.

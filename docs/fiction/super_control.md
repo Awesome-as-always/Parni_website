@@ -41,6 +41,13 @@ tags:
   - Society
   - Speculative
   - Technology
+tts:
+  enabled: true
+  provider: openai
+  voice: fable
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: https://tts.supernal.ai
 ---
 
 He controlled everything... almost. He controlled planets -both Earth and Mars- and movement to and from space. He controlled movement on -and below- Earth. He controlled wireless frequencies. He controlled electricity. He controlled robots. He controlled computation. He controlled people's brains. 

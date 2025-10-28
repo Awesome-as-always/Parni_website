@@ -66,30 +66,29 @@ bullets:
 shareBlurbs:
   twitter: "\U0001F9EC Teaching kids about genetics through song! This catchy tune explains genotypes vs phenotypes in a way children love. Perfect for budding scientists! #GeneticsEducation #STEMforKids #ScienceSongs"
   facebook: >-
-    Inside every living thing,
-    Are tiny recipes so small,
-    Called genes that tell our bodies,
-    How to grow up big and tall!
+    Inside every living thing, Are tiny recipes so small, Called genes that tell
+    our bodies, How to grow up big and tall!
 
-    Genotype's the recipe,
-    Phenotype's what we can see!
-    Instructions make the final thing,
-    That's how genetics works for me!
+    Genotype's the recipe, Phenotype's what we can see! Instructions make the
+    final thing, That's how genetics works for me!
 
-    Your genes decide your eye color,
-    Brown or blue or green they'll be,
-    The recipe is written down,
-    But your eyes are what we see!
+    Your genes decide your eye color, Brown or blue or green they'll be, The
+    recipe is written down, But your eyes are what we see!
 
-    From your mom and from your dad,
-    You get genes from both of them,
-    Half the recipes come from mom,
-    Half from dad - that's quite a gem!
+    From your mom and from your dad, You get genes from both of them, Half the
+    recipes come from mom, Half from dad - that's quite a gem!
   linkedin: "Early STEM education made engaging: This genetics song introduces children to fundamental biological concepts including inheritance patterns, genotype vs phenotype distinctions, and trait expression. An excellent resource for educators and parents fostering scientific literacy.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   instagram: "\U0001F9EC✨ Making genetics fun for kids! This sweet song teaches the difference between your genetic 'recipe' (genotype) and what we see (phenotype). Science education has never been so catchy! #GeneticsForKids #STEMEducation #ScienceSongs #ParentingTips #EducationalContent"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Inside every living thing,

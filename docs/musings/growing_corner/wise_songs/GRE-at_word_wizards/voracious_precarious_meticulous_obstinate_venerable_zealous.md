@@ -48,50 +48,25 @@ render_as: default
 coverImage: images/cover.png
 shareBlurbs:
   facebook: >-
-    VORACIOUS is my appetite
-    "So hungry all the day"
-    VORACIOUS means I eat a lot
+    VORACIOUS is my appetite "So hungry all the day" VORACIOUS means I eat a lot
     "Can't keep that hunger away"
 
-    PRECARIOUS is where I stand
-    "Might fall at any time"
-    PRECARIOUS means not so safe
-    "Like walking a thin line"
+    PRECARIOUS is where I stand "Might fall at any time" PRECARIOUS means not so
+    safe "Like walking a thin line"
 
-    METICULOUS describes my work
-    "So careful, that is me"
-    METICULOUS means I take care
-    "With great precision, see?"
+    METICULOUS describes my work "So careful, that is me" METICULOUS means I
+    take care "With great precision, see?"
 
-    OBSTINATE is how I feel
-    "Won't change my stubborn mind"
-    OBSTINATE means I stand firm
-    "The most stubborn you'll find"
-  linkedin: >-
-    VORACIOUS is my appetite
-    "So hungry all the day"
-    VORACIOUS means I eat a lot
-    "Can't keep that hunger away"
-
-    PRECARIOUS is where I stand
-    "Might fall at any time"
-    PRECARIOUS means not so safe
-    "Like walking a thin line"
-
-    METICULOUS describes my work
-    "So careful, that is me"
-    METICULOUS means I take care
-    "With great precision, see?"
-
-    OBSTINATE is how I feel
-    "Won't change my stubborn mind"
-    OBSTINATE means I stand firm
-    "The most stubborn you'll find"
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    OBSTINATE is how I feel "Won't change my stubborn mind" OBSTINATE means I
+    stand firm "The most stubborn you'll find"
+  linkedin: "VORACIOUS is my appetite \"So hungry all the day\" VORACIOUS means I eat a lot \"Can't keep that hunger away\"\nPRECARIOUS is where I stand \"Might fall at any time\" PRECARIOUS means not so safe \"Like walking a thin line\"\nMETICULOUS describes my work \"So careful, that is me\" METICULOUS means I take care \"With great precision, see?\"\nOBSTINATE is how I feel \"Won't change my stubborn mind\" OBSTINATE means I stand firm \"The most stubborn you'll find\"\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 VORACIOUS is my appetite

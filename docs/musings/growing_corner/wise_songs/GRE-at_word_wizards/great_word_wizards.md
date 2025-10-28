@@ -46,40 +46,25 @@ render_as: default
 coverImage: images/cover.png
 shareBlurbs:
   facebook: >-
-    If you're VERBOSE and know it, clap your hands!
-    If you're VERBOSE and know it, clap your hands!
-    If you use too many words and your stories are quite long,
-    If you're VERBOSE and know it, clap your hands!
+    If you're VERBOSE and know it, clap your hands! If you're VERBOSE and know
+    it, clap your hands! If you use too many words and your stories are quite
+    long, If you're VERBOSE and know it, clap your hands!
 
-    If you're PENSIVE, tap your head!
-    If you're PENSIVE, tap your head!
-    When you're thoughtful and reflective, and your mind is quite detective,
-    If you're PENSIVE and know it, tap your head!
+    If you're PENSIVE, tap your head! If you're PENSIVE, tap your head! When
+    you're thoughtful and reflective, and your mind is quite detective, If
+    you're PENSIVE and know it, tap your head!
 
-    If you're JUBILANT, shout hooray!
-    If you're JUBILANT, shout hooray!
-    When you're filled with celebration and with joyful exultation,
-    If you're JUBILANT and know it, shout hooray!
-  linkedin: >-
-    If you're VERBOSE and know it, clap your hands!
-    If you're VERBOSE and know it, clap your hands!
-    If you use too many words and your stories are quite long,
-    If you're VERBOSE and know it, clap your hands!
-
-    If you're PENSIVE, tap your head!
-    If you're PENSIVE, tap your head!
-    When you're thoughtful and reflective, and your mind is quite detective,
-    If you're PENSIVE and know it, tap your head!
-
-    If you're JUBILANT, shout hooray!
-    If you're JUBILANT, shout hooray!
-    When you're filled with celebration and with joyful exultation,
-    If you're JUBILANT and know it, shout hooray!
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    If you're JUBILANT, shout hooray! If you're JUBILANT, shout hooray! When
+    you're filled with celebration and with joyful exultation, If you're
+    JUBILANT and know it, shout hooray!
+  linkedin: "If you're VERBOSE and know it, clap your hands! If you're VERBOSE and know it, clap your hands! If you use too many words and your stories are quite long, If you're VERBOSE and know it, clap your hands!\nIf you're PENSIVE, tap your head! If you're PENSIVE, tap your head! When you're thoughtful and reflective, and your mind is quite detective, If you're PENSIVE and know it, tap your head!\nIf you're JUBILANT, shout hooray! If you're JUBILANT, shout hooray! When you're filled with celebration and with joyful exultation, If you're JUBILANT and know it, shout hooray!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 If you're VERBOSE and know it, clap your hands!

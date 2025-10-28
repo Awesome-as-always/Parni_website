@@ -52,6 +52,13 @@ publication:
     - I.M. Derrington
     - M. Niederweis
     - J. Gundlach
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Single Molecule DNA detection with an engineered MspA protein nanopore

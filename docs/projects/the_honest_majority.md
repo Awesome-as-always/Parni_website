@@ -26,6 +26,13 @@ coverImage:
   url: ./images/thm.png
   alt: Illustration for the_honest_majority
   caption: Generated illustration
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # The Honest Majority

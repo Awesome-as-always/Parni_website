@@ -24,6 +24,13 @@ coverImage:
   url: ./images/MTM_logo.jpeg
   alt: Illustration for make_truth_matter
   caption: Generated illustration
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Make Truth Matter

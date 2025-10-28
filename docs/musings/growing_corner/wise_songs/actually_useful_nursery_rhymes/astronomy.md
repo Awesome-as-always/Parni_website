@@ -56,55 +56,28 @@ bullets:
   - Discover why we see the sun during day
 shareBlurbs:
   facebook: >-
-    Twinkle twinkle little star, 
-    How I wonder what you are.
-    Up above us fusing gas,
-    making light and losing mass.
-    Twinkle twinkle little star, 
-    Now I know just what you are.
+    Twinkle twinkle little star,  How I wonder what you are. Up above us fusing
+    gas, making light and losing mass. Twinkle twinkle little star,  Now I know
+    just what you are.
 
-    Shining Shining moon above
-    I wonder what you are made of
-    Up above rocks shining white, 
-    reflecting brightness of sunlight.
-    Shining shining moon above,
-    now I know what you're made of.
+    Shining Shining moon above I wonder what you are made of Up above rocks
+    shining white,  reflecting brightness of sunlight. Shining shining moon
+    above, now I know what you're made of.
 
-    Gleaming gleaming sun at play
-    I wonder why you shine at day 
-    Up above close star very bright, 
-    Not blocked by Earth like when it's night. 
-    Gleaming, gleaming sun at play 
-    Now I know what makes the day.
-  linkedin: >-
-    Twinkle twinkle little star, 
-    How I wonder what you are.
-    Up above us fusing gas,
-    making light and losing mass.
-    Twinkle twinkle little star, 
-    Now I know just what you are.
-
-    Shining Shining moon above
-    I wonder what you are made of
-    Up above rocks shining white, 
-    reflecting brightness of sunlight.
-    Shining shining moon above,
-    now I know what you're made of.
-
-    Gleaming gleaming sun at play
-    I wonder why you shine at day 
-    Up above close star very bright, 
-    Not blocked by Earth like when it's night. 
-    Gleaming, gleaming sun at play 
-    Now I know what makes the day.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    Gleaming gleaming sun at play I wonder why you shine at day  Up above close
+    star very bright,  Not blocked by Earth like when it's night.  Gleaming,
+    gleaming sun at play  Now I know what makes the day.
+  linkedin: "Twinkle twinkle little star,  How I wonder what you are. Up above us fusing gas, making light and losing mass. Twinkle twinkle little star,  Now I know just what you are.\nShining Shining moon above I wonder what you are made of Up above rocks shining white,  reflecting brightness of sunlight. Shining shining moon above, now I know what you're made of.\nGleaming gleaming sun at play I wonder why you shine at day  Up above close star very bright,  Not blocked by Earth like when it's night.  Gleaming, gleaming sun at play  Now I know what makes the day.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 ## Twinkle Twinkle Little Star

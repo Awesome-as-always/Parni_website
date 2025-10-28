@@ -53,31 +53,30 @@ bullets:
 shareBlurbs:
   twitter: "\U0001FAC0\U0001F440 Teaching kids about their amazing bodies through song! From head to toes, this catchy tune explains how body parts work together. Perfect for young scientists! #BodyParts #AnatomyForKids #STEMEducation"
   facebook: >-
-    Head, shoulders, knees, and toes,
-    My body moves and grows!
-    Eyes to see and ears to hear,
-    Nose to smell what's far and near.
+    Head, shoulders, knees, and toes, My body moves and grows! Eyes to see and
+    ears to hear, Nose to smell what's far and near.
 
-    Mouth to chew and sing this song,
-    All my parts work all day long!
+    Mouth to chew and sing this song, All my parts work all day long!
 
-    Body parts, they work so fine,
-    Moving, grooving, all the time!
-    From my head down to my feet,
-    Every part makes life so sweet!
+    Body parts, they work so fine, Moving, grooving, all the time! From my head
+    down to my feet, Every part makes life so sweet!
 
-    Hands can clap and grab and hold,
-    Arms can swing, so big and bold.
-    Legs can run and jump so high,
-    Feet can dance beneath the sky.
+    Hands can clap and grab and hold, Arms can swing, so big and bold. Legs can
+    run and jump so high, Feet can dance beneath the sky.
 
-    Heart goes thump to pump my blood,
-    Lungs breathe air, it feels so good!
+    Heart goes thump to pump my blood, Lungs breathe air, it feels so good!
   linkedin: "Early health and anatomy education made engaging: This body parts song introduces children to fundamental concepts about human physiology, organ functions, and body systems. An excellent resource for educators teaching about health, biology, and body awareness.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   instagram: "\U0001F9B4\U0001F4AA Making anatomy fun for kids! This body song teaches how all our parts work together - from thinking brains to beating hearts. Health education has never been so catchy! #AnatomyForKids #BodyAwareness #STEMEducation #HealthEducation #KidsScience"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Head, shoulders, knees, and toes,

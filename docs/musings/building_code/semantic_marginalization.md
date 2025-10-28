@@ -50,6 +50,13 @@ tags:
   - Frequency-bias
   - Human-behavior
   - Psychology
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Think about how nursery rhymes get their power. "Ring Around the Rosie" gets sung in many different ways - fast, slow, high, low, with instruments, without instruments. Each kid sings it a bit differently. Each place has its own style. But the main idea - the words, the game, the fun - gets stronger because of all these different versions.

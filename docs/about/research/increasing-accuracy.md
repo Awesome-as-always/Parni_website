@@ -60,6 +60,13 @@ publication:
     - K.M. Doering
     - B.I.Tickman
     - J.H. Gundlach
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Increasing the accuracy of nanopore DNA sequencing using a time-varying cross membrane

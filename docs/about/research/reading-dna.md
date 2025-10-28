@@ -33,6 +33,13 @@ bullets:
 hide:
   - navigation
   - breadcrumbs
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Reading DNA with the MspA Nanopore

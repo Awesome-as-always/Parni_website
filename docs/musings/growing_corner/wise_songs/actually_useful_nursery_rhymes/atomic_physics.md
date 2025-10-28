@@ -32,37 +32,22 @@ bullets:
   - Explore laser physics principles
 shareBlurbs:
   facebook: >-
-    Protons and neutrons are tighty bound
-    tightly bound
-    tightly bound
-    Protons and neutrons are tighty bound
-    In the atomic Nucleus
+    Protons and neutrons are tighty bound tightly bound tightly bound Protons
+    and neutrons are tighty bound In the atomic Nucleus
 
-    Electrons in their orbit go up and down 
-    up and down
-    up and down
-    Electrons in their orbit go up and down 
-    When they're in a laser
-  linkedin: >-
-    Protons and neutrons are tighty bound
-    tightly bound
-    tightly bound
-    Protons and neutrons are tighty bound
-    In the atomic Nucleus
-
-    Electrons in their orbit go up and down 
-    up and down
-    up and down
-    Electrons in their orbit go up and down 
-    When they're in a laser
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    Electrons in their orbit go up and down  up and down up and down Electrons
+    in their orbit go up and down  When they're in a laser
+  linkedin: "Protons and neutrons are tighty bound tightly bound tightly bound Protons and neutrons are tighty bound In the atomic Nucleus\nElectrons in their orbit go up and down  up and down up and down Electrons in their orbit go up and down  When they're in a laser\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 ## 'Wheels on the bus' but better

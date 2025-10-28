@@ -51,6 +51,13 @@ hide:
   - navigation
   - toc
 defaultViewType: cards
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Who is Ian? 

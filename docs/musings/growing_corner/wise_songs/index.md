@@ -2,9 +2,12 @@
 draft: false
 date: 2025-04-15T02:14:16.000Z
 title: Wise Songs
-description: |
-  A collection of songs that harness the power of music to enhance learning and memory,
+description: >
+  A collection of songs that harness the power of music to enhance learning and
+  memory,
+
   teaching important concepts through melody and rhythm in ways that traditional
+
   instruction cannot match.
 coverImage:
   url: ./images/index-3.png
@@ -14,9 +17,9 @@ coverImage:
     notation and instruments
   caption: Generated illustration
 coverMedia:
-  - type: "sound"
-    soundType: "soundcloud"
-    url: "https://soundcloud.com/supernalfamily/sets/supernal-family-all"
+  - type: sound
+    soundType: soundcloud
+    url: 'https://soundcloud.com/supernalfamily/sets/supernal-family-all'
     soundOptions:
       autoPlay: false
       hideRelated: true
@@ -27,12 +30,18 @@ coverMedia:
 hide:
   - navigation
   - toc
-
-defaultViewType: "list" # Default view for collection items: "cards", "list", "icons"
-allowedViewTypes: # Which view types to enable (if not specified, no view selector shown)
-  - "cards"
-  - "list"
-  - "icons"
+defaultViewType: list
+allowedViewTypes:
+  - cards
+  - list
+  - icons
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 

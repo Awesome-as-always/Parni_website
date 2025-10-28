@@ -42,6 +42,13 @@ shareBlurbs:
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Beyond my technical and non-profit work, I pursue several creative interests that complement and inform my professional activities.

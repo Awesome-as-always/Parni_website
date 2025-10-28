@@ -42,6 +42,13 @@ tags:
   - Social impact
   - Technology
   - Truth
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Make Truth Matter Again (2019-present)

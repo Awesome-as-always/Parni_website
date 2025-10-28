@@ -49,30 +49,31 @@ bullets:
 shareBlurbs:
   twitter: "\U0001FAC1❤️ Teaching kids how their lungs and heart work together! This catchy song explains oxygen transport and circulation in simple, memorable verses. Perfect for young scientists! #RespiratorySystem #CirculatorySystem #STEMEducation"
   facebook: >-
-    Breathe, breathe, breathe with my lungs,  
-    Pump, pump, pump goes my heart,  
-    They work, work, work together, all day long,  
-    Making our cells grow oh so strong.
+    Breathe, breathe, breathe with my lungs,   Pump, pump, pump goes my heart,  
+    They work, work, work together, all day long,   Making our cells grow oh so
+    strong.
 
-    Oxygen in, CO2 out,  
-    Lungs bring us the O2 we need,  
-    Heart pumps blood all about,  
-    So brain and muscles work strong indeed!
+    Oxygen in, CO2 out,   Lungs bring us the O2 we need,   Heart pumps blood all
+    about,   So brain and muscles work strong indeed!
 
-    Air, air, air, comes in through my mouth and nose,  
-    Down, down, down to where it goes, goes, goes,  
-    Air sacs catch what we require,  
-    And share with blood what cells desire!
+    Air, air, air, comes in through my mouth and nose,   Down, down, down to
+    where it goes, goes, goes,   Air sacs catch what we require,   And share
+    with blood what cells desire!
 
-    Red blood carries oxygen around,  
-    Racing fast without a sound,  
-    Every cell from head to toe,  
-    Gets the stuff they need to go!
+    Red blood carries oxygen around,   Racing fast without a sound,   Every cell
+    from head to toe,   Gets the stuff they need to go!
   linkedin: "Early biology education made engaging: This song introduces children to fundamental concepts about respiratory and circulatory systems, oxygen transport, and cellular respiration. An excellent resource for educators teaching about human physiology and body systems.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
   instagram: "\U0001FAC1\U0001F493 Making biology fun for kids! This song teaches how lungs and heart work as a team to deliver oxygen to every cell. Health education has never been so catchy! #LungsAndHeart #BiologyForKids #STEMEducation #HealthEducation #KidsScience"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Breathe, breathe, breathe with my lungs,  

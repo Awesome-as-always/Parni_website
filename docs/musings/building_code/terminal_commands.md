@@ -84,6 +84,13 @@ coverImage:
   caption: >-
     When your terminal aliases are so efficient, productivity reaches new
     heights
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Terminal Productivity: Developer Automation and Workflow Optimization

@@ -43,6 +43,13 @@ bullets:
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Oops! I spilled my cup of milk,

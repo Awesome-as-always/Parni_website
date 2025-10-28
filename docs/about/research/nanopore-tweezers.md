@@ -67,6 +67,13 @@ publication:
     - Jonathan W. Mount
     - Richard H. Ebright
     - Jens H. Gundlach
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Nanopore tweezers show fractional-nucleotide translocation in sequence-dependent pausing by RNA polymerase

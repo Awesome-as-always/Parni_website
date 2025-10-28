@@ -24,6 +24,13 @@ coverImage:
   url: ./images/isxy.png
   alt: Illustration for isxy
   caption: Generated illustration
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # IsXY!?

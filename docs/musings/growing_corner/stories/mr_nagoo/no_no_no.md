@@ -21,6 +21,13 @@ tags:
 mediaTypes:
   - text
 coverImage: images/cover-2-1.png
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Mr. Nagoo says "No, no, no!"

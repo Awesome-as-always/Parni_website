@@ -69,6 +69,13 @@ tags:
   - Programming-culture
   - Recursive-systems
   - Social-media
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Online posts are microprompts guiding our generation's future. They shape what we see, say, build, and believe.

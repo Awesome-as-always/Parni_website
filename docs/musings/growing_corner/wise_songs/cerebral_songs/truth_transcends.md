@@ -54,43 +54,28 @@ coverImage:
   caption: Where mathematical truth transcends formal proof
 shareBlurbs:
   facebook: >-
-    Started from the basics with propositional claims
-    True and false the only values running through my veins
-    Aristotle laid the foundation, logic was the start
-    Syllogisms in my verses, reasoning is art
+    Started from the basics with propositional claims True and false the only
+    values running through my veins Aristotle laid the foundation, logic was the
+    start Syllogisms in my verses, reasoning is art
 
-    Predicate logic leveled up, quantifiers in the mix
-    For all and there exists, mathematical tricks
-    Peano axioms counting natural numbers clean
-    Induction proving patterns in the abstract scene
+    Predicate logic leveled up, quantifiers in the mix For all and there exists,
+    mathematical tricks Peano axioms counting natural numbers clean Induction
+    proving patterns in the abstract scene
 
-    But then came Kurt Gödel with the truth nobody wanted
-    Incompleteness theorems left the field haunted
-    Any system strong enough to handle arithmetic's weight
-    Contains true statements it can never demonstrate
-  linkedin: >-
-    Started from the basics with propositional claims
-    True and false the only values running through my veins
-    Aristotle laid the foundation, logic was the start
-    Syllogisms in my verses, reasoning is art
-
-    Predicate logic leveled up, quantifiers in the mix
-    For all and there exists, mathematical tricks
-    Peano axioms counting natural numbers clean
-    Induction proving patterns in the abstract scene
-
-    But then came Kurt Gödel with the truth nobody wanted
-    Incompleteness theorems left the field haunted
-    Any system strong enough to handle arithmetic's weight
-    Contains true statements it can never demonstrate
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    But then came Kurt Gödel with the truth nobody wanted Incompleteness
+    theorems left the field haunted Any system strong enough to handle
+    arithmetic's weight Contains true statements it can never demonstrate
+  linkedin: "Started from the basics with propositional claims True and false the only values running through my veins Aristotle laid the foundation, logic was the start Syllogisms in my verses, reasoning is art\nPredicate logic leveled up, quantifiers in the mix For all and there exists, mathematical tricks Peano axioms counting natural numbers clean Induction proving patterns in the abstract scene\nBut then came Kurt Gödel with the truth nobody wanted Incompleteness theorems left the field haunted Any system strong enough to handle arithmetic's weight Contains true statements it can never demonstrate\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 ## Truth Transcends

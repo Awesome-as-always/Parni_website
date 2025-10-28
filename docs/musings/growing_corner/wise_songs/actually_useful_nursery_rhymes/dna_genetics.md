@@ -35,27 +35,20 @@ bullets:
   - Using repetitive verse to reinforce scientific concepts
 shareBlurbs:
   facebook: >-
-    DNA, DNA,
-    See how it coils, see how it coils!
-    It's got a shape like a twisted stair,
-    Genetic code stored safely there,
-    Copied precisely with utmost care,
-    DNA, DNA.
-  linkedin: >-
-    DNA, DNA,
-    See how it coils, see how it coils!
-    It's got a shape like a twisted stair,
-    Genetic code stored safely there,
-    Copied precisely with utmost care,
-    DNA, DNA.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    DNA, DNA, See how it coils, see how it coils! It's got a shape like a
+    twisted stair, Genetic code stored safely there, Copied precisely with
+    utmost care, DNA, DNA.
+  linkedin: "DNA, DNA, See how it coils, see how it coils! It's got a shape like a twisted stair, Genetic code stored safely there, Copied precisely with utmost care, DNA, DNA.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Three Blind Mice Variations

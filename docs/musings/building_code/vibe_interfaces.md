@@ -65,6 +65,13 @@ coverImage:
     Developer creating colorful, flowing code through expressive gestures and
     musical parts, showing vibe-based programming interfaces
   caption: When expression becomes execution and vibes become variables
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Vibe Interfaces: Programming Through Pure Expression

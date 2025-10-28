@@ -44,61 +44,28 @@ bullets:
   - Explore how engines convert energy to motion
 shareBlurbs:
   facebook: >-
-    Combustion cycles have four stages
-    have four stages,
-    have four stages.
-    Combustion cycles have four stages,
-    In an engine.
+    Combustion cycles have four stages have four stages, have four stages.
+    Combustion cycles have four stages, In an engine.
 
-    The first stage is to intake air
-    intake air
-    intake air.
-    The first stage is to intake air
-    And then compression
+    The first stage is to intake air intake air intake air. The first stage is
+    to intake air And then compression
 
-    The second stage is compression,
-    compression,
-    Compression.
-    The second stage is compression,
-    And then combustion
+    The second stage is compression, compression, Compression. The second stage
+    is compression, And then combustion
 
-    The third stage is combustion
-    combustion
-    combustion,
-    The third stage is combustion,
-    and finally exhaust.
-  linkedin: >-
-    Combustion cycles have four stages
-    have four stages,
-    have four stages.
-    Combustion cycles have four stages,
-    In an engine.
-
-    The first stage is to intake air
-    intake air
-    intake air.
-    The first stage is to intake air
-    And then compression
-
-    The second stage is compression,
-    compression,
-    Compression.
-    The second stage is compression,
-    And then combustion
-
-    The third stage is combustion
-    combustion
-    combustion,
-    The third stage is combustion,
-    and finally exhaust.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    The third stage is combustion combustion combustion, The third stage is
+    combustion, and finally exhaust.
+  linkedin: "Combustion cycles have four stages have four stages, have four stages. Combustion cycles have four stages, In an engine.\nThe first stage is to intake air intake air intake air. The first stage is to intake air And then compression\nThe second stage is compression, compression, Compression. The second stage is compression, And then combustion\nThe third stage is combustion combustion combustion, The third stage is combustion, and finally exhaust.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 ## 'Wheels on the bus' but better

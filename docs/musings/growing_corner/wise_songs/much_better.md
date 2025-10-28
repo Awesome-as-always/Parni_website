@@ -22,7 +22,7 @@ mediaTypes:
 coverMedia:
   - type: sound
     soundType: soundcloud
-    url: https://soundcloud.com/supernalfamily/much-better
+    url: 'https://soundcloud.com/supernalfamily/much-better'
     options:
       autoPlay: false
       hideRelated: true
@@ -37,51 +37,32 @@ bullets:
   - Encourages reflection and improvement rather than giving up
   - Builds confidence through the message that 'next time will be better'
 shareBlurbs:
-  twitter: >-
-    🏗️🍪 Teaching kids that mistakes are learning opportunities! This song
-    shows how to bounce back from failure and do better next time. Perfect for
-    building resilience! #GrowthMindset #Resilience #KidsEducation
+  twitter: "\U0001F3D7️\U0001F36A Teaching kids that mistakes are learning opportunities! This song shows how to bounce back from failure and do better next time. Perfect for building resilience! #GrowthMindset #Resilience #KidsEducation"
   facebook: >-
-    I built a great big tower, that rose up to my nose.
-    I bumped it with my elbow, and it fell upon my toes.
-    I was so sad and upset, that I almost nearly cried.
-    I could've walked much slower or made it strong and wide.
-    But I now know much better as I saw what was to be.
-    The next time will be much better, I'll do it differently.
+    I built a great big tower, that rose up to my nose. I bumped it with my
+    elbow, and it fell upon my toes. I was so sad and upset, that I almost
+    nearly cried. I could've walked much slower or made it strong and wide. But
+    I now know much better as I saw what was to be. The next time will be much
+    better, I'll do it differently.
 
-    I tried to bake some cookies, for my friends to share at school.
-    But left them in too long and they turned hard and cruel.
-    My heart felt disappointed, when I saw them burnt and black.
-    I should've set a timer, and checked them front and back.
-    But I now know much better as I saw what was to be.
-    The next time will be much better, I'll do it differently.
-  linkedin: >-
-    I built a great big tower, that rose up to my nose.
-    I bumped it with my elbow, and it fell upon my toes.
-    I was so sad and upset, that I almost nearly cried.
-    I could've walked much slower or made it strong and wide.
-    But I now know much better as I saw what was to be.
-    The next time will be much better, I'll do it differently.
-
-    I tried to bake some cookies, for my friends to share at school.
-    But left them in too long and they turned hard and cruel.
-    My heart felt disappointed, when I saw them burnt and black.
-    I should've set a timer, and checked them front and back.
-    But I now know much better as I saw what was to be.
-    The next time will be much better, I'll do it differently.
-
-    ---
-
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
-  instagram: >-
-    💪✨ Teaching kids that every mistake is a chance to grow! This song helps
-    children develop resilience and confidence that next time will be much
-    better. #GrowthMindset #Resilience #KidsEducation #LifeSkills #ParentingWin
+    I tried to bake some cookies, for my friends to share at school. But left
+    them in too long and they turned hard and cruel. My heart felt disappointed,
+    when I saw them burnt and black. I should've set a timer, and checked them
+    front and back. But I now know much better as I saw what was to be. The next
+    time will be much better, I'll do it differently.
+  linkedin: "I built a great big tower, that rose up to my nose. I bumped it with my elbow, and it fell upon my toes. I was so sad and upset, that I almost nearly cried. I could've walked much slower or made it strong and wide. But I now know much better as I saw what was to be. The next time will be much better, I'll do it differently.\nI tried to bake some cookies, for my friends to share at school. But left them in too long and they turned hard and cruel. My heart felt disappointed, when I saw them burnt and black. I should've set a timer, and checked them front and back. But I now know much better as I saw what was to be. The next time will be much better, I'll do it differently.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  instagram: "\U0001F4AA✨ Teaching kids that every mistake is a chance to grow! This song helps children develop resilience and confidence that next time will be much better. #GrowthMindset #Resilience #KidsEducation #LifeSkills #ParentingWin"
 hide:
   - navigation
   - toc
 coverImage: images/cover.png
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 I built a great big tower, that rose up to my nose.

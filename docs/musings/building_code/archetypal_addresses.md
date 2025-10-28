@@ -16,50 +16,73 @@ author: Ian Derrington
 coverImage:
   url: ./images/archetypal_addresses-1.png
   alt: >-
-    Digital linguistic real estate visualization showing fundamental English words 
-    like 'music', 'buy', 'meta', 'apple', and 'google' as valuable digital 
-    territories with corporate logos as buildings or flags claiming ownership. 
-    Depicts the concept of companies strategically acquiring archetypal domain 
-    names and brand positions as digital real estate investments, creating a 
-    modern cityscape where language concepts become proprietary corporate assets.
+    Digital linguistic real estate visualization showing fundamental English
+    words  like 'music', 'buy', 'meta', 'apple', and 'google' as valuable
+    digital  territories with corporate logos as buildings or flags claiming
+    ownership.  Depicts the concept of companies strategically acquiring
+    archetypal domain  names and brand positions as digital real estate
+    investments, creating a  modern cityscape where language concepts become
+    proprietary corporate assets.
   caption: The corporate acquisition of linguistic territory as digital real estate
 bullets:
-  - How "html-ators" like realtors stake claims on digital linguistic real estate
+  - >-
+    How "html-ators" like realtors stake claims on digital linguistic real
+    estate
   - The extreme value gains from holding archetypal addresses for years
   - The hypothesis: more archetypal = more likely and potentially more valuable
-  - Examples from Meta, Apple, Google, and other tech giants
-  - The implications for language, culture, and digital freedom
+  - 'Examples from Meta, Apple, Google, and other tech giants'
+  - 'The implications for language, culture, and digital freedom'
 shareBlurbs:
   facebook: >-
-    What if corporations could buy the English language itself? "HTML-ators" (like
-    realtors) are staking claims on digital linguistic real estate for extreme
-    value gains. Companies like Meta, Apple, and Google are strategically
-    acquiring "archetypal addresses" - domain names and brand positions that claim
-    ownership of fundamental English concepts. From "buy.com" to "music.<domain>"
-    to "meta," these companies are attempting to create high-level associations
-    with core linguistic building blocks. The hypothesis: the more archetypal the
-    address, the more likely it is to appreciate in value, and potentially the
-    more extreme the gains. This isn't just branding - it's a form of digital
-    real estate speculation where corporations buy and hold the very words we use
-    to think and communicate. When a company owns "music," what happens to
-    independent musicians? When "buy" becomes a corporate property, how does that
-    shape our relationship with commerce? This goes beyond trademark law into the
-    realm of linguistic imperialism, where the most powerful entities claim
-    ownership of the fundamental concepts that shape human thought and culture.
-  linkedin: "Language & Strategy Leaders: We're witnessing a new form of corporate power - the strategic acquisition of linguistic real estate.\n- i -\nDo you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!\nCompanies are buying English itself through 'archetypal addresses' - domain names and brand positions that claim ownership of fundamental concepts:\n🎵 Music: Apple Music, Spotify, Amazon Music - who owns the concept of music?\n🛒 Buy: Buy.com, Amazon's dominance of 'buying' online\n🌐 Meta: Facebook's attempt to own the concept of 'beyond' or 'transcendent'\n📱 Phone: iPhone's claim to redefine what a phone is\n🔍 Search: Google's ownership of the search concept\nThis isn't just branding - it's linguistic colonization. When corporations own fundamental concepts, they shape:\n• How we think about these domains\n• What alternatives seem possible\n• The cultural associations we make\n• The power dynamics in those spaces\nConsider the implications: When 'music' becomes synonymous with corporate platforms, what happens to independent artists? When 'buy' is owned by Amazon, how does that affect local commerce?\nThe most insidious aspect: These acquisitions often seem natural or inevitable. We don't notice the linguistic territory being claimed until it's too late.\nStrategic questions for leaders:\n• What fundamental concepts is your industry trying to own?\n• How might this affect long-term competitive dynamics?\n• What linguistic territory should remain public?\n• How can we preserve conceptual diversity?\nThis is about more than trademarks - it's about who controls the building blocks of human thought and communication.\nWhat archetypal addresses do you see being claimed in your industry? #Language #Strategy #CorporatePower #DigitalColonization"
+    What if corporations could buy the English language itself? "HTML-ators"
+    (like realtors) are staking claims on digital linguistic real estate for
+    extreme value gains. Companies like Meta, Apple, and Google are
+    strategically acquiring "archetypal addresses" - domain names and brand
+    positions that claim ownership of fundamental English concepts. From
+    "buy.com" to "music.<domain>" to "meta," these companies are attempting to
+    create high-level associations with core linguistic building blocks. The
+    hypothesis: the more archetypal the address, the more likely it is to
+    appreciate in value, and potentially the more extreme the gains. This isn't
+    just branding - it's a form of digital real estate speculation where
+    corporations buy and hold the very words we use to think and communicate.
+    When a company owns "music," what happens to independent musicians? When
+    "buy" becomes a corporate property, how does that shape our relationship
+    with commerce? This goes beyond trademark law into the realm of linguistic
+    imperialism, where the most powerful entities claim ownership of the
+    fundamental concepts that shape human thought and culture.
+  linkedin: "Language & Strategy Leaders: We're witnessing a new form of corporate power - the strategic acquisition of linguistic real estate.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!\nCompanies are buying English itself through 'archetypal addresses' - domain names and brand positions that claim ownership of fundamental concepts:\n\U0001F3B5 Music: Apple Music, Spotify, Amazon Music - who owns the concept of music?\n\U0001F6D2 Buy: Buy.com, Amazon's dominance of 'buying' online\n\U0001F310 Meta: Facebook's attempt to own the concept of 'beyond' or 'transcendent'\n\U0001F4F1 Phone: iPhone's claim to redefine what a phone is\n\U0001F50D Search: Google's ownership of the search concept\nThis isn't just branding - it's linguistic colonization. When corporations own fundamental concepts, they shape:\n• How we think about these domains\n• What alternatives seem possible\n• The cultural associations we make\n• The power dynamics in those spaces\nConsider the implications: When 'music' becomes synonymous with corporate platforms, what happens to independent artists? When 'buy' is owned by Amazon, how does that affect local commerce?\nThe most insidious aspect: These acquisitions often seem natural or inevitable. We don't notice the linguistic territory being claimed until it's too late.\nStrategic questions for leaders:\n• What fundamental concepts is your industry trying to own?\n• How might this affect long-term competitive dynamics?\n• What linguistic territory should remain public?\n• How can we preserve conceptual diversity?\nThis is about more than trademarks - it's about who controls the building blocks of human thought and communication.\nWhat archetypal addresses do you see being claimed in your industry? #Language #Strategy #CorporatePower #DigitalColonization"
   twitter: >-
     "HTML-ators" buy English itself. Meta owns "meta," Apple "music," Amazon
     "buy." Not branding - digital real estate speculation where corps claim
     fundamental concepts for extreme gains. #Language #DigitalRealEstate
   twitter_thread:
-    - "🧵 Thread: How 'HTML-ators' are buying the English language through 'archetypal addresses' 1/8"
-    - "Companies like Meta, Apple, Google aren't just building products - they're strategically acquiring linguistic real estate like digital realtors. Domain names and brand positions that claim ownership of fundamental English concepts. 2/8"
-    - "The hypothesis: the more archetypal the address, the more likely it is to appreciate in value, and potentially the more extreme the gains. Examples: 🎵 Apple Music, Spotify - who owns 'music'? 🛒 Buy.com, Amazon - who owns 'buying'? 🌐 Meta - claiming 'beyond/transcendent' 3/8"
-    - "This goes beyond trademarks into linguistic imperialism + digital real estate speculation. When corporations own fundamental concepts, they shape how we think about entire domains while holding appreciating assets. 4/8"
-    - "The insidious part: These acquisitions often seem natural. We don't notice the linguistic territory being claimed until it's too late. HTML-ators buy and hold for years, waiting for extreme value appreciation. 5/8"
-    - "Consider the implications: When 'music' becomes synonymous with corporate platforms, what happens to independent artists? When 'buy' is owned by Amazon, how does that affect local commerce? 6/8"
-    - "This is about more than branding - it's about who controls the building blocks of human thought and communication. The most valuable linguistic real estate is also the most essential to human culture. 7/8"
-    - "The question: Will we allow the English language itself to become a speculative asset class, or will we preserve the public nature of fundamental concepts? #Language #DigitalRealEstate #Speculation 8/8"
+    - "\U0001F9F5 Thread: How 'HTML-ators' are buying the English language through 'archetypal addresses' 1/8"
+    - >-
+      Companies like Meta, Apple, Google aren't just building products - they're
+      strategically acquiring linguistic real estate like digital realtors.
+      Domain names and brand positions that claim ownership of fundamental
+      English concepts. 2/8
+    - "The hypothesis: the more archetypal the address, the more likely it is to appreciate in value, and potentially the more extreme the gains. Examples: \U0001F3B5 Apple Music, Spotify - who owns 'music'? \U0001F6D2 Buy.com, Amazon - who owns 'buying'? \U0001F310 Meta - claiming 'beyond/transcendent' 3/8"
+    - >-
+      This goes beyond trademarks into linguistic imperialism + digital real
+      estate speculation. When corporations own fundamental concepts, they shape
+      how we think about entire domains while holding appreciating assets. 4/8
+    - >-
+      The insidious part: These acquisitions often seem natural. We don't notice
+      the linguistic territory being claimed until it's too late. HTML-ators buy
+      and hold for years, waiting for extreme value appreciation. 5/8
+    - >-
+      Consider the implications: When 'music' becomes synonymous with corporate
+      platforms, what happens to independent artists? When 'buy' is owned by
+      Amazon, how does that affect local commerce? 6/8
+    - >-
+      This is about more than branding - it's about who controls the building
+      blocks of human thought and communication. The most valuable linguistic
+      real estate is also the most essential to human culture. 7/8
+    - >-
+      The question: Will we allow the English language itself to become a
+      speculative asset class, or will we preserve the public nature of
+      fundamental concepts? #Language #DigitalRealEstate #Speculation 8/8
 tags:
   - Archetypal-addresses
   - Corporate-power
@@ -72,6 +95,13 @@ tags:
   - Nominative-predetermination
   - Speculation
   - Strategy
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 What if corporations could buy the English language itself? Not just words, but the fundamental concepts that shape how we think and communicate?

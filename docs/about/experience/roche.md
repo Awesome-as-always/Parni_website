@@ -42,6 +42,13 @@ tags:
   - Genomics
   - Healthcare
   - Leadership
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 # Principal Data Scientist at Roche (2016-present)

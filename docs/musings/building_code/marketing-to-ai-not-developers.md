@@ -55,6 +55,13 @@ shareBlurbs:
     it's about structuring information for AI consumption and understanding.
 featured: true
 weight: 1
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Marketing to developers is dead. 

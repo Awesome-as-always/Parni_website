@@ -37,7 +37,7 @@ coverMedia:
   - type: sound
     soundType: soundcloud
     url: 'https://soundcloud.com/supernalfamily/distance-speed-acceleration'
-    title: 'v1'
+    title: v1
     options:
       autoPlay: false
       hideRelated: true
@@ -48,7 +48,7 @@ coverMedia:
   - type: sound
     soundType: soundcloud
     url: 'https://soundcloud.com/supernalfamily/distance-speed-acceleration-v2'
-    title: 'v2'
+    title: v2
     options:
       autoPlay: false
       hideRelated: true
@@ -64,21 +64,24 @@ bullets:
   - Uses repetitive chorus to reinforce key physics concepts
   - Connects abstract physics ideas to concrete experiences children understand
 shareBlurbs:
-  twitter: "🏃‍♂️📏 Teaching kids physics through movement! This catchy song explains distance, speed & acceleration using everyday activities. Perfect for young scientists! #PhysicsForKids #STEMEducation #ScienceEducation"
+  twitter: "\U0001F3C3‍♂️\U0001F4CF Teaching kids physics through movement! This catchy song explains distance, speed & acceleration using everyday activities. Perfect for young scientists! #PhysicsForKids #STEMEducation #ScienceEducation"
   facebook: >-
-    Walk walk walk across the room
-    From your bed to get your broom
-    That's the distance that you went
-    Count your steps, see where you went!
-    Distance is the space between
-    Two places fast, with speed now seen
-    Acceleration means you're changing speed
-    With these three thoughts the world we read!
-  linkedin: "Early physics education made accessible: This motion song introduces children to fundamental concepts of distance, speed, and acceleration through familiar activities. An excellent resource for educators teaching basic physics and motion concepts to young learners.\n---\nDo you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!"
-  instagram: "🚴‍♀️⚡ Making physics fun for kids! This energetic song teaches distance, speed & acceleration through activities they love - from walking to bike riding. Science has never been so catchy! #PhysicsForKids #STEMEducation #ScienceEducation #MotionScience #KidsPhysics"
+    Walk walk walk across the room From your bed to get your broom That's the
+    distance that you went Count your steps, see where you went! Distance is the
+    space between Two places fast, with speed now seen Acceleration means you're
+    changing speed With these three thoughts the world we read!
+  linkedin: "Early physics education made accessible: This motion song introduces children to fundamental concepts of distance, speed, and acceleration through familiar activities. An excellent resource for educators teaching basic physics and motion concepts to young learners.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  instagram: "\U0001F6B4‍♀️⚡ Making physics fun for kids! This energetic song teaches distance, speed & acceleration through activities they love - from walking to bike riding. Science has never been so catchy! #PhysicsForKids #STEMEducation #ScienceEducation #MotionScience #KidsPhysics"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Walk walk walk across the room

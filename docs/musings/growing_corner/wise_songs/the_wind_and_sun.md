@@ -40,56 +40,31 @@ bullets:
   - Discover the value of kindness over confrontation
 shareBlurbs:
   facebook: >-
-    Wind and Sun up in the sky,
-    Had a contest they would try.
-    Who can make that man we spy,
-    Remove his coat as we watch from high?
+    Wind and Sun up in the sky, Had a contest they would try. Who can make that
+    man we spy, Remove his coat as we watch from high?
 
-    Gentle ways work better than might,
-    Kindness shines warm and bright.
-    Gentle ways work better than might,
-    Remember this day and night!
+    Gentle ways work better than might, Kindness shines warm and bright. Gentle
+    ways work better than might, Remember this day and night!
 
-    Wind blew hard with all his power,
-    Made the man shrink and cower.
-    Tighter wrapped his coat around,
-    Holding fast with grip profound.
+    Wind blew hard with all his power, Made the man shrink and cower. Tighter
+    wrapped his coat around, Holding fast with grip profound.
 
-    Sun then shone with warming rays,
-    Gentle heat, no forceful ways.
-    Soon the man grew warm inside,
-    Took his coat off, satisfied.
+    Sun then shone with warming rays, Gentle heat, no forceful ways. Soon the
+    man grew warm inside, Took his coat off, satisfied.
   twitter: >-
     Gentle ways work better than might! This modern take on The Wind and the Sun
     teaches kids about kindness and persuasion. #NurseryRhymes #ParentingWisdom
-  linkedin: >-
-    Wind and Sun up in the sky,
-    Had a contest they would try.
-    Who can make that man we spy,
-    Remove his coat as we watch from high?
-
-    Gentle ways work better than might,
-    Kindness shines warm and bright.
-    Gentle ways work better than might,
-    Remember this day and night!
-
-    Wind blew hard with all his power,
-    Made the man shrink and cower.
-    Tighter wrapped his coat around,
-    Holding fast with grip profound.
-
-    Sun then shone with warming rays,
-    Gentle heat, no forceful ways.
-    Soon the man grew warm inside,
-    Took his coat off, satisfied.
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+  linkedin: "Wind and Sun up in the sky, Had a contest they would try. Who can make that man we spy, Remove his coat as we watch from high?\nGentle ways work better than might, Kindness shines warm and bright. Gentle ways work better than might, Remember this day and night!\nWind blew hard with all his power, Made the man shrink and cower. Tighter wrapped his coat around, Holding fast with grip profound.\nSun then shone with warming rays, Gentle heat, no forceful ways. Soon the man grew warm inside, Took his coat off, satisfied.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: shimmer
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 

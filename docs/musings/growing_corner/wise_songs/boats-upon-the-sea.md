@@ -40,43 +40,26 @@ bullets:
   - Learn about the forces acting on floating objects
 shareBlurbs:
   facebook: >-
-    I see boats upon the sea,
-    Floating there for us to see,
-    Metal boats and wooden ones,
-    Sailing in the water and the sun.
+    I see boats upon the sea, Floating there for us to see, Metal boats and
+    wooden ones, Sailing in the water and the sun.
 
-    Why do some things float and some things sink?
-    The answer is buoyancy I think!
-    Boats push down and water pushes back,
-    Making them float on water's track!
+    Why do some things float and some things sink? The answer is buoyancy I
+    think! Boats push down and water pushes back, Making them float on water's
+    track!
 
-    Pour the water from your cup,
-    Scoop it down and lift it up,
-    Water's heavy, can't you tell?
-    That's what makes boats float so well!
-  linkedin: >-
-    I see boats upon the sea,
-    Floating there for us to see,
-    Metal boats and wooden ones,
-    Sailing in the water and the sun.
-
-    Why do some things float and some things sink?
-    The answer is buoyancy I think!
-    Boats push down and water pushes back,
-    Making them float on water's track!
-
-    Pour the water from your cup,
-    Scoop it down and lift it up,
-    Water's heavy, can't you tell?
-    That's what makes boats float so well!
-    
-    ---
-    
-    Do you think this is useful or interesting? Let other's know with a 👍,
-    repost ♻️, and let others know your thoughts with a comment 💭!
+    Pour the water from your cup, Scoop it down and lift it up, Water's heavy,
+    can't you tell? That's what makes boats float so well!
+  linkedin: "I see boats upon the sea, Floating there for us to see, Metal boats and wooden ones, Sailing in the water and the sun.\nWhy do some things float and some things sink? The answer is buoyancy I think! Boats push down and water pushes back, Making them float on water's track!\nPour the water from your cup, Scoop it down and lift it up, Water's heavy, can't you tell? That's what makes boats float so well!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: 'https://tts.supernal.ai'
 ---
 
 I see boats upon the sea,

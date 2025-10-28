@@ -5,6 +5,13 @@ date: "2025-09-16"
 description: "A dystopian tale of tiered punishment where dissent costs you access to the very tools of survival and progress"
 tags: ["dystopia", "ai-control", "social-hierarchy", "resistance"]
 image: "fiction.png"
+tts:
+  enabled: true
+  provider: openai
+  voice: fable
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: https://tts.supernal.ai
 ---
 
 # The Access Ladder
