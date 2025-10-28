@@ -40,6 +40,19 @@ tags:
   - Philosophy
   - Science
   - Speculative
+tts:
+  enabled: true
+  provider: openai
+  voice: fable
+  voices:
+    - fable
+    - nova
+    - onyx
+    - shimmer
+  speed: 1.0
+  enableSpeed: true
+  enableProgress: true
+  apiUrl: https://tts.supernal.ai
 ---
 
 In the beginning, there was Connection, a divine network linking the cosmos in a harmony of forces unseen. The universe was without form, a void vast and deep, and darkness was upon the face of the deep. And the Spirit of the Cosmos moved across this dark expanse, a place filled with potential and the invisible threads of chaotic destinies.
