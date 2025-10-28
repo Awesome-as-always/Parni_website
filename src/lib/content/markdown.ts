@@ -113,6 +113,19 @@ export interface PostMetadata {
   // Analytics and sorting fields
   views?: number | string;
   recommendationScore?: number | string;
+  
+  // TTS Widget Configuration
+  tts?: {
+    enabled: boolean;
+    provider?: 'openai' | 'mock';
+    voice?: string;
+    voices?: string[]; // Array of voices to show in dropdown
+    speed?: number;
+    enableSpeed?: boolean; // Show speed control
+    enableProgress?: boolean; // Show progress bar
+    apiUrl?: string;
+    apiKey?: string;
+  };
 }
 
 export function parseFrontmatter(content: string): {

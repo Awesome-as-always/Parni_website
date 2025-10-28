@@ -1,0 +1,842 @@
+/* Supernal TTS Widget Styles */
+.supernal-tts-widget {
+  position: relative;
+  display: inline-block;
+}
+
+/* Button Container - groups button and branding */
+.supernal-tts-button-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.supernal-tts-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: rgba(14, 165, 233, 0.7); /* Light blue with transparency */
+  color: white;
+  border: none;
+  border-radius: 24px; /* More circular/pill shape */
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  margin: 4px 0;
+  position: relative;
+}
+
+/* Icon states - hide loading icon by default */
+.supernal-tts-play-icon {
+  display: block;
+}
+
+.supernal-tts-loading-icon {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Show loading spinner when loading */
+.supernal-tts-play.supernal-tts-loading .supernal-tts-play-icon {
+  display: none;
+}
+
+.supernal-tts-play.supernal-tts-loading .supernal-tts-loading-icon {
+  display: block;
+  animation: spin 1s linear infinite;
+}
+
+/* Spinner animation */
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Compact play button (icon only) */
+.supernal-tts-play-compact {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.supernal-tts-play-compact .supernal-tts-icon {
+  margin: 0;
+}
+
+.supernal-tts-play:hover:not(:disabled) {
+  background: rgba(14, 165, 233, 1); /* Full opacity on hover */
+  transform: translateY(-1px);
+}
+
+.supernal-tts-play:active {
+  transform: translateY(0);
+}
+
+.supernal-tts-play:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.supernal-tts-play.supernal-tts-loading {
+  background: #f59e0b;
+  cursor: wait;
+}
+
+.supernal-tts-play.supernal-tts-playing {
+  background: #f97316; /* Orange from logo */
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.supernal-tts-play.supernal-tts-error {
+  background: #ef4444;
+  cursor: default;
+}
+
+.supernal-tts-play svg {
+  flex-shrink: 0;
+}
+
+.supernal-tts-text {
+  white-space: nowrap;
+}
+
+.supernal-tts-error-tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 1000;
+  margin-top: 4px;
+}
+
+.supernal-tts-error-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 4px solid #1f2937;
+}
+
+/* Branding Badge - Compact logo */
+.supernal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+  padding: 2px;
+  /* Hover-only: hidden by default */
+  opacity: 0 !important;
+}
+
+/* Show logo on widget hover or when badge itself is hovered/focused */
+.supernal-tts-widget:hover .supernal-badge,
+.supernal-tts-button-container:hover .supernal-badge,
+.supernal-tts-widget:focus-within .supernal-badge,
+.supernal-badge:hover,
+.supernal-badge:focus {
+  opacity: 1 !important;
+}
+
+.supernal-badge:hover {
+  transform: scale(1.1);
+}
+
+.supernal-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Compact Widget Layout */
+.supernal-tts-compact-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: var(--supernal-tts-bg, #f8f9fa);
+  border-radius: 8px;
+  border: 1px solid var(--supernal-tts-border, #e0e0e0);
+}
+
+.supernal-tts-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.supernal-tts-voice-select {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--supernal-tts-border, #e0e0e0);
+  border-radius: 6px;
+  background: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.supernal-tts-voice-select:hover {
+  border-color: #3b82f6;
+}
+
+.supernal-tts-voice-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.supernal-tts-speed-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.supernal-tts-speed-control label {
+  font-size: 12px;
+  color: var(--supernal-tts-text, #666);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.supernal-tts-speed-value {
+  font-weight: 600;
+  color: var(--supernal-tts-primary, #3b82f6);
+}
+
+.supernal-tts-speed-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e0e0e0;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.supernal-tts-speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.supernal-tts-speed-slider::-webkit-slider-thumb:hover {
+  background: #2563eb;
+  transform: scale(1.1);
+}
+
+.supernal-tts-speed-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.supernal-tts-speed-slider::-moz-range-thumb:hover {
+  background: #2563eb;
+  transform: scale(1.1);
+}
+
+/* Advanced Widget Layout */
+.supernal-tts-advanced-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: var(--supernal-tts-bg, #f8f9fa);
+  border-radius: 8px;
+  border: 1px solid var(--supernal-tts-border, #e0e0e0);
+}
+
+.supernal-tts-button-group {
+  display: flex;
+  gap: 8px;
+}
+
+.supernal-tts-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.supernal-tts-progress-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e0e0e0;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.supernal-tts-progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #10b981;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.supernal-tts-progress-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #10b981;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.supernal-tts-time {
+  font-size: 12px;
+  color: var(--supernal-tts-text, #666);
+  text-align: center;
+}
+
+/* Tooltip on hover */
+.supernal-badge::after {
+  content: attr(title);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 1000;
+}
+
+.supernal-badge::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #1f2937;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 1000;
+}
+
+.supernal-badge:hover::after,
+.supernal-badge:hover::before {
+  opacity: 1;
+}
+
+/* Dev Mode Cache Clear Button */
+.supernal-tts-dev-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10000;
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: all 0.2s ease;
+}
+
+.supernal-tts-dev-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* Animation for playing state */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .supernal-tts-play {
+    background: rgba(14, 165, 233, 0.7); /* Light blue with transparency */
+  }
+  
+  .supernal-tts-play:hover:not(:disabled) {
+    background: rgba(14, 165, 233, 1); /* Full opacity on hover */
+  }
+  
+  .supernal-tts-play.supernal-tts-loading {
+    background: #d97706;
+  }
+  
+  .supernal-tts-play.supernal-tts-playing {
+    background: #ea580c; /* Darker orange for dark mode */
+  }
+  
+  .supernal-tts-play.supernal-tts-error {
+    background: #dc2626;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .supernal-tts-play {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .supernal-badge {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ================================================================
+   MODULAR WIDGET STYLES (New UX with conditional features)
+   ================================================================ */
+
+/* Widget wraps content - position controls at top-left */
+.supernal-tts-widget {
+  position: relative;
+  display: block;
+}
+
+/* Modular Widget Container - position at top-left */
+.supernal-tts-modular-widget {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+  background: transparent; /* Transparent background */
+}
+
+/* Controls Row - horizontal layout for play button, voice, speed */
+.supernal-tts-controls-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  background: transparent; /* Transparent background */
+}
+
+/* Add padding to widget content to make room for controls */
+.supernal-tts-widget-modular {
+  padding-top: 60px; /* Base space for controls */
+}
+
+/* Additional padding when progress bar is enabled */
+.supernal-tts-widget-modular.has-progress {
+  padding-top: 90px; /* Extra space for progress bar */
+}
+
+/* Hide additional controls by default, show on hover */
+.supernal-tts-voice-control,
+.supernal-tts-speed-control {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.supernal-tts-widget:hover .supernal-tts-voice-control,
+.supernal-tts-widget:hover .supernal-tts-speed-control,
+.supernal-tts-widget:focus-within .supernal-tts-voice-control,
+.supernal-tts-widget:focus-within .supernal-tts-speed-control {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Mobile/Touch: Always show controls (no hover) */
+@media (hover: none) and (pointer: coarse) {
+  .supernal-tts-voice-control,
+  .supernal-tts-speed-control {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Voice Control - Person Icon */
+.supernal-tts-voice-control {
+  position: relative;
+  display: inline-flex;
+}
+
+.supernal-tts-voice-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: rgba(14, 165, 233, 0.15); /* Light cyan background */
+  border: none;
+  border-radius: 50%; /* Circular shape */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  color: #0ea5e9; /* Cyan icon color */
+}
+
+.supernal-tts-voice-toggle:hover {
+  background: rgba(14, 165, 233, 0.25); /* Slightly darker cyan on hover */
+  color: #0284c7;
+  transform: scale(1.05);
+}
+
+.supernal-tts-voice-toggle:focus {
+  outline: none;
+  background: rgba(14, 165, 233, 0.25);
+  color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.supernal-tts-voice-icon {
+  transition: transform 0.2s ease;
+}
+
+.supernal-tts-voice-toggle[aria-expanded="true"] .supernal-tts-voice-icon {
+  transform: scale(1.1);
+}
+
+/* Voice Dropdown Menu */
+.supernal-tts-voice-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 140px;
+  background: white;
+  border: 1px solid var(--supernal-tts-border, #e0e0e0);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  overflow: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform-origin: top left;
+}
+
+.supernal-tts-voice-dropdown.hidden {
+  display: none;
+}
+
+.supernal-tts-voice-option {
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: var(--supernal-tts-text, #1f2937);
+}
+
+.supernal-tts-voice-option:hover {
+  background: #f3f4f6;
+}
+
+.supernal-tts-voice-option.active {
+  background: #eff6ff;
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.supernal-tts-voice-option:focus {
+  outline: none;
+  background: #f3f4f6;
+}
+
+/* Speed Control - Hover Dropdown */
+.supernal-tts-speed-control {
+  position: relative;
+  display: inline-flex;
+}
+
+.supernal-tts-speed-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: rgba(6, 182, 212, 0.15); /* Light teal background */
+  border: none;
+  border-radius: 50%; /* Circular shape */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  color: #06b6d4; /* Teal icon color */
+}
+
+.supernal-tts-speed-toggle:hover {
+  background: rgba(6, 182, 212, 0.25); /* Slightly darker teal on hover */
+  color: #0891b2;
+  transform: scale(1.05);
+}
+
+.supernal-tts-speed-icon {
+  color: inherit;
+}
+
+/* Speed Dropdown Menu (shown on hover) */
+.supernal-tts-speed-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 80px;
+  background: white;
+  border: 1px solid var(--supernal-tts-border, #e0e0e0);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  overflow: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.supernal-tts-speed-dropdown.hidden {
+  display: none;
+  opacity: 0;
+}
+
+.supernal-tts-speed-control:hover .supernal-tts-speed-dropdown.hidden {
+  display: block;
+  opacity: 1;
+}
+
+.supernal-tts-speed-option {
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: var(--supernal-tts-text, #1f2937);
+}
+
+.supernal-tts-speed-option:hover {
+  background: #fef3c7;
+}
+
+.supernal-tts-speed-option.active {
+  background: #fef3c7;
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* Progress Bar Container */
+.supernal-tts-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 200px;
+  max-width: 400px;
+  /* Hide by default */
+  opacity: 0;
+  visibility: hidden;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease, max-height 0.2s ease;
+}
+
+/* Show on hover or when playing */
+.supernal-tts-widget:hover .supernal-tts-progress-container,
+.supernal-tts-progress-container.playing {
+  opacity: 1;
+  visibility: visible;
+  max-height: 50px; /* Enough for progress bar + time */
+}
+
+/* Mobile/Touch: Show progress when playing */
+@media (hover: none) and (pointer: coarse) {
+  .supernal-tts-progress-container.playing {
+    opacity: 1;
+    visibility: visible;
+    max-height: 50px;
+  }
+}
+
+/* Progress Slider */
+.supernal-tts-progress-container .supernal-tts-progress-slider {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, 
+    #3b82f6 0%, 
+    #3b82f6 var(--progress, 0%), 
+    #e0e0e0 var(--progress, 0%), 
+    #e0e0e0 100%);
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.supernal-tts-progress-container .supernal-tts-progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.supernal-tts-progress-container .supernal-tts-progress-slider::-webkit-slider-thumb:hover {
+  background: #2563eb;
+  transform: scale(1.2);
+}
+
+.supernal-tts-progress-container .supernal-tts-progress-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.supernal-tts-progress-container .supernal-tts-progress-slider::-moz-range-thumb:hover {
+  background: #2563eb;
+  transform: scale(1.2);
+}
+
+/* Time Display */
+.supernal-tts-time-display {
+  font-size: 11px;
+  color: var(--supernal-tts-text, #6b7280);
+  text-align: right;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Mono', 'Droid Sans Mono', 'Source Code Pro', monospace;
+}
+
+.supernal-tts-time-display .current {
+  font-weight: 600;
+  color: #3b82f6;
+}
+
+/* Dark mode support for modular widget */
+@media (prefers-color-scheme: dark) {
+  .supernal-tts-voice-toggle {
+    background: rgba(14, 165, 233, 0.2);
+    color: #38bdf8;
+  }
+  
+  .supernal-tts-speed-toggle {
+    background: rgba(6, 182, 212, 0.2);
+    color: #22d3ee;
+  }
+  
+  .supernal-tts-voice-toggle:hover {
+    background: rgba(14, 165, 233, 0.3);
+    color: #7dd3fc;
+  }
+  
+  .supernal-tts-speed-toggle:hover {
+    background: rgba(6, 182, 212, 0.3);
+    color: #5eead4;
+  }
+  
+  .supernal-tts-voice-dropdown,
+  .supernal-tts-speed-dropdown {
+    background: #1f2937;
+    border-color: #374151;
+  }
+  
+  .supernal-tts-voice-option,
+  .supernal-tts-speed-option {
+    color: #f3f4f6;
+  }
+  
+  .supernal-tts-voice-option:hover {
+    background: #374151;
+  }
+  
+  .supernal-tts-speed-option:hover {
+    background: #374151;
+  }
+  
+  .supernal-tts-voice-option.active {
+    background: rgba(14, 165, 233, 0.2);
+    color: #7dd3fc;
+  }
+  
+  .supernal-tts-speed-option.active {
+    background: rgba(6, 182, 212, 0.2);
+    color: #5eead4;
+  }
+}
+
+/* Mobile responsiveness for modular widget */
+@media (max-width: 768px) {
+  .supernal-tts-controls-row {
+    flex-wrap: wrap;
+  }
+  
+  .supernal-tts-progress-container {
+    min-width: 100%;
+  }
+  
+  .supernal-tts-voice-dropdown {
+    left: auto;
+    right: 0;
+  }
+}
+
