@@ -1,46 +1,19 @@
 'use client';
 
-import { useEffect } from 'react';
+// Use the official TTSInitializer from the supernal-tts-widget package
+import TTSInitializer from 'supernal-tts-widget/react';
+import 'supernal-tts-widget/widget.css';
 
-export default function TTSInitializer() {
-  useEffect(() => {
-    // Load CSS from CDN since package exports are broken
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://unpkg.com/supernal-tts-widget@1.0.1/dist/widget.css';
-    link.id = 'supernal-tts-css';
-    
-    if (!document.getElementById('supernal-tts-css')) {
-      document.head.appendChild(link);
-    }
-
-    // Initialize the Supernal TTS widget once on app load
-    // Load from CDN since package exports are broken
-    const script = document.createElement('script');
-    script.type = 'module';
-    script.id = 'supernal-tts-script';
-    script.innerHTML = `
-      import { SupernalTTS } from 'https://unpkg.com/supernal-tts-widget@1.0.1/dist/widget.js';
-      SupernalTTS.init({
-        apiUrl: 'https://tts.supernal.ai',
-        provider: 'openai',
-        voice: 'alloy',
-        devMode: false,
-      });
-    `;
-    
-    if (!document.getElementById('supernal-tts-script')) {
-      document.body.appendChild(script);
-    }
-
-    // Cleanup
-    return () => {
-      const cssLink = document.getElementById('supernal-tts-css');
-      const scriptTag = document.getElementById('supernal-tts-script');
-      if (cssLink) cssLink.remove();
-      if (scriptTag) scriptTag.remove();
-    };
-  }, []);
-
-  return null; // This component doesn't render anything
+export default function TTSInit() {
+  return (
+    <TTSInitializer 
+      apiUrl={process.env.NEXT_PUBLIC_TTS_API_URL || 'https://tts.supernal.ai'}
+      apiKey={process.env.NEXT_PUBLIC_TTS_API_KEY || ''}
+      provider="openai"
+      voice="alloy"
+      speed={1.0}
+      clientSideSpeed={true}
+      showBranding={true}
+    />
+  );
 }

@@ -132,17 +132,16 @@ metadata:
 tts:
   enabled: false         # Set to true to enable TTS widget on this page
   provider: "openai"     # TTS provider: "openai" or "mock" (for testing)
-  voice: "alloy"         # Default voice (OpenAI options: alloy, echo, fable, nova, onyx, shimmer, coral, sage, verse)
+  voice: "alloy"         # Default voice (OpenAI options: alloy, echo, fable, nova, onyx, shimmer)
   voices:                # Array of voices to show in voice selector dropdown (optional)
-    - "fable"
-    - "nova"
+    - "alloy"
     - "onyx"
     - "shimmer"
-  speed: 1.0            # Default playback speed (0.25-4.0)
+  speed: 1.0            # Default playback speed (0.25-4.0, default: 1.0)
   enableSpeed: true     # Show speed control dropdown (default: false)
   enableProgress: true  # Show seekable progress bar (default: false)
   apiUrl: "https://tts.supernal.ai"  # API endpoint URL
-  # apiKey: ""          # Optional: API key for authenticated requests
+  # Note: API key is configured globally via NEXT_PUBLIC_TTS_API_KEY environment variable
 
 # Example Usage:
 # ---
