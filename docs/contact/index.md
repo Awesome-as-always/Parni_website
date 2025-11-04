@@ -32,9 +32,32 @@ coverImage:
 hide:
   - "navigation"
   - "breadcrumbs"
+  - "title"
 ---
 
-If you'd like to get in touch, please fill out the form below:
+## Let's Connect
+
+I'm always interested in meaningful conversations about AI, biotechnology, philosophy, and the intersection of technology and human potential. Whether you're looking to collaborate on a project, discuss research ideas, or simply have a thoughtful exchange, I'd love to hear from you.
+
+---
+
+## Book an Appointment
+
+Schedule a time to chat directly using the calendar below:
+
+<!-- Google Calendar Appointment Scheduling begin -->
+<iframe src="https://calendar.google.com/calendar/appointments/AcZssZ3K3LtZTAMu0pFe5q8x-X51UhWG5LDYOBlkumU=?gv=true" style="border: 0" width="100%" height="600" frameborder="0"></iframe>
+<!-- end Google Calendar Appointment Scheduling -->
+
+<!-- Single bookings page (alternative option, currently commented out)
+<iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ16MbOUfRL2EOx8RsvqNpQP8tD41MUAF8bVrBzp7WK3bNVsaOByNLre7TcUi83boMaw60FCel-D?gv=true" style="border: 0" width="100%" height="600" frameborder="0"></iframe>
+-->
+
+---
+
+## Send a Message
+
+Prefer to send a quick message? Fill out the form below and I'll get back to you soon:
 
 <div id="hubspot-form"></div>
 
@@ -46,3 +69,10 @@ If you'd like to get in touch, please fill out the form below:
     formId: "4064c69f-90ef-43d2-b1b2-5968d7a407d6"
   });
 </script>
+
+---
+
+## Other Ways to Connect
+
+- [**LinkedIn**](https://www.linkedin.com/in/ian-derrington/)
+- [**GitHub**](https://github.com/ianderrington) - Check out my projects and contributions

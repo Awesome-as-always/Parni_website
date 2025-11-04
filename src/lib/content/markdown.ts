@@ -309,7 +309,8 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
         ...defaultSchema,
         tagNames: [
           ...(defaultSchema.tagNames || []),
-          'script'
+          'script',
+          'iframe'
         ],
         attributes: {
           ...defaultSchema.attributes,
@@ -350,6 +351,15 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
             'charset',
             'async',
             'defer'
+          ],
+          iframe: [
+            'src',
+            'width',
+            'height',
+            'style',
+            'frameborder',
+            'allowfullscreen',
+            'allow'
           ]
         }
       })

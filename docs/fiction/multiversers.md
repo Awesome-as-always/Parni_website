@@ -5,7 +5,6 @@ draft: true
 description: >-
   A story about those who shape reality through narrative and fiction, exploring
   how shared stories influence our collective future.
-draft: false
 categories:
   - Fiction
   - Philosophy

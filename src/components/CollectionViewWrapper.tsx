@@ -53,7 +53,6 @@ const CollectionViewWrapper: React.FC<CollectionViewWrapperProps> = ({
   if (items.length === 0) {
     return (
       <div className="text-center text-gray-600 dark:text-gray-300 mt-8">
-        No items found in this collection.
       </div>
     );
   }
