@@ -9,6 +9,7 @@ import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { Analytics } from '@/components/Analytics';
 import TTSInitializer from '@/components/TTSInitializer';
+import { loadSiteConfig } from '@/lib/server/config';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -29,6 +30,7 @@ export default async function RootLayout({
 }) {
   const sections = await getCachedSections();
   const pagesConfig = await getRootPagesConfig();
+  const config = loadSiteConfig();
   
   // Transform sections to match PageLayout props
   const formattedSections = sections.map(section => ({
@@ -58,7 +60,7 @@ export default async function RootLayout({
         <TTSInitializer />
         <div className={inter.className}>
           <Providers>
-            <PageLayout sections={orderedSections}>
+            <PageLayout sections={orderedSections} config={config}>
               {children}
             </PageLayout>
           </Providers>

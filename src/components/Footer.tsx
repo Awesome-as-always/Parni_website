@@ -2,9 +2,13 @@
 
 import React, { forwardRef, useState } from 'react';
 import { useToast } from '../hooks/useToast';
-import config from '../lib/config';
+import { SiteConfig } from '@/lib/server/config';
 
-const Footer = forwardRef<HTMLElement>((props, ref) => {
+interface FooterProps {
+  config: SiteConfig;
+}
+
+const Footer = forwardRef<HTMLElement, FooterProps>(({ config }, ref) => {
   const { show } = useToast();
   const currentYear = new Date().getFullYear();
   const [isRssCopied, setIsRssCopied] = useState(false);

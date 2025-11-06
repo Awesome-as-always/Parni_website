@@ -6,16 +6,42 @@ import { DEFAULT_IMAGES } from './constants';
  * Represents the structure of a media object in metadata.
  */
 export interface CoverMedia {
-  type: 'image' | 'video';
+  type: 'image' | 'video' | 'sound';
   url: string;
   alt?: string;
   caption?: string;
+  hidden?: boolean; // If true, media will be included in metadata but not rendered
   // Video specific properties
-  posterImage?: string; // Thumbnail/poster for video
+  posterImage?: string;
+  videoType?: 'youtube' | 'revid' | 'direct';
   autoplay?: boolean;
   muted?: boolean;
   loop?: boolean;
   controls?: boolean;
+  playsInline?: boolean;
+  // Sound specific properties
+  soundType?: 'soundcloud' | 'direct';
+  soundOptions?: {
+    autoPlay?: boolean;
+    hideRelated?: boolean;
+    showComments?: boolean;
+    showUser?: boolean;
+    showReposts?: boolean;
+    visual?: boolean;
+  };
+  // Style options
+  options?: {
+    autoPlay?: boolean;
+    controls?: boolean;
+    loop?: boolean;
+    muted?: boolean;
+    playsInline?: boolean;
+    style?: {
+      borderRadius?: string;
+      boxShadow?: string;
+      [key: string]: any;
+    };
+  };
 }
 
 /**
@@ -48,11 +74,29 @@ export function resolveMediaPath(
   fallbackMedia: string | null | undefined,
   section: string,
   fullSlug: string
-): { url: string; type: 'image' | 'video'; posterImage?: string; options?: { autoplay?: boolean; muted?: boolean; loop?: boolean; controls?: boolean; } } {
+): { 
+  url: string; 
+  type: 'image' | 'video' | 'sound'; 
+  posterImage?: string; 
+  options?: { 
+    autoplay?: boolean; 
+    muted?: boolean; 
+    loop?: boolean; 
+    controls?: boolean; 
+    playsInline?: boolean;
+    videoType?: 'youtube' | 'revid' | 'direct';
+    soundType?: 'soundcloud' | 'direct';
+    style?: {
+      borderRadius?: string;
+      boxShadow?: string;
+      [key: string]: any;
+    };
+  };
+} {
   let mediaPath: string | undefined | null = null;
-  let mediaType: 'image' | 'video' = 'image';
+  let mediaType: 'image' | 'video' | 'sound' = 'image';
   let posterImage: string | undefined;
-  let options: { autoplay?: boolean; muted?: boolean; loop?: boolean; controls?: boolean; } | undefined;
+  let options: any | undefined;
 
   // 1. Check if mediaSource is a CoverMedia object
   if (mediaSource && typeof mediaSource === 'object' && 'type' in mediaSource && mediaSource.url) {
@@ -61,10 +105,18 @@ export function resolveMediaPath(
     if (mediaType === 'video') {
       posterImage = mediaSource.posterImage;
       options = {
-        autoplay: mediaSource.autoplay,
-        muted: mediaSource.muted,
-        loop: mediaSource.loop,
-        controls: mediaSource.controls ?? true
+        videoType: mediaSource.videoType || 'direct',
+        autoplay: mediaSource.options?.autoPlay ?? mediaSource.autoplay,
+        muted: mediaSource.options?.muted ?? mediaSource.muted,
+        loop: mediaSource.options?.loop ?? mediaSource.loop,
+        controls: mediaSource.options?.controls ?? mediaSource.controls ?? true,
+        playsInline: mediaSource.options?.playsInline ?? mediaSource.playsInline ?? true,
+        style: mediaSource.options?.style
+      };
+    } else if (mediaType === 'sound') {
+      options = {
+        soundType: mediaSource.soundType || 'direct',
+        soundOptions: mediaSource.soundOptions
       };
     }
   }
@@ -75,13 +127,21 @@ export function resolveMediaPath(
   // 3. Check if mediaSource is a non-empty string
   else if (typeof mediaSource === 'string' && mediaSource.trim() !== '') {
     mediaPath = mediaSource;
-    // Infer type from extension
-    mediaType = /\.(mp4|webm|ogg)$/i.test(mediaPath) ? 'video' : 'image';
+    // Infer type from extension or URL
+    if (/\.(mp4|webm|ogg)$/i.test(mediaPath) || mediaPath.includes('youtu')) {
+      mediaType = 'video';
+    } else if (/\.(mp3|wav|ogg)$/i.test(mediaPath) || mediaPath.includes('soundcloud')) {
+      mediaType = 'sound';
+    }
   }
   // 4. Check if fallbackMedia is a non-empty string
   else if (typeof fallbackMedia === 'string' && fallbackMedia.trim() !== '') {
     mediaPath = fallbackMedia;
-    mediaType = /\.(mp4|webm|ogg)$/i.test(mediaPath) ? 'video' : 'image';
+    if (/\.(mp4|webm|ogg)$/i.test(mediaPath) || mediaPath.includes('youtu')) {
+      mediaType = 'video';
+    } else if (/\.(mp3|wav|ogg)$/i.test(mediaPath) || mediaPath.includes('soundcloud')) {
+      mediaType = 'sound';
+    }
   }
 
   // 5. If we have a potential path, resolve it

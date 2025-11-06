@@ -15,6 +15,8 @@ export interface MediaButton {
     muted?: boolean;
     loop?: boolean;
     controls?: boolean;
+    playsInline?: boolean;
+    videoType?: 'youtube' | 'revid' | 'direct';
     soundType?: 'soundcloud' | 'direct';
     soundOptions?: {
       autoPlay?: boolean;
@@ -23,6 +25,11 @@ export interface MediaButton {
       showUser?: boolean;
       showReposts?: boolean;
       visual?: boolean;
+    };
+    style?: {
+      borderRadius?: string;
+      boxShadow?: string;
+      [key: string]: any;
     };
   };
 }
@@ -35,12 +42,15 @@ export interface CoverMedia {
   url: string;
   alt?: string;
   caption?: string;
+  hidden?: boolean; // If true, media will be included in metadata but not rendered
   // Video specific properties
   posterImage?: string;
+  videoType?: 'youtube' | 'revid' | 'direct';
   autoplay?: boolean;
   muted?: boolean;
   loop?: boolean;
   controls?: boolean;
+  playsInline?: boolean;
   // Sound specific properties
   soundType?: 'soundcloud' | 'direct';
   soundOptions?: {
@@ -50,6 +60,19 @@ export interface CoverMedia {
     showUser?: boolean;
     showReposts?: boolean;
     visual?: boolean;
+  };
+  // Style options for custom styling
+  options?: {
+    autoPlay?: boolean;
+    controls?: boolean;
+    loop?: boolean;
+    muted?: boolean;
+    playsInline?: boolean;
+    style?: {
+      borderRadius?: string;
+      boxShadow?: string;
+      [key: string]: any;
+    };
   };
   // Additional media buttons
   mediaButtons?: MediaButton[];
@@ -80,6 +103,8 @@ export function resolveMediaPath(
     muted?: boolean;
     loop?: boolean;
     controls?: boolean;
+    playsInline?: boolean;
+    videoType?: 'youtube' | 'revid' | 'direct';
     soundType?: 'soundcloud' | 'direct';
     soundOptions?: {
       autoPlay?: boolean;
@@ -88,6 +113,11 @@ export function resolveMediaPath(
       showUser?: boolean;
       showReposts?: boolean;
       visual?: boolean;
+    };
+    style?: {
+      borderRadius?: string;
+      boxShadow?: string;
+      [key: string]: any;
     };
   };
 } {
@@ -104,10 +134,13 @@ export function resolveMediaPath(
     if (mediaType === 'video') {
       posterImage = mediaSource.posterImage;
       options = {
-        autoplay: mediaSource.autoplay,
-        muted: mediaSource.muted,
-        loop: mediaSource.loop,
-        controls: mediaSource.controls ?? true
+        videoType: mediaSource.videoType || 'direct',
+        autoplay: mediaSource.options?.autoPlay ?? mediaSource.autoplay,
+        muted: mediaSource.options?.muted ?? mediaSource.muted,
+        loop: mediaSource.options?.loop ?? mediaSource.loop,
+        controls: mediaSource.options?.controls ?? mediaSource.controls ?? true,
+        playsInline: mediaSource.options?.playsInline ?? mediaSource.playsInline ?? true,
+        style: mediaSource.options?.style
       };
     } else if (mediaType === 'sound') {
       options = {

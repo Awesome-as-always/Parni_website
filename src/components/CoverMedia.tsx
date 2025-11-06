@@ -11,12 +11,15 @@ interface MediaItem {
   type: 'image' | 'video' | 'sound';
   alt?: string;
   caption?: string;
+  hidden?: boolean;
   posterImage?: string;
+  videoType?: 'youtube' | 'revid' | 'direct';
   options?: {
     autoplay?: boolean;
     muted?: boolean;
     loop?: boolean;
     controls?: boolean;
+    playsInline?: boolean;
     soundType?: 'soundcloud' | 'direct';
     soundOptions?: {
       autoPlay?: boolean;
@@ -25,6 +28,11 @@ interface MediaItem {
       showUser?: boolean;
       showReposts?: boolean;
       visual?: boolean;
+    };
+    style?: {
+      borderRadius?: string;
+      boxShadow?: string;
+      [key: string]: any;
     };
   };
 }
@@ -46,7 +54,7 @@ export default function CoverMedia({ media, className = '', priority = false }: 
 
     switch (item.type) {
       case 'video':
-        if (mediaUrl.includes('youtu')) {
+        if (mediaUrl.includes('youtu') || item.videoType === 'youtube') {
           return (
             <div className="relative aspect-video">
               <YouTubeEmbed
@@ -56,6 +64,14 @@ export default function CoverMedia({ media, className = '', priority = false }: 
             </div>
           );
         }
+        
+        // Handle style options for direct video rendering
+        const videoStyle = item.options?.style ? {
+          borderRadius: item.options.style.borderRadius,
+          boxShadow: item.options.style.boxShadow,
+          ...item.options.style
+        } : {};
+        
         return (
           <video
             src={mediaUrl}
@@ -64,10 +80,11 @@ export default function CoverMedia({ media, className = '', priority = false }: 
             autoPlay={item.options?.autoplay}
             muted={item.options?.muted}
             loop={item.options?.loop}
-            playsInline
+            playsInline={item.options?.playsInline ?? true}
+            style={videoStyle}
             className={`w-full ${className}`}
           >
-            Your browser does not support the video tag.
+            Video not supported
           </video>
         );
 
@@ -111,9 +128,16 @@ export default function CoverMedia({ media, className = '', priority = false }: 
 
   const renderMedia = () => {
     if (Array.isArray(media)) {
+      // Filter out hidden media items
+      const visibleMedia = media.filter(item => !item.hidden);
+      
+      if (visibleMedia.length === 0) {
+        return null;
+      }
+      
       return (
         <div className="space-y-4">
-          {media.map((item, index) => (
+          {visibleMedia.map((item, index) => (
             <div key={`${getMediaUrl(item)}-${index}`} className="relative">
               {renderSingleMedia(item)}
               {item.caption && (
@@ -125,6 +149,11 @@ export default function CoverMedia({ media, className = '', priority = false }: 
           ))}
         </div>
       );
+    }
+
+    // For single media item, check if it's hidden
+    if (media.hidden) {
+      return null;
     }
 
     return (

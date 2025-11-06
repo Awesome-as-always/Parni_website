@@ -33,70 +33,27 @@ export interface SiteConfig {
   };
 }
 
-// Default config
-const defaultConfig: SiteConfig = {
-  site: {
-    title: "Ian Derrington",
-    description: "Personal blog and research insights",
-    url: "https://ian.ceo",
-    language: "en",
-    favicon: "/favicon.ico",
-    copyright: "All rights reserved"
-  },
-  author: {
-    name: "Ian Derrington",
-    email: "ianderrington@gmail.com",
-    link: "/about",
-    social: {
-      twitter: "https://twitter.com/ianderrington",
-      github: "https://github.com/ianderrington",
-      bluesky: "https://bsky.app/profile/sentienti.bsky.social",
-      threads: "https://www.threads.net/@supernalai"
-    }
-  },
-  rss: {
-    title: "Ian Derrington's Blog",
-    description: "Latest posts from Ian Derrington on research, technology, and insights",
-    categories: ["Technology", "Research", "Science"],
-    ttl: 60
-  }
-};
-
-// Cached config loader - ensures it only loads once
+// Cached config loader - loads from docs/site.config.yaml
+// This is the SINGLE SOURCE OF TRUTH for site configuration
 export const loadSiteConfig = cache((): SiteConfig => {
+  const configPath = join(process.cwd(), 'docs', 'site.config.yaml');
+  
+  if (!existsSync(configPath)) {
+    throw new Error('Site config file not found at docs/site.config.yaml - this file is required');
+  }
+  
   try {
-    const configPath = join(process.cwd(), 'docs', 'site.config.yaml');
+    const configContent = readFileSync(configPath, 'utf8');
+    const yamlConfig = yaml.load(configContent) as SiteConfig;
     
-    if (!existsSync(configPath)) {
-      console.warn('Site config file not found, using defaults');
-      return defaultConfig;
+    // Validate required fields
+    if (!yamlConfig.site || !yamlConfig.author || !yamlConfig.rss) {
+      throw new Error('Invalid site config: missing required sections (site, author, rss)');
     }
     
-    const configContent = readFileSync(configPath, 'utf8');
-    const yamlConfig = yaml.load(configContent) as Partial<SiteConfig>;
-    
-    // Deep merge the loaded config with defaults
-    return {
-      site: {
-        ...defaultConfig.site,
-        ...yamlConfig.site,
-      },
-      author: {
-        ...defaultConfig.author,
-        ...yamlConfig.author,
-        social: {
-          ...defaultConfig.author.social,
-          ...yamlConfig.author?.social,
-        }
-      },
-      rss: {
-        ...defaultConfig.rss,
-        ...yamlConfig.rss,
-        categories: yamlConfig.rss?.categories || defaultConfig.rss.categories,
-      }
-    };
+    return yamlConfig;
   } catch (e) {
     console.error('Error loading site config:', e);
-    return defaultConfig;
+    throw e;
   }
 }); 

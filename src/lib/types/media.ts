@@ -5,19 +5,27 @@ export interface MediaOptions {
   muted?: boolean;
   loop?: boolean;
   controls?: boolean;
+  playsInline?: boolean;
   priority?: boolean;
   quality?: number;
+  videoType?: 'youtube' | 'revid' | 'direct';
   youtube?: {
     modestBranding?: boolean;
     showRelated?: boolean;
     rel?: number;
   };
+  soundType?: 'soundcloud' | 'direct';
   soundcloud?: {
     hideRelated?: boolean;
     showComments?: boolean;
     showUser?: boolean;
     showReposts?: boolean;
     visual?: boolean;
+  };
+  style?: {
+    borderRadius?: string;
+    boxShadow?: string;
+    [key: string]: any;
   };
 }
 

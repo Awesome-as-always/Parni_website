@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 import Header from './Header';
 import Footer from './Footer';
+import { SiteConfig } from '@/lib/server/config';
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -11,9 +12,10 @@ interface PageLayoutProps {
     id: string;
     title: string;
   }>;
+  config: SiteConfig;
 }
 
-const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
+const PageLayout: React.FC<PageLayoutProps> = ({ children, sections, config }) => {
   const footerRef = useRef<HTMLElement>(null);
   const [hasMounted, setHasMounted] = useState(false);
   const { isVisible, behavior } = useFloatingVisibility({
@@ -47,7 +49,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children, sections }) => {
       <main className="flex-grow w-full flex flex-col p-0 m-0">
         {children}
       </main>
-      <Footer ref={footerRef} />
+      <Footer ref={footerRef} config={config} />
     </div>
   );
 };

@@ -7,6 +7,12 @@ interface VideoOptions {
   muted?: boolean;
   loop?: boolean;
   controls?: boolean;
+  playsInline?: boolean;
+  style?: {
+    borderRadius?: string;
+    boxShadow?: string;
+    [key: string]: any;
+  };
 }
 
 interface YouTubeEmbedProps {
@@ -111,7 +117,7 @@ export function VimeoEmbed({ url, options = {} }: VimeoEmbedProps) {
 }
 
 export function HTML5Video({ url, posterImage, options = {} }: HTML5VideoProps) {
-  const { autoplay = false, muted = true, loop = false, controls = true } = options;
+  const { autoplay = false, muted = true, loop = false, controls = true, playsInline = true, style = {} } = options;
 
   return (
     <video
@@ -121,10 +127,11 @@ export function HTML5Video({ url, posterImage, options = {} }: HTML5VideoProps) 
       muted={muted}
       loop={loop}
       controls={controls}
-      playsInline
+      playsInline={playsInline}
+      style={style}
       className="w-full"
     >
-      Your browser does not support the video tag.
+      Video not supported
     </video>
   );
 }

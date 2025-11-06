@@ -33,6 +33,25 @@ coverMedia:
       showUser: true
       showReposts: false
       visual: true
+  - type: video
+    videoType: youtube
+    url: 'https://www.youtube.com/shorts/uygWIY10RwI'
+    options:
+      controls: true
+      autoPlay: false
+      loop: false
+  - type: video
+    videoType: revid
+    url: 'https://cdn.revid.ai/renders/KLKTAmRqDEkOB5AKYKUn/GpQAd4v9CHUwFOWi2DFM-1762411441755.mp4'
+    hidden: true
+    options:
+      controls: true
+      autoPlay: true
+      loop: true
+      playsInline: true
+      style:
+        borderRadius: '20px'
+        boxShadow: '0px 0px 20px rgba(0, 0, 0, 0.2)'
 bullets:
   - 'Learn vehicle names and sounds in English and Chinese'
   - 'Discover different types of vehicles: trucks, cars, buses, motorcycles, and emergency vehicles'
