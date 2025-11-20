@@ -25,9 +25,12 @@ interface SectionPageProps {
 export async function generateStaticParams() {
   const sections = await getCachedSections();
   
-  return sections.map(section => ({
-    section: section.id,
-  }));
+  // Exclude 'blog' since it has its own dedicated page at /blog/page.tsx
+  return sections
+    .filter(section => section.id !== 'blog')
+    .map(section => ({
+      section: section.id,
+    }));
 }
 
 // Generate metadata for section pages
