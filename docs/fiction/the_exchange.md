@@ -18,7 +18,7 @@ author:
   image: /images/authors/i_logo.png
 coverImage:
   url: ./images/the_exchange.png
-  alt: Realistic photo of a massive column of black and white lightning erupting from the center of a calm ocean under clear blue sky, viewed from a beautiful beach with sand in foreground, the lightning column rises vertically from sea to stratosphere with no clouds, dramatic and surreal
+  alt: Photorealistic wide-angle view from rocky beach showing one enormous cylindrical pillar of pure white electrical energy erupting straight up from calm ocean water to stratosphere, the pillar is perfectly vertical like a massive luminous tree trunk with diameter of several hundred meters, countless thin bright white lightning tendrils spiral around the main cylindrical core creating a dense woven pattern, NOT branching traditional lightning but a solid unified column structure, the pillar glows intensely white at its core fading to blue-white at edges, dark ominous storm clouds swirl only around the pillar in a localized area while clear blue sky dominates the rest of the scene, calm turquoise ocean reflects the pillar's light, wide rocky beach with scattered boulders in extreme foreground showing dramatic scale, no other lightning anywhere else in sky, single unified phenomenon not multiple strikes, photorealistic lighting and atmosphere
   caption: The moment the interface failed
 bullets:
   - Elite individuals trade knowledge for transcendent wisdom
