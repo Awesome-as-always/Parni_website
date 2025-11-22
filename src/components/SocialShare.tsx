@@ -575,6 +575,11 @@ const SocialShare = ({
     (isMobile && isExpanded);
   
   useEffect(() => {
+    // Guard clause for SSR
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+      return;
+    }
+
     // Create portal container
     if (typeof document !== 'undefined') {
       let container = document.getElementById('share-menu-portal');
@@ -591,7 +596,7 @@ const SocialShare = ({
     setIsMobile(window.innerWidth < 768);
     
     // Check if native sharing is available
-    setHasNativeShare(!!navigator.share);
+    setHasNativeShare(!!navigator?.share);
     
     // Listen for window resize to update mobile state
     const handleResize = () => {
@@ -625,15 +630,18 @@ const SocialShare = ({
     document.addEventListener('keyup', handleKeyUp as any);
 
     return () => {
-      // Cleanup portal container
-      if (portalContainer && document.body.contains(portalContainer)) {
-        document.body.removeChild(portalContainer);
-      }
+      // Cleanup event listeners
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('keydown', handleKeyDown as any);
       document.removeEventListener('keyup', handleKeyUp as any);
+      
+      // Clean up portal on unmount only
+      const container = document.getElementById('share-menu-portal');
+      if (container && document.body.contains(container)) {
+        document.body.removeChild(container);
+      }
     };
-  }, [isMac, url, portalContainer]);
+  }, [isMac, url]); // Removed portalContainer from dependencies
 
   // Update currentUrl when url prop changes
   useEffect(() => {

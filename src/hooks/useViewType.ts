@@ -19,6 +19,13 @@ export function useViewType(options: UseViewTypeOptions = {}) {
 
   // Load from localStorage on mount
   useEffect(() => {
+    // Check if we're in a browser environment
+    if (typeof window === 'undefined' || typeof localStorage === 'undefined') {
+      setViewType(defaultView);
+      setIsLoading(false);
+      return;
+    }
+
     try {
       const stored = localStorage.getItem(storageKey);
       if (stored && ['cards', 'list', 'icons'].includes(stored)) {
@@ -37,7 +44,7 @@ export function useViewType(options: UseViewTypeOptions = {}) {
 
   // Save to localStorage when viewType changes
   useEffect(() => {
-    if (!isLoading) {
+    if (!isLoading && typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
       try {
         localStorage.setItem(storageKey, viewType);
       } catch (error) {
