@@ -18,7 +18,15 @@ function ClientLayoutContent({
   
   // Initialize card effects when the component mounts
   useEffect(() => {
-    initCardEffects();
+    // Wrap in try-catch to prevent WebGL errors on iOS
+    try {
+      // Skip card effects on mobile devices to avoid WebGL issues
+      if (typeof window !== 'undefined' && window.innerWidth > 768) {
+        initCardEffects();
+      }
+    } catch (error) {
+      console.warn('Card effects failed to initialize (non-critical):', error);
+    }
   }, []);
   
   // Track route changes, including pathname or search params changes

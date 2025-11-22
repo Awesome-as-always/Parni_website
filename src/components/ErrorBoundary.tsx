@@ -32,6 +32,52 @@ class ErrorBoundary extends Component<Props, State> {
     });
   }
 
+  private copyErrorToClipboard = async () => {
+    const errorText = `
+Error: ${this.state.error?.toString() || 'Unknown error'}
+
+Stack Trace:
+${this.state.error?.stack || 'No stack trace available'}
+
+Component Stack:
+${this.state.errorInfo?.componentStack || 'No component stack available'}
+
+Device Info:
+${typeof navigator !== 'undefined' ? navigator.userAgent : 'Unknown'}
+
+URL: ${typeof window !== 'undefined' ? window.location.href : 'Unknown'}
+Timestamp: ${new Date().toISOString()}
+`.trim();
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(errorText);
+        alert('Error details copied to clipboard!');
+      } else {
+        // Fallback for iOS
+        const textArea = document.createElement('textarea');
+        textArea.value = errorText;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          alert('Error details copied to clipboard!');
+        } catch (err) {
+          console.error('Failed to copy:', err);
+          alert('Could not copy. Please screenshot the error.');
+        }
+        document.body.removeChild(textArea);
+      }
+    } catch (err) {
+      console.error('Failed to copy error:', err);
+      alert('Could not copy. Please screenshot the error.');
+    }
+  };
+
   public render() {
     if (this.state.hasError) {
       if (this.props.fallback) {
@@ -77,19 +123,27 @@ class ErrorBoundary extends Component<Props, State> {
                 </div>
               )}
 
-              <div className="mt-6">
-                <button
-                  onClick={() => window.location.reload()}
-                  className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded mr-2"
-                >
-                  Reload Page
-                </button>
-                <button
-                  onClick={() => this.setState({ hasError: false, error: null, errorInfo: null })}
-                  className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded"
-                >
-                  Try Again
-                </button>
+              <div className="mt-6 space-y-2">
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    onClick={this.copyErrorToClipboard}
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded"
+                  >
+                    📋 Copy Error Details
+                  </button>
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded"
+                  >
+                    🔄 Reload Page
+                  </button>
+                  <button
+                    onClick={() => this.setState({ hasError: false, error: null, errorInfo: null })}
+                    className="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded"
+                  >
+                    ↩️ Try Again
+                  </button>
+                </div>
               </div>
 
               <div className="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded">
