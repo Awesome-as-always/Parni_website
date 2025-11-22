@@ -603,8 +603,13 @@ const SocialShare = ({
       setIsMobile(window.innerWidth < 768);
     };
     
-    // Detect if user is on Mac
-    setIsMac(/Mac|iPod|iPhone|iPad/.test(navigator.platform));
+    // Detect if user is on Mac/iOS (using userAgent as platform is deprecated)
+    try {
+      const userAgent = navigator.userAgent || '';
+      setIsMac(/Mac|iPod|iPhone|iPad/.test(userAgent));
+    } catch (e) {
+      setIsMac(false);
+    }
 
     // Add keyboard event listeners for Ctrl/Cmd key and Alt key for ALL mode
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -749,14 +754,18 @@ const SocialShare = ({
       
       // On mobile, show the URL in a prompt as last resort
       if (isMobile) {
-        const userAgent = navigator.userAgent || navigator.vendor;
-        const isIOS = /iPad|iPhone|iPod/.test(userAgent);
-        const isAndroid = /android/i.test(userAgent);
-        
-        if (isIOS || isAndroid) {
-          // Show URL for manual copying on mobile
-          alert(`Please copy this link manually:\n\n${currentUrl}`);
-        } else {
+        try {
+          const userAgent = navigator.userAgent || '';
+          const isIOS = /iPad|iPhone|iPod/.test(userAgent);
+          const isAndroid = /android/i.test(userAgent);
+          
+          if (isIOS || isAndroid) {
+            // Show URL for manual copying on mobile
+            alert(`Please copy this link manually:\n\n${currentUrl}`);
+          } else {
+            toast.error('Failed to copy link - please copy manually from address bar');
+          }
+        } catch (e) {
           toast.error('Failed to copy link - please copy manually from address bar');
         }
       } else {

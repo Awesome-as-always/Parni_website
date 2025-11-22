@@ -159,7 +159,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
       )}
 
       {/* Render Collection Items with View Switching */}
-      <div className={`mt-${hasIndexContent ? '8' : '0'}`}>
+      <div className={hasIndexContent ? 'mt-8' : 'mt-0'}>
         <CollectionViewWrapper
           items={items}
           section={section}

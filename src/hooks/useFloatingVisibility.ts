@@ -71,7 +71,7 @@ export function useFloatingVisibility({
       
       lastScrollY.current = currentScroll;
 
-      if (window.matchMedia('(max-width: 768px)').matches && mobileTimeout > 0) {
+      if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 768px)').matches && mobileTimeout > 0) {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
         const currentVisible = 
           onlyShowAtBottom ? isAtBottom : (isAtTop || isAtBottom || !scrollingDown || isOverlappingFooter);
