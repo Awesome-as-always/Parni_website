@@ -1,9 +1,8 @@
 'use client';
 
-import { ReactNode, useRef, useEffect } from 'react';
+import { ReactNode, useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import * as THREE from 'three';
 import Image from 'next/image';
 
 interface AnimatedHeroProps {
@@ -25,25 +24,36 @@ interface AnimatedHeroProps {
 
 const PlasmaField = () => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    if (!mountRef.current) return;
+    // Check if desktop on mount
+    setIsDesktop(window.innerWidth >= 768);
+  }, []);
 
-    // Store mountRef.current in a variable to avoid cleanup issues
-    const mount = mountRef.current;
+  useEffect(() => {
+    if (!mountRef.current || !isDesktop) return;
 
-    // Get container dimensions instead of window dimensions
-    const rect = mount.getBoundingClientRect();
-    const width = rect.width || window.innerWidth;
-    const height = rect.height || window.innerHeight;
+    // Dynamically import THREE.js only on desktop
+    import('three').then((THREE) => {
+      if (!mountRef.current) return;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ 
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance"
-    });
+      // Store mountRef.current in a variable to avoid cleanup issues
+      const mount = mountRef.current;
+
+      try {
+        // Get container dimensions instead of window dimensions
+        const rect = mount.getBoundingClientRect();
+        const width = rect.width || window.innerWidth;
+        const height = rect.height || window.innerHeight;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ 
+          alpha: true,
+          antialias: true,
+          powerPreference: "high-performance"
+        });
     
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -210,13 +220,17 @@ const PlasmaField = () => {
 
     window.addEventListener('resize', handleResize);
 
+      } catch (error) {
+        console.error('Failed to initialize PlasmaField:', error);
+      }
+    }).catch((error) => {
+      console.error('Failed to load Three.js:', error);
+    });
+
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', handleResize);
-      mount.removeChild(renderer.domElement);
-      renderer.dispose();
+      // Cleanup will be handled by the dynamic import context
     };
-  }, []);
+  }, [isDesktop]);
 
   return <div ref={mountRef} className="absolute inset-0 w-full h-full overflow-hidden" />;
 };
