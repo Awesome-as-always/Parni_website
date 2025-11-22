@@ -167,11 +167,17 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
           allowedViewTypes={allowedViewTypes}
           defaultImage={defaultImage}
           itemImagePaths={items.reduce((acc, item) => {
-            const fullSlug = 'posts' in item ? item.fullSlug : item.slug;
-            const coverImage = 'posts' in item ? item.indexPost?.metadata?.coverImage : item.metadata?.coverImage;
-            const fallbackImage = 'posts' in item ? item.indexPost?.metadata?.image : item.metadata?.image;
-            const imageSlug = 'posts' in item ? `${item.fullSlug}/index` : item.slug;
-            acc[fullSlug] = getImagePath(coverImage, fallbackImage || defaultImage, section, imageSlug);
+            try {
+              const fullSlug = 'posts' in item ? item.fullSlug : item.slug;
+              const coverImage = 'posts' in item ? item.indexPost?.metadata?.coverImage : item.metadata?.coverImage;
+              const fallbackImage = 'posts' in item ? item.indexPost?.metadata?.image : item.metadata?.image;
+              const imageSlug = 'posts' in item ? `${item.fullSlug}/index` : item.slug;
+              acc[fullSlug] = getImagePath(coverImage, fallbackImage || defaultImage, section, imageSlug);
+            } catch (e) {
+              console.error('Error processing item image path:', e, item);
+              const fullSlug = 'posts' in item ? item.fullSlug : item.slug;
+              acc[fullSlug] = defaultImage;
+            }
             return acc;
           }, {} as Record<string, string>)}
         />

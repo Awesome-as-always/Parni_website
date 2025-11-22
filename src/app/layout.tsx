@@ -10,6 +10,7 @@ import { siteConfig } from '@/config/site';
 import { Analytics } from '@/components/Analytics';
 import TTSInitializer from '@/components/TTSInitializer';
 import { loadSiteConfig } from '@/lib/server/config';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -58,13 +59,15 @@ export default async function RootLayout({
       <body className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <Analytics />
         <TTSInitializer />
-        <div className={inter.className}>
-          <Providers>
-            <PageLayout sections={orderedSections} config={config}>
-              {children}
-            </PageLayout>
-          </Providers>
-        </div>
+        <ErrorBoundary>
+          <div className={inter.className}>
+            <Providers>
+              <PageLayout sections={orderedSections} config={config}>
+                {children}
+              </PageLayout>
+            </Providers>
+          </div>
+        </ErrorBoundary>
       </body>
     </html>
   );
