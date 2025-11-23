@@ -259,7 +259,16 @@ const AnimatedHero = ({
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/40 z-[1]" />
         
         {/* Dynamic background based on style */}
-        {background_style === 'dynamic' && <PlasmaField />}
+        {background_style === 'dynamic' && (
+          <>
+            {/* Desktop: WebGL PlasmaField */}
+            <PlasmaField />
+            {/* Mobile: Animated CSS gradient fallback */}
+            <div className="absolute inset-0 lg:hidden bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 animate-gradient-shift">
+              <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/50 via-purple-500/50 to-pink-500/50 animate-pulse" />
+            </div>
+          </>
+        )}
         
         {background_style === 'image' && background_image && (
           <div className="absolute inset-0">
