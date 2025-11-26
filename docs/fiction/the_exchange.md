@@ -57,9 +57,9 @@ tts:
 
 I thought I couldn't make the cut. 
 
-The selection process was impossibly competitive. Tens of millions from all over the world applied. wheir mental prayers to be chosen, or just on the whim of curiosity about the Beings. Only a few hundred were chosen each cycle.
+The selection process was impossibly competitive. Tens of millions from all over the world applied. They prayed to be chosen. Or just became curious about the Beings. 
 
-No one knew the criteria. 
+Only a few hundred were chosen each cycle. No one knew the criteria. 
 
 Intelligence? Consciousness? Grace? Some quality the beings could sense but we couldn't measure?
 
@@ -253,4 +253,5 @@ Sometimes, late at night, I can still feel the sky swelling, expanding into impo
 
 I hope not.
 
+If you look at our landing hero page, you see that we actually have a ten-phase cycle, but I see in our docs we refer to it as five phases. We should probably remap that appropriately.
 
