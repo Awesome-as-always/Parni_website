@@ -1,0 +1,16 @@
+# Folder-level defaults for About section
+# These settings will be inherited by all markdown files in this directory
+
+defaults:
+  # TTS Configuration - Voice optimized for personal/professional content
+  tts:
+    enabled: true
+    provider: openai
+    voice: shimmer  # Warm, friendly voice for personal information
+    enableSpeed: true
+    enableProgress: true
+    apiUrl: https://tts.supernal.ai
+  
+  categories:
+    - About
+

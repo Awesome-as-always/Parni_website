@@ -1,0 +1,20 @@
+# Folder-level defaults for Growing Corner section
+# These settings will be inherited by all markdown files in this directory
+
+defaults:
+  # TTS Configuration - Voice optimized for personal/friendly content
+  tts:
+    enabled: true
+    provider: openai
+    voice: shimmer  # Warm, friendly voice for personal reflections
+    enableSpeed: true
+    enableProgress: true
+    apiUrl: https://tts.supernal.ai
+  
+  categories:
+    - Personal
+  
+  tags:
+    - growing_corner
+    - philosophy
+

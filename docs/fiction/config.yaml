@@ -1,0 +1,23 @@
+# Folder-level defaults for Fiction section
+# These settings will be inherited by all markdown files in this directory
+
+defaults:
+  # TTS Configuration - Voice optimized for storytelling
+  tts:
+    enabled: true
+    provider: openai
+    voice: fable  # Expressive, storytelling voice
+    enableSpeed: true
+    enableProgress: true
+    apiUrl: https://tts.supernal.ai
+  
+  contentType:
+    - story
+  
+  categories:
+    - Fiction
+  
+  tags:
+    - fiction
+    - narrative
+

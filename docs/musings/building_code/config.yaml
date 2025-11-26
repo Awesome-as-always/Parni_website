@@ -1,0 +1,24 @@
+# Folder-level defaults for Building Code section
+# These settings will be inherited by all markdown files in this directory
+# Individual files can override any of these settings in their own frontmatter
+
+defaults:
+  # TTS Configuration - Voice optimized for technical content
+  tts:
+    enabled: true
+    provider: openai
+    voice: onyx  # Deep, authoritative voice for technical content
+    enableSpeed: true
+    enableProgress: true
+    apiUrl: https://tts.supernal.ai
+  
+  # Default categories for this section
+  categories:
+    - Technology
+  
+  # Common tags that apply to most posts in this section
+  # Files can add more tags or override these completely
+  tags:
+    - ai
+    - technology
+
