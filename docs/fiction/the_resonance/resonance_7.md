@@ -59,7 +59,7 @@ tags:
   - Human evolution
   - Plasma consciousness
   - Transcendence
-render_as: chat
+
 ---
 
 

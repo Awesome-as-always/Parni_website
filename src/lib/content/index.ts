@@ -5,6 +5,8 @@ import { generateSlug, getParentSlug, getSectionFromSlug, isIndexSlug } from './
 import { logger } from '../logger';
 import { cache } from 'react';
 import NodeCache from 'node-cache';
+import { collectFolderConfigs } from './pages-config';
+import { mergeFrontmatter } from './frontmatter-merge';
 
 // Create a server-side cache with a default TTL of 5 minutes (300 seconds) in development, 10 minutes in production
 const contentCache = new NodeCache({ 
@@ -59,19 +61,46 @@ export async function processMarkdownFile(filePath: string): Promise<Post | null
     }
     
     // Parse frontmatter
-    const { metadata, content: markdownContent } = parseFrontmatter(content);
+    const { metadata: fileFrontmatter, content: markdownContent } = parseFrontmatter(content);
     
     // Skip files without valid frontmatter (requiring at least title)
-    if (!metadata || typeof metadata !== 'object' || !metadata.title) {
+    if (!fileFrontmatter || typeof fileFrontmatter !== 'object' || !fileFrontmatter.title) {
       logger.warn(`Skipping file ${filePath} - missing required frontmatter (title)`);
       return null;
     }
     
     // Skip draft posts
-    if (metadata.draft === true) {
+    if (fileFrontmatter.draft === true) {
       logger.info(`Skipping draft post: ${filePath}`);
       return null;
     }
+    
+    // Collect folder-level configs and merge with file frontmatter
+    const folderConfigs = await collectFolderConfigs(absolutePath);
+    
+    // Merge configs from general to specific, with file frontmatter taking final precedence
+    let mergedMetadata = fileFrontmatter;
+    
+    if (folderConfigs.length > 0) {
+      // Start with the most general config (last in array)
+      let baseDefaults: Partial<PostMetadata> = {};
+      
+      // Merge folder configs from general to specific
+      for (let i = folderConfigs.length - 1; i >= 0; i--) {
+        const config = folderConfigs[i];
+        if (config.defaults) {
+          baseDefaults = mergeFrontmatter(baseDefaults, config.defaults as PostMetadata) as Partial<PostMetadata>;
+        }
+      }
+      
+      // Finally merge with file-level frontmatter (file takes precedence)
+      if (Object.keys(baseDefaults).length > 0) {
+        mergedMetadata = mergeFrontmatter(baseDefaults, fileFrontmatter);
+        logger.debug(`[Frontmatter Merge: ${filePath}] Applied ${folderConfigs.length} folder config(s)`);
+      }
+    }
+    
+    const metadata = mergedMetadata;
     
     // --- DEBUG LOG: Check parsed metadata --- 
     logger.info(`[Metadata Check: ${filePath}] Parsed render_as: '${metadata.render_as}'`);

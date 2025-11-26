@@ -129,6 +129,8 @@ metadata:
   key2: "value2"
 
 # TTS (Text-to-Speech) Widget Configuration
+# NOTE: TTS settings can be inherited from folder-level config.yaml files
+# See docs/FOLDER_LEVEL_FRONTMATTER.md for details on folder-level inheritance
 tts:
   enabled: false         # Set to true to enable TTS widget on this page
   provider: "openai"     # TTS provider: "openai" or "mock" (for testing)
@@ -142,6 +144,7 @@ tts:
   enableProgress: true  # Show seekable progress bar (default: false)
   apiUrl: "https://tts.supernal.ai"  # API endpoint URL
   # Note: API key is configured globally via NEXT_PUBLIC_TTS_API_KEY environment variable
+  # Note: You can override just specific TTS fields; unspecified fields inherit from folder config
 
 # Example Usage:
 # ---

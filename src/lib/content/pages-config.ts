@@ -2,6 +2,15 @@ import fs from 'fs/promises';
 import path from 'path';
 import yaml from 'js-yaml';
 import { logger } from '../logger';
+import { PostMetadata } from './markdown';
+import NodeCache from 'node-cache';
+
+// Cache for folder configs - TTL: 1 hour in production, 5 minutes in dev
+const folderConfigCache = new NodeCache({
+  stdTTL: process.env.NODE_ENV === 'production' ? 3600 : 300,
+  checkperiod: 120,
+  useClones: false
+});
 
 /**
  * Interface for the .pages configuration file
@@ -11,6 +20,7 @@ export interface PagesConfig {
   title?: string;
   order?: number;
   hide?: string[];
+  defaults?: Partial<PostMetadata>; // Folder-level frontmatter defaults
 }
 
 /**
@@ -140,4 +150,102 @@ export async function getRootPagesConfig(): Promise<PagesConfig | null> {
     logger.error(`Error reading root .pages config: ${error}`);
     return null;
   }
+}
+
+/**
+ * Read and parse a config.yaml file from a directory
+ * This is used for folder-level defaults including TTS configuration
+ * @param dirPath The directory path containing the config.yaml file
+ * @returns The parsed configuration or null if no file exists
+ */
+export async function readFolderConfig(dirPath: string): Promise<PagesConfig | null> {
+  // Check cache first
+  const cacheKey = `folder-config:${dirPath}`;
+  const cached = folderConfigCache.get<PagesConfig>(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
+  try {
+    const configPath = path.join(dirPath, 'config.yaml');
+    
+    // Check if the file exists
+    try {
+      await fs.access(configPath);
+    } catch (error) {
+      // File doesn't exist, return null
+      return null;
+    }
+    
+    // Read the file
+    const content = await fs.readFile(configPath, 'utf-8');
+    
+    // Parse YAML
+    const config = yaml.load(content) as PagesConfig;
+    
+    // Cache the result
+    if (config) {
+      folderConfigCache.set(cacheKey, config);
+    }
+    
+    return config || null;
+  } catch (error) {
+    logger.error(`Error reading folder config from ${dirPath}: ${error}`);
+    return null;
+  }
+}
+
+/**
+ * Collect folder configs walking up the directory tree
+ * Returns configs from deepest (most specific) to shallowest (most general)
+ * 
+ * @param filePath - Absolute path to the markdown file
+ * @param docsRoot - Root directory of docs (defaults to 'docs')
+ * @returns Array of PagesConfig objects from specific to general
+ */
+export async function collectFolderConfigs(
+  filePath: string,
+  docsRoot: string = path.join(process.cwd(), 'docs')
+): Promise<PagesConfig[]> {
+  const configs: PagesConfig[] = [];
+  
+  try {
+    // Get the directory containing the file
+    let currentDir = path.dirname(filePath);
+    
+    // Walk up the tree until we reach the docs root
+    while (currentDir.startsWith(docsRoot) && currentDir !== docsRoot) {
+      const config = await readFolderConfig(currentDir);
+      if (config) {
+        configs.push(config);
+      }
+      
+      // Move up one directory
+      const parentDir = path.dirname(currentDir);
+      if (parentDir === currentDir) {
+        break; // Reached filesystem root
+      }
+      currentDir = parentDir;
+    }
+    
+    // Also check the docs root itself
+    if (currentDir === docsRoot) {
+      const rootConfig = await readFolderConfig(docsRoot);
+      if (rootConfig) {
+        configs.push(rootConfig);
+      }
+    }
+  } catch (error) {
+    logger.error(`Error collecting folder configs for ${filePath}: ${error}`);
+  }
+  
+  return configs;
+}
+
+/**
+ * Clear the folder config cache
+ * Useful for testing or when configs are updated
+ */
+export function clearFolderConfigCache(): void {
+  folderConfigCache.flushAll();
 } 

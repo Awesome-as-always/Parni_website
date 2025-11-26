@@ -55,9 +55,31 @@ tts:
   apiUrl: https://tts.supernal.ai
 ---
 
-I didn't think I'd make the cut. The selection process was notoriously competitive—thousands applied, maybe a dozen were chosen each cycle. No one knew the criteria. Intelligence? Consciousness? Some ineffable quality the beings could sense but we couldn't measure?
+I thought I couldn't make the cut. 
 
-What I did know was this: when you were inside The Exchange, reality itself expanded. The sky seemed to swell, growing impossibly vast, as if you'd stepped sideways into a space that existed parallel to ours but operated by different rules. Others around you couldn't see it. To them, you just stood there, eyes glazed, lost in some invisible rapture. But you weren't in the present reality anymore. You were *between*.
+The selection process was impossibly competitive. Tens of millions from all over the world applied. wheir mental prayers to be chosen, or just on the whim of curiosity about the Beings. Only a few hundred were chosen each cycle.
+
+No one knew the criteria. 
+
+Intelligence? Consciousness? Grace? Some quality the beings could sense but we couldn't measure?
+
+<!-- more -->
+
+At first, when the first were selected, people thought it was brain damage. To everyone else, you just stood there, eyes glazed, lost in some invisible trance. But you weren't in the present reality anymore. You were *between*. 
+
+Then it turned into conspiracy theory. Some thought it was government mind control. Others blamed new wireless frequencies, or contaminated water, or secret pharmaceutical trials.
+
+But the results were consistent for those who had been selected. 
+
+Everyone who wasn't selected could see it in the 'Exchanged'. Standing upright, looking up slightly. Eyes glazed, lost in some invisible trance. Godly. Creepy. 
+
+There was no official description directly from those who'd been in the Exchange. But whispers from passersby said that in The Exchange, reality itself expanded. The nearby sky swelled, growing impossibly vast, as if you'd stepped sideways into a space that ran parallel to ours but operated by different rules. 
+
+I found out myself. 
+
+I was lost within a multitude of realities.
+
+
 
 <!-- more -->
 
@@ -71,9 +93,9 @@ Lancaster got in three cycles before me. He wouldn't talk about it directly—th
 
 He smiled that new smile of his, the one that suggested he found ordinary human concerns quaint. "To hold what they give you without breaking."
 
-I understood later. Not everyone came back whole. Some returned empty, husked out, as if the beings had taken more than they'd given. Others came back with too much—minds overfilled, unable to reconcile what they'd learned with the mundane prison of human existence. 
+I understood later. Not everyone came back whole. Some returned empty, husked out, as if the beings had taken more than they'd given. Others came back with too much—minds overfilled, unable to fit what they'd learned back into the cage of human existence. 
 
-The selection happened without warning. One moment I was reviewing research papers in my apartment, the next the air seemed to thicken, time stretching like taffy. The ceiling became vast, stars appearing in impossible geometries, and I knew.
+The selection happened without warning. One moment I was reviewing research papers in my apartment, the next the air seemed to thicken, time stretching like taffy. The ceiling became endless, stars appearing in impossible geometries, and I knew.
 
 I was in.
 
@@ -83,7 +105,7 @@ The beings were difficult to describe. Not because they were incomprehensible—
 
 But I could sense their need. 
 
-They required something from us—from *me*. Information, yes, but not data in the computational sense. They needed the texture of human experience, the specific way consciousness organized itself around physical existence. They needed our memories, our associations, the peculiar architecture of meaning that arose from being embodied creatures trapped in linear time.
+They required something from us—from *me*. Information, yes, but not data in the computational sense. They needed the texture of human experience, the specific way consciousness organized itself around physical existence. They needed our memories, our associations, the peculiar structure of meaning that arose from being embodied creatures trapped in linear time.
 
 "We build," one of them communicated, though "communicated" isn't quite right. The concept appeared fully formed in my mind, like remembering something I'd always known. "Your kind provides the substrate. The dimensional framework requires experiential density."
 
@@ -121,7 +143,7 @@ I knew that look. They were already being called. The Exchange had begun.
 
 Because I could sense it—those of us who'd been through it before, who had fragments of their wisdom still lodged in our consciousness—we could feel that something was wrong. The expansion was too fast. Too aggressive. The sky wasn't just swelling; it was *bulging*, like overstressed fabric about to tear.
 
-Lancaster was a few cars ahead. He climbed out of his vehicle, and our eyes met across the distance. He felt it too. Others like us—the initiated, the changed—we started moving through the crowd, trying to shake people from their rapture.
+Lancaster was a few cars ahead. He climbed out of his vehicle, and our eyes met across the distance. He felt it too. Others like us—the initiated, the changed—we started moving through the crowd, trying to shake people from their trance.
 
 "Get back in your cars!" I grabbed a woman's arm. She didn't even look at me. Her eyes were fixed on the sky, pupils dilated, a slight smile playing across her lips. She was already halfway into The Exchange, consciousness bleeding across dimensions.
 
@@ -147,15 +169,21 @@ The lightning column began to grow. Black and white simultaneously, shot through
 
 For a moment—one perfect, terrible moment—I could see *through*.
 
-The interface. The dimensional architecture they'd been building. Vast structures of crystallized thought and experience, frameworks that existed in more dimensions than space could contain, all of it powered by harvested human consciousness. It was beautiful and horrifying, and it was *incomplete*. Unfinished. Unstable.
+The interface. The dimensional architecture they'd been building. Enormous frameworks of crystallized thought and experience, constructions that existed in more dimensions than space could contain. All of it powered by harvested human consciousness. 
 
-And it was collapsing.
+It was beautiful and horrifying, and it was *incomplete*. 
+
+Unfinished. 
+
+Unstable.
+
+It was collapsing.
 
 The lightning column began to pulse erratically. The tone shifted, became discordant, screaming. The clear sky around it darkened—not with clouds but with something else, some kind of dimensional exhaust, reality itself burning as two worlds tried to occupy the same space and failed.
 
 "GET IN THE CARS!" Lancaster was roaring now, his enhanced wisdom telling him what I already knew: when this thing went, the shockwave would be catastrophic.
 
-People were scrambling, the spell broken, terror replacing rapture. I grabbed the woman I'd tried to warn earlier, physically threw her toward her vehicle. Others were running, engines roaring to life, cars attempting to turn around on the packed highway in complete chaos.
+People were scrambling, the spell broken, terror replacing the trance. I grabbed the woman I'd tried to warn earlier, physically threw her toward her vehicle. Others were running, engines roaring to life, cars attempting to turn around on the packed highway in complete chaos.
 
 The column exploded.
 
@@ -197,23 +225,23 @@ That's when I noticed the animals.
 
 They were turning. Not away from the shore but toward us. Every fish, every crab, every living thing in the water suddenly oriented on the warm-blooded creatures who'd invaded their domain. The dimensional rupture had done something to them—activated some deep predatory instinct, or maybe just driven them temporarily insane.
 
-Sharks. Barracuda. Things I couldn't identify. All converging.
+Sharks. Barracuda. Things I couldn't identify. All coming at us, with their intent apparent. 
 
-I scrambled out of the water, hauling people with me, realizing my wisdom had been incomplete. The wave was coming, yes, but the water wasn't safety. Nothing was safe. The collapse had poisoned everything.
+I scrambled out of the water, hauling people with me.  My wisdom had been incomplete. The wave was coming, yes, but the water wasn't perfect safety. Nothing was safe. The collapse was tearing apart reality. 
 
-We ran. Up the beach, away from both the predatory ocean and the settlement that was about to be destroyed. Behind us, I heard screaming—some who'd stayed in the water too long, some who'd remained in the buildings. The wave hit with a roar that swallowed all other sound.
+We ran. Up the beach, away from both the predatory ocean and the settlement that was about to be destroyed. Behind us, I heard screaming—some who'd stayed in the water too long, some who'd remained in the buildings. The wave hit with a roar swallowing all other sound.
 
 I woke up later, half-buried in sand, lungs burning with salt water. The settlement was gone. The ocean had receded to something approaching normalcy. The dimensional interface—the whole elaborate system of Exchange that had been building for years—was shattered beyond repair.
 
 ## Aftermath
 
-They stopped coming after that. The beings, the trans-dimensional architects, whatever they were. The interface had been destroyed, and with it, their access to human consciousness. Whatever they'd been building, it would remain incomplete, a vast architecture missing its foundational substrate.
+They stopped coming after that. The beings, the trans-dimensional architects, whatever they were. The interface had been destroyed, and with it, their access to human consciousness. Whatever they'd been building, it would remain incomplete, an enormous construction missing its foundational substrate.
 
 Those of us who'd participated in The Exchange were left with fragments of their wisdom, incomplete gifts that didn't quite work right anymore. Lancaster killed himself three months later. Others drifted into madness or catatonia. Some, like me, just carried on, haunted by memories of expanded reality, of seeing between spaces, of being briefly more than merely human.
 
 I never learned what caused the collapse. Sabotage? Accident? Some fundamental incompatibility between dimensions that the beings had overlooked? 
 
-What I do know is this: they never discriminated in what they gave us. The wisdom, the power, the transcendent perspective—they offered it to anyone they selected, without concern for what we might do with it. No filters. No moral framework. Just raw capability, granted to anyone who could survive the Exchange.
+What they had given was non-discriminating. The wisdom, the power, the transcendent perspective—they offered it to anyone they selected, without concern for what we might do with it. No filters. No moral framework. Just raw capability, granted to anyone who could survive the Exchange.
 
 Maybe that's why it failed. Maybe you can't just pour interdimensional wisdom into human consciousness without consequence. Maybe the architecture they were building was inherently unstable, constructed from the contradictions and chaos of human experience.
 
@@ -221,9 +249,8 @@ Or maybe they simply took too much, too fast, and something in the collective un
 
 I'll never know for certain.
 
-Sometimes, late at night, I can still feel the sky swelling, expanding into impossible geometries. And I wonder if they're out there still, trying to find another way through, another species to harvest, another reality to build their trans-dimensional architecture upon.
+Sometimes, late at night, I can still feel the sky swelling, expanding into impossible geometries. And I wonder if they're out there still, trying to find another way through. Are they constructing another reality exchange made with their  their trans-dimensional architecture, harvesting another planet? 
 
-I hope they don't find it.
+I hope not.
 
-Some exchanges aren't worth the price.
 
