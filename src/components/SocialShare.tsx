@@ -10,6 +10,7 @@ import { RiTwitterXFill } from 'react-icons/ri';
 import { IconType } from 'react-icons';
 import { FiShare2 } from 'react-icons/fi';
 import { toast } from 'react-hot-toast';
+import { markdownToLinkedIn } from 'supernal-linkedin-formatter';
 
 export interface SocialShareProps {
   title: string;
@@ -884,6 +885,9 @@ const SocialShare = ({
         if (description) {
           shareText += `\n\n${description}`;
         }
+        
+        // Format the text using supernal-linkedin-formatter to convert markdown to LinkedIn formatting
+        shareText = markdownToLinkedIn(shareText);
         
         // Add URL at the end
         shareText += `\n\n${url}`;
