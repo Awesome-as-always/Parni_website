@@ -3040,130 +3040,21 @@ select:focus-visible,
   animation: gradient-shift 15s ease infinite;
 }
 
-/* HubSpot form dark mode styling */
-.dark #hubspot-form,
-.dark #hubspot-form * {
-  color: #e5e7eb !important;
+/* HubSpot form white background - always */
+#hubspot-form,
+#hubspot-form form,
+#hubspot-form .hbspt-form,
+div[id^="hsForm_"] {
+  background-color: white !important;
+  padding: 2rem !important;
+  border-radius: 0.5rem !important;
+  margin: 1rem 0 !important;
 }
 
-.dark #hubspot-form input,
-.dark #hubspot-form textarea,
-.dark #hubspot-form select {
-  background-color: rgb(31, 41, 55) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  color: #e5e7eb !important;
+/* Ensure parent container also has white background */
+.prose #hubspot-form,
+article #hubspot-form {
+  background-color: white !important;
+  padding: 2rem !important;
+  border-radius: 0.5rem !important;
 }
-
-.dark #hubspot-form input::placeholder,
-.dark #hubspot-form textarea::placeholder {
-  color: #9ca3af !important;
-}
-
-.dark #hubspot-form label {
-  color: #e5e7eb !important;
-}
-
-.dark #hubspot-form .hs-form-field > label {
-  color: #e5e7eb !important;
-}
-
-.dark #hubspot-form .hs-input {
-  background-color: rgb(31, 41, 55) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  color: #e5e7eb !important;
-}
-
-.dark #hubspot-form .hs-button {
-  background-color: #3b82f6 !important;
-  color: white !important;
-}
-
-.dark #hubspot-form .hs-button:hover {
-  background-color: #2563eb !important;
-}
-
-.dark #hubspot-form .hs-error-msgs label {
-  color: #ef4444 !important;
-}
-
-.dark #hubspot-form .hs-form-required {
-  color: #ef4444 !important;
-}
-
-/* Additional HubSpot form styling for better visibility */
-.dark #hubspot-form fieldset {
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-.dark #hubspot-form .hs-form-field {
-  margin-bottom: 1rem !important;
-}
-
-.dark #hubspot-form .hs-form-field label {
-  display: block !important;
-  margin-bottom: 0.5rem !important;
-  font-weight: 500 !important;
-}
-
-.dark #hubspot-form .inputs-list {
-  list-style: none !important;
-  padding: 0 !important;
-}
-
-.dark #hubspot-form .hs-form-radio,
-.dark #hubspot-form .hs-form-checkbox {
-  color: #e5e7eb !important;
-}
-
-.dark #hubspot-form .hs-form-booleancheckbox label span {
-  color: #e5e7eb !important;
-}
-
-/* Light mode improvements for consistency */
-#hubspot-form .hs-form-field {
-  margin-bottom: 1rem;
-}
-
-#hubspot-form .hs-form-field label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: #111827;
-}
-
-#hubspot-form .hs-input {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.375rem;
-  font-size: 1rem;
-  transition: border-color 0.2s ease;
-}
-
-#hubspot-form .hs-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-#hubspot-form .hs-button {
-  background-color: #3b82f6;
-  color: white;
-  padding: 0.625rem 1.5rem;
-  border-radius: 0.375rem;
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-#hubspot-form .hs-button:hover {
-  background-color: #2563eb;
-}
-
-#hubspot-form .hs-error-msgs label {
-  color: #ef4444;
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
-}
-
