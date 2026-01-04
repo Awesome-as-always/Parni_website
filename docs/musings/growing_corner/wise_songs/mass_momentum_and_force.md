@@ -77,9 +77,9 @@ Momentum's mass times speed we share
 Force makes things start or stop  
 Push and pull until you drop!  
 
-Kick a basketball across the gym  
+Throw a big ball across the gym  
 Heavy and fast, not on a whim  
-Crashes into the wall with boom  
+It crashes into the wall and booms
 Momentum fills up the whole room  
 
 Mass is how much matter stuff is there  

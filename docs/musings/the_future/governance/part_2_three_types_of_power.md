@@ -528,10 +528,10 @@ The goal is not to eliminate these power types—they are necessary for any func
 
 ## Series Navigation
 - [Part 1: The Illusion of Balance - Mapping Power Structures](part_1_illusion_of_balance.md)
-- Part 2: The Three Types of Power - Hard, Value, and Perceptive (Current)
-- [Part 3: The Timescale Trap - When Speed Defeats Democracy](part_3_timescale_trap.md)
-- Part 4: Accountability Gaps - Where Checks and Balances Fail
-- Part 5: Designing Real Accountability - Structural Reforms for the 21st Century
+- [Part 2: The Three Types of Power - Hard, Value, and Perceptive](part_2_three_types_of_power.md)
+- [Part 3: The Timescale Trap - When Speed Defeats Democracy](Part_3_timescale_trap.md)
+- [Part 4: Accountability Gaps - Where Checks and Balances Fail](part_4_accountability_gaps.md)
+- [Part 5: Designing Real Accountability - Structural Reforms for the 21st Century](part_5_designing_real_accountability.md)
 
 ---
 

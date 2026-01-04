@@ -2,6 +2,14 @@
 
 ## Comment System & User Engagement
 
+- [ ] Better landing page. 
+- [ ] Comment System
+- [ ] Broken link checking. 
+- [ ] Better media control
+- [ ] Voice reading of it (requires caching system) 
+- [ ] Fix sharing on mobile (button dissappears)
+- [ ] Fix search clear on mobile
+
 
 
 ### Repository Structure & Open Source Strategy
