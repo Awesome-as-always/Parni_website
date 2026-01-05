@@ -7,7 +7,7 @@ import SafeHTML from '@/components/SafeHTML';
 import { markdownToHtml } from '@/lib/content/markdown';
 import { loadSiteConfig } from '@/lib/server/config';
 import { loadHomeContent, HomePageContent } from '@/lib/server/content';
-import { getAllContent, Post } from '@/lib/content';
+import { getCachedAllContent, Post } from '@/lib/content';
 
 const AnimatedHero = dynamic(() => import('@/components/home/AnimatedHero'), { ssr: true });
 const FeaturedPosts = dynamic(() => import('@/components/home/FeaturedPosts'), { ssr: true });
@@ -52,16 +52,23 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  // Load the home page content using the server loader
-  const content = loadHomeContent();
-  
-  if (!content) {
-    console.error('Error: Home page content not found');
-    throw new Error('Home page content not found. Please ensure docs/home/content.yaml exists.');
-  }
+  try {
+    // Load the home page content using the server loader
+    const content = loadHomeContent();
+    
+    if (!content) {
+      console.error('Error: Home page content not found');
+      throw new Error('Home page content not found. Please ensure docs/home/content.yaml exists.');
+    }
 
-  // Get all posts for featured sections
-  const allPosts = await getAllContent();
+    // Get all posts for featured sections
+    let allPosts: Post[] = [];
+    try {
+      allPosts = await getCachedAllContent();
+    } catch (error) {
+      console.error('[Home Page] Error loading posts:', error);
+      // Continue with empty posts array to allow page to render
+    }
   
   // Organize posts by category - including the new categories
   const postsByCategory: Record<string, Post[]> = {
@@ -182,4 +189,23 @@ export default async function Home() {
       }}
     />
   );
+  } catch (error) {
+    console.error('[Home Page] Error rendering:', error);
+    // Return a fallback page instead of crashing
+    return (
+      <div className="container mx-auto px-4 py-12">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold mb-4">Welcome</h1>
+          <p className="text-lg text-gray-600 dark:text-gray-400 mb-4">
+            There was an error loading the home page content.
+          </p>
+          {error instanceof Error && (
+            <pre className="text-sm text-left bg-red-50 dark:bg-red-900/20 p-4 rounded mt-4">
+              {error.message}
+            </pre>
+          )}
+        </div>
+      </div>
+    );
+  }
 }
