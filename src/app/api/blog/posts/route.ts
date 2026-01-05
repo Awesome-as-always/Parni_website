@@ -34,11 +34,13 @@ export async function GET(request: NextRequest) {
       });
     }
     
-    // Filter out empty posts and index posts
-    filteredPosts = filteredPosts.filter(post => 
-      post.html && 
-      post.html.length > 0
-    );
+    // Filter out empty posts, index posts, and drafts
+    filteredPosts = filteredPosts.filter(post => {
+      if (post.isIndex) return false;
+      if (!post.html || post.html.length === 0) return false;
+      if (post.metadata.draft === true) return false;
+      return true;
+    });
 
     // Filter by tags if provided
     if (tags && tags.length > 0) {
