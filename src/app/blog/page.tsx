@@ -62,9 +62,9 @@ export default async function BlogPage() {
     const allPosts = await getCachedAllContent();
     
     // Production debugging - log to help diagnose the issue
+    const blogSectionPosts = allPosts.filter(p => p.slug?.startsWith('blog/'));
     if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'production') {
       console.log('[Blog Page Production] Total posts loaded:', allPosts.length);
-      const blogSectionPosts = allPosts.filter(p => p.slug?.startsWith('blog/'));
       console.log('[Blog Page Production] Blog section posts:', blogSectionPosts.length);
       if (blogSectionPosts.length > 0) {
         console.log('[Blog Page Production] Sample blog post slugs:', blogSectionPosts.slice(0, 3).map(p => p.slug));
@@ -115,6 +115,10 @@ export default async function BlogPage() {
     
     // Check if we have any filtered posts
     if (filteredPosts.length === 0) {
+      const blogPostsBeforeFilter = allPosts.filter(p => p.slug?.startsWith('blog/'));
+      const indexPosts = blogPostsBeforeFilter.filter(p => p.isIndex);
+      const emptyPosts = blogPostsBeforeFilter.filter(p => !p.html || p.html.length === 0);
+      
       return (
         <div className="container mx-auto px-4 py-12">
           <div className="text-center">
@@ -123,9 +127,19 @@ export default async function BlogPage() {
           </div>
           <div className="mt-12 text-center bg-yellow-50 dark:bg-yellow-900/20 p-6 rounded-lg">
             <h2 className="text-xl font-bold text-yellow-600 dark:text-yellow-400 mb-2">No Blog Posts Available</h2>
-            <p className="text-gray-700 dark:text-gray-300">
-              No blog posts match the current filter criteria. {allPosts.length > 0 ? `Found ${allPosts.length} total posts, but none are valid blog posts.` : ''}
+            <p className="text-gray-700 dark:text-gray-300 mb-4">
+              No blog posts match the current filter criteria.
             </p>
+            <div className="text-left text-sm bg-white dark:bg-gray-800 p-4 rounded mt-4">
+              <p className="mb-2"><strong>Debug Info:</strong></p>
+              <ul className="list-disc list-inside space-y-1">
+                <li>Total posts loaded: {allPosts.length}</li>
+                <li>Blog section posts: {blogPostsBeforeFilter.length}</li>
+                <li>Index posts (filtered out): {indexPosts.length}</li>
+                <li>Empty posts (filtered out): {emptyPosts.length}</li>
+                <li>Posts after filtering: {filteredPosts.length}</li>
+              </ul>
+            </div>
           </div>
         </div>
       );
@@ -147,11 +161,31 @@ export default async function BlogPage() {
     // Calculate if there are more posts
     const hasMoreInitial = initialPosts.length < sortedPosts.length;
 
+    // Debug info in production
+    const debugInfo = typeof process !== 'undefined' && process.env?.NODE_ENV === 'production' ? {
+      totalPosts: allPosts.length,
+      blogPosts: allPosts.filter(p => p.slug?.startsWith('blog/')).length,
+      filteredCount: filteredPosts.length,
+      initialCount: initialPosts.length
+    } : null;
+
     return (
       <div className="container mx-auto px-4 py-12 mt-2 sm:mt-6">
         <div className="text-center mb-12">
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>
         </div>
+        
+        {debugInfo && (
+          <div className="max-w-6xl mx-auto mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-sm">
+            <p className="font-semibold mb-2">Debug Info:</p>
+            <ul className="list-disc list-inside space-y-1">
+              <li>Total posts: {debugInfo.totalPosts}</li>
+              <li>Blog section posts: {debugInfo.blogPosts}</li>
+              <li>After filtering: {debugInfo.filteredCount}</li>
+              <li>Initial posts to display: {debugInfo.initialCount}</li>
+            </ul>
+          </div>
+        )}
         
         <div className="max-w-6xl mx-auto">
           <BlogGridClient 
@@ -175,11 +209,15 @@ export default async function BlogPage() {
           <p className="text-gray-700 dark:text-gray-300">
             There was a problem loading the blog content. Please try refreshing the page.
           </p>
-          {process.env.NODE_ENV === 'development' && (
-            <pre className="mt-4 text-left text-sm bg-gray-100 dark:bg-gray-800 p-4 rounded overflow-auto">
-              {error instanceof Error ? error.message : String(error)}
-            </pre>
-          )}
+          <pre className="mt-4 text-left text-sm bg-gray-100 dark:bg-gray-800 p-4 rounded overflow-auto">
+            {error instanceof Error ? error.message : String(error)}
+            {error instanceof Error && error.stack && (
+              <details className="mt-2">
+                <summary className="cursor-pointer">Stack trace</summary>
+                <pre className="mt-2 text-xs">{error.stack}</pre>
+              </details>
+            )}
+          </pre>
         </div>
       </div>
     );
