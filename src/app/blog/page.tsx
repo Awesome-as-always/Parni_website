@@ -64,14 +64,18 @@ export default async function BlogPage() {
     // Fetch initial posts and tags
     const allPosts = await getCachedAllContent();
     
-    // Production debugging - log to help diagnose the issue
+    // Always show debug info in production to diagnose the issue
     const blogSectionPosts = allPosts.filter(p => p.slug?.startsWith('blog/'));
+    const debugInfo = {
+      totalPosts: allPosts.length,
+      blogSectionPosts: blogSectionPosts.length,
+      sampleBlogSlugs: blogSectionPosts.slice(0, 5).map(p => p.slug),
+      sampleAllSlugs: allPosts.slice(0, 5).map(p => p.slug),
+    };
+    
+    // Log to console in production
     if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'production') {
-      console.log('[Blog Page Production] Total posts loaded:', allPosts.length);
-      console.log('[Blog Page Production] Blog section posts:', blogSectionPosts.length);
-      if (blogSectionPosts.length > 0) {
-        console.log('[Blog Page Production] Sample blog post slugs:', blogSectionPosts.slice(0, 3).map(p => p.slug));
-      }
+      console.log('[Blog Page Production] Debug:', JSON.stringify(debugInfo, null, 2));
     }
     
     // Check if we have any posts at all
@@ -84,9 +88,13 @@ export default async function BlogPage() {
           </div>
           <div className="mt-12 text-center bg-yellow-50 dark:bg-yellow-900/20 p-6 rounded-lg">
             <h2 className="text-xl font-bold text-yellow-600 dark:text-yellow-400 mb-2">No Blog Posts Found</h2>
-            <p className="text-gray-700 dark:text-gray-300">
+            <p className="text-gray-700 dark:text-gray-300 mb-4">
               The blog is currently empty. Please check that content files exist in the docs directory.
             </p>
+            <div className="text-left text-sm bg-white dark:bg-gray-800 p-4 rounded mt-4">
+              <p className="mb-2"><strong>Debug Info:</strong></p>
+              <pre className="text-xs overflow-auto">{JSON.stringify(debugInfo, null, 2)}</pre>
+            </div>
           </div>
         </div>
       );
@@ -194,13 +202,19 @@ export default async function BlogPage() {
     // Calculate if there are more posts
     const hasMoreInitial = initialPosts.length < sortedPosts.length;
 
-    // Debug info in production
-    const debugInfo = typeof process !== 'undefined' && process.env?.NODE_ENV === 'production' ? {
-      totalPosts: allPosts.length,
-      blogPosts: allPosts.filter(p => p.slug?.startsWith('blog/')).length,
+    // Always show debug info
+    const blogPostsBeforeFilter = allPosts.filter(p => p.slug?.startsWith('blog/'));
+    const finalDebugInfo = {
+      ...debugInfo,
       filteredCount: filteredPosts.length,
-      initialCount: initialPosts.length
-    } : null;
+      initialCount: initialPosts.length,
+      blogPostsBeforeFilter: blogPostsBeforeFilter.length,
+      filteredOut: {
+        index: blogPostsBeforeFilter.filter(p => p.isIndex).length,
+        empty: blogPostsBeforeFilter.filter(p => !p.html || p.html.length === 0).length,
+        draft: blogPostsBeforeFilter.filter(p => p.metadata.draft === true).length,
+      }
+    };
 
     return (
       <div className="container mx-auto px-4 py-12 mt-2 sm:mt-6">
@@ -208,17 +222,10 @@ export default async function BlogPage() {
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>
         </div>
         
-        {debugInfo && (
-          <div className="max-w-6xl mx-auto mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-sm">
-            <p className="font-semibold mb-2">Debug Info:</p>
-            <ul className="list-disc list-inside space-y-1">
-              <li>Total posts: {debugInfo.totalPosts}</li>
-              <li>Blog section posts: {debugInfo.blogPosts}</li>
-              <li>After filtering: {debugInfo.filteredCount}</li>
-              <li>Initial posts to display: {debugInfo.initialCount}</li>
-            </ul>
-          </div>
-        )}
+        <div className="max-w-6xl mx-auto mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-sm">
+          <p className="font-semibold mb-2">Debug Info:</p>
+          <pre className="text-xs overflow-auto bg-white dark:bg-gray-800 p-2 rounded">{JSON.stringify(finalDebugInfo, null, 2)}</pre>
+        </div>
         
         <div className="max-w-6xl mx-auto">
           <BlogGridClient 
