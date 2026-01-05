@@ -3,7 +3,6 @@ import { getCachedAllContent } from '@/lib/content';
 import blogConfig from '@/lib/content/blog-config';
 import { getAllTags } from '@/lib/content/tags';
 import dynamic from 'next/dynamic';
-import { loadConfig } from '@/lib/content/resolver';
 
 // Dynamically import client components with loading state
 const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
@@ -19,39 +18,23 @@ const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
   )
 });
 
-// Force dynamic rendering to avoid stale cache issues
-export const dynamic = 'force-dynamic';
-export const revalidate = 0; // Disable ISR caching
+// Use ISR with shorter revalidation to avoid stale cache
+export const revalidate = 60; // Revalidate every minute
 
 export async function generateMetadata(): Promise<Metadata> {
-  const config = await loadConfig();
-  const { site } = config;
-
   return {
     title: 'Blog',
-    description: `Latest blog posts by ${site.title}`,
+    description: blogConfig.description,
     openGraph: {
       title: 'Blog',
-      description: `Latest blog posts by ${site.title}`,
+      description: blogConfig.description,
       url: '/blog',
-      siteName: site.title,
-      images: [
-        {
-          url: '/images/default-blog.jpg',
-          width: 1200,
-          height: 630,
-          alt: 'Blog',
-        },
-      ],
       type: 'article',
-      locale: site.social.openGraph.locale,
     },
     twitter: {
-      card: site.social.twitter.card,
+      card: 'summary',
       title: 'Blog',
-      description: `Latest blog posts by ${site.title}`,
-      images: ['/images/default-blog.jpg'],
-      creator: site.social.twitter.handle,
+      description: blogConfig.description,
     },
   };
 }
@@ -78,16 +61,8 @@ export default async function BlogPage() {
     // Fetch initial posts and tags
     const allPosts = await getCachedAllContent();
     
-    // Log diagnostic information in production
-    if (process.env.NODE_ENV === 'production') {
-      console.log(`[Blog Page] Loaded ${allPosts.length} total posts`);
-      const blogPosts = allPosts.filter(post => post.slug.startsWith('blog/'));
-      console.log(`[Blog Page] Found ${blogPosts.length} posts in blog section`);
-    }
-    
     // Check if we have any posts at all
     if (allPosts.length === 0) {
-      console.warn('[Blog Page] No posts found - content directory may be empty or inaccessible');
       return (
         <div className="container mx-auto px-4 py-12">
           <div className="text-center">
@@ -130,7 +105,6 @@ export default async function BlogPage() {
     
     // Check if we have any filtered posts
     if (filteredPosts.length === 0) {
-      console.warn('[Blog Page] No posts after filtering - all posts may be index posts or empty');
       return (
         <div className="container mx-auto px-4 py-12">
           <div className="text-center">

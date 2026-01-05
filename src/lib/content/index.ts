@@ -237,27 +237,7 @@ export async function getAllContent(): Promise<Post[]> {
   try {
     const contentDir = getContentDirectory();
     
-    // Log content directory path for debugging (especially in production)
-    if (process.env.NODE_ENV === 'production') {
-      logger.info(`[getAllContent] Content directory: ${contentDir}`);
-      const fs = require('fs');
-      const exists = fs.existsSync(contentDir);
-      logger.info(`[getAllContent] Content directory exists: ${exists}`);
-      if (exists) {
-        try {
-          const files = fs.readdirSync(contentDir);
-          logger.info(`[getAllContent] Content directory contains ${files.length} items: ${files.slice(0, 5).join(', ')}${files.length > 5 ? '...' : ''}`);
-        } catch (err) {
-          logger.error(`[getAllContent] Error reading content directory: ${err}`);
-        }
-      }
-    }
-    
     const filePaths = await readDirectoryRecursively(contentDir);
-    
-    if (process.env.NODE_ENV === 'production') {
-      logger.info(`[getAllContent] Found ${filePaths.length} markdown files to process`);
-    }
     
     // Process all markdown files
     const postsPromises = filePaths.map(async filePath => {
@@ -269,12 +249,6 @@ export async function getAllContent(): Promise<Post[]> {
     
     // Wait for all promises to resolve
     const posts = (await Promise.all(postsPromises)).filter((post): post is Post => post !== null);
-    
-    if (process.env.NODE_ENV === 'production') {
-      logger.info(`[getAllContent] Successfully processed ${posts.length} posts`);
-      const blogPosts = posts.filter(post => post.slug.startsWith('blog/'));
-      logger.info(`[getAllContent] Found ${blogPosts.length} blog posts`);
-    }
     
     // Build parent-child relationships
     const processedPosts = buildPostRelationships(posts);
