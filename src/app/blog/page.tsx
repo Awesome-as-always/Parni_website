@@ -18,8 +18,8 @@ const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
   )
 });
 
-// Use ISR with shorter revalidation to avoid stale cache
-export const revalidate = 60; // Revalidate every minute
+// Force dynamic rendering by setting revalidate to 0 (no caching)
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -60,6 +60,16 @@ export default async function BlogPage() {
   try {
     // Fetch initial posts and tags
     const allPosts = await getCachedAllContent();
+    
+    // Production debugging - log to help diagnose the issue
+    if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'production') {
+      console.log('[Blog Page Production] Total posts loaded:', allPosts.length);
+      const blogSectionPosts = allPosts.filter(p => p.slug?.startsWith('blog/'));
+      console.log('[Blog Page Production] Blog section posts:', blogSectionPosts.length);
+      if (blogSectionPosts.length > 0) {
+        console.log('[Blog Page Production] Sample blog post slugs:', blogSectionPosts.slice(0, 3).map(p => p.slug));
+      }
+    }
     
     // Check if we have any posts at all
     if (allPosts.length === 0) {
