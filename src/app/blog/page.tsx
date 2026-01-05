@@ -61,21 +61,6 @@ export default async function BlogPage() {
     // Fetch initial posts and tags
     const allPosts = await getCachedAllContent();
     
-    // Debug info - always show in production
-    const blogSectionPosts = allPosts.filter(p => p.slug?.startsWith('blog/'));
-    const debugInfo = {
-      nodeEnv: process.env.NODE_ENV,
-      contentDir: process.env.CONTENT_DIRECTORY || 'not set',
-      cwd: process.cwd(),
-      totalPosts: allPosts.length,
-      blogSectionPosts: blogSectionPosts.length,
-      sampleBlogSlugs: blogSectionPosts.slice(0, 5).map(p => p.slug),
-      sampleAllSlugs: allPosts.slice(0, 5).map(p => p.slug),
-    };
-    
-    // Log to console
-    console.log('[Blog Page] Debug:', JSON.stringify(debugInfo, null, 2));
-    
     // Filter posts by section inclusion/exclusion if configured
     let filteredPosts = allPosts;
     
@@ -118,44 +103,28 @@ export default async function BlogPage() {
     const hasMoreInitial = initialPosts.length < sortedPosts.length;
 
     return (
-      <>
-        {/* Debug box - always visible in production */}
-        {process.env.NODE_ENV === 'production' && (
-          <div className="container mx-auto px-4 py-4">
-            <div className="max-w-6xl mx-auto mb-4 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg text-sm border-2 border-purple-300 dark:border-purple-700">
-              <p className="font-semibold mb-2 text-purple-800 dark:text-purple-200">🔍 Debug Info:</p>
-              <pre className="text-xs overflow-auto bg-white dark:bg-gray-800 p-2 rounded">{JSON.stringify({
-                ...debugInfo,
-                filteredCount: filteredPosts.length,
-                initialCount: initialPosts.length,
-              }, null, 2)}</pre>
-            </div>
+      <div className="container mx-auto px-4 py-12">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold mb-4">{blogConfig.title}</h1>
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>
+        </div>
+        
+        {initialPosts.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-gray-600 dark:text-gray-400">
+              No blog posts found. {allPosts.length > 0 ? `Found ${allPosts.length} total posts, but none match the blog criteria.` : 'No posts loaded.'}
+            </p>
+          </div>
+        ) : (
+          <div className="max-w-6xl mx-auto">
+            <BlogGridClient 
+              initialPosts={initialPosts}
+              tags={tags}
+              hasMoreInitial={hasMoreInitial}
+            />
           </div>
         )}
-        
-        <div className="container mx-auto px-4 py-12">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold mb-4">{blogConfig.title}</h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>
-          </div>
-          
-          {initialPosts.length === 0 ? (
-            <div className="text-center py-12">
-              <p className="text-gray-600 dark:text-gray-400">
-                No blog posts found. {allPosts.length > 0 ? `Found ${allPosts.length} total posts, but none match the blog criteria.` : 'No posts loaded.'}
-              </p>
-            </div>
-          ) : (
-            <div className="max-w-6xl mx-auto">
-              <BlogGridClient 
-                initialPosts={initialPosts}
-                tags={tags}
-                hasMoreInitial={hasMoreInitial}
-              />
-            </div>
-          )}
-        </div>
-      </>
+      </div>
     );
   } catch (error) {
     console.error('[Blog Page] Error:', error);
