@@ -70,7 +70,7 @@ shareBlurbs:
     distance that you went Count your steps, see where you went! Distance is the
     space between Two places fast, with speed now seen Acceleration means you're
     changing speed With these three thoughts the world we read!
-  linkedin: "Early physics education made accessible: This motion song introduces children to fundamental concepts of distance, speed, and acceleration through familiar activities. An excellent resource for educators teaching basic physics and motion concepts to young learners.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Early physics education made accessible: This motion song introduces children to fundamental concepts of distance, speed, and acceleration through familiar activities. An excellent resource for educators teaching basic physics and motion concepts to young learners.\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
   instagram: "\U0001F6B4‍♀️⚡ Making physics fun for kids! This energetic song teaches distance, speed & acceleration through activities they love - from walking to bike riding. Science has never been so catchy! #PhysicsForKids #STEMEducation #ScienceEducation #MotionScience #KidsPhysics"
 hide:
   - navigation

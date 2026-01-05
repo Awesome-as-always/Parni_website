@@ -28,7 +28,7 @@ shareBlurbs:
     
     ---
     
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!
 bullets:
   - "Potential entropy: systems with low operational complexity can hide catastrophically high latent disorder"
   - "The critical ratio: disruption energy / maintenance energy determines system survival"

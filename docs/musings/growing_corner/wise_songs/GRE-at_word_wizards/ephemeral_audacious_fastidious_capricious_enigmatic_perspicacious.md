@@ -42,7 +42,7 @@ shareBlurbs:
 
     CAPRICIOUS weather changes fast, CAPRICIOUS moods that never last, Switching
     feelings like the breeze, Changing minds with greatest ease.
-  linkedin: "EPHEMERAL bubbles in the air, EPHEMERAL rainbows bright and fair, Lasting just a moment's time, Gone before the church bells chime.\nAUDACIOUS kids who climb up high, AUDACIOUS birds that dare to fly, Taking risks without a fear, Brave enough when danger's near.\nFASTIDIOUS cats that groom their fur, FASTIDIOUS about what things occur, Every detail must be right, Everything kept clean and bright.\nCAPRICIOUS weather changes fast, CAPRICIOUS moods that never last, Switching feelings like the breeze, Changing minds with greatest ease.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "EPHEMERAL bubbles in the air, EPHEMERAL rainbows bright and fair, Lasting just a moment's time, Gone before the church bells chime.\nAUDACIOUS kids who climb up high, AUDACIOUS birds that dare to fly, Taking risks without a fear, Brave enough when danger's near.\nFASTIDIOUS cats that groom their fur, FASTIDIOUS about what things occur, Every detail must be right, Everything kept clean and bright.\nCAPRICIOUS weather changes fast, CAPRICIOUS moods that never last, Switching feelings like the breeze, Changing minds with greatest ease.\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 tts:
   enabled: true
   provider: openai

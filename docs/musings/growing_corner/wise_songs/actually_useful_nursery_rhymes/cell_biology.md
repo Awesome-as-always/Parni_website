@@ -37,7 +37,7 @@ shareBlurbs:
   facebook: >-
     I'm a little cell now, small and round, Inside my membrane, cytoplasm bound.
     Mitochondria make my energy flow, Helping me to live and to grow and grow.
-  linkedin: "I'm a little cell now, small and round, Inside my membrane, cytoplasm bound. Mitochondria make my energy flow, Helping me to live and to grow and grow.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "I'm a little cell now, small and round, Inside my membrane, cytoplasm bound. Mitochondria make my energy flow, Helping me to live and to grow and grow.\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

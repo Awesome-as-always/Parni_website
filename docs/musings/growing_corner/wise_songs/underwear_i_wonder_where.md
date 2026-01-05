@@ -66,7 +66,7 @@ shareBlurbs:
 
     Underwear, I wonder where, you right now, could be? Found you in the laundry
     - whee! Clean and fresh as you can be!
-  linkedin: "Underwear, I wonder where, you right now, could be? Did you hide behind a tree? Are you floating in the sea?\nI looked inside the kitchen drawer where the spoons and forks are kept. I checked beneath my cozy bed where socks have slowly crept. I searched the bathroom laundry bin, For dirty clothes where you might hide. I peeked behind the refrigerator, Where dust bunnies sometimes slide.\nUnderwear, I wonder where, you right now, could be? Found you in the laundry - whee! Clean and fresh as you can be!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Underwear, I wonder where, you right now, could be? Did you hide behind a tree? Are you floating in the sea?\nI looked inside the kitchen drawer where the spoons and forks are kept. I checked beneath my cozy bed where socks have slowly crept. I searched the bathroom laundry bin, For dirty clothes where you might hide. I peeked behind the refrigerator, Where dust bunnies sometimes slide.\nUnderwear, I wonder where, you right now, could be? Found you in the laundry - whee! Clean and fresh as you can be!\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

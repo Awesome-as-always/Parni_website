@@ -61,7 +61,7 @@ shareBlurbs:
 
     Logic gates are super cool They follow every binary rule! True or false,
     it's black and white These simple rules make computers bright!
-  linkedin: "Early computer science education made engaging: This binary numbers song introduces children to fundamental concepts of digital logic, binary systems, and logic gates. An excellent resource for educators teaching basic programming and computational thinking to young learners.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Early computer science education made engaging: This binary numbers song introduces children to fundamental concepts of digital logic, binary systems, and logic gates. An excellent resource for educators teaching basic programming and computational thinking to young learners.\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
   instagram: "\U0001F916\U0001F4A1 Making computer science fun for kids! This digital song teaches binary numbers & logic gates - the building blocks of all computing. Technology education has never been so catchy! #ComputerScience #STEMEducation #BinaryNumbers #LogicGates #TechForKids"
 hide:
   - navigation

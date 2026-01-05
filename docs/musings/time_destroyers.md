@@ -26,7 +26,7 @@ shareBlurbs:
     
     ---
     
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!
 bullets:
   - "Avoidable messes create perpetual opportunity costs, not just one-time cleanup expenses"
   - "Purchases generate hidden time obligations: return tax, sunk cost servitude, and exploration cascades"

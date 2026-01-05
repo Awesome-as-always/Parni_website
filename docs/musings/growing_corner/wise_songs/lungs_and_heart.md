@@ -62,7 +62,7 @@ shareBlurbs:
 
     Red blood carries oxygen around,   Racing fast without a sound,   Every cell
     from head to toe,   Gets the stuff they need to go!
-  linkedin: "Early biology education made engaging: This song introduces children to fundamental concepts about respiratory and circulatory systems, oxygen transport, and cellular respiration. An excellent resource for educators teaching about human physiology and body systems.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Early biology education made engaging: This song introduces children to fundamental concepts about respiratory and circulatory systems, oxygen transport, and cellular respiration. An excellent resource for educators teaching about human physiology and body systems.\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
   instagram: "\U0001FAC1\U0001F493 Making biology fun for kids! This song teaches how lungs and heart work as a team to deliver oxygen to every cell. Health education has never been so catchy! #LungsAndHeart #BiologyForKids #STEMEducation #HealthEducation #KidsScience"
 hide:
   - navigation

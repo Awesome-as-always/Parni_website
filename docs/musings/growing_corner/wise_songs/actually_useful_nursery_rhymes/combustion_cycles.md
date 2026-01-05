@@ -55,7 +55,7 @@ shareBlurbs:
 
     The third stage is combustion combustion combustion, The third stage is
     combustion, and finally exhaust.
-  linkedin: "Combustion cycles have four stages have four stages, have four stages. Combustion cycles have four stages, In an engine.\nThe first stage is to intake air intake air intake air. The first stage is to intake air And then compression\nThe second stage is compression, compression, Compression. The second stage is compression, And then combustion\nThe third stage is combustion combustion combustion, The third stage is combustion, and finally exhaust.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Combustion cycles have four stages have four stages, have four stages. Combustion cycles have four stages, In an engine.\nThe first stage is to intake air intake air intake air. The first stage is to intake air And then compression\nThe second stage is compression, compression, Compression. The second stage is compression, And then combustion\nThe third stage is combustion combustion combustion, The third stage is combustion, and finally exhaust.\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

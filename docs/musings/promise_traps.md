@@ -54,7 +54,7 @@ shareBlurbs:
     
     ---
     
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!
   instagram: "💸 That success story you're reading? It's a promise trap designed to sell you on survivorship bias"
 ---
 

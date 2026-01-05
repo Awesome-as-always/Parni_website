@@ -59,7 +59,7 @@ shareBlurbs:
 
     OBSTINATE is how I feel "Won't change my stubborn mind" OBSTINATE means I
     stand firm "The most stubborn you'll find"
-  linkedin: "VORACIOUS is my appetite \"So hungry all the day\" VORACIOUS means I eat a lot \"Can't keep that hunger away\"\nPRECARIOUS is where I stand \"Might fall at any time\" PRECARIOUS means not so safe \"Like walking a thin line\"\nMETICULOUS describes my work \"So careful, that is me\" METICULOUS means I take care \"With great precision, see?\"\nOBSTINATE is how I feel \"Won't change my stubborn mind\" OBSTINATE means I stand firm \"The most stubborn you'll find\"\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "VORACIOUS is my appetite \"So hungry all the day\" VORACIOUS means I eat a lot \"Can't keep that hunger away\"\nPRECARIOUS is where I stand \"Might fall at any time\" PRECARIOUS means not so safe \"Like walking a thin line\"\nMETICULOUS describes my work \"So careful, that is me\" METICULOUS means I take care \"With great precision, see?\"\nOBSTINATE is how I feel \"Won't change my stubborn mind\" OBSTINATE means I stand firm \"The most stubborn you'll find\"\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 tts:
   enabled: true
   provider: openai

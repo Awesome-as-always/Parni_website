@@ -47,7 +47,7 @@ shareBlurbs:
     jumping, climbing trees, Keeps his heart and mind at ease. Jack be nimble,
     Jack be quick, Daily exercise does the trick! Running, jumping, climbing
     trees, Keeps his heart and mind at ease.
-  linkedin: "Jack be nimble, Jack be quick, Daily exercise does the trick! Running, jumping, climbing trees, Keeps his heart and mind at ease. Jack be nimble, Jack be quick, Daily exercise does the trick! Running, jumping, climbing trees, Keeps his heart and mind at ease.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Jack be nimble, Jack be quick, Daily exercise does the trick! Running, jumping, climbing trees, Keeps his heart and mind at ease. Jack be nimble, Jack be quick, Daily exercise does the trick! Running, jumping, climbing trees, Keeps his heart and mind at ease.\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
   twitter: "Jack be nimble, Jack be quick, Daily exercise does the trick! \U0001F3C3‍♂️ Our modern nursery rhyme helps kids understand the importance of staying active. #KidsHealth #NurseryRhymes"
 hide:
   - navigation

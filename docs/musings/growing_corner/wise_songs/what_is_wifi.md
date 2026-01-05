@@ -51,7 +51,7 @@ shareBlurbs:
 
     We call our family far away, Send pictures of our special day. All because
     of WiFi's rays, Connecting us in magic ways!
-  linkedin: "What is WiFi? What is WiFi? An invisible light so bright! What is WiFi? What is WiFi? An invisible light that's right!\nIt carries our information through the air, In waves that travel everywhere. It helps us browse and helps us share, Though we cannot see it there.\nWhat is WiFi? What is WiFi? It connects us to the internet! What is WiFi? What is WiFi? Helps us talk with friends we've met!\nWe call our family far away, Send pictures of our special day. All because of WiFi's rays, Connecting us in magic ways!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "What is WiFi? What is WiFi? An invisible light so bright! What is WiFi? What is WiFi? An invisible light that's right!\nIt carries our information through the air, In waves that travel everywhere. It helps us browse and helps us share, Though we cannot see it there.\nWhat is WiFi? What is WiFi? It connects us to the internet! What is WiFi? What is WiFi? Helps us talk with friends we've met!\nWe call our family far away, Send pictures of our special day. All because of WiFi's rays, Connecting us in magic ways!\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

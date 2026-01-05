@@ -66,7 +66,7 @@ shareBlurbs:
     
     ---
     
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!
   facebook: "What if AI safety isn't about controlling machines, but about confronting what they learn from us? An exploration of Frankenhumanity—when the real monster is humanity's reflection in AI."
 
 bullets:

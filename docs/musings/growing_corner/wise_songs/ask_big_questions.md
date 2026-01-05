@@ -48,7 +48,7 @@ shareBlurbs:
 
     Curious minds that question why, Discover worlds both far and nigh. I love
     you, daddy, oh so true, For teaching me to ask and do!
-  linkedin: "Ask, ask, little one, Why does the world turn? How do things work? What makes flowers grow?\nAsk big questions, seek big answers, Be like daddy, full of wonder. The bigger the question, The bigger the learning grows.\nCurious minds that question why, Discover worlds both far and nigh. I love you, daddy, oh so true, For teaching me to ask and do!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Ask, ask, little one, Why does the world turn? How do things work? What makes flowers grow?\nAsk big questions, seek big answers, Be like daddy, full of wonder. The bigger the question, The bigger the learning grows.\nCurious minds that question why, Discover worlds both far and nigh. I love you, daddy, oh so true, For teaching me to ask and do!\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

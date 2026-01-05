@@ -632,10 +632,8 @@ main:has(.breadcrumb-container) {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.post-card:hover .image-container, 
-.folder-card:hover .image-container {
-  height: 220px !important;
-}
+/* Removed height change on hover to prevent layout shift */
+/* Image container height stays fixed at 200px */
 
 .image-container img {
   width: 100% !important;
@@ -916,21 +914,33 @@ a.block:before {
   display: none; /* Remove the conflicting glow effect */
 }
 
-/* Base card styles */
+/* Base card styles - border width MUST stay constant */
 .post-card {
-  @apply relative flex flex-col w-full bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden;
-  transition: all 0.2s ease-in-out;
+  @apply relative flex flex-col w-full bg-white dark:bg-gray-800 rounded-xl;
   height: 100%;
+  /* Use OUTLINE instead of border to avoid layout changes */
+  outline: 1px solid rgb(229, 231, 235); /* gray-200 */
+  outline-offset: -1px; /* Keep outline inside */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: outline-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.dark .post-card {
+  outline-color: rgb(55, 65, 81); /* gray-700 */
 }
 
 .post-card:hover {
-  @apply border-blue-400 dark:border-blue-500;
-  transform: translateY(-2px);
+  outline-color: rgb(96, 165, 250); /* blue-400 */
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
+.dark .post-card:hover {
+  outline-color: rgb(59, 130, 246); /* blue-500 */
+}
+
 .post-card .image-container {
-  @apply relative w-full h-[200px] overflow-hidden;
+  @apply relative w-full h-[200px];
+  overflow: hidden !important; /* Clip the image zoom */
 }
 
 .post-card .image-container img {
@@ -1067,19 +1077,51 @@ a.block:before {
   opacity: 1 !important;
 }
 
-/* Stack effect for folder cards */
+/* Base folder-card styles - outline instead of border */
+.folder-card {
+  @apply relative flex flex-col w-full bg-white dark:bg-gray-800 rounded-xl;
+  height: 100%;
+  /* Use OUTLINE instead of border to avoid layout changes */
+  outline: 1px solid rgb(229, 231, 235); /* gray-200 */
+  outline-offset: -1px; /* Keep outline inside */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: outline-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.dark .folder-card {
+  outline-color: rgb(55, 65, 81); /* gray-700 */
+}
+
+.folder-card:hover {
+  outline-color: rgb(96, 165, 250); /* blue-400 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dark .folder-card:hover {
+  outline-color: rgb(59, 130, 246); /* blue-500 */
+}
+
+.folder-card-image-container {
+  position: relative;
+  width: 100%;
+  height: 180px !important;
+  overflow: hidden !important; /* Clip effects inside */
+}
+
+/* Stack effect for folder cards - kept INSIDE card boundaries */
 .folder-card-stack-effect {
   position: absolute;
-  top: -3px;
-  left: -3px;
-  right: -3px;
-  bottom: -3px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background-color: rgba(59, 130, 246, 0.03);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   z-index: -1;
-  transform: rotate(0.5deg);
-  transition: all 0.2s ease;
-  border: 1px solid rgba(59, 130, 246, 0.1);
+  /* NO transform changes on hover to prevent layout shift */
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.05);
+  pointer-events: none;
 }
 
 .dark .folder-card-stack-effect {
@@ -1088,29 +1130,9 @@ a.block:before {
 }
 
 .folder-card:hover .folder-card-stack-effect {
-  transform: rotate(1deg) translate(1px, -1px);
-}
-
-/* Enhanced folder stack effect */
-.folder-card-stack-effect {
-  position: absolute;
-  top: -4px;
-  left: -4px;
-  right: -4px;
-  bottom: -4px;
-  background-color: rgba(59, 130, 246, 0.05);
-  border-radius: 0.75rem;
-  z-index: -1;
-  transform: rotate(1deg);
-  transition: all 0.3s ease;
-  border: 1px solid rgba(59, 130, 246, 0.15);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.07);
-}
-
-.folder-card:hover .folder-card-stack-effect {
-  transform: rotate(2deg) translate(3px, -3px);
+  /* Only change colors/opacity, no position/size changes */
   border-color: rgba(59, 130, 246, 0.25);
-  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.1);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
 }
 
 /* Card social share button positioning */

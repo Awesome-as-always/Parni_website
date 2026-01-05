@@ -18,7 +18,7 @@ shareBlurbs:
     The Honest Majority is an initiative I helped establish to encourage
     thoughtful and effective honesty in our communications. It uses storytelling
     to explore how truth can transform our interactions.
-  linkedin: "I helped establish The Honest Majority, an initiative that encourages us to shift our perceptions beyond zero-sum outcomes through the intentional use of thoughtful and effective honesty.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "I helped establish The Honest Majority, an initiative that encourages us to shift our perceptions beyond zero-sum outcomes through the intentional use of thoughtful and effective honesty.\n- i -\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
   twitter: >-
     The Honest Majority: Using storytelling to promote thoughtful and effective
     honesty in our communications. #HonestMajority #TruthMatters

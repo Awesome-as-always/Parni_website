@@ -6,14 +6,14 @@ const linkedinCTAToRemove = `
 
 ---
 
-Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!`;
+Do you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!`;
 
 function processFile(filePath) {
   try {
     const content = fs.readFileSync(filePath, 'utf8');
     
     // Check if file contains the problematic LinkedIn CTA
-    if (!content.includes("Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!")) {
+    if (!content.includes("Do you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!")) {
       return false; // Skip if doesn't contain the problematic CTA
     }
 
@@ -22,9 +22,9 @@ function processFile(filePath) {
     
     // Also handle variations with different spacing/newlines
     const variations = [
-      `\n---\n\nDo you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!`,
-      `\n\n---\n\nDo you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!`,
-      `---\n\nDo you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!`
+      `\n---\n\nDo you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!`,
+      `\n\n---\n\nDo you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!`,
+      `---\n\nDo you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!`
     ];
     
     let finalContent = updatedContent;

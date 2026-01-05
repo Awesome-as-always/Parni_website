@@ -15,7 +15,7 @@ shareBlurbs:
   facebook: >-
     AntiSatire.org is my tongue-in-cheek project addressing the challenges of
     too much satire online. It's self-satirizing while making a serious point!
-  linkedin: "I created AntiSatire.org to address the proliferation of useless satirical content online. It's a bit self-satirizing while making a serious point about information quality.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "I created AntiSatire.org to address the proliferation of useless satirical content online. It's a bit self-satirizing while making a serious point about information quality.\n- i -\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
   twitter: >-
     AntiSatire.org: Fighting satire with satire to make a point about online
     content quality. #AntiSatire #OnlineContent

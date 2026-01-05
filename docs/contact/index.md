@@ -20,7 +20,7 @@ shareBlurbs:
 
     - i -
 
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!
   twitter: >-
     Questions or ideas? Want to collaborate? Fill out my contact form and let's
     connect about AI, biotech, philosophy, or any of the topics from my blog.

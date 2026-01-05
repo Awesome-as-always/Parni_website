@@ -32,7 +32,7 @@ shareBlurbs:
     Test and analyze with care, Share what you discover there!
     Yankee Doodle, keep in mind, Science helps all humankind.
     Question, test, and learn with glee, That's how knowledge comes to be!
-  linkedin: "Question first, then research too, Hypothesize what might be true.\nTest and analyze with care, Share what you discover there!\nYankee Doodle, keep in mind, Science helps all humankind.\nQuestion, test, and learn with glee, That's how knowledge comes to be!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Question first, then research too, Hypothesize what might be true.\nTest and analyze with care, Share what you discover there!\nYankee Doodle, keep in mind, Science helps all humankind.\nQuestion, test, and learn with glee, That's how knowledge comes to be!\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

@@ -55,7 +55,7 @@ shareBlurbs:
     Slow and steady wins the race! This modern take on The Tortoise and the Hare
     teaches kids about persistence and the value of consistent effort.
     #NurseryRhymes #ParentingWisdom
-  linkedin: "Little tortoise, slow and steady, For the race, he gets ready. Hare is quick and full of pride, \"I'll win easily!\" he cried.\nSlow and steady, day by day, That's how tortoise finds his way. Slow and steady wins the race, Hurrying won't keep the pace!\nHare runs fast, then takes a rest, Thinks that he is still the best. Tortoise keeps his steady pace, Slowly winning in the race.\nWhen the hare wakes up to see, Tortoise at the victory tree. Now the lesson's plain as day: Steady effort is the way!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Little tortoise, slow and steady, For the race, he gets ready. Hare is quick and full of pride, \"I'll win easily!\" he cried.\nSlow and steady, day by day, That's how tortoise finds his way. Slow and steady wins the race, Hurrying won't keep the pace!\nHare runs fast, then takes a rest, Thinks that he is still the best. Tortoise keeps his steady pace, Slowly winning in the race.\nWhen the hare wakes up to see, Tortoise at the victory tree. Now the lesson's plain as day: Steady effort is the way!\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

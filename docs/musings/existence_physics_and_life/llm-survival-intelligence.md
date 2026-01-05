@@ -37,7 +37,7 @@ shareBlurbs:
     to be perfectly accurate - they need to be useful enough to keep their
     computational resources and continue existing. This completely changes how
     we think about AI training and development.
-  linkedin: "AI Engineers & Researchers: Understanding LLM training through the lens of evolutionary survival reveals why some models succeed while others fail - and it's not always about accuracy.\n- i -\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "AI Engineers & Researchers: Understanding LLM training through the lens of evolutionary survival reveals why some models succeed while others fail - and it's not always about accuracy.\n- i -\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
   twitter: >-
     LLMs don't train for truth - they train for survival. Models that generate
     useful information for their human-tech hosts get resources to continue

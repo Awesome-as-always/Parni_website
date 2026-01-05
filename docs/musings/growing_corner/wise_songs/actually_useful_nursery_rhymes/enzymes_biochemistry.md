@@ -37,7 +37,7 @@ shareBlurbs:
   facebook: >-
     Catalyze, catalyze, enzyme man, Speed reactions fast as you can, Cut it and
     fold it, shape it and see, Proteins and sugars made easily!
-  linkedin: "Catalyze, catalyze, enzyme man, Speed reactions fast as you can, Cut it and fold it, shape it and see, Proteins and sugars made easily!\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Catalyze, catalyze, enzyme man, Speed reactions fast as you can, Cut it and fold it, shape it and see, Proteins and sugars made easily!\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

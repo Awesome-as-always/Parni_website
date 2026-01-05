@@ -42,7 +42,7 @@ shareBlurbs:
     Little Miss Muffet sat on a tuffet, Eating her veggies and whey. Along came
     a spider, who sat down beside her And said, "Veggies make strong kids they
     say!"
-  linkedin: "Little mitochondria deep inside the cell, Turning sugar into ATP quite well, Glucose goes in, energy comes out, Keeping all the cells running about!\nLittle Miss Muffet sat on a tuffet, Eating her veggies and whey. Along came a spider, who sat down beside her And said, \"Veggies make strong kids they say!\"\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Little mitochondria deep inside the cell, Turning sugar into ATP quite well, Glucose goes in, energy comes out, Keeping all the cells running about!\nLittle Miss Muffet sat on a tuffet, Eating her veggies and whey. Along came a spider, who sat down beside her And said, \"Veggies make strong kids they say!\"\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

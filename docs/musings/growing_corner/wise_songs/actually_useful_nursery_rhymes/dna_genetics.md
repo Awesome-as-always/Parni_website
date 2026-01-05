@@ -38,7 +38,7 @@ shareBlurbs:
     DNA, DNA, See how it coils, see how it coils! It's got a shape like a
     twisted stair, Genetic code stored safely there, Copied precisely with
     utmost care, DNA, DNA.
-  linkedin: "DNA, DNA, See how it coils, see how it coils! It's got a shape like a twisted stair, Genetic code stored safely there, Copied precisely with utmost care, DNA, DNA.\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "DNA, DNA, See how it coils, see how it coils! It's got a shape like a twisted stair, Genetic code stored safely there, Copied precisely with utmost care, DNA, DNA.\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

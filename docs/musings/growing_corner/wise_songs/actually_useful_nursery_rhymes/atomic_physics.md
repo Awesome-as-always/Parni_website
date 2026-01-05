@@ -37,7 +37,7 @@ shareBlurbs:
 
     Electrons in their orbit go up and down  up and down up and down Electrons
     in their orbit go up and down  When they're in a laser
-  linkedin: "Protons and neutrons are tighty bound tightly bound tightly bound Protons and neutrons are tighty bound In the atomic Nucleus\nElectrons in their orbit go up and down  up and down up and down Electrons in their orbit go up and down  When they're in a laser\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Protons and neutrons are tighty bound tightly bound tightly bound Protons and neutrons are tighty bound In the atomic Nucleus\nElectrons in their orbit go up and down  up and down up and down Electrons in their orbit go up and down  When they're in a laser\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

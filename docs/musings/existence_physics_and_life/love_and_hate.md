@@ -46,7 +46,7 @@ shareBlurbs:
 
     - i -
 
-    Do you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!
+    Do you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!
 
     Drawing parallels from physics to psychology, I reveal how these seemingly
     opposing forces actually reinforce each other, creating the complex

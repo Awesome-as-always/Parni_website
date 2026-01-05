@@ -64,7 +64,7 @@ shareBlurbs:
     
     大红卡车在街上隆隆响，小蓝汽车有这样快速节拍！
     Learn about vehicles in English and Chinese with this fun bilingual song!
-  linkedin: "Big red truck goes rumble down the street, Little blue car has such a zippy beat! Beep beep honk, the traffic moves along, Cars and trucks sing their driving song!\n\n大红卡车在街上隆隆响，小蓝汽车有这样快速节拍！\nLearn about vehicles in English and Chinese with this fun bilingual song!\n---\nDo you think this is useful or interesting? Let other's know with a 👍, repost ♻️, and let others know your thoughts with a comment 💭!"
+  linkedin: "Big red truck goes rumble down the street, Little blue car has such a zippy beat! Beep beep honk, the traffic moves along, Cars and trucks sing their driving song!\n\n大红卡车在街上隆隆响，小蓝汽车有这样快速节拍！\nLearn about vehicles in English and Chinese with this fun bilingual song!\n---\nDo you think this is useful or interesting? Let others know with a 👍, repost ♻️, and let us know your thoughts with a comment 💭!"
 hide:
   - navigation
   - toc

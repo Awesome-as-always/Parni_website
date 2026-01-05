@@ -51,7 +51,7 @@ shareBlurbs:
     Teaching kids to be problem solvers! This 'Five Little Whys' song makes root
     cause analysis fun and memorable. #ChildDevelopment #CriticalThinking
     #ParentingTips
-  linkedin: "Five little whys, five little whys, Dig down deep to find what lies Beneath the surface, oh so shy, One, two, three, four, five little whys!\nLittle Detective Why asks once, asks twice, Digging deeper with each \"why\" so nice. \"Why is my teddy bear wet today?\" \"It fell in the puddle while at play.\"\n\"But why was teddy near the puddle there?\" \"Because you left him on the garden chair.\" \"Why did I leave him on the chair outside?\" \"You were called for lunch and ran inside.\"\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "Five little whys, five little whys, Dig down deep to find what lies Beneath the surface, oh so shy, One, two, three, four, five little whys!\nLittle Detective Why asks once, asks twice, Digging deeper with each \"why\" so nice. \"Why is my teddy bear wet today?\" \"It fell in the puddle while at play.\"\n\"But why was teddy near the puddle there?\" \"Because you left him on the garden chair.\" \"Why did I leave him on the chair outside?\" \"You were called for lunch and ran inside.\"\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 hide:
   - navigation
   - toc

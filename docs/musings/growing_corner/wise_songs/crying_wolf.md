@@ -52,7 +52,7 @@ shareBlurbs:
   twitter: >-
     Beyond 'don't lie' - this modern take on The Boy Who Cried Wolf teaches kids
     about trust AND smart safety systems. #NurseryRhymes #ParentingWisdom
-  linkedin: "A shepherd watched sheep on a hill, Days were long and sometimes still. \"Wolf! Wolf!\" he called one sunny day, Though no wolf had come that way.\nTruth and trust go hand in hand, Safety needs a better plan. Truth and trust go hand in hand, Working together across the land.\nVillagers came with sticks and shouts, Looked around with worried pouts. \"No wolf here,\" they said with a sigh, \"Please don't raise a false cry.\"\n---\nDo you think this is useful or interesting? Let other's know with a \U0001F44D, repost ♻️, and let others know your thoughts with a comment \U0001F4AD!"
+  linkedin: "A shepherd watched sheep on a hill, Days were long and sometimes still. \"Wolf! Wolf!\" he called one sunny day, Though no wolf had come that way.\nTruth and trust go hand in hand, Safety needs a better plan. Truth and trust go hand in hand, Working together across the land.\nVillagers came with sticks and shouts, Looked around with worried pouts. \"No wolf here,\" they said with a sigh, \"Please don't raise a false cry.\"\n---\nDo you think this is useful or interesting? Let others know with a \U0001F44D, repost ♻️, and let us know your thoughts with a comment \U0001F4AD!"
 tts:
   enabled: true
   provider: openai
