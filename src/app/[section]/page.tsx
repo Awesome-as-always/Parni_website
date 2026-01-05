@@ -23,11 +23,18 @@ interface SectionPageProps {
 
 // Generate static params for all sections
 export async function generateStaticParams() {
-  const sections = await getCachedSections();
-  
-  return sections.map(section => ({
-    section: section.id,
-  }));
+  try {
+    const sections = await getCachedSections();
+    
+    return sections.map(section => ({
+      section: section.id,
+    }));
+  } catch (error) {
+    console.error('[generateStaticParams] Error getting sections:', error);
+    // Return empty array to allow build to continue
+    // The page will handle missing sections with notFound()
+    return [];
+  }
 }
 
 // Generate metadata for section pages
