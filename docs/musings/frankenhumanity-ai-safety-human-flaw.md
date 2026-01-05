@@ -3,7 +3,7 @@ title: "Frankenhumanity: AI isn't the monster. We are."
 subheader: "Why AI safety should less about controlling machines and more about confronting our own reality"
 date: 2025-12-25
 description: "We fear AI will become dangerous, but what if the real danger is that AI learns from us? An exploration of how AI safety concerns mirror humanity's flaws, and why the true monster in our modern Frankenstein story might be human nature itself."
-draft: true
+draft: false
 
 author:
   name: "Ian Derrington"
