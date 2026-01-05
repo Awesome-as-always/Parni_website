@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import { StoryGraphProcessor } from '@/lib/story-graph/processor';
 import { StoryGraphConfig } from '@/types/story-graph';
 
+// Force dynamic rendering for this API route
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
