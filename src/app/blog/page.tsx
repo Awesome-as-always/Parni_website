@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import { getCachedAllContent } from '@/lib/content';
 import blogConfig from '@/lib/content/blog-config';
 import { getAllTags } from '@/lib/content/tags';
-import dynamic from 'next/dynamic';
+import dynamicImport from 'next/dynamic';
 import { prepareCollectionRenderData } from '@/lib/content/collectionRenderer';
 import CollectionDisplay from '@/components/CollectionDisplay';
 import { resolveImagePath } from '@/lib/imageUtils';
 
 // Dynamically import client components with loading state
-const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
+const BlogGridClient = dynamicImport(() => import('@/components/BlogGridClient'), {
   ssr: true,
   loading: () => (
     <div className="py-10 flex justify-center items-center">
@@ -21,7 +21,8 @@ const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
   )
 });
 
-// Force dynamic rendering by setting revalidate to 0 (no caching)
+// Force dynamic rendering - no static generation
+export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -60,23 +61,45 @@ export default async function BlogPage() {
     );
   }
 
+  // Always show debug info at the top, even before try/catch
+  let allPosts: any[] = [];
+  let errorMessage: string | null = null;
+  
   try {
     // Fetch initial posts and tags
-    const allPosts = await getCachedAllContent();
-    
-    // Always show debug info in production to diagnose the issue
-    const blogSectionPosts = allPosts.filter(p => p.slug?.startsWith('blog/'));
-    const debugInfo = {
-      totalPosts: allPosts.length,
-      blogSectionPosts: blogSectionPosts.length,
-      sampleBlogSlugs: blogSectionPosts.slice(0, 5).map(p => p.slug),
-      sampleAllSlugs: allPosts.slice(0, 5).map(p => p.slug),
-    };
-    
-    // Log to console in production
-    if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'production') {
-      console.log('[Blog Page Production] Debug:', JSON.stringify(debugInfo, null, 2));
-    }
+    allPosts = await getCachedAllContent();
+  } catch (error) {
+    errorMessage = error instanceof Error ? error.message : String(error);
+    console.error('[Blog Page] Error loading posts:', error);
+  }
+  
+  // Always show debug info in production to diagnose the issue
+  const blogSectionPosts = allPosts.filter((p: any) => p?.slug?.startsWith('blog/'));
+  const debugInfo = {
+    nodeEnv: process.env.NODE_ENV,
+    contentDir: process.env.CONTENT_DIRECTORY || 'not set',
+    cwd: process.cwd(),
+    error: errorMessage,
+    totalPosts: allPosts.length,
+    blogSectionPosts: blogSectionPosts.length,
+    sampleBlogSlugs: blogSectionPosts.slice(0, 5).map((p: any) => p?.slug),
+    sampleAllSlugs: allPosts.slice(0, 5).map((p: any) => p?.slug),
+  };
+  
+  // Log to console always
+  console.log('[Blog Page] Debug:', JSON.stringify(debugInfo, null, 2));
+  
+  // Show debug box at the very top, always
+  const debugBox = (
+    <div className="container mx-auto px-4 py-4">
+      <div className="max-w-6xl mx-auto mb-4 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg text-sm border-2 border-purple-300 dark:border-purple-700">
+        <p className="font-semibold mb-2 text-purple-800 dark:text-purple-200">🔍 Debug Info (Always Visible):</p>
+        <pre className="text-xs overflow-auto bg-white dark:bg-gray-800 p-2 rounded">{JSON.stringify(debugInfo, null, 2)}</pre>
+      </div>
+    </div>
+  );
+
+  try {
     
     // Check if we have any posts at all
     if (allPosts.length === 0) {
@@ -170,9 +193,35 @@ export default async function BlogPage() {
       // This will show the blog index page using the standard collection display
       const renderData = await prepareCollectionRenderData('blog');
       
-      if (renderData.indexPost) {
-        return (
-          <>
+      // Show debug info even when falling back to standard renderer
+      return (
+        <>
+          {debugBox}
+          <div className="container mx-auto px-4 py-4">
+            <div className="max-w-6xl mx-auto mb-4 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg text-sm border-2 border-red-300 dark:border-red-700">
+              <p className="font-semibold mb-2 text-red-800 dark:text-red-200">⚠️ Debug Info - No Blog Posts Found:</p>
+              <pre className="text-xs overflow-auto bg-white dark:bg-gray-800 p-2 rounded">{JSON.stringify({
+                totalPosts: allPosts.length,
+                blogSectionPosts: blogPostsBeforeFilter.length,
+                sampleAllSlugs: allPosts.slice(0, 10).map(p => p.slug),
+                sampleBlogSlugs: blogPostsBeforeFilter.slice(0, 10).map(p => ({
+                  slug: p.slug,
+                  isIndex: p.isIndex,
+                  hasHtml: !!p.html && p.html.length > 0,
+                  isDraft: p.metadata.draft === true,
+                  hasDate: !!p.metadata.date,
+                  hasTitle: !!p.metadata.title
+                })),
+                filteredOut: {
+                  index: indexPosts.length,
+                  empty: emptyPosts.length,
+                  draft: draftPosts.length,
+                },
+                renderDataItems: renderData.items.length
+              }, null, 2)}</pre>
+            </div>
+          </div>
+          {renderData.indexPost && (
             <CollectionDisplay
               indexPost={renderData.indexPost}
               items={renderData.items}
@@ -181,9 +230,9 @@ export default async function BlogPage() {
               defaultViewType="cards"
               getImagePath={resolveImagePath}
             />
-          </>
-        );
-      }
+          )}
+        </>
+      );
     }
     
     // Sort posts by date (newest first)
@@ -217,24 +266,27 @@ export default async function BlogPage() {
     };
 
     return (
-      <div className="container mx-auto px-4 py-12 mt-2 sm:mt-6">
-        <div className="text-center mb-12">
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>
-        </div>
-        
-        <div className="max-w-6xl mx-auto mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-sm">
-          <p className="font-semibold mb-2">Debug Info:</p>
-          <pre className="text-xs overflow-auto bg-white dark:bg-gray-800 p-2 rounded">{JSON.stringify(finalDebugInfo, null, 2)}</pre>
-        </div>
+      <>
+        {debugBox}
+        <div className="container mx-auto px-4 py-12 mt-2 sm:mt-6">
+          <div className="text-center mb-12">
+            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{blogConfig.description}</p>
+          </div>
+          
+          <div className="max-w-6xl mx-auto mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-sm">
+            <p className="font-semibold mb-2">Debug Info:</p>
+            <pre className="text-xs overflow-auto bg-white dark:bg-gray-800 p-2 rounded">{JSON.stringify(finalDebugInfo, null, 2)}</pre>
+          </div>
         
         <div className="max-w-6xl mx-auto">
           <BlogGridClient 
             initialPosts={initialPosts}
             tags={tags}
             hasMoreInitial={hasMoreInitial}
-          />
+            />
+          </div>
         </div>
-      </div>
+      </>
     );
   } catch (error) {
     console.error('Error rendering blog page:', error);
