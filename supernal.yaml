@@ -1,0 +1,105 @@
+project:
+  name: nextjs-github-markdown-blog
+  description: Project managed with Supernal Coding
+  version: 1.0.0
+docs:
+  root: /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs
+  features: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/features
+  requirements: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/requirements
+  architecture: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/architecture
+  planning: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/planning
+  guides: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/guides
+  compliance: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/compliance
+  handoffs: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/handoffs
+git:
+  signing:
+    enabled: false
+    agent_commits:
+      sign: false
+      key_source: registry
+    human_commits:
+      require_signature: false
+    agent_registry: .supernal/config/agents.yaml
+requirements:
+  path: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/requirements
+  format: gherkin
+  id_prefix: REQ
+  categories:
+    - core
+    - infrastructure
+    - workflow
+    - compliance
+features:
+  path: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/features
+  domains:
+    - ai-workflow-system
+    - compliance-framework
+    - developer-tooling
+    - integrations
+    - workflow-management
+compliance:
+  enabled: false
+  framework: null
+  evidence_path: >-
+    /Users/ianderrington/git/ianderrington/nextjs-github-markdown-blog/docs/compliance/evidence
+cli:
+  verbose: false
+  colors: true
+  confirmDestructive: true
+testing:
+  framework: jest
+  coverageThreshold: 80
+  testPaths:
+    - tests
+    - __tests__
+monitor:
+  enabled: false
+  repos:
+    - path: .
+  pollInterval: 60000
+type_duplication:
+  enabled: true
+  scan_directories:
+    - src
+    - lib
+    - components
+    - tests
+  exclude_directories:
+    - node_modules
+    - dist
+    - build
+    - .next
+    - coverage
+  report_directory: reports/duplications
+  ignore_patterns:
+    - '*.generated.ts'
+    - '*.d.ts'
+    - database.types.ts
+  ignore_export_names:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - PATCH
+    - dynamic
+    - revalidate
+    - runtime
+    - test
+    - describe
+    - it
+    - expect
+  pre_commit_hook: true
+  block_commits_on_duplications: true
+  allow_force_commits: true
+  ignore_auto_generated: true
+  analysis_timeout_seconds: 30
+  incremental_updates: true
