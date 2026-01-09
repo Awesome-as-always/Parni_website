@@ -1,7 +1,7 @@
 ---
 title: "Open Source Business Models in the Age of AI: What Works, What Doesn't, and Why"
 subheader: "The Tailwind layoffs force us to rethink what we open source and why"
-date: 2025-01-09
+date: 2026-01-09
 description: "Breaking down real open source business models - from Supabase to Tailwind. What works, what fails, and how AI changes everything."
 draft: false
 
