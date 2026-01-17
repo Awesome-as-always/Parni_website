@@ -8,6 +8,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import { resolveImagePath } from '@/lib/imageUtils';
 import CollectionDisplay from '@/components/CollectionDisplay';
 import { prepareCollectionRenderData } from '@/lib/content/collectionRenderer';
+import { ArticleSchema, BreadcrumbSchema } from '@/components/seo';
 
 export const revalidate = 3600;
 
@@ -39,8 +40,49 @@ export default async function Page({ params }: PageProps) {
   const defaultViewType = renderData.indexPost?.metadata?.defaultViewType || 'cards';
   const allowedViewTypes = renderData.indexPost?.metadata?.allowedViewTypes;
 
+  // Prepare schema data
+  const config = loadConfig();
+  const baseUrl = config.site.url;
+  const fullUrl = `${baseUrl}/${section}/${slug.join('/')}`;
+
+  // Prepare breadcrumb items for schema
+  const breadcrumbItems = [
+    { name: 'Home', url: baseUrl },
+    ...renderData.breadcrumbPath.map((crumb: any) => ({
+      name: crumb.title,
+      url: `${baseUrl}${crumb.href}`
+    }))
+  ];
+
+  // Prepare image URL for schema
+  const imageUrl = renderData.indexPost.metadata.coverImage
+    ? (typeof renderData.indexPost.metadata.coverImage === 'string'
+        ? renderData.indexPost.metadata.coverImage
+        : renderData.indexPost.metadata.coverImage?.url)
+    : null;
+
+  const absoluteImageUrl = imageUrl && !imageUrl.startsWith('http')
+    ? `${baseUrl}${imageUrl}`
+    : imageUrl;
+
   return (
     <>
+      {/* Schema.org structured data */}
+      {!renderData.isCollection && (
+        <>
+          <ArticleSchema
+            title={renderData.indexPost.metadata.title}
+            description={renderData.indexPost.metadata.description || renderData.indexPost.excerpt || ''}
+            datePublished={renderData.indexPost.metadata.date ? new Date(renderData.indexPost.metadata.date).toISOString() : new Date().toISOString()}
+            dateModified={renderData.indexPost.metadata.dateModified ? new Date(renderData.indexPost.metadata.dateModified).toISOString() : undefined}
+            image={absoluteImageUrl || undefined}
+            url={fullUrl}
+            keywords={renderData.indexPost.metadata.tags}
+          />
+          <BreadcrumbSchema items={breadcrumbItems} />
+        </>
+      )}
+
       {renderData.isCollection ? (
         <CollectionDisplay
           indexPost={renderData.indexPost}

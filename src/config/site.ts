@@ -15,6 +15,20 @@ interface SiteConfig {
     name: string;
     email: string;
     link: string;
+    jobTitle?: string;
+    description?: string;
+    social?: {
+      twitter?: string;
+      github?: string;
+      bluesky?: string;
+      threads?: string;
+      linkedin?: string;
+    };
+    organizations?: Array<{
+      name: string;
+      url: string;
+      role: string;
+    }>;
   };
   rss: {
     title: string;

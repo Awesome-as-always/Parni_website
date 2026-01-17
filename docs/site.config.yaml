@@ -10,11 +10,24 @@ author:
   name: "Ian Derrington"
   email: "ianderrington@gmail.com"
   link: "/about"
+  jobTitle: "CEO & Founder"
+  description: "CEO/Founder of Supernal Intelligence, inventor of Nanopore Sequencing Technology, PhD in Physics"
   social:
     twitter: "https://x.com/ian_derrington"
     github: "https://github.com/ianderrington"
     bluesky: "https://bsky.app/profile/sentienti.bsky.social"
     threads: "https://www.threads.net/@supernalai"
+    linkedin: "https://www.linkedin.com/in/ian-derrington"
+  organizations:
+    - name: "Supernal Intelligence"
+      url: "https://supernal.ai"
+      role: "CEO & Founder"
+    - name: "Managen.ai"
+      url: "https://www.managen.ai"
+      role: "Creator"
+    - name: "Make Truth Matter"
+      url: "https://www.maketruthmatter.com"
+      role: "Founder"
 
 rss:
   title: "Ian Derrington's Blog"

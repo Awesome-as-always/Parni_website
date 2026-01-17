@@ -11,6 +11,7 @@ import { Analytics } from '@/components/Analytics';
 import TTSInitializer from '@/components/TTSInitializer';
 import { loadSiteConfig } from '@/lib/server/config';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import { PersonSchema, WebSiteSchema } from '@/components/seo';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -55,6 +56,8 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <PersonSchema />
+        <WebSiteSchema />
       </head>
       <body className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <Analytics />
