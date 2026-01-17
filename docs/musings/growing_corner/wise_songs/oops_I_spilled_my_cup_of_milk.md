@@ -40,16 +40,55 @@ bullets:
   - Understand that feeling upset is normal
   - Practice problem-solving and cleanup skills
   - Build resilience and positive coping strategies
+shareBlurbs:
+  facebook: >-
+    Oops! I spilled my cup of milk,
+    White puddles on the kitchen floor,
+    Oh no! The raisins tumbled down,
+    They're rolling everywhere and more!
+
+    When I make a mess, I might feel bad,
+    Want to cry - and that's okay!
+    But tears won't clean the mess I see,
+    Let's wipe it up and save the day!
+
+    Water dripping on the rug,
+    Nuts are bouncing here and there,
+    I feel funny in my tummy,
+    Want to hide beneath a chair!
+
+    Get some towels, grab a broom,
+    Soon our floor looks nice and clean,
+    Messes happen all the time,
+    Best cleanup crew you've ever seen!
+  linkedin: >-
+    Oops! I spilled my cup of milk,
+    White puddles on the kitchen floor,
+    Oh no! The raisins tumbled down,
+    They're rolling everywhere and more!
+
+    When I make a mess, I might feel bad,
+    Want to cry - and that's okay!
+    But tears won't clean the mess I see,
+    Let's wipe it up and save the day!
+
+    Water dripping on the rug,
+    Nuts are bouncing here and there,
+    I feel funny in my tummy,
+    Want to hide beneath a chair!
+
+    Get some towels, grab a broom,
+    Soon our floor looks nice and clean,
+    Messes happen all the time,
+    Best cleanup crew you've ever seen!
+    
+    ---
+    
+    Do you think this is useful or interesting? Let other's know with a 👍,
+    repost ♻️, and let others know your thoughts with a comment 💭!
 hide:
   - navigation
   - toc
-tts:
-  enabled: true
-  provider: openai
-  voice: shimmer
-  enableSpeed: true
-  enableProgress: true
-  apiUrl: 'https://tts.supernal.ai'
 ---
 
 Oops! I spilled my cup of milk,
