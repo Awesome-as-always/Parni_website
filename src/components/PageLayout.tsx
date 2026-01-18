@@ -5,6 +5,7 @@ import { useFloatingVisibility } from '@/hooks/useFloatingVisibility';
 import Header from './Header';
 import Footer from './Footer';
 import { SiteConfig } from '@/lib/server/config';
+import { AIChat } from './chat/AIChat';
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -50,6 +51,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children, sections, config }) =
         {children}
       </main>
       <Footer ref={footerRef} config={config} />
+      <AIChat />
     </div>
   );
 };

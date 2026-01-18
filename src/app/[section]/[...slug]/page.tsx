@@ -19,10 +19,26 @@ interface PageProps {
   };
 }
 
-// This function is now handled by the unified collection renderer
-
+// Generate static params for all posts
 export async function generateStaticParams() {
-  return [];
+  try {
+    const { getAllPosts } = await import('@/lib/posts');
+    const posts = await getAllPosts();
+
+    return posts.map(post => {
+      const parts = post.slug.split('/');
+      const section = parts[0];
+      const slug = parts.slice(1);
+
+      return {
+        section,
+        slug: slug.length > 0 ? slug : ['index'],
+      };
+    });
+  } catch (error) {
+    console.error('Error generating static params:', error);
+    return [];
+  }
 }
 
 export default async function Page({ params }: PageProps) {

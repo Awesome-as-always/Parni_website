@@ -5,6 +5,21 @@ import React, { useEffect, useState } from 'react';
 import { Post } from '@/lib/content';
 import { MobileMenuProvider } from '@/contexts/MobileMenuContext';
 import { cachedFetch } from '@/lib/clientCache';
+import { ChatProvider } from '@/architecture/ChatProvider';
+
+// Import and initialize Supernal tool providers
+import { AllProviders } from '@/architecture/Providers';
+
+// Initialize tool providers once
+if (typeof window !== 'undefined') {
+  AllProviders.forEach((Provider) => {
+    try {
+      new Provider();
+    } catch (error) {
+      console.warn('Failed to initialize provider:', Provider.name, error);
+    }
+  });
+}
 
 interface BlogContextType {
   posts: Post[];
@@ -63,8 +78,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const contextValue = React.useMemo(() => ({ posts, setPosts }), [posts]);
 
   return (
-    <ThemeProvider 
-      attribute="class" 
+    <ThemeProvider
+      attribute="class"
       defaultTheme="light"
       storageKey="blog-theme-preference"
       enableSystem={false}
@@ -73,9 +88,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeWrapper>
         <MobileMenuProvider>
           <BlogContext.Provider value={contextValue}>
-            <PostsLoader>
-              {children}
-            </PostsLoader>
+            <ChatProvider>
+              <PostsLoader>
+                {children}
+              </PostsLoader>
+            </ChatProvider>
           </BlogContext.Provider>
         </MobileMenuProvider>
       </ThemeWrapper>

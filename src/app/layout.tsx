@@ -12,6 +12,7 @@ import TTSInitializer from '@/components/TTSInitializer';
 import { loadSiteConfig } from '@/lib/server/config';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { PersonSchema, WebSiteSchema } from '@/components/seo';
+import { AIChat } from '@/components/chat/AIChat';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -68,6 +69,7 @@ export default async function RootLayout({
               <PageLayout sections={orderedSections} config={config}>
                 {children}
               </PageLayout>
+              <AIChat />
             </Providers>
           </div>
         </ErrorBoundary>
