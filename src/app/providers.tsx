@@ -7,20 +7,6 @@ import { MobileMenuProvider } from '@/contexts/MobileMenuContext';
 import { cachedFetch } from '@/lib/clientCache';
 import { ChatProvider } from '@/architecture/ChatProvider';
 
-// Import and initialize Supernal tool providers
-import { AllProviders } from '@/architecture/Providers';
-
-// Initialize tool providers once
-if (typeof window !== 'undefined') {
-  AllProviders.forEach((Provider) => {
-    try {
-      new Provider();
-    } catch (error) {
-      console.warn('Failed to initialize provider:', Provider.name, error);
-    }
-  });
-}
-
 interface BlogContextType {
   posts: Post[];
   setPosts: (posts: Post[]) => void;
