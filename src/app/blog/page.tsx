@@ -2,10 +2,10 @@ import { Metadata } from 'next';
 import { getCachedAllContent } from '@/lib/content';
 import blogConfig from '@/lib/content/blog-config';
 import { getAllTags } from '@/lib/content/tags';
-import dynamicImport from 'next/dynamic';
+import dynamic from 'next/dynamic';
 
 // Dynamically import client components with loading state
-const BlogGridClient = dynamicImport(() => import('@/components/BlogGridClient'), {
+const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
   ssr: true,
   loading: () => (
     <div className="py-10 flex justify-center items-center">
