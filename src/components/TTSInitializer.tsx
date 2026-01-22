@@ -1,12 +1,12 @@
 'use client';
 
 // Use the official TTSInitializer from the supernal-tts-widget package
-// Note: CSS is loaded automatically by the component, no need to import it
-import TTSInitializer from 'supernal-tts-widget/react';
+import { TTSInitializer } from 'supernal-tts-widget/react';
+import 'supernal-tts-widget/widget.css';
 
 export default function TTSInit() {
   return (
-    <TTSInitializer 
+    <TTSInitializer
       apiUrl={process.env.NEXT_PUBLIC_TTS_API_URL || 'https://tts.supernal.ai'}
       apiKey={process.env.NEXT_PUBLIC_TTS_API_KEY || ''}
       provider="openai"
@@ -14,6 +14,8 @@ export default function TTSInit() {
       speed={1.0}
       clientSideSpeed={true}
       showBranding={true}
+      mode="auto"
+      version="major"
     />
   );
 }
