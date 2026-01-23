@@ -442,8 +442,8 @@ export default function PostComponent({ post }: PostComponentProps) {
         </div>
 
         {/* Content */}
-        <div 
-          className={`post-content prose prose-lg dark:prose-invert ${post.metadata.tts?.enabled ? 'supernal/tts-widget' : ''}`}
+        <div
+          className={`post-content prose prose-lg dark:prose-invert ${post.metadata.tts?.enabled ? 'supernal-tts-widget' : ''}`}
           data-text={post.metadata.tts?.enabled ? post.content : undefined}
           data-voice={post.metadata.tts?.voice}
           data-voices={post.metadata.tts?.voices?.join(',')}
