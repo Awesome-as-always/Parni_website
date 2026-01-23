@@ -1,8 +1,8 @@
 'use client';
 
-// Use the official TTSInitializer from the supernal-tts-widget package
-import { TTSInitializer } from 'supernal-tts-widget/react';
-import 'supernal-tts-widget/widget.css';
+// Use the official TTSInitializer from the @supernal/tts-widget package
+import { TTSInitializer } from '@supernal/tts-widget/react';
+import '@supernal/tts-widget/widget.css';
 
 export default function TTSInit() {
   return (
