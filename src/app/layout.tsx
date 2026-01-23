@@ -8,11 +8,11 @@ import PageLayout from '@/components/PageLayout';
 import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { Analytics } from '@/components/Analytics';
-import TTSInitializer from '@/components/TTSInitializer';
 import { loadSiteConfig } from '@/lib/server/config';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { PersonSchema, WebSiteSchema } from '@/components/seo';
 import { AIChat } from '@/components/chat/AIChat';
+import Script from 'next/script';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -57,12 +57,12 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <link rel="stylesheet" href="https://unpkg.com/@supernal/tts-widget@1/dist/widget.css" />
         <PersonSchema />
         <WebSiteSchema />
       </head>
       <body className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <Analytics />
-        <TTSInitializer />
         <ErrorBoundary>
           <div className={inter.className}>
             <Providers>
@@ -73,6 +73,14 @@ export default async function RootLayout({
             </Providers>
           </div>
         </ErrorBoundary>
+        <Script src="https://unpkg.com/@supernal/tts-widget@1/dist/widget.js" strategy="afterInteractive" />
+        <Script id="tts-init" strategy="afterInteractive">
+          {`
+            window.SupernalTTS && window.SupernalTTS.init({
+              apiKey: '${process.env.NEXT_PUBLIC_TTS_API_KEY || ''}'
+            });
+          `}
+        </Script>
       </body>
     </html>
   );
