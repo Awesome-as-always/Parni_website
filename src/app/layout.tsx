@@ -12,7 +12,7 @@ import { loadSiteConfig } from '@/lib/server/config';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { PersonSchema, WebSiteSchema } from '@/components/seo';
 import { AIChat } from '@/components/chat/AIChat';
-import Script from 'next/script';
+import TTSInit from '@/components/TTSInitializer';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -57,7 +57,6 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-        <link rel="stylesheet" href="https://unpkg.com/@supernal/tts-widget@1/dist/widget.css" />
         <PersonSchema />
         <WebSiteSchema />
       </head>
@@ -73,14 +72,7 @@ export default async function RootLayout({
             </Providers>
           </div>
         </ErrorBoundary>
-        <Script src="https://unpkg.com/@supernal/tts-widget@1/dist/widget.js" strategy="afterInteractive" />
-        <Script id="tts-init" strategy="afterInteractive">
-          {`
-            window.SupernalTTS && window.SupernalTTS.init({
-              apiKey: '${process.env.NEXT_PUBLIC_TTS_API_KEY || ''}'
-            });
-          `}
-        </Script>
+        <TTSInit />
       </body>
     </html>
   );

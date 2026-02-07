@@ -18,7 +18,7 @@ tags:
 mediaTypes:
   - text
 coverImage:
-  url: ./images/index-1.png
+  url: ./images/ai-customizability-1.png
   alt: >-
     A visual comparison of different technology stacks with varying levels of AI
     integration capabilities, showing a spectrum from rigid to highly

@@ -35,10 +35,9 @@ shareBlurbs:
     new economic primitives for machine-to-machine value exchange. The answers
     could create more perfect information markets than humans have ever built.
   twitter: >-
-    If my agent convinces yours to do something, who pays for the tokens?
-    Some exchanges: free. Some: costly. This question opens up micro-market
-    economics for AI agents. Get the incentives right, and we might create
-    more perfect information than humans ever could.
+    If my agent convinces yours to act, who pays for the tokens? Some exchanges
+    are free, some costly. This opens micro-market economics for AI agents.
+    Get incentives right and we create more perfect information than humans ever could.
 tags:
   - Ai-agents
   - Economics

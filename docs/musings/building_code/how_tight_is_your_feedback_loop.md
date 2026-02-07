@@ -25,7 +25,7 @@ mediaTypes:
 
 coverImage:
   url: "./images/feedback_loop_tightness-1.png"
-  alt: "Infographic showing feedback loop tightness spectrum from nanoseconds to decades with specific examples like CPU branch prediction, high-frequency trading, video game input, web responses, human conversation, software development, manufacturing QC, daily standups, business reviews, and long-term planning. Visual metaphors like tightening spirals or concentric circles demonstrate how faster feedback loops enable better optimization quality across all domains."
+  alt: "Abstract visualization of feedback loops at different scales - from a tight, glowing golden spiral in the center representing fast feedback, expanding outward to progressively looser, dimmer spirals. The tight center spiral pulses with energy and precision, while outer spirals become more diffuse and slower. Color gradient from vibrant gold/orange at center to cool blue/purple at edges. Dynamic flowing lines connect the spirals suggesting continuous information flow. Modern minimalist style with depth and dimensionality."
   caption: "The universal optimization principle: tighter feedback loops across all timescales enable better outcomes"
 bullets:
   - Feedback loop speed determines optimization quality across all domains

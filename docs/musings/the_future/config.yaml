@@ -1,0 +1,22 @@
+# Folder-level defaults for The Future section
+# These settings will be inherited by all markdown files in this directory
+# Overrides parent musings config where specified
+
+defaults:
+  # TTS Configuration - Voice optimized for visionary/future content
+  tts:
+    enabled: true
+    provider: openai
+    voice: shimmer  # Warm, forward-looking voice for future-focused content
+    enableSpeed: true
+    enableProgress: true
+    apiUrl: https://tts.supernal.ai
+
+  categories:
+    - Future
+    - Philosophy
+
+  tags:
+    - future
+    - philosophy
+    - ai

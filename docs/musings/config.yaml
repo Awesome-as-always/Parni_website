@@ -1,0 +1,19 @@
+# Folder-level defaults for Musings section
+# These settings will be inherited by all markdown files in this directory
+
+defaults:
+  # TTS Configuration - Voice optimized for thoughtful content
+  tts:
+    enabled: true
+    provider: openai
+    voice: nova  # Clear, expressive voice for essays and reflections
+    enableSpeed: true
+    enableProgress: true
+    apiUrl: https://tts.supernal.ai
+
+  categories:
+    - Musings
+
+  tags:
+    - musings
+    - philosophy

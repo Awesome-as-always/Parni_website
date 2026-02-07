@@ -74,7 +74,7 @@ const remarkMdLinks: Plugin<[RemarkMdLinksOptions], Root> = function(options) {
         
         // Only log when actually processing new links (not cached)
         if (process.env.NODE_ENV === 'development') {
-          console.log(`Transforming link from: ${node.url}`);
+          // console.log(`Transforming link from: ${node.url}`);
         }
 
         // Remove the .md extension from the URL
@@ -86,7 +86,7 @@ const remarkMdLinks: Plugin<[RemarkMdLinksOptions], Root> = function(options) {
         
         // Only log when actually transforming (not using cache)
         if (process.env.NODE_ENV === 'development') {
-          console.log(`Transformed to: ${node.url}`);
+          // console.log(`Transformed to: ${node.url}`);
         }
       }
     });

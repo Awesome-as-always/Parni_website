@@ -18,7 +18,10 @@ tags:
   - Ux
 mediaTypes:
   - text
-coverImage: images/cover.png
+coverImage:
+  url: ./images/inaccurate-time-delay-1.png
+  alt: "Visual depicting the frustration of UI lag during window switching - a split-second delay causing misclicks and unintended actions across applications"
+  caption: "The disastrous cost of UI lag"
 bullets:
   - UI lag causes user errors and frustration in and between applications
   - Window-switching issues require solutions require 'pereception debouncing'
