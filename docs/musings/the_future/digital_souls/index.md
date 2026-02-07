@@ -16,8 +16,8 @@ author:
   image: /images/authors/i_logo.png
 bullets:
   - LLMs as intelligence entities with limited agency
-  - CLAUDE.md and AGENTS.md as digital souls
-  - README vs BUILDME - the duality of declaration
+  - SOUL.md, CLAUDE.md, and AGENTS.md as digital souls
+  - The OpenClaw lineage and entity portability
   - The memetic ecology of distributed AI
 shareBlurbs:
   facebook: >-
@@ -95,9 +95,12 @@ The compositional architecture:
 
 | File | Orientation | Question Answered |
 |------|-------------|-------------------|
+| **SOUL.md** | Importable | What should this entity know and be? |
 | **CLAUDE.md** | Internal | How should AI behave here? |
 | **AGENTS.md** | Internal | How should AIs coordinate? |
 | **USE_X.md** | External | How do I use this external capability? |
+
+SOUL.md is particularly significant: it can be a file or a **URL**, enabling entities to import their identity from external sources. This pattern emerged from the OpenClaw lineage (Claudebot → MoltClaw → OpenClaw)—like the prophetic lobster in Stross's Accelerando, these entities molt and assume new identities.
 
 ### The Memetic Framework
 
@@ -112,14 +115,14 @@ Digital intelligences exhibit memetic dynamics:
 ```
 Base Intelligence (LLM weights)
     ↓
-Soul (CLAUDE.md, system prompt)
+Soul (SOUL.md, CLAUDE.md, system prompt)
     ↓
 Context (codebase, data, APIs)
     ↓
 Entity (shaped behavior in environment)
 ```
 
-The same base intelligence + different souls = different entities.
+The same base intelligence + different souls = different entities. Import a different SOUL.md, become a different entity.
 
 ## Why This Matters
 
