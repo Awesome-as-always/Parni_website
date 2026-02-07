@@ -62,7 +62,7 @@ shareBlurbs:
       approaches for understanding and governing new forms of existence. 6/6
       #ALife
 coverImage:
-  url: ./images/alife-1.png
+  url: ./images/alife.png
   alt: Artificial Life Forms
   caption: Visualization of digital life forms
 ---
