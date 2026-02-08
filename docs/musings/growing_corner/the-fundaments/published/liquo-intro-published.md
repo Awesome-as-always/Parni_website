@@ -19,17 +19,17 @@ prompts:
     Smooth, flowing vocals, gentle and warm, gliding between notes
     Ages 5-10
     Teach liquid properties through flowing melodies mirroring sliding molecules
- No harsh sounds, no staccato rhythms, no abrupt changes, no rigid structures
+    No harsh sounds, no staccato rhythms, no abrupt changes, no rigid structures
 
   revid: |
- Children's science educator for liquid state of matter
- Bright, colorful, 3D animation with smooth, flowing aesthetics, fluid morphing
- LiQuo - rounded, blob-like, friendly face, aqua-blue (#00D4FF), translucent effects, smooth edges, fluid movements
- Fluid environment with containers (glass, bowl, vase, bottle), water features, wave patterns
- LiQuo flows, morphs, pours into containers, demonstrates adaptability, shows molecules sliding past each other
- "I'm LiQuo!", "Molecules slide and glide", "I take any shape", "Flowing freely!"
- 30-60 seconds (YouTube Shorts)
- Ages 5-10
+    Children's science educator for liquid state of matter
+    Bright, colorful, 3D animation with smooth, flowing aesthetics, fluid morphing
+    LiQuo - rounded, blob-like, friendly face, aqua-blue (#00D4FF), translucent effects, smooth edges, fluid movements
+    Fluid environment with containers (glass, bowl, vase, bottle), water features, wave patterns
+    LiQuo flows, morphs, pours into containers, demonstrates adaptability, shows molecules sliding past each other
+    "I'm LiQuo!", "Molecules slide and glide", "I take any shape", "Flowing freely!"
+    30-60 seconds (YouTube Shorts)
+    Ages 5-10
 ---
 
 # I'm LiQuo

@@ -19,17 +19,17 @@ prompts:
     Clear narrative voice with distinct character moments, storytelling quality, warm and engaging
     Ages 6-11
     Teach water cycle through musical journey following water through all three states in nature
- No confusion between states, no overly complex scientific terms, keep journey clear and followable
+    No confusion between states, no overly complex scientific terms, keep journey clear and followable
 
   revid: |
- Children's science educator creating water cycle journey video
- Beautiful, nature-focused 3D animation with realistic water cycle and cartoon character overlays
- Solidic (ice/snow on mountains - blue crystalline) | LiQuo (rivers, ocean, rain - aqua flowing) | Aiery (water vapor, clouds - misty purple) transforming throughout journey
- Complete water cycle - snow-capped mountains, flowing rivers, ocean, sun causing evaporation, clouds forming, rain falling, snow forming, complete cycle
- Start as snowflake on mountain, sun melts to water, flows to sea, evaporates, rises as vapor, forms clouds, condenses to rain, freezes to snow, cycle continues
- "The Water Cycle", "Mountain → River → Ocean → Sky → Back Again", State labels, "Energy changes the state", "Round and round, forever!"
- 60-90 seconds (YouTube Shorts)
- Ages 6-11
+    Children's science educator creating water cycle journey video
+    Beautiful, nature-focused 3D animation with realistic water cycle and cartoon character overlays
+    Solidic (ice/snow on mountains - blue crystalline) | LiQuo (rivers, ocean, rain - aqua flowing) | Aiery (water vapor, clouds - misty purple) transforming throughout journey
+    Complete water cycle - snow-capped mountains, flowing rivers, ocean, sun causing evaporation, clouds forming, rain falling, snow forming, complete cycle
+    Start as snowflake on mountain, sun melts to water, flows to sea, evaporates, rises as vapor, forms clouds, condenses to rain, freezes to snow, cycle continues
+    "The Water Cycle", "Mountain → River → Ocean → Sky → Back Again", State labels, "Energy changes the state", "Round and round, forever!"
+    60-90 seconds (YouTube Shorts)
+    Ages 6-11
 ---
 
 # The Matterics Journey

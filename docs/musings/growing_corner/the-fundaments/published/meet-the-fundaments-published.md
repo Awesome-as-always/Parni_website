@@ -19,17 +19,17 @@ prompts:
     Three distinct character voices (Solidic=steady, LiQuo=smooth, Aiery=energetic) coming together in harmony
     Ages 5-10
     Teach phase changes through musical transformation, same melody shows same molecules
- No confusing transitions, no jarring key changes, no dissonance
+    No confusing transitions, no jarring key changes, no dissonance
 
   revid: |
- Children's science educator for states of matter and phase changes
- Bright, colorful, 3D animation with smooth transitions between scenes
- Solidic (deep blue cube, strong stance) | LiQuo (aqua rounded blob, fluid movements) | Aiery (light purple misty cloud, energetic and bouncy)
- Split into three zones that merge, with thermometer showing temperature changes
- Each character introduces themselves, then shows transformations as temperature changes
- "Same molecules, different phases", "Add heat → transform", "Temperature creates states"
- 60 seconds (YouTube Shorts)
- Ages 5-10
+    Children's science educator for states of matter and phase changes
+    Bright, colorful, 3D animation with smooth transitions between scenes
+    Solidic (deep blue cube, strong stance) | LiQuo (aqua rounded blob, fluid movements) | Aiery (light purple misty cloud, energetic and bouncy)
+    Split into three zones that merge, with thermometer showing temperature changes
+    Each character introduces themselves, then shows transformations as temperature changes
+    "Same molecules, different phases", "Add heat → transform", "Temperature creates states"
+    60 seconds (YouTube Shorts)
+    Ages 5-10
 ---
 
 # Meet the Fundaments

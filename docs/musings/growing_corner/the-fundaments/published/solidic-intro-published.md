@@ -19,17 +19,17 @@ prompts:
     Clear, friendly child voice, bright and encouraging, confident
     Ages 5-10
     Teach solid matter properties through strong, steady rhythm mirroring molecular structure
- No heavy metal, no aggressive sounds, no complex harmonies
+    No heavy metal, no aggressive sounds, no complex harmonies
 
   revid: |
- Children's science educator for solid state of matter
- Bright, colorful, 3D Pixar-inspired animation
- Solidic - cube-shaped, friendly face, deep blue (#2E5CFF), crystalline texture, geometric, confident posture
- Clean environment with solid objects (ice cube, rock, wooden block, metal cube, brick wall)
- Solidic stands confidently, flexes strength, maintains cubic form, shows tightly packed molecules vibrating in place
- "I'm Solidic!", "Molecules packed tight", "I keep my shape", "Strong and steady!"
- 30-60 seconds (YouTube Shorts)
- Ages 5-10
+    Children's science educator for solid state of matter
+    Bright, colorful, 3D Pixar-inspired animation
+    Solidic - cube-shaped, friendly face, deep blue (#2E5CFF), crystalline texture, geometric, confident posture
+    Clean environment with solid objects (ice cube, rock, wooden block, metal cube, brick wall)
+    Solidic stands confidently, flexes strength, maintains cubic form, shows tightly packed molecules vibrating in place
+    "I'm Solidic!", "Molecules packed tight", "I keep my shape", "Strong and steady!"
+    30-60 seconds (YouTube Shorts)
+    Ages 5-10
 ---
 
 # I'm Solidic

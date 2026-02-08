@@ -18,18 +18,18 @@ prompts:
     Light synthesizers, wind chimes, flute, piccolo, tambourine, light drums, airy pads, bells
     Energetic, breathy vocals, light and playful, excited and free
     Ages 5-10
- Teach gas properties through energetic, spacious sound mirroring free molecular movement
- No heavy bass, no grounded sounds, no slow sections, no dense instrumentation
+    Teach gas properties through energetic, spacious sound mirroring free molecular movement
+    No heavy bass, no grounded sounds, no slow sections, no dense instrumentation
 
   revid: |
- Children's science educator for gas state of matter
- Bright, colorful, 3D animation with light, airy, expansive feel, lots of particle effects and open space
- Aiery - cloud-like, misty, friendly face, light purple (#B794F6), transparent wispy edges, particle effects, constantly shifting shape, bouncy energetic movements
- Open sky with clouds, balloons, bubbles, spacious backgrounds with lots of sky and open areas
- Aiery bounces energetically, demonstrates expansion, shows molecules far apart bouncing in all directions, fills containers completely
- "I'm Aiery!", "Molecules spread apart", "I fill all the space!", "Free and flying!"
- 30-60 seconds (YouTube Shorts)
- Ages 5-10
+    Children's science educator for gas state of matter
+    Bright, colorful, 3D animation with light, airy, expansive feel, lots of particle effects and open space
+    Aiery - cloud-like, misty, friendly face, light purple (#B794F6), transparent wispy edges, particle effects, constantly shifting shape, bouncy energetic movements
+    Open sky with clouds, balloons, bubbles, spacious backgrounds with lots of sky and open areas
+    Aiery bounces energetically, demonstrates expansion, shows molecules far apart bouncing in all directions, fills containers completely
+    "I'm Aiery!", "Molecules spread apart", "I fill all the space!", "Free and flying!"
+    30-60 seconds (YouTube Shorts)
+    Ages 5-10
 ---
 
 # I'm Aiery
