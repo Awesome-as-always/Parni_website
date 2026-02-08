@@ -11,17 +11,29 @@ export async function GET(
   try {
     // Get the content directory
     const contentDir = getContentDirectory();
-    
+
     // Await and validate params
     const resolvedParams = await Promise.resolve(params);
     if (!resolvedParams?.path) {
       return new NextResponse('Path parameter is required', { status: 400 });
     }
-    
+
     // Access path from resolved params
     const pathSegments = resolvedParams.path;
-    
-    // Construct the file path
+
+    // Check if this is an image request - serve from public/docs/ instead
+    const fileName = pathSegments[pathSegments.length - 1];
+    const ext = path.extname(fileName).toLowerCase();
+    const imageExtensions = ['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.ico'];
+
+    if (imageExtensions.includes(ext)) {
+      // Redirect to public path - Next.js serves public/ automatically
+      const publicPath = `/docs/${pathSegments.join('/')}`;
+      logger.info(`API Request - Redirecting image to public path: ${publicPath}`);
+      return NextResponse.redirect(new URL(publicPath, request.url));
+    }
+
+    // Construct the file path for non-image files (markdown, etc.)
     const filePath = path.join(contentDir, ...pathSegments);
     logger.info(`API Request - Looking for file: ${filePath}`);
     

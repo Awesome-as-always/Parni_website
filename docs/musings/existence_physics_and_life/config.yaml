@@ -1,0 +1,20 @@
+# Folder-level defaults for Existence, Physics & Life section
+# Inherits from parent musings config, customizes voice for philosophical content
+
+defaults:
+  tts:
+    enabled: true
+    provider: openai
+    voice: shimmer  # Warm voice for philosophical/existential content
+    enableSpeed: true
+    enableProgress: true
+    apiUrl: https://tts.supernal.ai
+
+  categories:
+    - Philosophy
+    - Science
+
+  tags:
+    - existence
+    - philosophy
+    - physics
