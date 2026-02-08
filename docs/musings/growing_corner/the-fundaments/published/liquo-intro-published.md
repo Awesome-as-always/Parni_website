@@ -12,13 +12,13 @@ date_published: "2024"
 
 prompts:
   suno: |
- Smooth children's pop with flowing rhythms, gentle wave-like patterns
- Flexible, adaptive, gentle, playful, flowing, graceful
- 90-100 BPM, flowing feel with smooth transitions
- Soft synthesizers, harp, subtle water sounds (bubbling, flowing), light percussion, bass, acoustic guitar
- Smooth, flowing vocals, gentle and warm, gliding between notes
- Ages 5-10
- Teach liquid properties through flowing melodies mirroring sliding molecules
+    Smooth children's pop with flowing rhythms, gentle wave-like patterns
+    Flexible, adaptive, gentle, playful, flowing, graceful
+    90-100 BPM, flowing feel with smooth transitions
+    Soft synthesizers, harp, subtle water sounds (bubbling, flowing), light percussion, bass, acoustic guitar
+    Smooth, flowing vocals, gentle and warm, gliding between notes
+    Ages 5-10
+    Teach liquid properties through flowing melodies mirroring sliding molecules
  No harsh sounds, no staccato rhythms, no abrupt changes, no rigid structures
 
   revid: |

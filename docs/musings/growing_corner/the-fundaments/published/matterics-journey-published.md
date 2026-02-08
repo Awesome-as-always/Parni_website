@@ -12,13 +12,13 @@ date_published: "2024"
 
 prompts:
   suno: |
- Adventure-style children's pop with journey narrative, educational storytelling
- Wonder, adventure, cyclical, educational, nature-connected, flowing
- Moderate 110 BPM with flowing, wave-like rhythm suggesting water movement
- Piano, acoustic guitar, strings, flute (for wind/air), drums (for rain), harp (for flowing water), bells (for snow)
- Clear narrative voice with distinct character moments, storytelling quality, warm and engaging
- Ages 6-11
- Teach water cycle through musical journey following water through all three states in nature
+    Adventure-style children's pop with journey narrative, educational storytelling
+    Wonder, adventure, cyclical, educational, nature-connected, flowing
+    Moderate 110 BPM with flowing, wave-like rhythm suggesting water movement
+    Piano, acoustic guitar, strings, flute (for wind/air), drums (for rain), harp (for flowing water), bells (for snow)
+    Clear narrative voice with distinct character moments, storytelling quality, warm and engaging
+    Ages 6-11
+    Teach water cycle through musical journey following water through all three states in nature
  No confusion between states, no overly complex scientific terms, keep journey clear and followable
 
   revid: |

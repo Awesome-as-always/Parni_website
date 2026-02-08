@@ -12,13 +12,13 @@ date_published: "2024"
 
 prompts:
   suno: |
- Upbeat children's pop with marching band influences
- Confident, strong, steady, reassuring, proud
- 110-120 BPM, marching feel with steady rhythm
- Piano, xylophone, drums, bass guitar, light orchestral strings
- Clear, friendly child voice, bright and encouraging, confident
- Ages 5-10
- Teach solid matter properties through strong, steady rhythm mirroring molecular structure
+    Upbeat children's pop with marching band influences
+    Confident, strong, steady, reassuring, proud
+    110-120 BPM, marching feel with steady rhythm
+    Piano, xylophone, drums, bass guitar, light orchestral strings
+    Clear, friendly child voice, bright and encouraging, confident
+    Ages 5-10
+    Teach solid matter properties through strong, steady rhythm mirroring molecular structure
  No heavy metal, no aggressive sounds, no complex harmonies
 
   revid: |

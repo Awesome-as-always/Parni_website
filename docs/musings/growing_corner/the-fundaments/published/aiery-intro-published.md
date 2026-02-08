@@ -12,12 +12,12 @@ date_published: "2024"
 
 prompts:
   suno: |
- Energetic children's pop with airy, spacious production, uplifting melodies
- Free, energetic, expansive, exciting, playful, liberated
- 130-140 BPM, bouncy feel with lots of space between instruments
- Light synthesizers, wind chimes, flute, piccolo, tambourine, light drums, airy pads, bells
- Energetic, breathy vocals, light and playful, excited and free
- Ages 5-10
+    Energetic children's pop with airy, spacious production, uplifting melodies
+    Free, energetic, expansive, exciting, playful, liberated
+    130-140 BPM, bouncy feel with lots of space between instruments
+    Light synthesizers, wind chimes, flute, piccolo, tambourine, light drums, airy pads, bells
+    Energetic, breathy vocals, light and playful, excited and free
+    Ages 5-10
  Teach gas properties through energetic, spacious sound mirroring free molecular movement
  No heavy bass, no grounded sounds, no slow sections, no dense instrumentation
 

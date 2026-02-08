@@ -12,13 +12,13 @@ date_published: "2024"
 
 prompts:
   suno: |
- Educational children's pop with dynamic transitions between sections
- Transformative, educational, united, wonder, discovery
- Variable 100-120 BPM, transitions between sections matching each state
- Piano, strings, synthesizers, drums, acoustic guitar, layering instruments as energy increases
- Three distinct character voices (Solidic=steady, LiQuo=smooth, Aiery=energetic) coming together in harmony
- Ages 5-10
- Teach phase changes through musical transformation, same melody shows same molecules
+    Educational children's pop with dynamic transitions between sections
+    Transformative, educational, united, wonder, discovery
+    Variable 100-120 BPM, transitions between sections matching each state
+    Piano, strings, synthesizers, drums, acoustic guitar, layering instruments as energy increases
+    Three distinct character voices (Solidic=steady, LiQuo=smooth, Aiery=energetic) coming together in harmony
+    Ages 5-10
+    Teach phase changes through musical transformation, same melody shows same molecules
  No confusing transitions, no jarring key changes, no dissonance
 
   revid: |
