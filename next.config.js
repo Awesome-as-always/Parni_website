@@ -106,11 +106,6 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
 
-  // Exclude docs directory from output file tracing to prevent bundling into serverless functions
-  outputFileTracingExcludes: {
-    '*': ['docs/**/*'],
-  },
-
   experimental: {
     mdxRs: false, // Set to false since we're using custom MDX options
     optimizePackageImports: ['react-icons', 'lucide-react', '@heroicons/react'],
