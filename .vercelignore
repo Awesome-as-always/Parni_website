@@ -1,0 +1,36 @@
+# Node modules
+node_modules
+
+# Build cache
+.next
+.build-cache
+
+# Tests
+test
+**/*.test.js
+**/*.test.ts
+**/*.spec.js
+**/*.spec.ts
+
+# Development files
+.vscode
+.idea
+*.log
+
+# Scripts that are only for development
+scripts/twitter-qc.js
+scripts/link-checker.js
+scripts/fix-frontmatter-dates.js
+src/scripts/toggleLogging.js
+src/scripts/previewTestSite.js
+
+# Documentation
+README.md
+docs/**/*.test.*
+
+# Media sync scripts
+media/scripts
+
+# Git files
+.git
+.gitignore

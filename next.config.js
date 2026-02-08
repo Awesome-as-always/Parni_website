@@ -5,7 +5,21 @@ const mdxOptions = require('./mdx.config.js');
 const nextConfig = {
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-  
+
+  // Optimize for Vercel deployment
+  output: 'standalone',
+
+  // Externalize packages that should not be bundled in serverless functions
+  serverExternalPackages: [
+    '@anthropic-ai/sdk',
+    '@google/genai',
+    'lighthouse',
+    'chrome-launcher',
+    '@mermaid-js/mermaid-cli',
+    'puppeteer',
+    'sharp',
+  ],
+
   // Enable image optimization for all domains
   images: {
     unoptimized: true, // Don't optimize images since we're serving from docs directory
@@ -34,7 +48,7 @@ const nextConfig = {
     ],
     domains: ['localhost', 'ian.ceo', 'www.ian.ceo', 'vercel.app'],
   },
-  
+
   // Pass environment variables to the client-side
   env: {
     ENABLE_LOGS: process.env.ENABLE_LOGS || 'false',
@@ -97,26 +111,41 @@ const nextConfig = {
   
   experimental: {
     mdxRs: false, // Set to false since we're using custom MDX options
-    optimizePackageImports: ['react-icons'],
+    optimizePackageImports: ['react-icons', 'lucide-react', '@heroicons/react'],
   },
-  
+
   webpack: (config, { isServer }) => {
-    // Optimize vendor chunks
-    config.optimization = {
-      ...config.optimization,
-      splitChunks: {
-        chunks: 'all',
-        cacheGroups: {
-          vendor: {
-            name: 'vendor',
-            test: /[\\/]node_modules[\\/]/,
-            chunks: 'all',
-            priority: 10
+    // Mark heavy packages as external for server-side bundles
+    if (isServer) {
+      config.externals = config.externals || [];
+      config.externals.push({
+        '@anthropic-ai/sdk': 'commonjs @anthropic-ai/sdk',
+        '@google/genai': 'commonjs @google/genai',
+        'lighthouse': 'commonjs lighthouse',
+        'chrome-launcher': 'commonjs chrome-launcher',
+        '@mermaid-js/mermaid-cli': 'commonjs @mermaid-js/mermaid-cli',
+        'puppeteer': 'commonjs puppeteer',
+      });
+    }
+
+    // Optimize vendor chunks for client-side
+    if (!isServer) {
+      config.optimization = {
+        ...config.optimization,
+        splitChunks: {
+          chunks: 'all',
+          cacheGroups: {
+            vendor: {
+              name: 'vendor',
+              test: /[\\/]node_modules[\\/]/,
+              chunks: 'all',
+              priority: 10
+            }
           }
         }
-      }
-    };
-    
+      };
+    }
+
     return config;
   },
 };
