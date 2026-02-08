@@ -6,9 +6,6 @@ const nextConfig = {
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
 
-  // Optimize for Vercel deployment
-  output: 'standalone',
-
   // Externalize packages that should not be bundled in serverless functions
   serverExternalPackages: [
     '@anthropic-ai/sdk',
@@ -112,6 +109,10 @@ const nextConfig = {
   experimental: {
     mdxRs: false, // Set to false since we're using custom MDX options
     optimizePackageImports: ['react-icons', 'lucide-react', '@heroicons/react'],
+    // Exclude docs directory from output file tracing to prevent bundling into serverless functions
+    outputFileTracingExcludes: {
+      '*': ['docs/**/*'],
+    },
   },
 
   webpack: (config, { isServer }) => {
