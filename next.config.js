@@ -17,11 +17,11 @@ const nextConfig = {
     'sharp',
   ],
 
-  // Exclude docs directory from being traced into serverless functions
-  // Content is pre-processed at build time into public/content-data.json
+  // Include docs directory for filesystem-based static generation
+  // We removed the pre-processed JSON approach as it was failing
   outputFileTracingExcludes: {
     '*': [
-      'docs/**/*',
+      // 'docs/**/*',  // REMOVED - need docs/ for filesystem loading
       'node_modules/@swc/core-linux-x64-gnu',
       'node_modules/@swc/core-linux-x64-musl',
       'node_modules/esbuild/linux',
