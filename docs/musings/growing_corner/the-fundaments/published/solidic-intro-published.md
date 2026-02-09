@@ -1,35 +1,54 @@
 ---
-title: "I'm Solidic"
-series: "The Fundaments"
-kingdom: "Matterix"
-category: "Matterics"
-characters: ["Solidic"]
-age_target: "5-10"
-educational_goal: "Molecules packed tightly, maintains shape, strong structure"
-youtube_url: "https://youtube.com/shorts/NPcN6DTchAE?feature=share"
-status: "Published"
-date_published: "2024"
-
+title: I'm Solidic
+series: The Fundaments
+kingdom: Matterix
+category: Matterics
+characters:
+  - Solidic
+age_target: 5-10
+educational_goal: 'Molecules packed tightly, maintains shape, strong structure'
+youtube_url: 'https://youtube.com/shorts/NPcN6DTchAE?feature=share'
+status: Published
+date_published: '2024'
 prompts:
-  suno: |
+  suno: >
     Upbeat children's pop with marching band influences
-    Confident, strong, steady, reassuring, proud
-    110-120 BPM, marching feel with steady rhythm
-    Piano, xylophone, drums, bass guitar, light orchestral strings
-    Clear, friendly child voice, bright and encouraging, confident
-    Ages 5-10
-    Teach solid matter properties through strong, steady rhythm mirroring molecular structure
-    No heavy metal, no aggressive sounds, no complex harmonies
 
-  revid: |
-    Children's science educator for solid state of matter
-    Bright, colorful, 3D Pixar-inspired animation
-    Solidic - cube-shaped, friendly face, deep blue (#2E5CFF), crystalline texture, geometric, confident posture
-    Clean environment with solid objects (ice cube, rock, wooden block, metal cube, brick wall)
-    Solidic stands confidently, flexes strength, maintains cubic form, shows tightly packed molecules vibrating in place
-    "I'm Solidic!", "Molecules packed tight", "I keep my shape", "Strong and steady!"
-    30-60 seconds (YouTube Shorts)
+    Confident, strong, steady, reassuring, proud
+
+    110-120 BPM, marching feel with steady rhythm
+
+    Piano, xylophone, drums, bass guitar, light orchestral strings
+
+    Clear, friendly child voice, bright and encouraging, confident
+
     Ages 5-10
+
+    Teach solid matter properties through strong, steady rhythm mirroring
+    molecular structure
+
+    No heavy metal, no aggressive sounds, no complex harmonies
+  revid: >
+    Children's science educator for solid state of matter
+
+    Bright, colorful, 3D Pixar-inspired animation
+
+    Solidic - cube-shaped, friendly face, deep blue (#2E5CFF), crystalline
+    texture, geometric, confident posture
+
+    Clean environment with solid objects (ice cube, rock, wooden block, metal
+    cube, brick wall)
+
+    Solidic stands confidently, flexes strength, maintains cubic form, shows
+    tightly packed molecules vibrating in place
+
+    "I'm Solidic!", "Molecules packed tight", "I keep my shape", "Strong and
+    steady!"
+
+    30-60 seconds (YouTube Shorts)
+
+    Ages 5-10
+date: '2024-06-01T00:00:00.000Z'
 ---
 
 # I'm Solidic

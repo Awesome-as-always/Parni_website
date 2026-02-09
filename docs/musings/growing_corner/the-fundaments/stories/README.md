@@ -1,6 +1,18 @@
-# The Fundaments - Future Story Ideas
+# The Fundaments - Story Organization
 
-This directory is for planning future Fundaments content.
+This directory contains draft Fundaments content organized by kingdom.
+
+---
+
+## 📁 Directory Structure
+
+```
+stories/
+├── matterix/      - States of matter (Solidic, LiQuo, Aiery, Plasmo, etc.)
+├── fieldix/       - Light & electromagnetic waves (Wavelics)
+├── forcix/        - Fundamental forces (Gravito, Electromago, etc.)
+└── spacetimix/    - Fabric of reality (Spaceo, Tempo, etc.)
+```
 
 ---
 
@@ -30,12 +42,14 @@ Current published videos:
 
 ---
 
-## 🔄 Future Content Ideas
+## 📋 Draft Content by Kingdom
 
-### MATTERIX FUNDAMENTS - States of Matter
+### 🔷 MATTERIX - States of Matter ([matterix/](matterix/))
 
-#### Next Matterics to Create:
-- **Plasmo** (Plasma - 4th state)
+#### ✅ Completed Drafts:
+- **Plasmo** - Ionized gas state (stars, lightning)
+
+#### 🔄 Next Matterics to Create:
 - **Gelia** (Gel state)
 - **Superflo** (Superfluid)
 
@@ -48,39 +62,37 @@ Current published videos:
 
 ---
 
-### FIELDIX FUNDAMENTS - Light & Waves
+### 🌈 FIELDIX - Light & Waves ([fieldix/](fieldix/))
 
-#### Wavelics (Light Spectrum):
-- **Rainbow Wavelics Unite** (all 7 colors)
-- Individual color spotlights:
-  - Reddo (Red light)
-  - Orangio (Orange light)
-  - Yello (Yellow light)
-  - Greeno (Green light)
-  - Blueo (Blue light)
-  - Indigo (Indigo light)
-  - Violeto (Violet light)
+#### ✅ Completed Drafts:
+- **Rainbow Wavelics Unite** - All 7 colors together
+- **Reddo** - Red light (longest wavelength)
+- **Orangio** - Orange light
+- **Yello** - Yellow light
+- **Greeno** - Green light (middle of spectrum)
+- **Blueo** - Blue light
+- **Indigo** - Indigo light (deep blue-purple)
+- **Violeto** - Violet light (shortest wavelength)
 
-#### Full EM Spectrum:
+#### 🔄 Full EM Spectrum to Create:
 - Radio (Radio waves)
 - Micro (Microwaves)
 - Infro (Infrared)
-- [Visible light - the rainbow]
 - Ultravo (Ultraviolet)
 - Xrayo (X-rays)
 - Gammo (Gamma rays)
 
 ---
 
-### FORCIX FUNDAMENTS - Forces
+### ⚡ FORCIX - Fundamental Forces ([forcix/](forcix/))
 
-#### Four Fundamentics (Fundamental Forces):
-- **Gravito** (Gravity) - pulls everything together
-- **Electromago** (Electromagnetic force)
-- **Strongy** (Strong nuclear force)
-- **Weakly** (Weak nuclear force)
+#### ✅ Completed Drafts:
+- **Gravito** - Gravity (pulls everything together)
+- **Electromago** - Electromagnetic force
+- **Strongy** - Strong nuclear force
+- **Weaklo** - Weak nuclear force
 
-#### Derived Forcics:
+#### 🔄 Derived Forcics to Create:
 - Frictionix (Friction)
 - Tensio (Tension)
 - Normalo (Normal force)
@@ -89,11 +101,13 @@ Current published videos:
 
 ---
 
-### SPACETIMIX FUNDAMENTS - Geometry of Reality
+### 🌌 SPACETIMIX - Fabric of Reality ([spacetimix/](spacetimix/))
 
-#### Fabric Fundamentics:
-- **Spaceo** (Space)
-- **Tempo** (Time)
+#### ✅ Completed Drafts:
+- **Spaceo** - Space fabric (can bend and stretch)
+- **Tempo** - Time fabric (flows forward)
+
+#### 🔄 Next to Create:
 - **Spacetempo** (Spacetime unified)
 - **Curvo** (Curvature)
 

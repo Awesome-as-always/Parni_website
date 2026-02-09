@@ -1,6 +1,6 @@
 ---
 title: The Multiversers
-date: 2023-03-16T
+date: 2023-03-16T00:00:00.000Z
 draft: true
 description: >-
   A story about those who shape reality through narrative and fiction, exploring
