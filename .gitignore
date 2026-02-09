@@ -143,3 +143,4 @@ new_generated_images/
 # Experimental validation runs
 .supernal/experiments/
 
+public/content-data.json
