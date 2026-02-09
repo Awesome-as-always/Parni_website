@@ -235,24 +235,74 @@ export async function getAllContent(): Promise<Post[]> {
 
   // If not cached, process content and store in cache
   try {
+    // In production, try to use pre-processed content data
+    const preProcessedPath = path.join(process.cwd(), 'public', 'content-data.json');
+    const usePreProcessed = process.env.NODE_ENV === 'production' &&
+                           (typeof window === 'undefined') && // Server-side only
+                           require('fs').existsSync(preProcessedPath);
+
+    if (usePreProcessed) {
+      logger.info('[getAllContent] Using pre-processed content data');
+      const fs = require('fs');
+      const preProcessedData = JSON.parse(fs.readFileSync(preProcessedPath, 'utf8'));
+
+      // Convert pre-processed data to Post objects
+      const posts: Post[] = preProcessedData.content.map((item: any) => {
+        // Determine parent slug
+        let parentSlug: string | undefined;
+        if (item.isIndex && item.path.length > 1) {
+          parentSlug = item.path.slice(0, -1).join('/') || undefined;
+        } else if (!item.isIndex && item.path.length > 1) {
+          parentSlug = item.path.slice(0, -1).join('/') || undefined;
+        }
+
+        return {
+          slug: item.slug,
+          path: item.path,
+          content: '', // Not needed at runtime, already have HTML
+          html: item.html,
+          excerpt: item.excerpt,
+          metadata: item.metadata,
+          isIndex: item.isIndex,
+          childPosts: [],
+          childSlugs: [],
+          parentSlug,
+          sectionId: item.path[0] || '',
+          sectionName: item.path[0] || '',
+          displayStyle: item.isIndex ? 'collection' : 'standard',
+          chatSegmentsHtml: item.chatSegmentsHtml
+        } as Post;
+      });
+
+      // Build parent-child relationships
+      const processedPosts = buildPostRelationships(posts);
+
+      // Store in cache
+      contentCache.set(CACHE_KEYS.ALL_CONTENT, processedPosts);
+      logger.info(`[getAllContent] Loaded ${processedPosts.length} posts from pre-processed data`);
+      return processedPosts;
+    }
+
+    // Fall back to filesystem scanning (dev mode or if pre-processed data doesn't exist)
+    logger.info('[getAllContent] Using filesystem scanning (dev mode)');
     const contentDir = getContentDirectory();
-    
+
     const filePaths = await readDirectoryRecursively(contentDir);
-    
+
     // Process all markdown files
     const postsPromises = filePaths.map(async filePath => {
-      // --- DEBUG LOG: Check file path being processed --- 
+      // --- DEBUG LOG: Check file path being processed ---
       logger.info(`[getAllContent] Attempting to process: ${filePath}`);
-      // --- END DEBUG LOG --- 
+      // --- END DEBUG LOG ---
       return await processMarkdownFile(filePath);
     });
-    
+
     // Wait for all promises to resolve
     const posts = (await Promise.all(postsPromises)).filter((post): post is Post => post !== null);
-    
+
     // Build parent-child relationships
     const processedPosts = buildPostRelationships(posts);
-    
+
     // Store in cache before returning
     contentCache.set(CACHE_KEYS.ALL_CONTENT, processedPosts);
     return processedPosts;

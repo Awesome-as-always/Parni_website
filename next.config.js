@@ -17,6 +17,19 @@ const nextConfig = {
     'sharp',
   ],
 
+  // Exclude docs directory from being traced into serverless functions
+  // Content is pre-processed at build time into public/content-data.json
+  outputFileTracingExcludes: {
+    '*': [
+      'docs/**/*',
+      'node_modules/@swc/core-linux-x64-gnu',
+      'node_modules/@swc/core-linux-x64-musl',
+      'node_modules/esbuild/linux',
+      'node_modules/webpack/lib',
+      '.git/**/*',
+    ],
+  },
+
   // Enable image optimization for all domains
   images: {
     unoptimized: true, // Don't optimize images since we're serving from docs directory
