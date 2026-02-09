@@ -39,7 +39,8 @@ export async function getAllPosts(): Promise<Post[]> {
             slug: filePath
               .replace(postsDirectory, '')
               .replace(/\.mdx?$/, '')
-              .replace(/\\/g, '/'),
+              .replace(/\\/g, '/')
+              .replace(/^\//, ''), // Remove leading slash
             author: data.author,
             content: content,
             image: data.image,
