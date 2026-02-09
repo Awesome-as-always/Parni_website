@@ -29,7 +29,7 @@ async function markdownToHtml(markdown) {
       .use(remarkGfm)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
-      .use(rehypeSanitize)
+      // Skip rehypeSanitize - this is our own trusted content
       .use(rehypeSlug)
       .use(rehypeStringify)
       .process(markdown);
