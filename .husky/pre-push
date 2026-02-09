@@ -1,0 +1,2 @@
+# Validate that all markdown files have valid dates
+node scripts/validate-dates.js
