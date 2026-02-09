@@ -18,8 +18,8 @@ const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
   )
 });
 
-// Use ISR with short revalidation - this worked before
-export const revalidate = 60; // Revalidate every minute
+// Force static generation at build time (not serverless runtime)
+export const dynamic = 'force-static';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
