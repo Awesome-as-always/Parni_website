@@ -139,9 +139,14 @@ export async function getAllContent(): Promise<Post[]> {
 
     let posts: Post[];
 
-    // Always use filesystem-based loading for build-time static generation
-    // Pre-processed content was causing issues with HTML generation
-    posts = await loadFromFilesystemDynamic();
+    // Use pre-processed content in production builds, filesystem in dev
+    if (process.env.NODE_ENV === 'production' && preProcessedExists) {
+      logger.info(`[getAllContent] Using preprocessed content (NODE_ENV=${process.env.NODE_ENV}, exists=${preProcessedExists})`);
+      posts = await loadFromPreProcessed();
+    } else {
+      logger.info(`[getAllContent] Using filesystem loading (NODE_ENV=${process.env.NODE_ENV}, exists=${preProcessedExists})`);
+      posts = await loadFromFilesystemDynamic();
+    }
 
     // Build parent-child relationships
     const processedPosts = buildPostRelationships(posts);

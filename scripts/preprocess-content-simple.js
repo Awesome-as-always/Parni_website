@@ -10,13 +10,13 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 const { unified } = require('unified');
-const remarkParse = require('remark-parse');
-const remarkRehype = require('remark-rehype');
-const rehypeRaw = require('rehype-raw');
-const rehypeSanitize = require('rehype-sanitize');
-const rehypeStringify = require('rehype-stringify');
-const remarkGfm = require('remark-gfm');
-const rehypeSlug = require('rehype-slug');
+// Fix ESM/CommonJS compatibility by using .default fallback
+const remarkParse = require('remark-parse').default || require('remark-parse');
+const remarkRehype = require('remark-rehype').default || require('remark-rehype');
+const rehypeRaw = require('rehype-raw').default || require('rehype-raw');
+const rehypeStringify = require('rehype-stringify').default || require('rehype-stringify');
+const remarkGfm = require('remark-gfm').default || require('remark-gfm');
+const rehypeSlug = require('rehype-slug').default || require('rehype-slug');
 
 const DOCS_DIR = path.join(process.cwd(), 'docs');
 const OUTPUT_FILE = path.join(process.cwd(), 'public', 'content-data.json');
