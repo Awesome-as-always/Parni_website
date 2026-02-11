@@ -129,7 +129,9 @@ export default async function Page({ params }: PageProps) {
         isCollection={renderData.isCollection}
         fullContent={renderData.indexPost.content || ''}
         htmlContent={renderData.indexPost.html || ''}
-        coverImage={resolvedSchemaImageUrl}
+        coverImage={typeof renderData.indexPost.metadata.coverImage === 'string'
+          ? renderData.indexPost.metadata.coverImage
+          : renderData.indexPost.metadata.coverImage?.url || ''}
       />
     </>
   );
