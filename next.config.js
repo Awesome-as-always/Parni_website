@@ -17,11 +17,11 @@ const nextConfig = {
     'sharp',
   ],
 
-  // Include docs directory for filesystem-based static generation
-  // We removed the pre-processed JSON approach as it was failing
+  // Exclude docs directory - we use preprocessed content-data.json instead
   outputFileTracingExcludes: {
     '*': [
-      // 'docs/**/*',  // REMOVED - need docs/ for filesystem loading
+      'docs/**/*',
+      'public/docs/**/*',
       'node_modules/@swc/core-linux-x64-gnu',
       'node_modules/@swc/core-linux-x64-musl',
       'node_modules/esbuild/linux',
