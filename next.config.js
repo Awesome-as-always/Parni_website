@@ -18,10 +18,10 @@ const nextConfig = {
   ],
 
   // Exclude docs directory - we use preprocessed content-data.json instead
+  // Note: public/docs/ is NOT excluded so images can be served
   outputFileTracingExcludes: {
     '*': [
       'docs/**/*',
-      'public/docs/**/*',
       'node_modules/@swc/core-linux-x64-gnu',
       'node_modules/@swc/core-linux-x64-musl',
       'node_modules/esbuild/linux',
