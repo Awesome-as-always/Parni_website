@@ -22,8 +22,8 @@ interface PageProps {
 // Generate static params for all posts
 export async function generateStaticParams() {
   try {
-    const { getAllPosts } = await import('@/lib/posts');
-    const posts = await getAllPosts();
+    const { getCachedAllContent } = await import('@/lib/content');
+    const posts = await getCachedAllContent();
 
     return posts.map(post => {
       const parts = post.slug.split('/');

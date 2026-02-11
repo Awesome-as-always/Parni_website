@@ -1,6 +1,5 @@
 import { Feed } from 'feed';
-import { getAllPosts } from '@/lib/posts';
-import { markdownToHtml } from '@/lib/content/markdown';
+import { getCachedAllContent } from '@/lib/content';
 import { siteConfig } from '@/config/site';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -70,23 +69,28 @@ export async function GET(request: NextRequest) {
     },
   });
 
-  const posts = await getAllPosts();
+  const posts = await getCachedAllContent();
 
   for (const post of posts) {
-    const htmlContent = await markdownToHtml(post.content);
+    // Use preprocessed HTML instead of converting markdown
+    const htmlContent = post.html || '';
+    const imageUrl = typeof post.metadata.coverImage === 'string'
+      ? post.metadata.coverImage
+      : post.metadata.coverImage?.url;
+
     feed.addItem({
-      title: post.title,
-      id: `${site.url}/blog/${post.slug}`,
-      link: `${site.url}/blog/${post.slug}`,
-      description: post.description,
+      title: post.metadata.title,
+      id: `${site.url}/${post.slug}`,
+      link: `${site.url}/${post.slug}`,
+      description: post.metadata.description || post.excerpt,
       content: htmlContent,
       author: [{
-        name: post.author || author.name,
+        name: post.metadata.author?.name || author.name,
         link: author.link,
       }],
-      date: new Date(post.date),
-      image: post.image ? {
-        url: `${site.url}${post.image}`,
+      date: new Date(post.metadata.date || new Date()),
+      image: imageUrl ? {
+        url: imageUrl.startsWith('http') ? imageUrl : `${site.url}${imageUrl}`,
         type: 'image/jpeg',
       } : undefined,
     });
