@@ -18,7 +18,7 @@ const BlogGridClient = nextDynamic(() => import('@/components/BlogGridClient'), 
   )
 });
 
-// Force static generation at build time (not serverless runtime)
+// Force static generation at build time
 export const dynamic = 'force-static';
 
 export async function generateMetadata(): Promise<Metadata> {
