@@ -1,6 +1,8 @@
 import path from 'path';
-import { getContentDirectory } from './content/filesystem';
 import { DEFAULT_IMAGES } from './constants';
+
+// Content directory is always 'docs' - hardcoded to avoid filesystem dependencies
+const CONTENT_DIR = 'docs';
 
 /**
  * Represents the structure of a media object in metadata.
@@ -158,9 +160,8 @@ export function resolveMediaPath(
     }
     // c. If it's relative, assume it's relative to the content item's directory
     else {
-      const contentDir = getContentDirectory().split('/').pop() || 'docs';
       const itemDir = path.dirname(fullSlug);
-      resolvedPath = path.join('/', contentDir, itemDir, mediaPath).replace(/\\/g, '/');
+      resolvedPath = path.join('/', CONTENT_DIR, itemDir, mediaPath).replace(/\\/g, '/');
     }
 
     return {
