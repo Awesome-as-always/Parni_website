@@ -139,12 +139,13 @@ export async function getAllContent(): Promise<Post[]> {
 
     let posts: Post[];
 
-    // Use pre-processed content in production builds, filesystem in dev
-    if (process.env.NODE_ENV === 'production' && preProcessedExists) {
-      logger.info(`[getAllContent] Using preprocessed content (NODE_ENV=${process.env.NODE_ENV}, exists=${preProcessedExists})`);
+    // Always use pre-processed content if available (for builds and production)
+    // Only use filesystem loading in dev when preprocessed doesn't exist
+    if (preProcessedExists) {
+      logger.info(`[getAllContent] Using preprocessed content (NODE_ENV=${process.env.NODE_ENV})`);
       posts = await loadFromPreProcessed();
     } else {
-      logger.info(`[getAllContent] Using filesystem loading (NODE_ENV=${process.env.NODE_ENV}, exists=${preProcessedExists})`);
+      logger.info(`[getAllContent] Using filesystem loading (NODE_ENV=${process.env.NODE_ENV}) - preprocessed content not found`);
       posts = await loadFromFilesystemDynamic();
     }
 
