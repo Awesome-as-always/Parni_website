@@ -70,16 +70,17 @@ export default async function Page({ params }: PageProps) {
     }))
   ];
 
-  // Prepare image URL for schema
-  const imageUrl = renderData.indexPost.metadata.coverImage
-    ? (typeof renderData.indexPost.metadata.coverImage === 'string'
-        ? renderData.indexPost.metadata.coverImage
-        : renderData.indexPost.metadata.coverImage?.url)
-    : null;
+  // Prepare image URL for schema - resolve relative paths first
+  const resolvedSchemaImageUrl = resolveImagePath(
+    renderData.indexPost.metadata.coverImage,
+    DEFAULT_IMAGES.post,
+    section,
+    renderData.indexPost.slug
+  );
 
-  const absoluteImageUrl = imageUrl && !imageUrl.startsWith('http')
-    ? `${baseUrl}${imageUrl}`
-    : imageUrl;
+  const absoluteImageUrl = resolvedSchemaImageUrl.startsWith('http')
+    ? resolvedSchemaImageUrl
+    : `${baseUrl}${resolvedSchemaImageUrl}`;
 
   return (
     <>
@@ -128,9 +129,7 @@ export default async function Page({ params }: PageProps) {
         isCollection={renderData.isCollection}
         fullContent={renderData.indexPost.content || ''}
         htmlContent={renderData.indexPost.html || ''}
-        coverImage={typeof renderData.indexPost.metadata.coverImage === 'string' 
-          ? renderData.indexPost.metadata.coverImage 
-          : renderData.indexPost.metadata.coverImage?.url || ''}
+        coverImage={resolvedSchemaImageUrl}
       />
     </>
   );
