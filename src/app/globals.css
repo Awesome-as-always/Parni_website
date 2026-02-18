@@ -3080,3 +3080,68 @@ article #hubspot-form {
   padding: 2rem !important;
   border-radius: 0.5rem !important;
 }
+
+/* === TTS WIDGET STYLES === */
+/* Supernal TTS Widget - Subtle appearance, reveals on text hover */
+
+/* The TTS controls inside the widget - subtle by default */
+.supernal-tts-widget [class*="tts-"],
+.supernal-tts-widget [class*="supernal-tts"],
+.supernal-tts-widget .tts-controls,
+.supernal-tts-widget .tts-player,
+.supernal-tts-widget > div[style*="position"] {
+  opacity: 0.35;
+  transform: scale(0.95);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* On hover of the PARENT container (text area) - reveal the widget */
+.supernal-tts-widget:hover [class*="tts-"],
+.supernal-tts-widget:hover [class*="supernal-tts"],
+.supernal-tts-widget:hover .tts-controls,
+.supernal-tts-widget:hover .tts-player,
+.supernal-tts-widget:hover > div[style*="position"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* When playing - keep visible */
+.supernal-tts-widget [class*="tts-"].playing,
+.supernal-tts-widget [class*="supernal-tts"].playing,
+.supernal-tts-widget [class*="tts-"].active,
+.supernal-tts-widget [class*="supernal-tts"].active,
+.supernal-tts-widget.playing [class*="tts-"],
+.supernal-tts-widget.playing [class*="supernal-tts"],
+.supernal-tts-widget.active [class*="tts-"],
+.supernal-tts-widget.active [class*="supernal-tts"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Focus states for accessibility */
+.supernal-tts-widget:focus-within [class*="tts-"],
+.supernal-tts-widget:focus-within [class*="supernal-tts"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Ensure buttons are always clickable even when subtle */
+.supernal-tts-widget button,
+.supernal-tts-widget [role="button"] {
+  pointer-events: auto;
+}
+
+/* Dark mode adjustments */
+.dark .supernal-tts-widget [class*="tts-"],
+.dark .supernal-tts-widget [class*="supernal-tts"] {
+  opacity: 0.3;
+}
+
+.dark .supernal-tts-widget:hover [class*="tts-"],
+.dark .supernal-tts-widget:hover [class*="supernal-tts"],
+.dark .supernal-tts-widget [class*="tts-"].playing,
+.dark .supernal-tts-widget [class*="supernal-tts"].playing,
+.dark .supernal-tts-widget.playing [class*="tts-"],
+.dark .supernal-tts-widget.playing [class*="supernal-tts"] {
+  opacity: 1;
+}

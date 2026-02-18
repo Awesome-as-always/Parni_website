@@ -119,7 +119,7 @@ const FeaturedPosts: React.FC<FeaturedPostsProps> = ({
     slugParts.pop();
     const slugDir = slugParts.join('/');
 
-    return `/${slugDir}/${imagePath}`;
+    return `/docs/${slugDir}/${imagePath}`;
   };
 
   return (

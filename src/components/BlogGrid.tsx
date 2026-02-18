@@ -349,7 +349,7 @@ export default function BlogGrid({
               if (imagePath.startsWith('./')) {
                 const slugParts = post.slug.split('/');
                 const parentDir = slugParts.slice(0, -1).join('/');
-                return `/${parentDir}/${imagePath.slice(2)}`;
+                return `/docs/${parentDir}/${imagePath.slice(2)}`;
               }
               
               // Otherwise ensure it starts with / for public directory

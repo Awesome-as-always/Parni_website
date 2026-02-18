@@ -1,25 +1,28 @@
-import { CoverMedia, CoverImage } from '../mediaUtils';
+/**
+ * Shared type definitions for content system
+ */
 
-export interface PostMetadata {
-  title: string;
-  date: string;
-  description?: string;
-  draft?: boolean;
-  categories?: string[];
-  author?: {
-    name: string;
-    title?: string;
-    image?: string;
-  };
-  coverMedia?: CoverMedia | CoverMedia[];
-  coverImage?: CoverImage;
-  bullets?: string[];
-  shareBlurbs?: {
-    facebook?: string;
-    linkedin?: string;
-    twitter?: string;
-  };
-  tags?: string[];
-  render_as?: string;
-  [key: string]: any;
-} 
+import { ChatSegmentMetadata, PostMetadata } from './markdown';
+
+export interface ChatSegmentData {
+  content: string;
+  metadata: ChatSegmentMetadata;
+  index: number;
+}
+
+export interface Post {
+  slug: string;
+  path: string[];
+  content: string;
+  html: string;
+  excerpt: string;
+  metadata: PostMetadata;
+  isIndex: boolean;
+  childPosts: Post[];
+  childSlugs: string[];
+  parentSlug?: string;
+  sectionId?: string;
+  sectionName?: string;
+  displayStyle: string;
+  chatSegmentsHtml?: ChatSegmentData[];
+}

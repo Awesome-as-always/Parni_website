@@ -2,10 +2,10 @@ import { Metadata } from 'next';
 import { getCachedAllContent } from '@/lib/content';
 import blogConfig from '@/lib/content/blog-config';
 import { getAllTags } from '@/lib/content/tags';
-import dynamic from 'next/dynamic';
+import nextDynamic from 'next/dynamic';
 
 // Dynamically import client components with loading state
-const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
+const BlogGridClient = nextDynamic(() => import('@/components/BlogGridClient'), {
   ssr: true,
   loading: () => (
     <div className="py-10 flex justify-center items-center">
@@ -18,8 +18,8 @@ const BlogGridClient = dynamic(() => import('@/components/BlogGridClient'), {
   )
 });
 
-// Use ISR with short revalidation - this worked before
-export const revalidate = 60; // Revalidate every minute
+// Force static generation at build time
+export const dynamic = 'force-static';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -90,6 +90,12 @@ export default async function BlogPage() {
     const sortedPosts = [...filteredPosts].sort((a, b) => {
       const dateA = new Date(a.metadata.date || '').getTime();
       const dateB = new Date(b.metadata.date || '').getTime();
+
+      // Handle invalid dates - push them to the end
+      if (isNaN(dateA) && isNaN(dateB)) return 0;
+      if (isNaN(dateA)) return 1;  // a goes after b
+      if (isNaN(dateB)) return -1; // b goes after a
+
       return dateB - dateA;
     });
     

@@ -5,7 +5,31 @@ const mdxOptions = require('./mdx.config.js');
 const nextConfig = {
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-  
+
+  // Externalize packages that should not be bundled in serverless functions
+  serverExternalPackages: [
+    '@anthropic-ai/sdk',
+    '@google/genai',
+    'lighthouse',
+    'chrome-launcher',
+    '@mermaid-js/mermaid-cli',
+    'puppeteer',
+    'sharp',
+  ],
+
+  // Exclude docs directory - we use preprocessed content-data.json instead
+  // Note: public/docs/ is NOT excluded so images can be served
+  outputFileTracingExcludes: {
+    '*': [
+      'docs/**/*',
+      'node_modules/@swc/core-linux-x64-gnu',
+      'node_modules/@swc/core-linux-x64-musl',
+      'node_modules/esbuild/linux',
+      'node_modules/webpack/lib',
+      '.git/**/*',
+    ],
+  },
+
   // Enable image optimization for all domains
   images: {
     unoptimized: true, // Don't optimize images since we're serving from docs directory
@@ -34,57 +58,15 @@ const nextConfig = {
     ],
     domains: ['localhost', 'ian.ceo', 'www.ian.ceo', 'vercel.app'],
   },
-  
+
   // Pass environment variables to the client-side
   env: {
     ENABLE_LOGS: process.env.ENABLE_LOGS || 'false',
     NEXT_PUBLIC_ENABLE_LOGS: process.env.ENABLE_LOGS || 'false',
   },
   
-  // Add rewrites to serve files from the docs directory
-  async rewrites() {
-    return [
-      // Main rewrite for the docs API
-      {
-        source: '/docs/:path*',
-        destination: '/api/docs/:path*',
-      },
-      // Direct section access for images
-      {
-        source: '/:section/images/:filename*',
-        destination: '/api/docs/:section/images/:filename*',
-      },
-      // Handle direct image access in any section
-      {
-        source: '/:section/:path*/:filename.png',
-        destination: '/api/docs/:section/:path*/:filename.png',
-      },
-      {
-        source: '/:section/:path*/:filename.jpg',
-        destination: '/api/docs/:section/:path*/:filename.jpg',
-      },
-      {
-        source: '/:section/:path*/:filename.jpeg',
-        destination: '/api/docs/:section/:path*/:filename.jpeg',
-      },
-      {
-        source: '/:section/:path*/:filename.gif',
-        destination: '/api/docs/:section/:path*/:filename.gif',
-      },
-      {
-        source: '/:section/:path*/:filename.svg',
-        destination: '/api/docs/:section/:path*/:filename.svg',
-      },
-      {
-        source: '/:section.md',
-        destination: '/:section',
-      },
-      {
-        source: '/_pages/:path*',
-        destination: '/docs/_pages/:path*'
-      }
-    ];
-  },
+  // Images are served directly from public/docs/ by Next.js
+  // No rewrites needed - Next.js serves public/ automatically
   
   // Disable TypeScript checking during build
   typescript: {
@@ -94,29 +76,44 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  
+
   experimental: {
     mdxRs: false, // Set to false since we're using custom MDX options
-    optimizePackageImports: ['react-icons'],
+    optimizePackageImports: ['react-icons', 'lucide-react', '@heroicons/react'],
   },
-  
+
   webpack: (config, { isServer }) => {
-    // Optimize vendor chunks
-    config.optimization = {
-      ...config.optimization,
-      splitChunks: {
-        chunks: 'all',
-        cacheGroups: {
-          vendor: {
-            name: 'vendor',
-            test: /[\\/]node_modules[\\/]/,
-            chunks: 'all',
-            priority: 10
+    // Mark heavy packages as external for server-side bundles
+    if (isServer) {
+      config.externals = config.externals || [];
+      config.externals.push({
+        '@anthropic-ai/sdk': 'commonjs @anthropic-ai/sdk',
+        '@google/genai': 'commonjs @google/genai',
+        'lighthouse': 'commonjs lighthouse',
+        'chrome-launcher': 'commonjs chrome-launcher',
+        '@mermaid-js/mermaid-cli': 'commonjs @mermaid-js/mermaid-cli',
+        'puppeteer': 'commonjs puppeteer',
+      });
+    }
+
+    // Optimize vendor chunks for client-side
+    if (!isServer) {
+      config.optimization = {
+        ...config.optimization,
+        splitChunks: {
+          chunks: 'all',
+          cacheGroups: {
+            vendor: {
+              name: 'vendor',
+              test: /[\\/]node_modules[\\/]/,
+              chunks: 'all',
+              priority: 10
+            }
           }
         }
-      }
-    };
-    
+      };
+    }
+
     return config;
   },
 };

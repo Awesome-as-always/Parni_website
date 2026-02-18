@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getAllPosts } from '@/lib/posts';
+import { getCachedAllContent } from '@/lib/content';
 
 /**
  * Posts API endpoint
@@ -7,16 +7,16 @@ import { getAllPosts } from '@/lib/posts';
  */
 export async function GET() {
   try {
-    const posts = await getAllPosts();
+    const posts = await getCachedAllContent();
 
     // Return only essential metadata for fuzzy search
     const metadata = posts.map(post => ({
       slug: post.slug,
-      title: post.title,
-      description: post.description || '',
-      date: post.date,
-      author: post.author,
-      image: post.image,
+      title: post.metadata.title,
+      description: post.metadata.description || '',
+      date: post.metadata.date,
+      author: post.metadata.author?.name,
+      image: typeof post.metadata.coverImage === 'string' ? post.metadata.coverImage : post.metadata.coverImage?.url,
     }));
 
     return NextResponse.json(metadata, {

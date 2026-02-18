@@ -1,0 +1,17 @@
+# Folder-level defaults for Wise Songs section
+# These settings override the parent growing_corner config
+# Songs should NOT have TTS enabled (they have their own audio)
+
+defaults:
+  # TTS Configuration - DISABLED for songs
+  tts:
+    enabled: false
+
+  categories:
+    - Songs
+    - Growing Corner
+
+  tags:
+    - songs
+    - children
+    - education

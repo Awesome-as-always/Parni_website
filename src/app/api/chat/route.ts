@@ -1,9 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import Anthropic from '@anthropic-ai/sdk';
-
-const client = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,6 +10,12 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       );
     }
+
+    // Dynamic import to reduce bundle size
+    const Anthropic = (await import('@anthropic-ai/sdk')).default;
+    const client = new Anthropic({
+      apiKey: process.env.ANTHROPIC_API_KEY,
+    });
 
     // Call Claude with tools
     const response = await client.messages.create({

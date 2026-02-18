@@ -8,11 +8,11 @@ import PageLayout from '@/components/PageLayout';
 import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { Analytics } from '@/components/Analytics';
-import TTSInitializer from '@/components/TTSInitializer';
 import { loadSiteConfig } from '@/lib/server/config';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { PersonSchema, WebSiteSchema } from '@/components/seo';
 import { AIChat } from '@/components/chat/AIChat';
+import TTSInit from '@/components/TTSInitializer';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -62,7 +62,6 @@ export default async function RootLayout({
       </head>
       <body className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <Analytics />
-        <TTSInitializer />
         <ErrorBoundary>
           <div className={inter.className}>
             <Providers>
@@ -73,6 +72,7 @@ export default async function RootLayout({
             </Providers>
           </div>
         </ErrorBoundary>
+        <TTSInit />
       </body>
     </html>
   );

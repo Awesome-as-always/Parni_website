@@ -29,7 +29,7 @@ tags:
 mediaTypes:
   - text
 coverImage:
-  url: ./images/index-3.png
+  url: ./images/marketing-to-ai-not-developers-1.png
   alt: >-
     Abstract visualization showing AI systems processing and evaluating
     technical information
