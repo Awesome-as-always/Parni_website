@@ -1,5 +1,6 @@
 project:
   name: nextjs-github-markdown-blog
+  emoji: "📝"
   description: Project managed with Supernal Coding
   version: 1.0.0
 docs:
