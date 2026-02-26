@@ -62,8 +62,8 @@ export default function FolderCard({ item, section, defaultImage, priority = fal
     // Remove any './' prefix from the image path
     const cleanImagePath = imagePath.replace(/^\.\//, '');
 
-    // For relative paths in a post's directory, use the full slug
-    return `/${item.fullSlug}/${cleanImagePath}`;
+    // For relative paths in a post's directory, use the full slug with /docs/ prefix
+    return `/docs/${item.fullSlug}/${cleanImagePath}`;
   })();
 
   // Get the alt text from coverImage if it's an object, otherwise use the folder title

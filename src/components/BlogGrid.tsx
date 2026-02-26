@@ -353,7 +353,8 @@ export default function BlogGrid({
               }
               
               // Otherwise ensure it starts with / for public directory
-              return imagePath.startsWith('/') ? imagePath : `/${section}/${imagePath}`;
+              // Non-absolute paths need /docs/ prefix
+              return imagePath.startsWith('/') ? imagePath : `/docs/${section}/${imagePath}`;
             })();
 
             return (
