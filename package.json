@@ -45,8 +45,7 @@
     "links:check:external": "node scripts/link-checker.js",
     "dates:check": "node scripts/fix-frontmatter-dates.js --check-only",
     "dates:fix": "node scripts/fix-frontmatter-dates.js",
-    "dates:fix:dry": "node scripts/fix-frontmatter-dates.js --dry-run --verbose",
-    "prepare": "husky"
+    "dates:fix:dry": "node scripts/fix-frontmatter-dates.js --dry-run --verbose"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.71.2",
@@ -76,7 +75,7 @@
     "mermaid": "^11.4.1",
     "mime-types": "^2.1.35",
     "next": "15.5.9",
-    "next-mdx-remote": "^4.4.1",
+    "next-mdx-remote": "6.0.0",
     "next-themes": "^0.2.1",
     "node-cache": "5.1.2",
     "qrcode": "1.5.4",

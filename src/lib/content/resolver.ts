@@ -4,7 +4,8 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { ComponentType } from 'react';
 import type { HomePageProps } from '@/layouts/default/home';
-import { serialize } from 'next-mdx-remote/serialize';
+// Note: next-mdx-remote v6 installed but serialize not currently used
+// import { serialize } from 'next-mdx-remote/serialize';
 import { bundleMDX } from 'mdx-bundler';
 import { getContentDirectory } from './filesystem';
 import path from 'path';
