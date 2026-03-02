@@ -146,6 +146,17 @@ tts:
   # Note: API key is configured globally via NEXT_PUBLIC_TTS_API_KEY environment variable
   # Note: You can override just specific TTS fields; unspecified fields inherit from folder config
 
+# Suno AI Music Generation Style Prompt
+# Simple style description for AI music generation
+# Format: [genre], [instrumentation], [mood], [tempo/BPM], [vocal style]
+#
+# Examples for children's songs:
+#   "children's nursery rhyme, acoustic guitar and xylophone, playful and bouncing, 115 BPM, clear child-friendly vocals"
+#   "gentle lullaby, soft piano and music box, calming, 75 BPM, soothing female voice"
+#   "educational folk song for kids, ukulele and hand percussion, cheerful, 105 BPM, bright singable melody"
+#   "playful storytelling song, acoustic guitar and light percussion, engaging, 110 BPM, narrative vocals"
+sunoStyle: "children's nursery rhyme, acoustic guitar, playful, 110 BPM, child-friendly vocals"
+
 # Example Usage:
 # ---
 # title: "Organizations as Code"
