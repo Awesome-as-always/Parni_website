@@ -24,5 +24,8 @@ layout:
   header:
     navigation:
       default_order: [about, blog, projects, fiction, musings, contact]
+      external_links:
+        - title: Educational
+          href: https://supernal.family
   footer:
     copyright: © {year} Ian Derrington. All rights reserved. 

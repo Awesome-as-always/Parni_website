@@ -17,10 +17,14 @@ interface HeaderProps {
     id: string;
     title: string;
   }>;
+  externalLinks?: Array<{
+    title: string;
+    href: string;
+  }>;
   onMenuToggle?: (isOpen: boolean) => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
+const Header: React.FC<HeaderProps> = ({ sections, externalLinks = [], onMenuToggle }) => {
   const [showQRCode, setShowQRCode] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const { posts } = React.useContext(BlogContext);
@@ -227,6 +231,17 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
                   </Link>
                 );
               })}
+              {externalLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-base font-medium transition-colors text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                >
+                  {link.title}
+                </a>
+              ))}
             </nav>
             
             {/* Desktop controls */}
@@ -275,7 +290,7 @@ const Header: React.FC<HeaderProps> = ({ sections, onMenuToggle }) => {
         <>
           {createPortal(<QRCodeModal />, document.body)}
           {createPortal(<SearchModal />, document.body)}
-          {createPortal(<MobileMenu sections={sections} />, document.body)}
+          {createPortal(<MobileMenu sections={sections} externalLinks={externalLinks} />, document.body)}
         </>
       )}
     </>

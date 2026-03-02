@@ -12,9 +12,13 @@ interface MobileMenuProps {
     id: string;
     title: string;
   }>;
+  externalLinks?: Array<{
+    title: string;
+    href: string;
+  }>;
 }
 
-const MobileMenu: React.FC<MobileMenuProps> = ({ sections }) => {
+const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] }) => {
   const { isOpen, closeMenu, isMobile } = useMobileMenu();
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -154,6 +158,18 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections }) => {
               >
                 {section.title}
               </Link>
+            ))}
+            {externalLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block px-4 py-3 rounded-lg text-base font-medium transition-colors duration-200 text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+                onClick={closeMenu}
+              >
+                {link.title} ↗
+              </a>
             ))}
           </div>
         </nav>

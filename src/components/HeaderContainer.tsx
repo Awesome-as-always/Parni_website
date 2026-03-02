@@ -31,5 +31,7 @@ export default async function HeaderContainer({ sections, orderedSectionIds }: H
     order: orderMap.get(section.id) ?? Infinity
   })).sort((a, b) => a.order - b.order);
 
-  return <Header sections={orderedSections} />;
+  const externalLinks = (config?.layout?.header?.navigation?.external_links) ?? [];
+
+  return <Header sections={orderedSections} externalLinks={externalLinks} />;
 } 
