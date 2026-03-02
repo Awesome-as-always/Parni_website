@@ -18,8 +18,9 @@ const BlogGridClient = nextDynamic(() => import('@/components/BlogGridClient'), 
   )
 });
 
-// Force static generation at build time
-export const dynamic = 'force-static';
+// Force dynamic rendering to avoid SSR issues with client components
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

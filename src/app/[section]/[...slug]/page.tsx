@@ -10,7 +10,9 @@ import CollectionDisplay from '@/components/CollectionDisplay';
 import { prepareCollectionRenderData } from '@/lib/content/collectionRenderer';
 import { ArticleSchema, BreadcrumbSchema } from '@/components/seo';
 
-export const revalidate = 3600;
+// Force dynamic rendering to avoid SSR issues with client components
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface PageProps {
   params: {
@@ -19,27 +21,7 @@ interface PageProps {
   };
 }
 
-// Generate static params for all posts
-export async function generateStaticParams() {
-  try {
-    const { getCachedAllContent } = await import('@/lib/content');
-    const posts = await getCachedAllContent();
-
-    return posts.map(post => {
-      const parts = post.slug.split('/');
-      const section = parts[0];
-      const slug = parts.slice(1);
-
-      return {
-        section,
-        slug: slug.length > 0 ? slug : ['index'],
-      };
-    });
-  } catch (error) {
-    console.error('Error generating static params:', error);
-    return [];
-  }
-}
+// Static params removed - using force-dynamic to avoid SSR issues with client components
 
 export default async function Page({ params }: PageProps) {
   const resolvedParams = await params;

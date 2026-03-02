@@ -10,8 +10,9 @@ import { resolveImagePath } from '@/lib/imageUtils';
 import CollectionDisplay from '@/components/CollectionDisplay';
 import { prepareCollectionRenderData } from '@/lib/content/collectionRenderer';
 
-// Add static rendering with revalidation
-export const revalidate = 3600; // Revalidate content every hour
+// Force dynamic rendering to avoid SSR issues with client components
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 // Add type definitions at the top of the file
 interface SectionPageProps {
@@ -21,21 +22,7 @@ interface SectionPageProps {
   searchParams?: { [key: string]: string | string[] | undefined };
 }
 
-// Generate static params for all sections
-export async function generateStaticParams() {
-  try {
-    const sections = await getCachedSections();
-    
-    return sections.map(section => ({
-      section: section.id,
-    }));
-  } catch (error) {
-    console.error('[generateStaticParams] Error getting sections:', error);
-    // Return empty array to allow build to continue
-    // The page will handle missing sections with notFound()
-    return [];
-  }
-}
+// Static params removed - using force-dynamic to avoid SSR issues with client components
 
 // Generate metadata for section pages
 export async function generateMetadata(

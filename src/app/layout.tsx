@@ -12,7 +12,8 @@ import { loadSiteConfig } from '@/lib/server/config';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { PersonSchema, WebSiteSchema } from '@/components/seo';
 import { AIChat } from '@/components/chat/AIChat';
-import TTSInit from '@/components/TTSInitializer';
+// TTSInit temporarily disabled for debugging build issues
+// import TTSInit from '@/components/TTSInitializer';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -62,17 +63,15 @@ export default async function RootLayout({
       </head>
       <body className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100" suppressHydrationWarning>
         <Analytics />
-        <ErrorBoundary>
-          <div className={inter.className}>
-            <Providers>
-              <PageLayout sections={orderedSections} config={config}>
-                {children}
-              </PageLayout>
-              <AIChat />
-            </Providers>
-          </div>
-        </ErrorBoundary>
-        <TTSInit />
+        <div className={inter.className}>
+          <Providers>
+            <PageLayout sections={orderedSections} config={config}>
+              {children}
+            </PageLayout>
+            <AIChat />
+          </Providers>
+        </div>
+        {/* <TTSInit /> - temporarily disabled for build debugging */}
       </body>
     </html>
   );
