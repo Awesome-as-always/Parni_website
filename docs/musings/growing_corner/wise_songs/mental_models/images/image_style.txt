@@ -1,0 +1,35 @@
+Style Guide for Mental Models for Children Songs
+
+Visual Style:
+- Bright, vibrant colors that appeal to children ages 4-8
+- Playful, friendly cartoon illustration style
+- Simple, clear compositions that aren't too busy
+- Educational and approachable tone
+- Warm, inviting atmosphere
+
+Image Elements:
+- Include child characters (diverse, ages 4-8) demonstrating the mental model concept
+- Use visual metaphors that match the song's theme
+- Incorporate simple icons or symbols that represent the concept
+- Keep backgrounds simple but contextual
+- Use expressive faces to show emotions and learning
+
+Specific Guidelines:
+- NO text overlays or words in the images
+- Focus on the action/concept being taught
+- Make it relatable to children's everyday experiences
+- Show positive outcomes and learning moments
+- Style should be similar to modern educational children's books
+- Slightly whimsical but not too abstract
+
+Color Palette:
+- Primary: Warm, inviting colors (blues, greens, yellows, oranges)
+- Avoid dark or scary tones
+- Use high contrast for visibility
+- Keep backgrounds softer than foreground subjects
+
+Technical:
+- Landscape orientation (16:9 or similar)
+- High resolution suitable for web display
+- Clear focal point in each image
+- Leave some breathing room around edges
