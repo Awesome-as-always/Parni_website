@@ -2,12 +2,12 @@ title: Ian Derrington
 description: Exploring ideas at the intersection of technology, innovation, and human potential
 
 hero:
-  subtitle: I like creating $BB foundational biotechnology, educational songs, speculative fiction, and Supernal Intelligence.
+  subtitle: I like creating foundational biotechnology, speculative fiction, and Supernal Intelligence.
   quick_links:
-    - title: "🎵 Educational Music"
-      description: "Songs That Teach & Inspire"
-      link: "/musings/growing_corner/wise_songs"
-      type: "music"
+    - title: "🎵 Educational Content"
+      description: "Songs & Stories That Teach"
+      link: "https://supernal.family"
+      type: "external"
     - title: "📚 Stories & Fiction"
       description: "Imaginative Narratives"
       link: "/fiction"
@@ -20,41 +20,17 @@ hero:
       description: "Thoughts That Matter"
       link: "/blog"
       type: "writing"
-  background_style: "dynamic" # Options: "dynamic", "image", "gradient"
-  # If using "image" style, specify an image
-  # background_image: "/images/hero-bg.jpg"
+  background_style: "dynamic"
 
 featured_posts:
   title: What I Create & Build
-  description: Songs that teach, stories that inspire, companies that innovate, and ideas that transform how we learn and think
-  # Posts will be dynamically loaded from the most recent ones
-  # You can pin specific posts by adding their slugs here
-  kids_corner:
-    title: "🎵 Kids Corner: Wise Songs"
-    description: Educational songs that teach science, math, and life skills through memorable melodies
-    display_count: 4
-    pinned:
-      - musings/growing_corner/wise_songs/busy-buzzy-bees
-      - musings/growing_corner/wise_songs/water_cycle_four_stages
-      - musings/growing_corner/wise_songs/five_whys
-      - musings/growing_corner/wise_songs/actually_useful_nursery_rhymes/scientific_method
-  
-  cerebral_songs:
-    title: "🧠 Cerebral Songs"
-    description: Intellectually demanding music that tackles complex topics in science, technology, and philosophy
-    display_count: 3
-    pinned:
-      - musings/growing_corner/wise_songs/cerebral_songs/cosmic_door
-      - musings/growing_corner/wise_songs/cerebral_songs/flow_type
-      - musings/growing_corner/wise_songs/cerebral_songs/rewrite_the_rules
-  
+  description: Stories that inspire, companies that innovate, and ideas that transform how we think
   fiction:
     title: "📚 Fiction & Stories"
     description: Speculative fiction exploring future possibilities and human experiences
     display_count: 3
     pinned:
       - fiction/in_the_beginning
-      # Add more pinned fiction posts as needed
   
   projects:
     title: "🔬 Research & Projects"
@@ -62,45 +38,41 @@ featured_posts:
     display_count: 3
     pinned:
       - projects/bottlenecks-institute
-      # Add more pinned project posts as needed
 
 features:
   title: How I Work & What I Focus On
-  description: From songs and stories to companies and breakthrough ideas - I turn concepts into reality
+  description: From stories to companies and breakthrough ideas - I turn concepts into reality
   items:
     - title: Supernal Intelligence
       description: Building foundational tech to enable seamless collaboration between people and AI
       icon: brain
-    - title: Educational Music & Songs
-      description: Creating memorable music that makes complex topics accessible, from quantum physics to life skills
+    - title: Educational Content
+      description: Educational songs and stories — now at supernal.family
       icon: lightbulb
     - title: Speculative Fiction & Stories
       description: Crafting narratives that explore future possibilities and inspire new ways of thinking
       icon: pen
     - title: Ideas & Insights
-      description: Developing frameworks and concepts that help people understand complex topics and make better decisions
+      description: Developing frameworks and concepts that help people understand complex topics
       icon: book-open
     - title: Research & Innovation
       description: Advancing knowledge in biotech, AI, and human potential through hands-on experimentation
       icon: book-open
-    
 
 cta:
   title: Ready to Build Something Amazing?
-  description: Whether you need creative content, innovative solutions, or breakthrough ideas - let's collaborate and create something that matters.
+  description: Whether you need creative content, innovative solutions, or breakthrough ideas - let's collaborate.
   button:
     text: Start a Conversation
     link: /contact
 
 content: |
-  This is my creative laboratory where ideas become reality. I'm a builder at heart - whether it's educational songs that make quantum physics memorable, companies that solve real problems, or stories that inspire new ways of thinking.
-
-  I believe in creating things that matter, from the smallest educational song to the largest organizational venture. Everything I build serves a purpose: to make complex ideas accessible, to solve meaningful problems, and to push the boundaries of what's possible.
+  This is my creative laboratory where ideas become reality. I'm a builder at heart — whether it's companies that solve real problems, or stories that inspire new ways of thinking.
 
   **What I create:**
 
-  - **🎵 Educational Music**: Over 40 original songs that transform complex topics into memorable learning experiences
   - **🏢 Companies & Ventures**: Organizations built to solve real problems and create lasting impact
   - **📚 Stories & Fiction**: Narratives that explore future possibilities and challenge conventional thinking
   - **💡 Ideas & Frameworks**: Concepts and systems that help people understand and navigate complexity
-  - **🔬 Research & Innovation**: Hands-on exploration of biotech, AI, and human potential 
+  - **🔬 Research & Innovation**: Hands-on exploration of biotech, AI, and human potential
+  - **🎵 Educational Content**: Songs and stories for kids and families at [supernal.family](https://supernal.family)
