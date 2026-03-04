@@ -4,7 +4,7 @@ date: 2025-11-01T00:00:00.000Z
 title: Supernal Family
 description: >-
   Educational songs, stories, and lessons for curious kids and families — built with AI, designed to stretch young minds.
-image: ./images/supernal_logo.png
+image: ./images/supernal_family_logo.png
 categories:
   - Education
   - AI
@@ -15,7 +15,7 @@ bullets:
   - Age-labeled content with challenge tracks (Core / Stretch / Rocket)
   - Covers science, math, fables, mental models, and more
   - Encourages younger minds to engage with harder ideas
-coverImage: ./images/supernal_logo.png
+coverImage: ./images/supernal_family_logo.png
 url: https://supernal.family
 ---
 

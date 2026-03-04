@@ -4,7 +4,7 @@ date: 2025-12-01T00:00:00.000Z
 title: ClawTree.ai
 description: >-
   Your link hub for AI — like Linktree, built for agents, personas, and the AI-native web.
-image: ./images/supernal_logo.png
+image: ./images/clawtree_logo.png
 categories:
   - AI
   - Agents
@@ -15,7 +15,7 @@ bullets:
   - Built for agents, personas, and AI-native creators
   - Simple, fast, shareable
   - Part of the Supernal ecosystem
-coverImage: ./images/supernal_logo.png
+coverImage: ./images/clawtree_logo.png
 url: https://clawtree.ai
 ---
 
