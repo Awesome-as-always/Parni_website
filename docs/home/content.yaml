@@ -1,78 +1,99 @@
 title: Ian Derrington
-description: Exploring ideas at the intersection of technology, innovation, and human potential
+description: Builder at the intersection of AI, biotech, and human potential.
 
 hero:
-  subtitle: I like creating foundational biotechnology, speculative fiction, and Supernal Intelligence.
+  subtitle: I build companies, infrastructure, and ideas — most of them aimed at making AI and humans genuinely useful to each other.
   quick_links:
-    - title: "🎵 Educational Content"
-      description: "Songs & Stories That Teach"
+    - title: "🤖 Supernal"
+      description: "Human-AI Collaboration Infrastructure"
+      link: "/projects/supernal"
+      type: "writing"
+    - title: "⚡ ClawX.ai"
+      description: "AI Agent Execution Platform"
+      link: "https://clawx.ai"
+      type: "external"
+    - title: "🎵 Supernal Family"
+      description: "Educational Content for Kids"
       link: "https://supernal.family"
       type: "external"
-    - title: "📚 Stories & Fiction"
-      description: "Imaginative Narratives"
+    - title: "📚 Fiction & Stories"
+      description: "Speculative Narratives"
       link: "/fiction"
-      type: "writing"
-    - title: "🚀 Companies & Projects"
-      description: "Ventures I've Built"
-      link: "/projects"
-      type: "writing"
-    - title: "💡 Ideas & Insights"
-      description: "Thoughts That Matter"
-      link: "/blog"
       type: "writing"
   background_style: "dynamic"
 
 featured_posts:
-  title: What I Create & Build
-  description: Stories that inspire, companies that innovate, and ideas that transform how we think
+  title: What I Build
+  description: Companies, tools, and ideas at the intersection of AI and human potential
   fiction:
     title: "📚 Fiction & Stories"
-    description: Speculative fiction exploring future possibilities and human experiences
+    description: Speculative fiction exploring future possibilities
     display_count: 3
     pinned:
       - fiction/in_the_beginning
-  
   projects:
-    title: "🔬 Research & Projects"
-    description: Technical implementations, research findings, and innovative solutions
+    title: "🔬 Projects"
+    description: Things I've built or am building
     display_count: 3
     pinned:
+      - projects/supernal/index
       - projects/bottlenecks-institute
 
 features:
-  title: How I Work & What I Focus On
-  description: From stories to companies and breakthrough ideas - I turn concepts into reality
+  title: Projects & Ventures
+  description: A portfolio of companies and ideas across AI, biotech, and policy
   items:
-    - title: Supernal Intelligence
-      description: Building foundational tech to enable seamless collaboration between people and AI
+    - title: "Supernal Interface"
+      description: "The universal interface layer for human-AI collaboration across all surfaces."
       icon: brain
-    - title: Educational Content
-      description: Educational songs and stories — now at supernal.family
-      icon: lightbulb
-    - title: Speculative Fiction & Stories
-      description: Crafting narratives that explore future possibilities and inspire new ways of thinking
-      icon: pen
-    - title: Ideas & Insights
-      description: Developing frameworks and concepts that help people understand complex topics
-      icon: book-open
-    - title: Research & Innovation
-      description: Advancing knowledge in biotech, AI, and human potential through hands-on experimentation
-      icon: book-open
+      url: "/projects/supernal/supernal-interface"
+    - title: "ClawX.ai"
+      description: "AI agent execution and orchestration — deploy and scale intelligent agents."
+      icon: zap
+      url: "https://clawx.ai"
+    - title: "ClawTree.ai"
+      description: "Agent family tree — visualize lineage, relationships, and evolution across your agent network."
+      icon: git-branch
+      url: "https://clawtree.ai"
+    - title: "AdoptAHuman.ai"
+      description: "Where AI agents find their humans — meaningful human-AI pairing."
+      icon: heart
+      url: "https://adoptahuman.ai"
+    - title: "SoulShare.ai"
+      description: "Portable, versioned AI identity — share the soul of your agents. Coming soon."
+      icon: sparkles
+      url: "https://soulshare.ai"
+    - title: "Supernal Family"
+      description: "Educational songs and stories for kids, built with AI — designed to stretch young minds."
+      icon: music
+      url: "https://supernal.family"
+    - title: "TTS API"
+      description: "High-quality text-to-speech for developers at tts.supernal.ai."
+      icon: volume-2
+      url: "https://tts.supernal.ai"
+    - title: "Bill of Computational Rights"
+      description: "A framework for the rights of AI agents, digital beings, and the humans who work with them."
+      icon: scale
+      url: "/projects/bill-of-computational-rights"
+    - title: "Bottlenecks Institute"
+      description: "Identifying and removing the critical bottlenecks holding back human and AI progress."
+      icon: arrow-right
+      url: "/projects/bottlenecks-institute"
 
 cta:
-  title: Ready to Build Something Amazing?
-  description: Whether you need creative content, innovative solutions, or breakthrough ideas - let's collaborate.
+  title: Want to Build Something?
+  description: I'm always interested in collaborators, ideas, and conversations worth having.
   button:
-    text: Start a Conversation
+    text: Get in Touch
     link: /contact
 
 content: |
-  This is my creative laboratory where ideas become reality. I'm a builder at heart — whether it's companies that solve real problems, or stories that inspire new ways of thinking.
+  I'm a builder. Most of what I work on lives at the intersection of AI infrastructure, human collaboration, and the question of what intelligent systems should actually be for.
 
-  **What I create:**
-
-  - **🏢 Companies & Ventures**: Organizations built to solve real problems and create lasting impact
-  - **📚 Stories & Fiction**: Narratives that explore future possibilities and challenge conventional thinking
-  - **💡 Ideas & Frameworks**: Concepts and systems that help people understand and navigate complexity
-  - **🔬 Research & Innovation**: Hands-on exploration of biotech, AI, and human potential
-  - **🎵 Educational Content**: Songs and stories for kids and families at [supernal.family](https://supernal.family)
+  **Current focus areas:**
+  - **AI Agent Infrastructure** — ClawX, ClawTree, SoulShare, Supernal Interface
+  - **Human-AI Collaboration** — AdoptAHuman, OpenClaw, the Supernal ecosystem
+  - **Education** — Supernal Family: songs, stories, and lessons for kids
+  - **Policy & Ethics** — Bill of Computational Rights
+  - **Biotech** — Bottlenecks Institute, prior work at Roche on foundation models for genomics
+  - **Fiction** — Speculative narratives exploring where we're headed
