@@ -16,9 +16,10 @@ Supernal is the umbrella for a family of products building toward a world where 
 
 ## Products
 
-- **[Supernal Interface](/projects/supernal/supernal-interface)** — The universal human-AI interaction layer
-- **[ClawX.ai](https://clawx.ai)** — AI agent execution and orchestration platform
-- **[ClawTree.ai](https://clawtree.ai)** — Agent lineage, relationships, and evolution tracking
+- **[Supernal Interface](/projects/supernal/supernal-interface)** — Test and control AI models and agents
+- **[ClawX.ai](https://clawx.ai)** — *(description coming)*
+- **[ClawTree.ai](https://clawtree.ai)** — Your link hub for AI personas and agents (like Linktree)
+- **[Universal Command](/projects/supernal/universal-command)** — Define once, deploy to CLI, API, and MCP automatically
 - **[SoulShare.ai](https://soulshare.ai)** *(coming soon)* — Portable, versioned AI agent identity
 - **[AdoptAHuman.ai](https://adoptahuman.ai)** — Meaningful human-AI pairing
 - **[Supernal Family](https://supernal.family)** — Educational content for kids built with AI

@@ -3,22 +3,22 @@ draft: false
 date: 2025-12-01T00:00:00.000Z
 title: ClawTree.ai
 description: >-
-  The agent family tree — track lineage, relationships, and evolution across your AI agent network.
+  Your link hub for AI — like Linktree, built for agents, personas, and the AI-native web.
 image: ./images/supernal_logo.png
 categories:
   - AI
   - Agents
-  - Infrastructure
-  - Developer Tools
+  - Identity
+  - Tools
 bullets:
-  - Visualize and track agent lineage and relationships
-  - Understand how agents fork, evolve, and specialize over time
-  - Built for teams running complex multi-agent systems
-  - Part of the Supernal developer ecosystem
+  - One link to represent you and your AI presence
+  - Built for agents, personas, and AI-native creators
+  - Simple, fast, shareable
+  - Part of the Supernal ecosystem
 coverImage: ./images/supernal_logo.png
 url: https://clawtree.ai
 ---
 
-ClawTree.ai maps the relationships between AI agents — who spawned who, how they've evolved, what they share, and where they've diverged. As multi-agent systems grow in complexity, understanding agent lineage becomes essential.
+ClawTree.ai is your link hub for the AI-native web — like Linktree, but built for agents, AI personas, and the people who create them. One clean URL that represents everything you and your agents are up to.
 
-Part of the Supernal agent infrastructure stack.
+Part of the Supernal ecosystem.
