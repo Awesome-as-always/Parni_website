@@ -35,8 +35,9 @@ bullets:
   - "Lerchner defines computation as requiring a conscious mapmaker, then concludes computation can't produce consciousness — circular"
   - "The simulation/instantiation distinction begs the question by assuming consciousness is like rain rather than like wetness"
   - "Vehicle causality vs. content causality applies equally to biological neurons — the brain's electrochemistry is also 'vehicle causality'"
-  - "The alphabetization argument proves too much: the brain also discretizes continuous sensory input into spike trains"
-  - "The paper cannot specify what physical properties ARE sufficient for consciousness — it only asserts computation isn't"
+  - "Lerchner's own concession that non-biological consciousness is possible undermines the paper's rhetorical force"
+  - "The Melody Paradox is the paper's strongest original contribution — but applies equally to brains in different contexts"
+  - "Evolution produced consciousness from non-conscious physics once; the paper cannot explain why it can't happen again"
 shareBlurbs:
   twitter: >-
     Lerchner's 'Abstraction Fallacy' claims AI can simulate but not instantiate consciousness. But the argument
@@ -102,17 +103,31 @@ The deepest weakness is what the paper acknowledges but does not resolve. It sta
 
 This is a reasonable hypothesis. But the paper cannot specify what physical constitution would suffice. It gestures at "specific thermodynamic organizations," "autopoiesis," and "metabolic regulation" — but these are placeholders, not criteria. The framework rules out computation as a path to consciousness without providing any alternative path. It is a theory of what consciousness *isn't*, grounded in no theory of what consciousness *is*.
 
-From the perspective of [the generalized mechanics framework](./physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md), this is the wrong level of analysis. Consciousness defined as the *scope and accuracy of an entity's internal model of reality-states $X$* is a functional definition — deliberately so. It captures what we can measure, model, and engineer. Whether functional consciousness is accompanied by phenomenal consciousness (the hard problem) remains open, and the generalized mechanics framework is [explicit about this boundary](./physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md). Lerchner claims to resolve the hard problem by sidestepping it — arguing we only need an "ontology of computation." But what he actually does is assume a position on the hard problem (that phenomenal consciousness requires specific physical constitution) and encode it into his definition of computation.
+From the perspective of [the generalized mechanics framework](../physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md), this is the wrong level of analysis. Consciousness defined as the *scope and accuracy of an entity's internal model of reality-states $X$* is a functional definition — deliberately so. It captures what we can measure, model, and engineer. Whether functional consciousness is accompanied by phenomenal consciousness (the hard problem) remains open, and the generalized mechanics framework is [explicit about this boundary](../physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md). Lerchner claims to resolve the hard problem by sidestepping it — arguing we only need an "ontology of computation." But what he actually does is assume a position on the hard problem (that phenomenal consciousness requires specific physical constitution) and encode it into his definition of computation.
+
+## The Evolutionary Counterargument
+
+A [discussion between a researcher and Gemini](./discussion-on-abstraction-fallacy.txt) surfaced several challenges to Lerchner that deserve serious engagement.
+
+**Evolution did it once.** Consciousness emerged from non-conscious, non-living atoms through evolutionary processes. Lerchner's framework asserts a causal sequence — Physics → Consciousness → Concepts → Computation — but cannot explain how Step 1 → Step 2 happens. If non-conscious physics *can* give rise to consciousness through sufficient complexity and evolutionary search, the question is not whether it can happen again, but what physical conditions are required. Lerchner's framework is silent on this. He draws a boundary around what *cannot* produce consciousness (computation) without specifying what *can*.
+
+**Lerchner's own concession undermines his rhetorical force.** The paper explicitly states: "a non-biological system could be designed to realize the necessary physical conditions. If those conditions were successfully instantiated in a synthetic substrate, then conscious experience might also arise there." This dramatically narrows the claim. Lerchner is not arguing that artificial consciousness is impossible — he is arguing that *current digital architectures specifically* cannot produce it. That is a much weaker thesis than the paper's tone suggests, and it transforms a claimed logical proof into an empirical hypothesis about which kinds of physics support consciousness.
+
+**Self-organizing systems complicate the mapmaker requirement.** Modern deep learning systems create their own internal representations through training — they are not programmed symbol-by-symbol by a human mapmaker. The latent spaces of large language models emerge from gradient descent over data, not from human alphabetization. Duch's work on neurocognitive informatics argues that once a system's internal dynamics become its own "grounded reality" through structural coupling with an environment, the external-mapmaker dependency dissolves. Lerchner would respond that the floating-point substrate still requires alphabetization baked into the silicon. But this moves the goalpost from "computation requires a mapmaker at runtime" to "computation requires a mapmaker at design time" — and biological organisms also require an evolutionary "designer" (natural selection) that shaped their sensory alphabets.
+
+**The Melody Paradox is the paper's strongest original contribution.** Even the skeptical musicologist in the discussion conceded its force. The argument that a single physical sequence of voltage states can represent entirely different computations depending on the mapping key genuinely demonstrates that computational identity is not intrinsic to physical dynamics. This is a real insight. However, it applies equally to brains: the same neural firing pattern in different contexts (different connectivity, different neuromodulatory states) carries different meanings. The brain solves this through its embodied history — its coupling with a specific body and environment. An AI system trained on real-world data through millions of gradient updates has an analogous coupling history. Whether this is "enough" is an empirical question, not one settled by the Melody Paradox alone.
 
 ## Where Lerchner Is Right
 
-The paper is not without value. Three contributions are genuine:
+The paper is not without value. Four contributions are genuine:
 
 1. **The map-territory distinction for computation is important.** Computation *is* a description, and confusing the description with the thing described is a real error. The question is whether brains also "just" compute or whether they do something categorically different. Lerchner asserts the latter without proving it.
 
 2. **The critique of the "fading qualia" thought experiment is sharp.** Lerchner correctly observes that replacing neurons with silicon chips that preserve only electrical firing profiles would strip away the thermodynamic, hormonal, and metabolic context that biological neurons participate in. Whether this matters for consciousness is an empirical question, but the point that "functional equivalence" is always relative to a chosen level of description is well taken.
 
 3. **The call for epistemic hygiene is timely.** As AI systems become better at behavioral mimicry of consciousness, the need to distinguish simulation from instantiation becomes practically important — for policy, for ethics, for engineering. Whether or not Lerchner's specific boundary is correct, the demand for rigor is right.
+
+4. **The Melody Paradox is genuinely interesting.** The indeterminacy of computational identity — that the same physical trajectory can represent entirely different computations — is a real problem for strong functionalism. It does not prove Lerchner's full thesis, but it does show that "implementing the right computation" is not as well-defined as functionalists assume.
 
 ## The Deeper Problem
 
@@ -122,11 +137,18 @@ The honest position — and the position the generalized mechanics framework tak
 
 Lerchner's paper is a sophisticated restatement of a very old intuition: that there is something it is like to be a biological organism that cannot be captured by formal description. That intuition may be correct. But restating it with new vocabulary — mapmaker, alphabetization, vehicle causality, content causality, causality gap — does not constitute a proof. It constitutes a tautology with better production values.
 
+A fair summary, borrowing from the Gemini discussion: Lerchner is *logically correct within his own definitions* but *historically short-sighted*. Current LLMs are probably not phenomenally conscious. But the paper presents an empirical hypothesis about which kinds of physics support consciousness as if it were a logical proof that computation categorically cannot. The distance between those two claims is the distance between a useful contribution and an overreach.
+
+Evolution built mapmakers from non-mapmaking matter. Whether it can do so again — through cultural products, through silicon, through substrates we haven't imagined — is not a question that definitions can settle. It is a question for physics.
+
 ---
 
 ## Sources
 
 - [Lerchner, A. (2026). The Abstraction Fallacy: Why AI Can Simulate But Not Instantiate Consciousness. Google DeepMind.](https://philpapers.org/rec/LERTAF)
-- [The Physics of Metaphysics — Part 3: Intelligence, Consciousness, and Agency](./physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md)
-- [Scales of Consciousness: The Energy Cost of Awareness](./scales-of-consciousness.md)
-- [Intelligence as Representation](./intelligence_as_representation.md)
+- [Gemini discussion on the Abstraction Fallacy](./discussion-on-abstraction-fallacy.txt) — conversation surfacing evolutionary and neurocognitive counterarguments
+- [The Physics of Metaphysics — Part 3: Intelligence, Consciousness, and Agency](../physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md)
+- [Scales of Consciousness: The Energy Cost of Awareness](../scales-of-consciousness.md)
+- [Intelligence as Representation](../intelligence_as_representation.md)
+- Duch, W. (2017). Mind as a shadow of neurodynamics. *Physics of Life Reviews*, 21, 28–31.
+- Duch, W. (2020). *Trajectories of thought: Brain dynamics and the nature of mental representations*. Springer Nature.
