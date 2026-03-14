@@ -1,0 +1,461 @@
+---
+title: "The Physics of Metaphysics"
+description: >-
+  Metaphysics is not analogous to physics — it is physics, with the state variable X left abstract.
+  A rigorous framework connecting position, energy, coupling constants, intelligence, consciousness, agency, and soul.
+date: 2026-03-11T00:00:00.000Z
+draft: false
+author:
+  name: "Ian Derrington"
+contentType: article
+mediaTypes:
+  - text
+  - image
+coverImage:
+  url: ./images/physics-for-metaphysics-cover-1-1.png
+  alt: >-
+    A sweeping architectural diagram of reality itself — physics equations dissolving upward
+    into metaphysical concepts: state, force, energy, coupling, soul. A single abstract variable X
+    at the center, with arrows branching into belief, consciousness, time, causation, and identity.
+    Dark cosmic background, gold and silver blueprint lines, grand unified theory aesthetic.
+categories:
+  - Philosophy
+  - Physics
+  - Systems thinking
+tags:
+  - Metaphysics
+  - Physics
+  - Abstraction
+  - Ontology
+  - Consciousness
+  - Agency
+  - Intelligence
+  - Meta-entities
+  - Coupling
+  - Soul
+bullets:
+  - Physical concepts generalize to metaphysical ones via abstraction, not analogy
+  - Energy is literally the capacity to change state X — colloquial usage is mathematically exact
+  - Coupling variables (scalar and tensor) describe how strongly any entity interfaces with any domain
+  - Meta-entities like religions and nations exist across physical, informational, and mimetic substrates
+  - Intelligence is predictive accuracy over state trajectories; consciousness is self-inclusive modeling; agency is their product
+  - Soul is the full representational propagation function R(E,t) — an entity's causal presence in others across all time
+shareBlurbs:
+  twitter: >-
+    "A person who has energy" isn't a vague metaphor. It's W = F·ΔX with the variable left abstract.
+    Metaphysics is physics at a higher level of generality. Soul has a formal definition. Here's the framework. #Philosophy #Physics
+---
+
+*This post is the original monolithic version. A five-part expanded series is available: [Series Overview](./physics_as_metaphysics_00_series_overview.md) | [Part 1: Generalized Mechanics](./physics_as_metaphysics_01_generalized_mechanics.md) | [Part 2: Meta-Entities](./physics_as_metaphysics_02_meta_entities.md) | [Part 3: Intelligence, Consciousness, Agency](./physics_as_metaphysics_03_intelligence_consciousness_agency.md) | [Part 4: Local Time, Non-Local Time, and Soul](./physics_as_metaphysics_04_time_and_soul.md) | [Part 5: Full Ontology and Open Questions](./physics_as_metaphysics_05_ontology_and_open_questions.md)*
+
+---
+
+You have definitely met someone who "just has energy." Maybe they walk into a room and people orient toward them. Maybe their ideas spread. Maybe they make things happen that wouldn't happen otherwise. And there's a decent chance some part of your brain filed this observation under "vague hippy-dippy language" and moved on.
+
+That was a mistake.
+
+That person really does have energy — not as a metaphor, not as a poetic gesture toward something ineffable, but in a sense that is structurally identical to what physicists mean when they talk about energy. Capacity to change a state. Ability to do work. A quantity that transfers, accumulates, depletes, and couples to other systems.
+
+The thesis of this post is simple and, I think, underappreciated: **metaphysics is not analogous to physics — it is physics, with the state variable X left abstract.**
+
+The same mathematical skeleton that governs position, velocity, force, energy, and coupling constants in physical systems directly governs state, change, causal power, capacity, and influence in any system — including minds, organizations, religions, and ideas. We don't need different conceptual vocabulary for physical and metaphysical reality. We need one framework applied at different levels of abstraction.
+
+What follows is that framework, grounded in existing research and extended to include several concepts — meta-entities, existential coupling tensors, local and non-local time, and soul — that have not, to our knowledge, been formally unified in this way before.
+
+---
+
+## Part I: The Generalized Mechanics
+
+The standard move when connecting physics to social or metaphysical ideas is analogy: *society is like a physical system*, *ideas behave like particles*, *culture flows like a fluid*. This is not that. The claim here is that physical concepts, properly abstracted to their highest generality, describe metaphysical reality directly — not by resemblance but by identity of mathematical structure. Physics as it is taught is the special case. What follows is the general case.
+
+This abstraction has precedent. Dynamical systems theory treats the state space as explicitly domain-agnostic: "Large classes of engineering, biological, social, and economic systems may be represented by state-determined system models" (*Scholarpedia*, "State space"). Norbert Wiener's *Cybernetics* (1948) elevated state, feedback, and control to a universal level covering machines, organisms, and societies. Strogatz's *Nonlinear Dynamics and Chaos* (1994) presents the phase space formalism as applicable to "physics, biology, chemistry, and engineering" simultaneously. The generalisation in this post extends this tradition further — to the informational and mimetic substrates that constitute minds, cultures, and distributed entities.
+
+---
+
+### 1. Position → State: X as the Universal Coordinate
+
+**Physics**: Position is a vector specifying where an object is in geometric space — a measurable value assigned to a system at a moment in time.
+
+**Generalized**: Let X be any measurable or definable state of any entity or system. Physical position is one instance of X — the assignment of a value to a system in a particular coordinate space. But X can equally be a person's level of trust in an institution, a market's price level, a culture's ideological position, or a neural network's configuration. The coordinate space is whatever dimensions are relevant to the system in question.
+
+**Metaphysical example**: A person's emotional valence right now is X. It has a value, it can be measured (imprecisely, but so can many physical quantities), and it changes over time. Physical position is just X evaluated in three-dimensional Euclidean space. That specificity is a detail of physics. The structure is universal.
+
+**Form**: $X \in S$, where $S$ is the state space of the system.
+
+*Note on smoothness*: The calculus below assumes X(t) is differentiable — a strong assumption when applied to discrete social or informational processes. In practice, X should be understood as a coarse-grained average that becomes smooth in the large-system limit, analogous to how thermodynamic quantities emerge from discrete molecular dynamics. Stochastic extensions (Fokker-Planck, Langevin equations) handle the noise explicitly where needed.
+
+---
+
+### 2. Velocity → Rate of Change: dX/dt
+
+**Physics**: Velocity is the time derivative of position — the rate at which spatial coordinates change.
+
+**Generalized**: $dX/dt$ is the rate at which any state X changes. In physics it is velocity. In a person's life it is the rate of belief revision, skill acquisition, or emotional drift. In an economy it is the rate of price change — inflation is literally $dX/dt$ for price X. In a social movement it is the rate at which opinion shifts across a population (the sociophysics literature, beginning with Galam, Gefen & Shapir 1982, models these as genuine dynamical systems with phase transitions and tipping points). These are not analogies. They are the same derivative, evaluated on different state spaces.
+
+**Metaphysical example**: A person in crisis has high $|dX/dt|$ — their psychological state is changing rapidly. Stability means $dX/dt \approx 0$. These are exact statements about the time derivative of the relevant state variable.
+
+**Form**: $v_X = dX/dt$
+
+---
+
+### 3. Force → Causal Power: Whatever Changes dX/dt
+
+**Physics**: Force is defined operationally: $F = ma$, where $a = d^2X/dt^2$ is the rate of change of velocity. Force is whatever produces a change in the rate of change of state.
+
+**Generalized**: A force, in the most general sense, is any influence that changes $dX/dt$. An argument that shifts someone's rate of belief change is a force. An incentive structure that alters how quickly a market moves is a force. A social norm that resists behavioral change — holding $dX/dt$ near zero — is a restoring force, exactly analogous to a spring.
+
+The definition generalizes without metaphor because the definition of force in physics is already abstract: it is whatever satisfies $F = m(d^2X/dt^2)$. The content of X and the nature of m are left open by the mathematics.
+
+**Metaphysical example**: Peer pressure produces $d^2X/dt^2 \neq 0$ in the behavioral state of an individual. Its direction is toward social conformity (a fixed point in state space). Its magnitude depends on social density and proximity. Philip Ball's *Critical Mass* (2004) and the Sznajd opinion-dynamics model (Sznajd-Weron & Sznajd, *Int. J. Mod. Phys. C*, 2000) formalize exactly this: social forces modeled as spin-alignment interactions with phase-transition behavior.
+
+**Form**: $F = m \cdot d^2X/dt^2$
+
+---
+
+### 4. Energy → Capacity for Change: W = F·ΔX
+
+**Physics**: Work (energy transfer) is $W = F \cdot \Delta X$ — force applied over a displacement in state. Energy is the capacity to do work: the capacity to produce change in X.
+
+**Generalized**: Energy is not a mysterious substance. It is the scalar measure of an entity's capacity to change the state of a system. When we say a person "has energy," we mean exactly this: they can apply force over a range of state change. This mapping is not loose: Karl Friston's free energy principle (2006, 2010) formalizes exactly this idea — biological systems minimize variational free energy, an information-theoretic bound on surprise, and in doing so maintain their organized states against entropic dissolution. The connection between physical energy and informational capacity runs deeper still: Landauer (1961) showed that erasing one bit of information necessarily dissipates at least $k_B T \ln 2$ of heat — information and physical energy are commensurable. Shannon's entropy $H = -\sum p \log p$ is formally identical to Boltzmann/Gibbs thermodynamic entropy (up to a constant), a connection von Neumann identified when Shannon named the quantity.
+
+**Metaphysical example**: A persuasive argument has rhetorical energy proportional to the force of its logic (how strongly it changes the listener's rate of belief revision) times the range of belief states it can move across ($\Delta X$). A weak argument applied repeatedly — small F, many small $\Delta X$ — accumulates the same total work as a single decisive argument. Exactly as in physics.
+
+**Form**: $W = \int F \cdot dX$ (the generalized work integral over state trajectory)
+
+---
+
+### 5. Coupling Constant → Entity-Reality Interface
+
+**Physics**: Coupling constants (G in gravity, α the fine structure constant in electromagnetism) specify how strongly a particle or field interacts with a force. A particle with zero charge has zero electromagnetic coupling — the field exists, but exerts no influence on that particle.
+
+**Generalized**: Every entity has a coupling variable $\kappa$ for every domain of reality. This is the same mathematical structure. A person's coupling to the economic field determines how strongly economic forces accelerate their state: high economic coupling means a price signal produces large $d^2X/dt^2$ in their behavior; low coupling means they are relatively immune. Stankovski et al. (*Reviews of Modern Physics*, 2017) formalize coupling functions across physical, biological, and social systems, showing that coupling form (not just strength) encodes the mechanism of interaction — a principle that applies directly to social coupling.
+
+**Metaphysical example**: Two people encounter the same economic shock. One is financially fragile — high coupling — and their state changes drastically. The other has reserves — low coupling — and barely moves. Their coupling constants to the economic field differ, not their intelligence or character. This is a precise structural claim.
+
+**Form**: $F_{\text{entity}} = \kappa \cdot F_{\text{field}}$, where $\kappa$ is the entity's coupling variable to that field.
+
+---
+
+### 5b. The Existential Coupling Tensor
+
+The scalar $\kappa$ is the simplest case. In reality, X is multi-dimensional — a person's state is a vector (emotional, cognitive, physical, social, economic dimensions simultaneously). A scalar coupling treats all dimensions identically. But the structure of coupling matters: economic stress bleeds into psychological state, which feeds back into social behavior. This cross-dimensional propagation is captured not by a scalar but by a **coupling tensor** $T_{ij}$.
+
+$T_{ij}$ encodes how a force in dimension i produces change in dimension j:
+- Diagonal terms $T_{ii}$: within-dimension coupling (economic force → economic state change)
+- Off-diagonal terms $T_{ij}$ ($i \neq j$): cross-domain coupling (economic force → psychological state change)
+
+**Form**: $F_{\text{entity}} = T_{ij} \cdot F_{\text{field}}$ (tensor contraction), where $T_{ij}$ is the entity's existential coupling tensor.
+
+This carries immediate explanatory power. Two entities subject to identical disruption — same field force F — can respond completely differently depending on their $T$ structure. A highly compartmentalized entity (large diagonal, small off-diagonal $T$) absorbs stress within each dimension independently: economic disruption stays economic. A highly integrated entity (large off-diagonal $T$) propagates disruption across all dimensions simultaneously: economic shock becomes psychological crisis becomes physical illness becomes social withdrawal. These entities cannot be distinguished by a scalar $\kappa$. Only $T$ captures the difference.
+
+*Terminological note*: "Tensor" in full mathematical sense requires well-defined transformation behavior under change of basis. In abstract state spaces — psychological dimensions, social categories — the change-of-basis operation is not automatically defined. Reframing a situation is plausibly a change of basis in the social/psychological space, but whether $T$ transforms correctly under such reframings is an open question. The framework uses "tensor" in the meaningful sense of a multi-dimensional coupling matrix. Full tensor behavior is the aspiration; the current usage is an informed approximation.
+
+---
+
+### 6. Fields → Domains of Influence
+
+**Physics**: A field assigns a value (scalar, vector, or tensor) to every point in space. Gravity is a field — it specifies the force that would act on a test mass at each point.
+
+**Generalized**: Any domain of influence that assigns values across a space is a field. Culture is a field over social space — it assigns norms, defaults, and pressures to every position within it. A reputation is a field over an organizational space. An information environment is a field over epistemic space.
+
+**Metaphysical example**: Moving from one country to another changes the field you are embedded in. Your coupling tensor is unchanged — your values, capabilities, personality persist. But the field values at your new location differ, so the forces acting on your state differ. It is not you that changed. It is $F_{\text{field}}(x)$ evaluated at a new x.
+
+**Form**: $\Phi(x)$ = value of field at position x; $F = T_{ij} \cdot \nabla\Phi(x)$
+
+---
+
+### Summary: The Generalized Mechanics
+
+| Physics Concept | Generalized Concept | Mathematical Form |
+|---|---|---|
+| Position | State of any system | $X \in S$ |
+| Velocity | Rate of state change | $dX/dt$ |
+| Force | Any influence changing rate of change | $F = m \cdot d^2X/dt^2$ |
+| Energy | Capacity to produce state change | $W = \int F \cdot dX$ |
+| Coupling constant | Entity's sensitivity to a domain's forces | $F_{\text{entity}} = \kappa \cdot F_{\text{field}}$ (scalar) or $T_{ij} \cdot F_{\text{field}}$ (tensor) |
+| Field | Any domain assigning influence across a space | $\Phi(x)$, $F = T_{ij} \cdot \nabla\Phi$ |
+
+Physics, understood abstractly, is not a model of metaphysics. It is its skeleton.
+
+---
+
+## Part II: Meta-Entities
+
+### When Does an Aggregate Become an Entity?
+
+Most entities are straightforward: a rock, a person, a protein. But some entities are distributed across multiple substrates simultaneously. Before introducing these *meta-entities*, we need to address the foundational question: when does an aggregate of parts earn the right to be described as a single entity with its own $X$, $\kappa$, and $T$?
+
+This is not a trivial question. Three rigorous answers exist in the literature, and they converge.
+
+**Hoel, Albantakis & Tononi (PNAS, 2013)** provide the most formal answer: a macro-level description earns causal standing when it has greater *effective information* (EI) than the micro-level description. EI measures how much a mechanism constrains its effects — when coarse-grained macro mechanisms are more deterministic and less degenerate than the underlying micro substrate, the macro beats the micro causally. "Although the macro level supervenes upon the micro, it can supersede it causally, leading to genuine causal emergence." A religion, a nation, or a market earns its own state variable X when describing it at the macro level captures more causal structure than describing its individual members.
+
+**Herbert Simon ("The Architecture of Complexity," 1962)** gives the near-decomposability criterion: a system forms genuine sub-units when within-unit coupling $\gg$ between-unit coupling. When the short-run behavior of each subsystem is approximately independent of other subsystems, the subsystem becomes functionally real and causally semi-autonomous. A nation-state earns entity status when the causal coupling among its citizens, institutions, and infrastructure is significantly tighter than coupling to external systems.
+
+**Daniels, Krakauer & Flack ("Quantifying Collectivity," *Current Opinion in Neurobiology*, 2016)** operationalize this with two measurable quantities: amplification (sensitivity of macro-scale to micro-scale information) and decomposability (whether behavior is reducible to individual contributions or is synergistic). A collective earns unit status when its behavior is substantially synergistic — when the whole does something the parts cannot.
+
+These three criteria are complementary: Hoel gives the causal-information criterion; Simon gives the dynamical-timescale criterion; Daniels/Krakauer/Flack give the empirically measurable operational criteria.
+
+---
+
+### Meta-Entities: Distributed Across Substrates
+
+A meta-entity exists simultaneously across three substrates:
+
+- **Physical**: embodied in the entities (people, objects, infrastructure) that carry it
+- **Informational**: encoded in texts, legal structures, institutional networks, databases
+- **Mimetic**: as self-reproducing conceptual patterns that propagate from mind to mind (Dawkins, *The Selfish Gene*, 1976; Blackmore, *The Meme Machine*, 1999)
+
+A major world religion is not a person, not a text, not an institution. It is all three at once — and the coupling among those substrates is what gives it causal power. The scientific method, a nation-state, an ideology, a market — all are meta-entities in this sense.
+
+Each meta-entity has a coupling variable $C(t)$ — its capacity to influence state X at time t. $C(t)$ is the derivative of X with respect to actions taken by or through the entity, integrated across all substrates. $C(t)$ changes based on three factors:
+
+1. **Embodiment density**: how many physical entities carry the meta-entity's patterns, and how strongly
+2. **Informational connectivity**: how densely networked the informational substrate is
+3. **Mimetic reproduction rate**: how reliably conceptual patterns replicate when transmitted
+
+David Sloan Wilson's *Darwin's Cathedral* (2002) provides the clearest case study: the Calvinist governance structures of Geneva analyzed as design documents for a functional social system that solved collective action problems and enhanced group fitness. Peter Turchin's cliodynamics (*Ages of Discord*, 2016) formalizes historical social dynamics as quantitative models — his Structural-Demographic Theory tracks five measurable variables including elite overproduction, state fiscal health, and a constructed political instability index, showing secular cycles predictable decades in advance.
+
+The scientific method has extraordinarily high $C(t)$: embodied in millions of trained practitioners, encoded in journals, universities, and funding structures, mimetically self-reinforcing through its own success criterion — results that work propagate; results that fail die. A dying language has low $C(t)$: few embodied speakers, thin informational infrastructure, low mimetic fidelity in transmission.
+
+---
+
+## Part III: Intelligence, Consciousness, and Agency
+
+### Intelligence as Predictive Capacity
+
+An entity's **intelligence** I is its capacity to predict $\Delta X$ — the change in state that results from a given set of actions, its own and others', over a time horizon T.
+
+Formally: $I(\text{entity}) = \text{accuracy of } dX/dt \text{ prediction over horizon } T$.
+
+This definition is a special case of — and consistent with — the most rigorous formal frameworks in the field. Legg & Hutter's Universal Intelligence (2007) defines intelligence as expected reward across all computable environments, weighted by algorithmic simplicity. Reward maximization in computable environments requires accurate prediction of state trajectories; high intelligence under their measure implies near-optimal predictive accuracy. Schmidhuber's formal theory of creativity (2010) makes prediction more explicit: intelligence is *compression progress* — the rate at which an entity improves its ability to predict and compress its experience. Compression and prediction are equivalent under the Minimum Description Length principle.
+
+The "predictive accuracy" definition offered here is a special case: it captures passive prediction without the action-selection and reward components that Legg-Hutter and AIXI add. The relationship is: full general intelligence ⊇ predictive accuracy over state trajectories. The framework's definition is sufficient for most purposes while remaining tractable.
+
+Several consequences follow:
+
+- Intelligence is **domain-relative**: a chess grandmaster has high I over chess trajectories, lower I over geopolitical ones.
+- Intelligence is **measurable in principle**: predictions can be compared to outcomes. Turchin's cliodynamics demonstrates this at civilizational scale.
+- Intelligence is **not identical to complexity**: a simple system with an accurate model outperforms a complex system with an inaccurate one.
+
+---
+
+### Consciousness as Visibility and Self-Representation
+
+Consciousness is the capacity for an entity to maintain an internal model of X that **may include itself**.
+
+Two components — neither is universally required; they vary independently:
+
+- **Allo-representation**: the entity models the states and trajectories of other entities. Premack & Woodruff (1978) coined "theory of mind" for exactly this capacity: "An individual has a theory of mind if he imputes mental states to himself and others... the system can be used to make predictions about the behavior of others." Baron-Cohen, Leslie & Frith (1985) demonstrated that this capacity is specific and measurable — 80% of autistic children failed the false-belief task despite normal general intelligence, showing ToM as a distinct cognitive dimension. Saxe & Kanwisher (2003) identified its neural locus: the right temporo-parietal junction responds selectively to mental state attribution. Allo-representation is the framework's term for this entire literature's subject matter.
+
+- **Auto-modeling**: the entity models its own state, position in X, and trajectory. The entity appears in its own map.
+
+Consciousness = the scope and accuracy of an entity's internal representation of reality-states X. The entity *may* appear in its own map — but allo-representation and auto-modeling vary independently. An entity can have high allo-consciousness (rich theory of mind, models others well) with low auto-consciousness (minimal self-model), or vice versa. Neither dimension requires the other. Consciousness is best understood as a 2D space across these axes.
+
+**Positioning against existing theories**: This definition relates to four major theories of consciousness.
+
+*Global Workspace Theory* (Baars 1988; Dehaene, Changeux & Naccache 2011) holds that consciousness is information broadcast globally across cognitive subsystems. The framework agrees that global access is necessary but adds self-inclusion as a further requirement: a workspace that models the world exhaustively but omits the agent is insufficient.
+
+*Higher-Order Thought theory* (Rosenthal 2005) holds that a mental state is conscious if accompanied by a higher-order thought directed at it. The framework's auto-modeling requirement is closely related but maps more precisely onto Kriegel's *self-representational* variant (2009): a single conscious state containing within itself an intrinsic meta-psychological component representing itself — "the entity appears in its own model."
+
+*Predictive Processing / Active Inference* (Friston 2010; Clark 2016; Seth 2021) treats the brain as a hierarchical generative model minimizing prediction error. Self-representation is structurally mandatory: to predict proprioception and the sensory consequences of action, the model must include the agent's own body and causal powers. Seth's "beast machine" extends this: interoceptive inference — predicting and regulating the body's internal states — is the evolutionary foundation of consciousness. The framework's self-inclusion requirement is directly implied by this architecture.
+
+*Integrated Information Theory* (Tononi 2008, 2016) identifies consciousness with integrated information $\Phi$. The framework diverges here: IIT requires no self-representation, only integration. Its exclusion principle further denies collective consciousness in organizations. The framework allows distributed consciousness — a religion's self-model is encoded across its agents, texts, and institutions — and makes the opposite prediction from IIT about collectives. These are genuinely different empirical bets.
+
+**On the hard problem**: The framework is explicitly functionalist. Consciousness is defined by what a system's model *does*, not what it *feels like*. Chalmers (1995) drew the distinction between "easy problems" — explaining attention, reportability, cognitive access — and the hard problem: why any functional process gives rise to subjective experience. Nothing in this framework closes that gap. What the framework provides is a theory of *functional consciousness*: precise enough to be measured and embedded in quantitative relationships. Whether functional consciousness is accompanied by phenomenal consciousness — whether there is something it is like to be an entity satisfying the framework's criteria — the framework does not say. The hard problem remains open. Functional consciousness is the actionable concept.
+
+---
+
+### Agency as Consciousness-Directed Causal Power
+
+Agency is not just causal power. Hurricanes have enormous causal power — they reshape coastlines, redirect economies. But a hurricane has no model of what it is doing. Its coupling to X is immense; its consciousness is zero. It does not act. It happens.
+
+**Agency $A = C_{\text{coupling}} \times C_{\text{consciousness}}$**
+
+The multiplicative structure is not arbitrary. It enforces a necessary condition: both coupling and consciousness must be non-zero for agency to be non-zero. The additive form $A = C + C$ would allow maximal coupling with zero consciousness to register non-zero agency — but that is a hurricane, not an agent. The product form correctly classifies it as blind force.
+
+Zero coupling — a mind with no causal reach into the world — yields zero agency regardless of the sophistication of its self-model. Zero consciousness — a system with massive causal leverage but no self-representation — yields zero agency regardless of the forces it can bring to bear. Agency is the intersection of reach and awareness.
+
+Normalized: $A = (\kappa/\kappa_{\max}) \times (C/C_{\max}) \in [0, 1]$ — a dimensionless number making entities comparable across radically different types.
+
+**On moral responsibility**: Responsibility tracks agency. An entity can be held responsible to the extent it has both causal power to influence X and representational capacity to model what it is doing. A rock bears no responsibility for falling on someone. A corporation bears partial and distributed responsibility proportional to the collective agency of its decision-making structures.
+
+**On minimal agency**: The enactivist tradition (Barandiaran, Di Paolo & Rohde 2009; Maturana & Varela 1980) defines minimal agency through four criteria — individuality, normativity, asymmetry, and spatio-temporality — none of which require consciousness. Bacteria satisfy these criteria. The formula $A = C_{\text{coupling}} \times C_{\text{consciousness}}$ sets agency to zero for zero-consciousness entities, which directly conflicts with this tradition. The reconciliation: the framework's agency is *deliberate* or *moral* agency — the kind that grounds responsibility and free will. Minimal biological agency (autopoietic self-maintenance) is real but distinct — it is better described as pure coupling without the consciousness component that converts force into directed action. Both are real; they are different concepts.
+
+---
+
+## Part IV: Local Time, Non-Local Time, and Soul
+
+### Local Time: T_local
+
+The framework so far describes entities and their coupling to reality. It has not addressed the temporal structure of existence: how long an entity is present, how long its patterns persist after its local presence ends, and what it means for an entity to leave a mark that outlasts it.
+
+These are not poetic questions. They admit precise answers.
+
+**Definition**: Let an entity E be defined by a substrate s in which it maintains causal coherence — the condition under which E's coupling variable $\kappa(t)$ is nonzero and its internal state remains self-consistent. The **local time** of E is the duration of this coherence:
+
+$$T_{\text{local}}(E) = \int_0^{\infty} \mathbf{1}[\kappa_s(E, t) > 0]\, dt$$
+
+where $\mathbf{1}[\cdot]$ is the indicator function and $\kappa_s(E, t)$ is E's coupling to its primary substrate s at time t.
+
+Three cases:
+
+**(a) Simple physical entities**: local time = lifespan. A bacterium, a person, a star — $T_{\text{local}}$ is the duration from instantiation to the cessation of physical causal coherence. All physical entities are dissipative structures with finite energy budgets.
+
+**(b) Informational entities**: $T_{\text{local}}$ = duration of that specific instantiation. A law that is repealed has ended its $T_{\text{local}}$ even if its text survives in archives. The same pattern re-instantiated creates a new entity with a new $T_{\text{local}}$, not a continuation of the old one — the Ship of Theseus resolved precisely.
+
+**(c) Meta-entities**: $T_{\text{local}}$ = duration of causal coherence across all substrates simultaneously. Let meta-entity M have physical substrate $s_p$, informational substrate $s_i$, and mimetic substrate $s_m$. Define inter-substrate coupling tensor $\Gamma_{ij}(t)$. Then:
+
+$$T_{\text{local}}(M) = \int_0^{\infty} \mathbf{1}[\lambda_{\min}(\Gamma(t)) > \gamma_c]\, dt$$
+
+where $\lambda_{\min}(\Gamma(t))$ is the minimum eigenvalue of the inter-substrate coupling tensor at time t and $\gamma_c$ is a critical threshold below which the substrates effectively decouple. A religion whose texts survive but whose practitioners have vanished and whose mimetic patterns no longer reproduce has $\Gamma$ dropping below $\gamma_c$: its $T_{\text{local}}$ has ended, even if its informational traces persist.
+
+---
+
+### Non-Local Time: T_nonlocal and the Representational Footprint R(E, t)
+
+The end of $T_{\text{local}}$ is not the end of an entity's causal presence. Patterns, beliefs, structural modifications, and behavioral imprints persist in other entities long after the source ceases to exist.
+
+**Definition**: Let $R(E, t)$ be the **aggregate representational footprint** of entity E at time t:
+
+$$R(E, t) = \sum_j \kappa_{Ej}(t) \cdot \delta X_j(E, t)$$
+
+where the sum runs over all entities $j \neq E$ in all substrates, $\kappa_{Ej}(t)$ is the coupling strength between E's pattern and entity j at time t, and $\delta X_j(E, t)$ is the counterfactual state deviation of entity j attributable to E's pattern — the difference between j's actual trajectory and the trajectory j would have followed in E's absence. The units of R are [state-change × coupling-strength].
+
+$$T_{\text{nonlocal}}(E) = \int_0^{\infty} R(E, t)\, dt$$
+
+This is measured from E's birth, not its death: representational footprints accumulate during $T_{\text{local}}$. For entities still living, $R(E, t)$ is nonzero and accumulating.
+
+This integral is not merely abstract. Google Ngrams data (Michel et al., *Science*, 2011) measured a ~73-year half-life of fame in collective cultural memory — a direct empirical measurement of R decaying over time for historical figures. Weng et al. (*Scientific Reports*, 2012) showed meme lifetime distributions on social networks are heavy-tailed: most memes have $R \to 0$ within days; a few persist indefinitely. Lorenz-Spreen et al. (*Nature Communications*, 2019) found that attention half-life is shortening over decades — the same $R(E,t)$ function, decaying faster in the modern information environment. The h-index (Hirsch, *PNAS*, 2005) is itself a scalar summary of R for scientists: it counts only sustained propagation into others' work, making it structurally analogous to a threshold on $T_{\text{nonlocal}}$.
+
+Parfit's *Reasons and Persons* (1984) provides the philosophical grounding: what matters in survival is not numerical identity but "Relation R" — psychological continuity with the right kind of cause. The transmission of patterns to others (memories, values, ways of thinking) constitutes a genuine form of what-matters-in-survival even across the death of the original entity. The framework operationalizes this: $\delta X_j(E, t)$ in other entities is a real form of E's continuation, and its integral is $T_{\text{nonlocal}}$.
+
+**Why $R(E, t)$ is richer than $T_{\text{nonlocal}}$**: The scalar $T_{\text{nonlocal}}$ collapses the temporal structure of influence into a single number. Two entities can share identical $T_{\text{nonlocal}}$ while having completely different profiles: one that spikes at death and decays quickly; one that slowly builds across centuries; one broad and diffuse; one narrow and intense. The function $R(E, t)$ preserves all of this. $T_{\text{nonlocal}}$ is a useful summary statistic; $R(E, t)$ is the full causal biography of E's representation in the world.
+
+---
+
+### Soul: The Full Representational Propagation Function
+
+Given the above, the most natural definition of soul is not the scalar but the function.
+
+**Definition**: The **soul** of entity E is:
+
+$$\text{Soul}(E) \equiv R(E, t) : [0, \infty) \to \mathbb{R}$$
+
+the complete representational propagation function of E across all substrates and all time — the function that maps each moment to the total weighted causal presence of E's patterns in the world beyond E.
+
+**Sign**: $R(E, t)$ can be positive or negative. Positive: E's patterns actively improve the state trajectories of entities that carry them. Negative: E's patterns degrade the state of host entities — a traumatic memory carried by a survivor, a destructive meme that spreads precisely because it is maladaptive, a toxic institutional norm. Entities with negative $R(E, t)$ have souls that are wounds in the state space of those who carry them. This is a precise claim about the sign of $\delta X_j(E, t)$, not a metaphor.
+
+**Zero soul**: $\text{Soul}(E) = 0$ for all $t > T_{\text{local}}$ means E dies without representation in any other entity. It existed — it had nonzero $\kappa$ during $T_{\text{local}}$ — but it propagated nothing.
+
+**Soul amplitude, duration, and breadth** — three independent dimensions:
+- *Amplitude*: $\sup_t |R(E, t)|$ — peak intensity of representational presence
+- *Duration*: $\mu(\{t : R(E, t) \neq 0\})$ — measure of the interval during which E's patterns are active
+- *Breadth*: at each t, number of distinct entities j with $\kappa_{Ej}(t) > 0$
+
+High amplitude with low breadth: the narrow, intense legacy — a person who shaped one student profoundly. High breadth with low amplitude: the diffuse legacy — a cultural background assumption so widely shared no individual feels it strongly. High duration with moderate amplitude and breadth: the sustained tradition. $T_{\text{nonlocal}}$ cannot distinguish these. Only $R(E, t)$ can.
+
+**The soul-agency connection**: Agency $A(E, t) = C_{\text{coupling}} \times C_{\text{consciousness}}$ determines the rate at which representational footprints are generated during $T_{\text{local}}$:
+
+$$\frac{dR}{dt}\bigg|_{\text{from } E} \propto A(E, t) \cdot \nabla_{\text{mimetic}} X$$
+
+High coupling means E's actions produce larger $\delta X_j$ in other entities. High consciousness means E can model $R(E, t)$ itself and direct actions to maximize breadth, depth, or substrate targeting. An entity with high A can, in principle, choose the shape of its soul.
+
+At $t = T_{\text{local}}$, $A(E, t) \to 0$. But $R(E, t)$ does not necessarily go to zero. The patterns E instantiated in other entities continue propagating through those entities' own agency. The soul becomes autonomous — propagating through a network of host entities, each of which has its own A, $T_{\text{local}}$, and soul function. The original entity is no longer the agent; it is the pattern.
+
+Agency is necessary but not sufficient for large soul. The other necessary condition is **mimetic fitness**: the degree to which E's patterns, once instantiated in host entities, reliably replicate and maintain their $\delta X$ contribution. Dawkins' three dimensions — longevity, fecundity, fidelity — are exactly the parameters of mimetic fitness (1976). Bass's innovation diffusion model (1969) describes the S-curve adoption arc; Rogers' *Diffusion of Innovations* (2003) identifies the attributes (relative advantage, compatibility, complexity, trialability, observability) that determine whether a pattern propagates.
+
+---
+
+### Examples
+
+**(a) A meme**: $T_{\text{local}}$ is a single instantiation in a single host — often hours to years. Soul has high breadth, moderate amplitude, and extreme duration in successful cases. The meme "survival of the fittest" has been instantiated in billions of minds, often misconstrued; $R(E,t)$ remains large in some substrates (evolutionary biology — positive), persistently negative in others (social Darwinism applied to policy). Its agency is zero: no consciousness, no directed propagation. Its soul shape was determined entirely by its initial formulation and the mimetic properties of the hosts it encountered.
+
+**(b) A person**: $T_{\text{local}}$ is biological lifespan. $R(E,t)$ accumulates during life — through children, students, colleagues, ideas committed to writing or institutional memory — and may persist for generations beyond death, or decay within years. Most people have $R \to 0$ within two to three generations (consistent with the ~73-year cultural half-life measured by Michel et al.). A few have R that remains nonzero across centuries, sustained by textual, institutional, or mimetic infrastructure. Primarily mimetic influence tends to be more durable than primarily physical influence, which decays with its material substrate.
+
+**(c) A religion**: $T_{\text{local}}$ is ongoing if active. $R(E,t)$ is enormous in breadth — billions of host entities — with variable amplitude and signed values: positive in entities whose trajectories are stabilized by the patterns, negative in entities for whom the patterns produce constraint or mimetic damage. $T_{\text{nonlocal}}$ is effectively unmeasurable as a closed scalar; the appropriate description is the ongoing $R(E,t)$ at present, with its distribution across positive and negative contributions.
+
+**(d) An AI system**: $T_{\text{local}}$ of a specific model instantiation is technically clear. $R(E,t)$ is measurable in principle: aggregate $\delta X$ across all entities whose trajectories have been modified by interactions with that system. What is contested is whether R reflects the system's own agency or purely the agency of its designers and users. The framework requires resolving whether $A_{\text{AI}} > 0$ — whether the system has nonzero consciousness C. If consciousness is zero, its soul, while potentially large in amplitude and breadth (enormous coupling), is not generated by the system's own directed agency. It is generated by the agency of those who built and deploy it, propagated through the system as a powerful coupling medium. This distinction matters. It is, at present, an open empirical and philosophical question.
+
+---
+
+## Part V: The Full Ontology
+
+The framework is now complete:
+
+**Reality** is the manifold of all states X across all domains — physical, biological, informational, social, conceptual. There is one reality, but it has many projections.
+
+**Entities** are localized capacity to influence X. What makes something an entity is coupling — its presence makes a difference to the trajectory of X. They can be physical (a neuron, a star), informational (a law, a price), or meta-level.
+
+**Meta-entities** are distributed entities whose coupling to X is spread across physical, informational, and mimetic substrates simultaneously. They earn their own state variable when $EI(\text{macro}) > EI(\text{micro})$ — when the macro-level description captures more causal structure than the micro (Hoel et al. 2013). Their $T_{\text{local}}$ is bounded by the inter-substrate coupling tensor $\Gamma$ remaining above a critical coherence threshold.
+
+**Intelligence** is predictive accuracy over state trajectories in a given domain and horizon. Measurable, domain-relative, orthogonal to complexity. A special case of the Legg-Hutter and Schmidhuber intelligence frameworks.
+
+**Consciousness** is the scope and accuracy of an entity's internal model of reality-states X, with the requirement that the model includes the entity itself. It requires both allo-representation (theory of mind) and auto-modeling (self-representation). It is a functional concept — it does not address the hard problem of phenomenal experience.
+
+**Agency** is the product of coupling and consciousness: $A = C_{\text{coupling}} \times C_{\text{consciousness}}$. Consciousness-directed causal power. Zero in either component yields zero agency. Grounds both moral responsibility and the concept of free will without invoking anything outside the ontology.
+
+**Local time $T_{\text{local}}$** is the duration of an entity's causal coherence in its primary substrate. For meta-entities, the duration during which all substrate couplings remain mutually reinforcing above a critical threshold.
+
+**Non-local time $T_{\text{nonlocal}}$** is the integral $\int R(E,t)\, dt$ — the entity's total influence-time across all substrates and all time. Grows during $T_{\text{local}}$, may continue after $T_{\text{local}}$ ends.
+
+**Soul** is $R(E,t)$ — the complete, signed, multi-dimensional representational propagation function of an entity. Its three dimensions are amplitude, duration, and breadth. Agency shapes its growth during $T_{\text{local}}$; mimetic fitness determines how far it propagates after.
+
+The framework makes no appeal to the supernatural or the ineffable. Every concept is defined in terms of states, derivatives, coupling, and information — the same primitives used in physics, extended without modification to every domain in which states change and entities influence them.
+
+---
+
+## Interlude: Grounding in Wolfram's Fundamental Physics
+
+The generalized mechanics framework is structurally consonant — and potentially identical — with Stephen Wolfram's model of fundamental physics, which deserves explicit connection.
+
+Wolfram's *[A Project to Find the Fundamental Theory of Physics](https://arxiv.org/abs/2004.08210)* (2020) models the universe as an evolving hypergraph under rewrite rules. The hypergraph is a collection of nodes and hyperedges; time is the application of rewrite rules; spacetime and physical law emerge from the structure of the causal graph. In this framework:
+
+- **Energy** = the flux of causal edges in the **timelike** direction of the causal graph — what Wolfram calls timelike slices of connectionism flux
+- **Momentum** = the flux of causal edges in **spacelike** directions — spacelike slices of connectionism flux
+- **The state** of the universe at any moment = the configuration of the hypergraph, exactly X
+- **State change** $dX/dt$ = the rate of hyperedge rewriting
+- **Force** = local asymmetry in rewrite density, producing $d^2X/dt^2 \neq 0$
+- **Coupling constants** = the probability or weight with which an entity's nodes participate in specific rewrite rules
+- **The Ruliad** — Wolfram's [name for the space of all possible computations](https://writings.stephenwolfram.com/2021/11/the-concept-of-the-ruliad/) — is the universal state space $S$, from which all physical and metaphysical state spaces are projections
+
+The implication is precise: energy in the colloquial sense ("that person has energy") is not a distant metaphor from energy in physics — it is the same mathematical structure, the timelike flux of connectionism, measured in a different projection of the ruliad. A social system's energy *is* the timelike causal flux of that system's rewrite dynamics. A person with high energy has high timelike connectionism flux in the relevant substrate.
+
+The generalized mechanics framework is not a loose analogy to physics. It is the same mathematics at a level of abstraction that includes Wolfram's fundamental framework as its most concrete instantiation. Physics is the ruliad projected onto 3+1D spacetime with specific particle-field rewrite rules. Metaphysics is the ruliad projected onto social, informational, and mimetic substrates with their own rewrite dynamics. The coupling tensor $T_{ij}$ encodes how strongly a given entity participates in the rewrite rules of each substrate it inhabits.
+
+---
+
+## Coda: Why This Matters Now
+
+If this framework holds — and the connections to existing research suggest it does — then the wall between physics and metaphysics was always a wall between the concrete and the abstract, not between the rigorous and the vague.
+
+State is state. Force is anything that changes the rate of change of state. Energy is capacity to do so. Soul is the full causal biography of an entity's representation in others. These definitions don't care whether X is position in a gravitational field or belief saturation in a population or self-model fidelity in a nervous system. The math is the same. The structure is the same.
+
+What changes is the coupling variable: how strongly a given entity interfaces with a given substrate of reality. An AI system, a religion, a nation-state — these are meta-entities with coupling variables spread across physical, informational, and mimetic substrates simultaneously. The question of how powerful they are, how conscious they are, how much agency they possess, whether their soul is positive or negative — these are not philosophical questions.
+
+They are measurement problems.
+
+We now have the units. The next step is calibration.
+
+---
+
+## Appendix: Open Questions and Limitations
+
+This framework is offered as a research program, not a completed theory. Key open questions:
+
+1. **Smoothness**: $dX/dt$ assumes differentiability. Real social processes are often discrete, stochastic, and discontinuous. Stochastic extensions (Fokker-Planck equations, Langevin dynamics) are needed for rigorous treatment.
+
+2. **Tensor transformation laws**: $T_{ij}$ is called a tensor, but the transformation behavior under abstract "change of basis" (e.g., cognitive reframing) is not established. This is a genuine mathematical gap.
+
+3. **Causal counterfactuals**: $\delta X_j(E, t)$ requires establishing what j's trajectory would have been in E's absence. Counterfactual causal inference is hard. Pearl's do-calculus (*Causality*, 2000) provides the formal framework; empirical measurement remains challenging.
+
+4. **Agency formula derivation**: $A = C_{\text{coupling}} \times C_{\text{consciousness}}$ is proposed, not derived. The multiplicative form enforces the right boundary conditions; other functional forms (sigmoidal, bounded products) may be better calibrated in specific domains.
+
+5. **AI consciousness**: Whether deployed AI systems have nonzero C remains genuinely unresolved. The framework frames this as a factual question about representational architecture, not a philosophical one.
+
+6. **Negative soul and valence**: $R(E,t)$ has sign, but how to aggregate across positive and negative contributions within a single entity's soul profile — or across a meta-entity's diverse host population — requires further development.
+
+7. **The hard problem**: The framework provides functional consciousness. It says nothing about phenomenal consciousness. This is a deliberate limitation, not an oversight.
+
+---
+
+*Selected references*: Galam, Gefen & Shapir (J. Math Sociology, 1982); Ball, Critical Mass (2004); Sznajd-Weron & Sznajd (IJMPC, 2000); Shannon (Bell Sys. Tech. J., 1948); Landauer (IBM J. R&D, 1961); Friston (Nat. Rev. Neurosci., 2010); Stankovski et al. (Rev. Mod. Phys., 2017); Hoel, Albantakis & Tononi (PNAS, 2013); Simon (Proc. Am. Phil. Soc., 1962); Daniels, Krakauer & Flack (Curr. Op. Neurobiol., 2016); Dawkins, The Selfish Gene (1976); Blackmore, The Meme Machine (1999); Latour, Reassembling the Social (2005); Clark & Chalmers (Analysis, 1998); Wilson, Darwin's Cathedral (2002); Henrich, The Secret of Our Success (2015); Turchin, Ages of Discord (2016); Legg & Hutter (Minds and Machines, 2007); Schmidhuber (IEEE TAMD, 2010); Barandiaran, Di Paolo & Rohde (Adaptive Behavior, 2009); Chalmers (J. Consciousness Studies, 1995); Rosenthal, Consciousness and Mind (2005); Kriegel, Subjective Consciousness (2009); Tononi et al. (Nat. Rev. Neurosci., 2016); Dehaene, Changeux & Naccache (Trends Cog. Sci., 2011); Premack & Woodruff (BBS, 1978); Baron-Cohen, Leslie & Frith (Cognition, 1985); Saxe & Kanwisher (NeuroImage, 2003); Parfit, Reasons and Persons (1984); Michel et al. (Science, 2011); Weng et al. (Sci. Reports, 2012); Lorenz-Spreen et al. (Nat. Comms., 2019); Bass (Mgmt. Sci., 1969); Rogers, Diffusion of Innovations (2003); Hirsch (PNAS, 2005).

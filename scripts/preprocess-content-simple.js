@@ -16,21 +16,70 @@ const remarkRehype = require('remark-rehype').default || require('remark-rehype'
 const rehypeRaw = require('rehype-raw').default || require('rehype-raw');
 const rehypeStringify = require('rehype-stringify').default || require('rehype-stringify');
 const remarkGfm = require('remark-gfm').default || require('remark-gfm');
+const remarkMath = require('remark-math').default || require('remark-math');
+const rehypeKatex = require('rehype-katex').default || require('rehype-katex');
 const rehypeSlug = require('rehype-slug').default || require('rehype-slug');
 
 const DOCS_DIR = path.join(process.cwd(), 'docs');
 const OUTPUT_FILE = path.join(process.cwd(), 'public', 'content-data.json');
 
+// Walk AST tree to find nodes of a given type
+function walkTree(node, type, callback) {
+  if (node.type === type) callback(node);
+  if (node.children) {
+    for (const child of node.children) {
+      walkTree(child, type, callback);
+    }
+  }
+}
+
+// Remark plugin to resolve relative .md links to absolute route paths
+function remarkResolveMdLinks(options) {
+  const { relativePath } = options;
+  // Get the directory of the current file relative to docs/
+  const currentDir = path.dirname(relativePath).replace(/\\/g, '/');
+
+  return (tree) => {
+    walkTree(tree, 'link', (node) => {
+      if (node.url && (node.url.endsWith('.md') || node.url.endsWith('.mdx')) &&
+          !node.url.startsWith('http') && !node.url.startsWith('//')) {
+        // Resolve the relative path against the current file's directory
+        const resolved = path.posix.join(currentDir, node.url)
+          .replace(/\.(md|mdx)$/i, '')
+          .replace(/\/index$/, '');
+        // Make it absolute for the browser
+        node.url = '/' + resolved;
+      }
+    });
+  };
+}
+
+// Remark plugin to process Mermaid code blocks into renderable divs
+function remarkProcessMermaid() {
+  return (tree) => {
+    walkTree(tree, 'code', (node) => {
+      if (node.lang === 'mermaid') {
+        node.type = 'html';
+        node.value = `<div data-mermaid="${encodeURIComponent(node.value)}"></div>`;
+      }
+    });
+  };
+}
+
 // Simple markdown to HTML converter
-async function markdownToHtml(markdown) {
+async function markdownToHtml(markdown, relativePath) {
   try {
     const result = await unified()
       .use(remarkParse)
       .use(remarkGfm)
+      .use(remarkMath)
+      .use(remarkProcessMermaid)
+      .use(remarkResolveMdLinks, { relativePath: relativePath || '' })
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
       // Skip rehypeSanitize - this is our own trusted content
       .use(rehypeSlug)
+      .use(rehypeKatex)
       .use(rehypeStringify)
       .process(markdown);
 
@@ -86,8 +135,8 @@ async function processMarkdownFile(filePath, relativePath) {
     // Generate excerpt
     const excerpt = frontmatter.description || frontmatter.excerpt || generateExcerpt(markdownContent);
 
-    // Process markdown to HTML
-    const html = await markdownToHtml(markdownContent);
+    // Process markdown to HTML (pass relativePath for link resolution)
+    const html = await markdownToHtml(markdownContent, relativePath);
 
     // Generate slug
     const slug = generateSlug(relativePath);

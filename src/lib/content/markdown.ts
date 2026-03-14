@@ -6,6 +6,8 @@ import rehypeRaw from 'rehype-raw';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
 import { logger } from '../logger';
 import path from 'path';
@@ -292,6 +294,7 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
     const processor = unified()
       .use(remarkParse)
       .use(remarkGfm)
+      .use(remarkMath)
       .use(remarkProcessMermaid) // Process Mermaid diagrams
       .use(remarkProcessHeadingIds) // Process custom heading IDs
       // Add remarkMdLinks to convert markdown links from .md to .html
@@ -305,20 +308,51 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
       .use(rehypeRaw)
       .use(rehypeSlug) // Add IDs to headings that don't have them
       .use(rehypeCleanIds) // Clean up IDs to remove user-content- prefixes
+      .use(rehypeKatex)
       .use(rehypeSanitize, {
         ...defaultSchema,
         tagNames: [
           ...(defaultSchema.tagNames || []),
           'script',
-          'iframe'
+          'iframe',
+          'math',
+          'semantics',
+          'mrow',
+          'mi',
+          'mo',
+          'mn',
+          'msup',
+          'msub',
+          'msubsup',
+          'mfrac',
+          'mover',
+          'munder',
+          'munderover',
+          'msqrt',
+          'mroot',
+          'mtable',
+          'mtr',
+          'mtd',
+          'mtext',
+          'annotation',
+          'annotation-xml',
         ],
         attributes: {
           ...defaultSchema.attributes,
+          math: ['xmlns', 'display'],
+          annotation: ['encoding'],
+          'annotation-xml': ['encoding'],
+          svg: ['xmlns', 'viewBox', 'width', 'height', 'style', 'aria-hidden', 'focusable'],
+          path: ['d', 'style'],
+          g: ['transform'],
+          use: ['href'],
+          rect: ['x', 'y', 'width', 'height', 'rx', 'ry'],
           div: [
             ...(defaultSchema.attributes?.div || []),
             'className',
             'data-type',
             'data-warning-type',
+            'data-mermaid',
             'id'
           ],
           blockquote: [
@@ -332,7 +366,9 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
           ],
           span: [
             ...(defaultSchema.attributes?.span || []),
-            ['className']
+            ['className'],
+            'style',
+            'aria-hidden',
           ],
           'h1,h2,h3,h4,h5,h6': [
             ...(defaultSchema.attributes?.['h1,h2,h3,h4,h5,h6'] || []),

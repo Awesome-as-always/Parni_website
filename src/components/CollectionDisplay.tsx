@@ -149,7 +149,7 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
 
       {/* Render Optional Index Post Content */}
       {hasIndexContent && (
-        <div className="prose-sm md:prose-base max-w-full mx-auto dark:prose-invert mt-6 p-4 md:p-6 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
+        <div className="prose-sm md:prose-base max-w-3xl mx-auto dark:prose-invert mt-6 p-4 md:p-6 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
           {/* Only show title if it's not an index page and title is not hidden */}
           {indexPost.metadata.title && !isIndex && !indexPost.metadata.hide?.includes('title') && (
             <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display">{indexPost.metadata.title}</h1>

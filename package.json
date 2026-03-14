@@ -12,7 +12,7 @@
     "twitter:qc": "node scripts/twitter-qc.js",
     "precommit": "node scripts/pre-commit-check.js",
     "precommit:auto": "node scripts/pre-commit-check.js --auto-commit",
-    "predev": "npm run lint",
+    "predev": "node scripts/migrate-images-to-public.js && node scripts/preprocess-content-simple.js && npm run lint",
     "dev": "next dev",
     "dev:with-mermaid": "turbo run render-mermaid dev --parallel",
     "preprocess:content": "node scripts/preprocess-content-simple.js",

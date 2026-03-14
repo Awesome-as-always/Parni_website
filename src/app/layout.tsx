@@ -1,5 +1,6 @@
 // src/app/layout.tsx
 import './globals.css';
+import 'katex/dist/katex.min.css';
 import { Inter } from 'next/font/google';
 import { Providers } from '@/app/providers';
 import { getCachedSections } from '@/lib/content';
