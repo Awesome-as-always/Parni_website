@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import * as ReactDOM from 'react-dom/client';
 import dynamic from 'next/dynamic';
 import Warning from './Warning';
+import Sidenote from './Sidenote';
 
 // Dynamically import MermaidDiagram with SSR disabled
 const MermaidDiagram = dynamic(() => import('./MermaidDiagram'), { 
@@ -20,6 +21,7 @@ export default function SafeHTML({ html, className = '' }: SafeHTMLProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mermaidRootsRef = useRef<Array<{ root: ReactDOM.Root; container: HTMLElement }>>([]);
   const warningRootsRef = useRef<Array<{ root: ReactDOM.Root; container: HTMLElement }>>([]);
+  const sidenoteRootsRef = useRef<Array<{ root: ReactDOM.Root; container: HTMLElement }>>([]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -40,8 +42,16 @@ export default function SafeHTML({ html, className = '' }: SafeHTMLProps) {
         console.warn('Error unmounting Warning root:', e);
       }
     });
+    sidenoteRootsRef.current.forEach(({ root }) => {
+      try {
+        root.unmount();
+      } catch (e) {
+        console.warn('Error unmounting Sidenote root:', e);
+      }
+    });
     mermaidRootsRef.current = [];
     warningRootsRef.current = [];
+    sidenoteRootsRef.current = [];
 
     // Set the HTML content
     container.innerHTML = html;
@@ -73,6 +83,27 @@ export default function SafeHTML({ html, className = '' }: SafeHTMLProps) {
       const root = ReactDOM.createRoot(warningContainer);
       root.render(<Warning type={type as any}><div dangerouslySetInnerHTML={{ __html: content }} /></Warning>);
       warningRootsRef.current.push({ root, container: warningContainer });
+    });
+
+    // Handle sidenotes
+    const sidenoteElements = container.querySelectorAll('div[data-sidenote="true"]');
+    let sidenoteNumber = 0;
+    sidenoteElements.forEach((element) => {
+      sidenoteNumber++;
+      const id = element.getAttribute('data-sidenote-id') || `sn-${sidenoteNumber}`;
+      const content = element.innerHTML;
+
+      const sidenoteContainer = document.createElement('div');
+      sidenoteContainer.className = 'sidenote-anchor';
+      element.replaceWith(sidenoteContainer);
+
+      const root = ReactDOM.createRoot(sidenoteContainer);
+      root.render(
+        <Sidenote id={id} number={sidenoteNumber}>
+          <span dangerouslySetInnerHTML={{ __html: content }} />
+        </Sidenote>
+      );
+      sidenoteRootsRef.current.push({ root, container: sidenoteContainer });
     });
 
     // Find all scripts
@@ -142,6 +173,13 @@ export default function SafeHTML({ html, className = '' }: SafeHTMLProps) {
           root.unmount();
         } catch (e) {
           console.warn('Error unmounting Warning root during cleanup:', e);
+        }
+      });
+      sidenoteRootsRef.current.forEach(({ root }) => {
+        try {
+          root.unmount();
+        } catch (e) {
+          console.warn('Error unmounting Sidenote root during cleanup:', e);
         }
       });
     };

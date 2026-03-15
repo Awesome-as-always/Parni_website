@@ -1,7 +1,7 @@
 ---
 title: "The Physics of Metaphysics — Part 1: The Generalized Mechanics"
 description: >-
-  Physics, understood abstractly, is not a model of metaphysics — it is its skeleton.
+  Physics, understood abstractly, is the skeleton of metaphysics.
   A complete framework deriving state, velocity, mass, momentum, force, energy, coupling constants, and fields in terms of a single abstract state variable X.
 date: 2026-03-11T00:00:00.000Z
 draft: false
@@ -33,20 +33,25 @@ tags:
   - Dynamical systems
 bullets:
   - Position, velocity, mass, momentum, force, energy, and fields are all instances of one abstract skeleton with state variable X
-  - Generalized mass M is the density of internal causal events maintaining an entity's structure — institutional inertia is literally high M
+  - Generalized mass M is the total causal density of an entity — institutional inertia maps to high M
   - The full force equation F = M·a + dM/dt·v captures both inertial resistance and structural-change interaction effects
-  - Energy is literally the capacity to change state X — colloquial usage is mathematically exact; E = Mc² generalizes to stored internal energy
+  - Energy is the capacity to change state X; E = Mc² generalizes to stored internal energy
   - Scalar coupling κ and the existential coupling tensor T_ij both describe how strongly any entity interfaces with any domain
   - Off-diagonal tensor terms capture stress cascades — economic disruption bleeding into psychological collapse
 shareBlurbs:
   twitter: >-
     "A person who has energy" isn't a vague metaphor. It's $W = F \cdot \Delta X$ with the variable left abstract.
     Metaphysics is physics at a higher level of generality. Part 1 of The Physics of Metaphysics series. #Physics #Philosophy
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
 ---
 
-The standard move when connecting physics to social or metaphysical ideas is analogy. *Society is like a physical system*. *Ideas behave like particles*. *Culture flows like a fluid*. This is not that.
+The standard move when connecting physics to social or metaphysical ideas is analogy. *Society is like a physical system*. *Ideas behave like particles*. *Culture flows like a fluid*.
 
-The claim here is that physical concepts, properly abstracted to their highest generality, describe metaphysical reality directly — not by resemblance but by identity of mathematical structure. Physics as it is taught is the special case. What follows is the general case.
+The claim here is that physical concepts, properly abstracted to their highest generality, describe metaphysical reality directly — by structural identity of the mathematics. Physics as it is taught is the special case. What follows is the general case.
 
 This abstraction has precedent. [Strogatz's *Nonlinear Dynamics and Chaos* (1994)](https://www.stevenstrogatz.com/books/nonlinear-dynamics-and-chaos-with-applications-to-physics-biology-chemistry-and-engineering) presents the phase space formalism as applicable to physics, biology, chemistry, and engineering simultaneously — large classes of systems from completely different domains described by the same mathematical skeleton. [Norbert Wiener's *Cybernetics* (1948)](https://mitpress.mit.edu/9780262730099/cybernetics/) elevated state, feedback, and control to a universal level covering machines, organisms, and societies. The [Scholarpedia article on state space](https://www.scholarpedia.org/article/State_space) states directly: "Large classes of engineering, biological, social, and economic systems may be represented by state-determined system models." The generalization in this series extends this tradition further — to the informational and mimetic substrates that constitute minds, cultures, and distributed entities, and to the coupling structure that connects entities to domains of reality.
 
@@ -58,7 +63,7 @@ What follows is a full framework, one concept at a time.
 
 **Physics**: Position is a vector specifying where an object is in geometric space — a measurable value assigned to a system at a moment in time.
 
-**Generalized**: Let X be any measurable or definable state of any entity or system — where an *entity* is any structure with nonzero entity-ness $\mathcal{E} = \mathcal{M} \cdot \kappa_s \cdot \kappa$ — a continuous measure of auto-causal density and external coupling (defined in Section 1b immediately below). Physical position is one instance of X — the assignment of a value to a system in a particular coordinate space. But X can equally be a person's level of trust in an institution, a market's current price level, a culture's ideological center of mass, or a neural network's complete weight configuration. The coordinate space is whatever dimensions are relevant to the system in question.
+**Generalized**: Let X be any measurable or definable state of any entity or system — where an *entity* is any region of locally high auto-causal density — a structure whose causal events sustain themselves (defined in Section 1b immediately below). Physical position is one instance of X — the assignment of a value to a system in a particular coordinate space. But X can equally be a person's level of trust in an institution, a market's current price level, a culture's ideological center of mass, or a neural network's complete weight configuration. The coordinate space is whatever dimensions are relevant to the system in question.
 
 Consider a few concrete cases:
 
@@ -74,51 +79,57 @@ In every case, the structure is identical: a system has a state X, that state li
 
 ![A curved manifold representing state space S, with a point X on its surface, a tangent plane T_X S, and a trajectory showing the entity's path through state space](/docs/musings/existence_physics_and_life/physics-for-metaphysics/images/state_space_manifold.svg)
 
-*Note on smoothness*: The calculus developed below assumes X(t) is differentiable — a strong assumption when applied to discrete social or informational processes. In practice, X should be understood as a coarse-grained average that becomes smooth in the large-system limit, analogous to how thermodynamic pressure and temperature emerge from discrete molecular collisions. Where noise is significant, stochastic extensions handle it explicitly: the [Fokker-Planck equation](https://en.wikipedia.org/wiki/Fokker%E2%80%93Planck_equation) describes the probability density over state space when X is subject to random forces; the [Langevin equation](https://en.wikipedia.org/wiki/Langevin_equation) tracks individual stochastic trajectories. The deterministic framework is the mean-field limit; the stochastic extensions are the full theory.
+> [!sidenote]
+> *Note on smoothness*: The calculus developed below assumes X(t) is differentiable — a strong assumption when applied to discrete social or informational processes. In practice, X should be understood as a coarse-grained average that becomes smooth in the large-system limit, analogous to how thermodynamic pressure and temperature emerge from discrete molecular collisions. Where noise is significant, stochastic extensions handle it explicitly: the [Fokker-Planck equation](https://en.wikipedia.org/wiki/Fokker%E2%80%93Planck_equation) describes the probability density over state space when X is subject to random forces; the [Langevin equation](https://en.wikipedia.org/wiki/Langevin_equation) tracks individual stochastic trajectories. The deterministic framework is the mean-field limit; the stochastic extensions are the full theory.
 
 ---
 
 ## 1b. Entities: What Has State
 
-The framework begins with $X$ — a state variable. But what *has* a state? The word "entity" has been used above without definition. It needs one, because the question "what counts as an entity?" determines everything that follows: what has a trajectory, what has mass, what couples to fields, and what can be a source of fields.
+The framework begins with $X$ — a state variable. But what *has* a state? The word "entity" needs a definition, because the question "what counts as an entity?" determines everything that follows: what has a trajectory, what has mass, what couples to fields, and what can be a source of fields.
 
-### Entity-ness as a continuous measure
+### Auto-causal density: one concept, not three
 
-Entity-hood is not binary — it is a **spectrum**. A proton is very entity-like. A hurricane is moderately entity-like. A cloud is weakly entity-like. A momentary turbulent eddy is barely entity-like. The question is not "is X an entity?" but "how entity-like is X?" — which is measurable.
+An **entity** is a region of locally high **auto-causal density** in state space — a structure whose causal events produce the conditions for their own continuation.
 
-What makes something entity-like? Two properties, both continuous:
+$$\rho_{\text{ac}}(x) = \text{density of causal events at } x \text{ that sustain the structure producing them}$$
 
-**Auto-causal density**: the density of internal causal events that are self-referential — that maintain the very structure producing them. This combines what will later be formalized as generalized mass $\mathcal{M}$ (Section 2b: how dense the internal causal structure is) and self-coupling $\kappa_s$ (how strongly those events sustain the configuration). A flame has high auto-causal density: the combustion reaction maintains the conditions for combustion. An organism has very high auto-causal density: metabolic processes maintain the cellular structures that perform metabolism. A cloud has *low* auto-causal density: thermodynamic processes loosely maintain its shape, but weakly — the internal events are not tightly self-referential.
+A flame's combustion maintains the heat that maintains combustion. An organism's metabolism maintains the cells that perform metabolism. An institution's processes maintain the institution that runs the processes. [Hofstadter (*I Am a Strange Loop*, 2007)](https://en.wikipedia.org/wiki/I_Am_a_Strange_Loop) called these self-referential causal structures "strange loops" — systems whose high-level patterns causally influence the low-level processes that produce them. Auto-causal density is a measure of how tightly that loop is closed.
 
-**External coupling** $\kappa$: the degree to which the structure interacts with other structures — exerts forces, generates fields, alters trajectories. A structure with zero external coupling is invisible: it cannot be observed, measured, or affected. Everything we can identify as a thing has nonzero $\kappa$.
+This is one concept, not several stitched together. Earlier formulations of this framework split entity-hood into "causal density," "self-coupling," and "external coupling" as if these were independent properties. They are not. "Internal" presupposes a boundary; the boundary is where auto-causal density drops off; so "internal" is defined by auto-causal density, not the other way around. "Self-coupling" is what auto-causal density *measures* — the strength of the self-referential loop. These are different names for the same thing seen from different angles: the density of causal events that produce themselves.
 
-The **entity-ness** of a structure is the product:
+External coupling — whether the structure interacts with the rest of the state space — is the one genuinely separate property. But it is nearly always nonzero for anything that exists: a cloud that blocks sunlight is externally coupled whether or not anyone is looking at it. Auto-causal density is a property of the structure itself, not of an observer.
 
-$$\mathcal{E} = \mathcal{M} \cdot \kappa_s \cdot \kappa$$
+### Entity-ness is continuous
 
-This is a continuous scalar. Everything with $\mathcal{E} > 0$ is an entity to some degree. The question "is X an entity?" is replaced by "what is the entity-ness of X?" — a quantitative measurement, not a binary classification.
+Entity-ness is a spectrum. The auto-causal density $\rho_{\text{ac}}$ varies continuously from zero (random noise, no self-referential structure) to very high (tightly organized, strongly self-maintaining):
 
-**Examples across the spectrum**:
-- **Proton**: $\mathcal{E}$ very high. Dense internal structure (quarks, gluon field), strong self-maintenance (stable for $> 10^{34}$ years), strong coupling to electromagnetic and strong fields.
-- **Organism**: $\mathcal{E}$ very high. Dense metabolic and neural structure, active self-maintenance via homeostasis, strong environmental coupling.
-- **Institution**: $\mathcal{E}$ high. Dense internal processes (meetings, policies, communications), self-maintenance via institutional procedures, strong coupling to economic and social fields.
-- **Hurricane**: $\mathcal{E}$ moderate. Moderate internal structure, self-maintaining via thermodynamic feedback (warm ocean → convection → pressure drop → more convection), strong but transient environmental coupling.
-- **Cloud**: $\mathcal{E}$ low. Diffuse internal structure, weak self-maintenance (shape loosely sustained by local thermodynamics), moderate coupling (blocks sunlight, produces rain).
-- **Fleeting thought**: $\mathcal{E}$ very low. Sparse neural activation, minimal self-maintenance, weak coupling to behavior.
-- **Random thermal fluctuation**: $\mathcal{E} \approx 0$. No self-referential causal structure, no persistence, no coupling. Not an entity.
+- **Proton**: very high $\rho_{\text{ac}}$. Quarks and gluons in a tight self-referential loop, stable for $> 10^{34}$ years.
+- **Organism**: very high $\rho_{\text{ac}}$. Metabolic, neural, and immune processes all maintaining the structures that perform them.
+- **Institution**: high $\rho_{\text{ac}}$. Meetings, policies, communications, all maintaining the institution that organizes them.
+- **Hurricane**: moderate $\rho_{\text{ac}}$. Thermodynamic feedback loop (warm ocean → convection → pressure drop → more convection), but transient.
+- **Cloud**: low $\rho_{\text{ac}}$. Local thermodynamics loosely sustains the shape, but the self-referential loop is weak.
+- **Fleeting thought**: very low $\rho_{\text{ac}}$. Brief neural activation, minimal self-sustaining structure.
+- **Random thermal fluctuation**: $\rho_{\text{ac}} \approx 0$. No self-referential structure. Not an entity.
 
-In [assembly theory's](https://doi.org/10.1038/s41586-023-06600-9) terms, entity-ness maps directly to Assembly = AI × copy number: structural complexity (assembly index) times persistence/abundance (copy number) times environmental coupling. High Assembly = high $\mathcal{E}$. The assembly criterion provides an experimentally measurable proxy for entity-ness — already accessible via mass spectrometry for molecular entities.
+The generalized mass $\mathcal{M}$ (Section 2b) is the integral of total causal density over the entity's region — analogous to how physical mass is the integral of energy density over a volume. Note that $\rho_{\text{causal}} \geq \rho_{\text{ac}}$: mass includes all causal events, not just the self-sustaining ones. A gas cloud has high mass (dense molecular interactions) but low entity-ness (those interactions don't sustain the cloud's shape):
+
+$$\mathcal{M} = \int_{\text{entity}} \rho_{\text{causal}}(x) \, d\mu(x)$$
+
+Self-coupling $\kappa_s$ (used later in Parts 4 and 5) becomes a derived quantity: the temporal autocorrelation of the auto-causal region — how persistently the loop sustains itself over time.
+
+In [assembly theory's](https://doi.org/10.1038/s41586-023-06600-9) terms, auto-causal density maps to Assembly = AI × copy number. Structural complexity (assembly index) measures how many steps built the self-referential structure; persistence (copy number) measures how well it sustains itself. The assembly criterion provides an experimentally measurable proxy — already accessible via mass spectrometry for molecular entities.
 
 ### Boundaries
 
-Even on a continuous spectrum, entities have **boundaries** — but these are gradients, not sharp edges. The boundary of an entity is the region in state space where auto-causal density drops from high (inside) to low (outside). Formally, for any threshold $\kappa_c$:
+Entities have boundaries, but these are gradients, not sharp edges. The boundary is the region where $\rho_{\text{ac}}$ drops from high (inside) to the background level (outside):
 
-$$\partial E = \{x \in S : \kappa_s(x) = \kappa_c\}$$
+$$\partial E = \{x \in S : \rho_{\text{ac}}(x) = \rho_{\text{threshold}}\}$$
 
-The boundary depends on the threshold chosen — just as the "boundary" of a cloud depends on what humidity threshold you use to define "cloud." This is not a weakness; it reflects the continuous nature of entity-ness. For highly entity-like structures (organisms, protons), the gradient is steep — the boundary is sharp. For weakly entity-like structures (clouds, cultural trends), the gradient is shallow — the boundary is fuzzy.
+The boundary depends on the threshold — just as the "boundary" of a cloud depends on what humidity level you use. For highly entity-like structures (organisms, protons), the gradient is steep and the boundary is sharp. For weakly entity-like structures (clouds, cultural trends), the gradient is shallow and the boundary is fuzzy.
 
 The boundary is:
-- **Dynamic**: it expands when the entity gains internal structure and contracts when it loses structure.
+- **Dynamic**: it expands when auto-causal density increases and contracts when it decreases.
 - **Substrate-specific**: a hermit has a narrow physical boundary but a broad informational one if their ideas are widely read.
 - **Asymmetric**: entity A may influence entity B without B influencing A.
 
@@ -128,9 +139,9 @@ The boundary is:
 
 ### From entities to meta-entities
 
-With entity-ness as a continuous measure, the mechanics can proceed. Every concept that follows — velocity, mass, momentum, force, energy, coupling, fields — is a property of entities or a relationship between them. The entity-ness $\mathcal{E}$ determines *how much* of each property the structure has: high-$\mathcal{E}$ entities have well-defined trajectories, substantial mass, and strong coupling; low-$\mathcal{E}$ entities have fuzzy trajectories, negligible mass, and weak coupling.
+With auto-causal density as the single primitive, the mechanics can proceed. Every concept that follows — velocity, mass, momentum, force, energy, coupling, fields — is a property of entities or a relationship between them. High-$\rho_{\text{ac}}$ regions are strongly entity-like; high-$\rho_{\text{causal}}$ regions have substantial mass. The two often coincide but need not.
 
-The question of when a *collection* of entities earns entity status in its own right — when the aggregate's $\mathcal{E}$ exceeds the sum of its parts' — is the meta-entity question, addressed in [Part 2](./physics_as_metaphysics_02_meta_entities.md).
+The question of when a *collection* of entities develops its own auto-causal density — when the aggregate sustains itself through its own internal loops rather than through the loops of its parts — is the meta-entity question, addressed in [Part 2](./physics_as_metaphysics_02_meta_entities.md).
 
 ---
 
@@ -138,11 +149,11 @@ The question of when a *collection* of entities earns entity status in its own r
 
 **Physics**: Velocity is the time derivative of position — the rate at which spatial coordinates change.
 
-**Generalized**: $v_X = \frac{dX}{dt}$ is the rate at which any state X changes. In physics it is velocity. In a person's life it is the rate of belief revision, skill acquisition, or emotional drift. In an economy it is the rate of price change — inflation is literally $dX/dt$ for price X, nothing more.
+**Generalized**: $v_X = \frac{dX}{dt}$ is the rate at which any state X changes. In physics it is velocity. In a person's life it is the rate of belief revision, skill acquisition, or emotional drift. In an economy it is the rate of price change — inflation is $dX/dt$ for price X.
 
 The sociophysics literature has modeled this directly and rigorously since [Galam, Gefen & Shapir (1982)](https://doi.org/10.1007/BF01012507), who applied statistical physics to social phenomena and showed that opinion dynamics exhibit the same phase transition behavior as magnetic spin systems. A society's mean ideological position has a $dX/dt$; tipping points occur when the second derivative changes sign; order-disorder transitions correspond to the breakdown of social consensus. [Ball's *Critical Mass* (2004)](https://www.press.uchicago.edu/ucp/books/book/chicago/C/bo3626966.html) surveys this work accessibly. [Sznajd-Weron & Sznajd (*Int. J. Mod. Phys. C*, 2000)](https://doi.org/10.1142/S0129183100000936) formalized a specific social force model — the Sznajd model — in which local conformity pressure produces global phase transitions in opinion space.
 
-These are not analogies. They are the same derivative, evaluated on different state spaces.
+These are the same derivative, evaluated on different state spaces.
 
 **Metaphysical examples**:
 - A person in crisis has high $|dX/dt|$ — their psychological state is changing rapidly. Multiple dimensions of X are shifting simultaneously.
@@ -160,38 +171,47 @@ $$v_X = \frac{dX}{dt}$$
 
 **Physics**: Mass has three faces that turn out to be the same thing. Inertial mass is resistance to acceleration: $F = ma$. Gravitational mass is coupling strength to the gravitational field. And Einstein's $E = mc^2$ reveals that mass *is* stored energy — energy locked into the internal structure of a persistent configuration.
 
-In [Wolfram's hypergraph framework](https://arxiv.org/abs/2004.08210), this unification becomes structural. A particle is a persistent localized structure in the hypergraph. Energy is the timelike flux of causal edges — the density of causal connections flowing forward in time. A particle's mass is the **rest-frame causal event density of its internal structure**: the rate and density of causal events occurring within the persistent configuration that constitutes the particle. A proton is more massive than an electron because its internal structure (three quarks, gluon field) is causally denser — more internal causal events per unit time maintain and perpetuate it.
+In [Wolfram's hypergraph framework](https://arxiv.org/abs/2004.08210), this unification becomes structural. A particle is a persistent localized structure in the hypergraph. Energy is the timelike flux of causal edges — the density of causal connections flowing forward in time. A particle's mass is the **rest-frame causal event density of its internal structure**: the rate and density of causal events occurring within the persistent configuration that constitutes the particle. A proton is more massive than an electron because its internal structure (three quarks, gluon field) is causally denser — more causal events per unit time maintain and perpetuate it.
 
-**Generalized**: Let $\mathcal{M}$ be the **generalized mass** of any entity in any state space: the density of internal causal structure that must be rearranged for the entity's state $X$ to change.
+**Generalized**: Section 1b defined an entity as a region of high auto-causal density $\rho_{\text{ac}}$. The **generalized mass** $\mathcal{M}$ is the integral of total causal density — all causal events within the entity's region, self-sustaining or not:
 
-$$\mathcal{M}(E,t) = \int_{\text{internal}} \rho_{\text{causal}}(E, x, t) \, d\mu(x)$$
+$$\mathcal{M}(E,t) = \int_{\text{entity}} \rho_{\text{causal}}(E, x, t) \, d\mu(x)$$
 
-where $\rho_{\text{causal}}$ is the density of causal events within the entity's internal structure — the rate at which internal connections are actively maintaining the entity's current configuration. This parallels how physical mass is the integral of energy density over a spatial volume.
+This parallels how physical mass is the integral of energy density over a spatial volume. Higher $\rho_{\text{causal}}$ means more causal activity, which means more resistance to state change — more force needed to alter the trajectory.
 
-Generalized mass determines the relationship between velocity and momentum:
+Generalized mass determines the relationship between velocity and momentum. The proper form is a sum over the entity's internal structure:
 
-$$p = \mathcal{M} \cdot \dot{X}$$
+$$p = \int_{\text{entity}} \rho_{\text{causal}}(x) \cdot \dot{x} \, d\mu(x)$$
 
-This is the missing link in the mechanical skeleton. Velocity ($\dot{X}$) says how fast the state is changing. Momentum ($p$) says how hard it is to stop that change. Mass ($\mathcal{M}$) is what connects them: the internal causal density that converts motion through state space into resistance to deflection.
+where $\dot{x}$ is the local velocity at each point within the entity's region. The coarse-grained approximation treats the entity as a single point with a bulk velocity $\dot{X}$:
+
+$$p \approx \mathcal{M} \cdot \dot{X}, \quad \text{where} \quad \dot{X} = \frac{\int \rho_{\text{causal}}(x) \cdot \dot{x} \, d\mu(x)}{\mathcal{M}}$$
+
+$\dot{X}$ is the $\rho_{\text{causal}}$-weighted average of internal velocities — the center-of-mass velocity in state space. This is the same coarse-graining that gives a fluid element its bulk velocity: the momentum of the element is really the integral of $\rho \mathbf{v}$ over the volume, but at the macro level we write $p = M v_{\text{bulk}}$.
+
+The internal velocities that average out — the spread of sub-entity velocities around $\dot{X}$ — do not disappear. They become **temperature** (Section 7a): $\mathcal{T} \propto \text{Var}_{\rho_{\text{causal}}}(\dot{x})$, the variance of internal velocities weighted by causal density. A "hot" entity has sub-components moving in diverse directions; a "cold" entity has sub-components moving in lockstep.
+
+This structure is hierarchical. An organism's momentum is the $\rho_{\text{causal}}$-weighted average of its organs' momenta. An organ's momentum is the average of its cells'. A cell's is the average of its molecules'. At each level, $p \approx \mathcal{M} \cdot \dot{X}$ holds as an approximation, with the internal velocity spread becoming the temperature at that level.
 
 **Metaphysical examples**:
 - A **deeply held belief** has high $\mathcal{M}$ because it is causally dense — connected to identity, memories, emotional associations, behavioral habits, and social commitments. Changing the belief requires rearranging all of those internal connections simultaneously. A surface preference has low $\mathcal{M}$ — few internal connections maintain it, so small forces shift it easily.
-- An **institution** has high $\mathcal{M}$ proportional to its internal operational density: personnel structures, policy frameworks, contractual obligations, communication networks, cultural norms. "Institutional inertia" is literally high $\mathcal{M}$ — the institution resists state change because its internal causal events are dense and tightly coupled.
-- A **new startup** has low $\mathcal{M}$ — few internal structures, light processes, minimal institutional memory. It can pivot quickly (low resistance to $d^2X/dt^2$). As it grows, internal causal density increases: more employees, more procedures, more dependencies. $\mathcal{M}$ grows. The organization becomes harder to redirect. This is the same mathematical structure as physical mass — internal causal density determining resistance to state change — applied to a different projection of the state space.
+- An **institution** has high $\mathcal{M}$ proportional to its internal operational density: personnel structures, policy frameworks, contractual obligations, communication networks, cultural norms. "Institutional inertia" maps to high $\mathcal{M}$ — the institution resists state change because its auto-causal events are dense and tightly coupled.
+- A **new startup** has low $\mathcal{M}$ — few internal structures, light processes, minimal institutional memory. It can pivot quickly (low resistance to $d^2X/dt^2$). As it grows, causal density increases: more employees, more procedures, more dependencies. $\mathcal{M}$ grows. The organization becomes harder to redirect. This is the same mathematical structure as physical mass — causal density determining resistance to state change — applied to a different projection of the state space.
 
 **Connection to self-coupling**: Part 4 will introduce $\kappa_s(E,t)$ — the self-coupling that determines whether an entity maintains coherence at all. Mass and self-coupling are related but distinct: $\kappa_s > 0$ means the entity exists (its internal causal connections sustain its configuration against dissolution). $\mathcal{M}$ measures *how dense* those connections are — how much force is needed to change the entity's state while it persists. A dying language has $\kappa_s$ approaching zero (it is losing coherence) even if the remaining speakers still carry dense internal structure ($\mathcal{M}$ still nonzero in the surviving nodes). An entity can have high mass and still die — the connections were dense but not self-sustaining.
 
-**$E = \mathcal{M}c_{\mathcal{D}}^2$ — stored energy in internal structure**: In physics, $E = mc^2$ says the energy stored in a body's internal structure equals its mass times the square of the maximum causal propagation speed. Generalized: the energy locked into maintaining an entity's persistent configuration is proportional to $\mathcal{M}$ times $c_{\mathcal{D}}^2$, where $c_{\mathcal{D}}$ is the maximum speed at which causal influence propagates in domain $\mathcal{D}$. Every domain has a finite propagation speed: information travels at finite speed through social networks, causal influence propagates at finite speed through institutional hierarchies, ideas spread at finite speed through epistemic communities. When an entity's internal structure is disrupted — a belief system shatters, an institution collapses — the energy that was maintaining that structure is released as capacity for state change. This is the same mathematical relationship as $E = mc^2$ — internal causal density times maximum propagation speed squared — applied at a higher level of abstraction. Whether the structural isomorphism reflects a deeper identity (as the Wolfram conjecture suggests) or a powerful formal analogy is an open question addressed in the Coda below.
+**$E = \mathcal{M}c_{\mathcal{D}}^2$ — stored energy in internal structure**: In physics, $E = mc^2$ says the energy stored in a body's internal structure equals its mass times the square of the maximum causal propagation speed. Generalized: the energy locked into maintaining an entity's persistent configuration is proportional to $\mathcal{M}$ times $c_{\mathcal{D}}^2$, where $c_{\mathcal{D}}$ is the maximum speed at which causal influence propagates in domain $\mathcal{D}$. Every domain has a finite propagation speed: information travels at finite speed through social networks, causal influence propagates at finite speed through institutional hierarchies, ideas spread at finite speed through epistemic communities. When an entity's internal structure is disrupted — a belief system shatters, an institution collapses — the energy that was maintaining that structure is released as capacity for state change. This is the same mathematical relationship as $E = mc^2$ — causal density times maximum propagation speed squared — applied at a higher level of abstraction. Whether the structural isomorphism reflects a deeper identity (as the Wolfram conjecture suggests) or a powerful formal analogy is an open question addressed in the Coda below.
 
-**Form**: $p = \mathcal{M} \cdot \dot{X}$, where $\mathcal{M}$ is the entity's internal causal event density — its generalized mass.
+**Form**: $p = \mathcal{M} \cdot \dot{X}$, where $\mathcal{M}$ is the entity's causal event density — its generalized mass.
 
-*Note on matter*: In this framework, **matter** is any persistent configuration with nonzero $\mathcal{M}$ — any structure whose internal causal events maintain it against dissolution. Physical matter is the special case: persistent localized structures in the physical hypergraph. But a belief system actively maintained by cognitive reinforcement loops is matter in the cognitive domain. An institution sustained by ongoing internal processes is matter in the organizational domain. The word "matter" becomes coextensive with "entity that has internal causal structure."
+> [!sidenote]
+> *Note on matter*: In this framework, **matter** is any persistent configuration with nonzero $\mathcal{M}$ — any structure whose causal events maintain it against dissolution. Physical matter is the special case: persistent localized structures in the physical hypergraph. But a belief system actively maintained by cognitive reinforcement loops is matter in the cognitive domain. An institution sustained by ongoing internal processes is matter in the organizational domain. The word "matter" becomes coextensive with "entity that has internal causal structure."
 
 ### Assembly theory and the measurability of $\mathcal{M}$
 
 [Assembly theory (Cronin, Walker et al., 2023)](https://arxiv.org/abs/2206.02279) provides an independent route to the same concept from chemistry and origins-of-life research. The **assembly index** (AI) of an object is the minimum number of joining operations required to construct it from basic building blocks. The **copy number** counts how many instances exist. Their product — **Assembly** = AI × copy number — quantifies the amount of causation required to produce complex objects in abundance. [Cronin et al. (*Nature*, 2023)](https://doi.org/10.1038/s41586-023-06600-9) showed that the assembly index is experimentally measurable via mass spectrometry and infrared spectroscopy, and that biological samples consistently produce higher assembly indices than abiotic ones.
 
-The connection to generalized mass is direct. The assembly index is a **static, constructive** measure: how many steps to build the structure. Generalized mass $\mathcal{M}$ is a **dynamic, maintenance** measure: how many internal causal events sustain it. For persistent structures, the two should be correlated — a structure requiring many construction steps typically requires proportionally many internal causal events per maintenance cycle. The assembly index therefore provides an experimentally measurable lower bound on $\mathcal{M}$:
+The connection to generalized mass is direct. The assembly index is a **static, constructive** measure: how many steps to build the structure. Generalized mass $\mathcal{M}$ is a **dynamic, maintenance** measure: how many causal events sustain it. For persistent structures, the two should be correlated — a structure requiring many construction steps typically requires proportionally many causal events per maintenance cycle. The assembly index therefore provides an experimentally measurable lower bound on $\mathcal{M}$:
 
 $$\mathcal{M} \geq f(\text{AI})$$
 
@@ -203,7 +223,8 @@ Assembly theory also introduces a hierarchy of state spaces that maps onto the f
 
 ![Assembly space funnel: all possible configurations narrow through physical law constraints and action principle selection to the actually observed state](/docs/musings/existence_physics_and_life/physics-for-metaphysics/images/assembly_funnel.svg)
 
-*Note on status*: Assembly theory's claims have been [criticized as equivalent to Lempel-Ziv compression](https://arxiv.org/abs/2403.06629) — a weak form of Kolmogorov complexity. [Jaeger (2024)](https://doi.org/10.1007/s00239-024-10163-2) concluded that the theory has merit as a complexity-detection tool but does not explain biological evolution as originally claimed. The framework here uses assembly theory's measurable quantities (assembly index, copy number) as operationalizations of its own concepts ($\mathcal{M}$, $\rho$), not as a replacement for the full mechanical skeleton. The value of the connection is empirical grounding: assembly index is already lab-measurable, and if it correlates with $\mathcal{M}$ as predicted, the generalized mass concept gains experimental traction.
+> [!sidenote]
+> *Note on status*: Assembly theory's claims have been [criticized as equivalent to Lempel-Ziv compression](https://arxiv.org/abs/2403.06629) — a weak form of Kolmogorov complexity. [Jaeger (2024)](https://doi.org/10.1007/s00239-024-10163-2) concluded that the theory has merit as a complexity-detection tool but does not explain biological evolution as originally claimed. The framework here uses assembly theory's measurable quantities (assembly index, copy number) as operationalizations of its own concepts ($\mathcal{M}$, $\rho$), not as a replacement for the full mechanical skeleton. The value of the connection is empirical grounding: assembly index is already lab-measurable, and if it correlates with $\mathcal{M}$ as predicted, the generalized mass concept gains experimental traction.
 
 ---
 
@@ -236,7 +257,7 @@ $$F = \frac{d(\mathcal{M}\dot{X})}{dt} = \mathcal{M}\ddot{X} + \dot{\mathcal{M}}
 
 The first term, $\mathcal{M}\ddot{X}$, is the familiar $F = ma$ — force equals mass times acceleration, the resistance of existing internal structure to changes in trajectory.
 
-The second term, $\dot{\mathcal{M}}\dot{X}$, is the variable-mass contribution — well known in physics from [Tsiolkovsky's rocket equation](https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation), where a rocket accelerates by expelling mass ($\dot{m} < 0$), and from any system where mass is gained or lost during motion. In the generalized case this term is not an edge case but the norm: entities routinely gain and lose internal causal structure while moving through state space. Losing internal structure while in motion ($\dot{\mathcal{M}} < 0$, $\dot{X} \neq 0$) is rocket-like — the entity accelerates even without additional external force. Gaining internal structure while in motion ($\dot{\mathcal{M}} > 0$, $\dot{X} \neq 0$) is the opposite — the entity decelerates as it accumulates causal density, like a snowball gathering mass on a slope.
+The second term, $\dot{\mathcal{M}}\dot{X}$, is the variable-mass contribution — well known in physics from [Tsiolkovsky's rocket equation](https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation), where a rocket accelerates by expelling mass ($\dot{m} < 0$), and from any system where mass is gained or lost during motion. In the generalized case this term is the norm: entities routinely gain and lose internal causal structure while moving through state space. Losing internal structure while in motion ($\dot{\mathcal{M}} < 0$, $\dot{X} \neq 0$) is rocket-like — the entity accelerates even without additional external force. Gaining internal structure while in motion ($\dot{\mathcal{M}} > 0$, $\dot{X} \neq 0$) is the opposite — the entity decelerates as it accumulates causal density, like a snowball gathering mass on a slope.
 
 ![Three trajectories diverging from the same initial state under the same force: constant mass (steady), gaining mass (decelerating), and losing mass (accelerating/unraveling)](/docs/musings/existence_physics_and_life/physics-for-metaphysics/images/variable_mass_trajectories.svg)
 
@@ -253,13 +274,13 @@ In the constant-mass limit ($\dot{\mathcal{M}} = 0$), the equation reduces to th
 
 **Physics**: Work (energy transfer) is $W = F \cdot \Delta X$ — force applied over a displacement in state. Energy is the capacity to do work: the capacity to produce change in X.
 
-**Generalized**: Energy is not a mysterious substance. It is the scalar measure of an entity's capacity to change the state of a system. When we say a person "has energy," we mean exactly this: they can apply force over a range of state change. The statement is not loose or figurative — it is $W = F \cdot \Delta X$ with X left abstract.
+**Generalized**: Energy is the scalar measure of an entity's capacity to change the state of a system. When we say a person "has energy," we mean exactly this: they can apply force over a range of state change. The statement is $W = F \cdot \Delta X$ with X left abstract.
 
 This mapping has independent rigorous support at multiple levels:
 
 **Friston's free energy principle** ([2006](https://doi.org/10.1007/s00422-006-0090-x), [2010](https://doi.org/10.1038/nrn2787)) formalizes this for biological systems: organisms minimize variational free energy, an information-theoretic bound on surprise, and in doing so maintain their organized states against entropic dissolution. The "free energy" in Friston's framework is a functional — an upper bound on the sensory surprise an organism would experience given its internal model of the world. Minimizing it is equivalent to maximizing the evidence for the organism's model of itself and its environment. The connection to physical energy is not metaphorical: the variational free energy is derived from the same thermodynamic free energy Helmholtz formalized in 1882. The generalized framework's "capacity to change X" is Friston's "free energy capacity" in the limit where X is the full state of the system.
 
-**Landauer's principle** ([1961](https://doi.org/10.1147/rd.53.0183)) made the connection between information and physical energy exact: erasing one bit of information necessarily dissipates at least $k_B T \ln 2$ of heat into the environment. Information is physical. The capacity to process information — to revise beliefs, to update state variables, to reorganize a system's configuration — has a thermodynamic cost. This is not a metaphor; it is a measurement result that has been experimentally confirmed.
+**Landauer's principle** ([1961](https://doi.org/10.1147/rd.53.0183)) made the connection between information and physical energy exact: erasing one bit of information necessarily dissipates at least $k_B T \ln 2$ of heat into the environment. Information is physical. The capacity to process information — to revise beliefs, to update state variables, to reorganize a system's configuration — has a thermodynamic cost. This is a measurement result, experimentally confirmed.
 
 **Shannon entropy**
 
@@ -302,7 +323,7 @@ $$\sigma_E \cdot \sigma_t \geq C'$$
 
 *Note*: The energy-time relation has a different status from the position-momentum relation. In non-relativistic quantum mechanics, time is a parameter, not an observable — there is no time operator $\hat{t}$ analogous to the position operator $\hat{x}$. The energy-time bound is derived from the Mandelstam-Tamm relation (the rate of change of expectation values) rather than from a canonical commutator. The two relations are not on identical formal footing, though both impose irreducible uncertainty bounds. In relativistic quantum field theory, time and energy are treated more symmetrically as components of a 4-vector, which restores a closer parallel.
 
-where $C'$ is a constant determined by the system's structure. You cannot simultaneously specify exactly how much capacity for state change a system has and exactly when that capacity will be deployed. This is not a measurement limitation — it is structural, following from the Hamiltonian formalism that produces the position-momentum uncertainty (though, as noted above, the formal derivations differ).
+where $C'$ is a constant determined by the system's structure. You cannot simultaneously specify exactly how much capacity for state change a system has and exactly when that capacity will be deployed. This is structural, following from the Hamiltonian formalism that produces the position-momentum uncertainty (though, as noted above, the formal derivations differ).
 
 In the Wolfram hypergraph framework, energy is the timelike flux of causal edges and time is the parameter of causal graph evolution. Their conjugacy is built into the structure: specifying the exact rate of causal edge flow (energy) at an instant requires sampling the graph at that instant, which blurs the temporal resolution.
 
@@ -333,9 +354,9 @@ $$\frac{dp}{dt} = F \quad \Longrightarrow \quad \mathcal{M}\ddot{X} + \dot{\math
 
 The full force equation from Section 3 — including the $\dot{\mathcal{M}}\dot{X}$ cross-term — is **derived**, not assumed. It follows from a single optimization principle: entities follow trajectories through state space that make the action stationary. This is the same derivation that produces Newton's laws in physics, Maxwell's equations in electromagnetism, and Einstein's field equations in general relativity. The mathematics is identical; only the state space differs.
 
-**Why this matters**: The principle of stationary action is not just an elegant reformulation. It is *more general* than $F = dp/dt$ in three ways:
+**Why this matters**: The principle of stationary action is more general than $F = dp/dt$ in three ways:
 
-1. **It defines conjugate momentum.** The momentum $p = \partial L / \partial \dot{X}$ is not postulated — it falls out of the Lagrangian. If the Lagrangian has additional terms (dissipation, non-conservative forces, coupling between domains), the conjugate momentum automatically adjusts.
+1. **It defines conjugate momentum.** The momentum $p = \partial L / \partial \dot{X}$ falls out of the Lagrangian. If the Lagrangian has additional terms (dissipation, non-conservative forces, coupling between domains), the conjugate momentum automatically adjusts.
 
 2. **It produces conservation laws via [Noether's theorem (1918)](https://doi.org/10.1080/00411457108231446).** Every continuous symmetry of the Lagrangian corresponds to a conserved quantity. If $L$ does not depend explicitly on time ($\partial L / \partial t = 0$), energy is conserved. If $L$ does not depend on position in some dimension ($\partial L / \partial X^i = 0$), momentum in that dimension is conserved. The conservation laws are not separate postulates — they are consequences of the system's symmetries.
 
@@ -426,8 +447,8 @@ The notation $T^i{}_j$ is then the **coordinate representation** of this tensor 
 
 This resolves several apparent difficulties:
 
-- **Domain boundaries are coordinate artifacts.** The worry that "economic" and "psychological" are not cleanly separable is not a problem for the tensor — it is a statement about the coordinate chart. A phenomenon that is simultaneously economic and psychological is a vector in $T_X S$ that has nonzero components in both directions *in that particular chart*. In a different chart (a neuroscientist's coordinates, say), the same vector might have components along entirely different axes. The off-diagonal elements of $T^i{}_j$ — the stress cascades from economic to psychological — are coordinate-dependent features of a coordinate-independent object.
-- **Cognitive reframing is a coordinate transformation.** When therapy reframes anger as fear, or recasts failure as learning, it changes the coordinate chart on the psychological subspace of $S$. The coupling tensor $T$ does not change — the entity's structural response to forces is the same — but its representation $T^i{}_j$ changes because the axes have rotated. This is exactly how coordinate transformations work in physics: the physics is invariant; the description depends on the chart.
+- **Domain boundaries are coordinate artifacts.** The worry that "economic" and "psychological" are not cleanly separable is a statement about the coordinate chart, not the tensor. A phenomenon that is simultaneously economic and psychological is a vector in $T_X S$ that has nonzero components in both directions *in that particular chart*. In a different chart (a neuroscientist's coordinates, say), the same vector might have components along entirely different axes. The off-diagonal elements of $T^i{}_j$ — the stress cascades from economic to psychological — are coordinate-dependent features of a coordinate-independent object.
+- **Cognitive reframing is a coordinate transformation.** When therapy reframes anger as fear, or recasts failure as learning, it changes the coordinate chart on the psychological subspace of $S$. The coupling tensor $T$ does not change — the entity's structural response to forces is the same — but its representation $T^i{}_j$ changes because the axes have rotated. This is how coordinate transformations work in physics: the physics is invariant; the description depends on the chart.
 - **The "correct" domain decomposition is a convenience, not a fact.** There is no privileged decomposition of $S$ into economic, psychological, physical, etc. — just as there is no privileged decomposition of spacetime into x, y, z, t. Some charts are more convenient than others for particular problems. The coupling tensor's eigenstructure (its principal axes and eigenvalues) is chart-independent and may reveal a natural decomposition — domains that are genuinely decoupled from each other — but this is a discovery about $T$'s structure, not an assumption built into the formalism.
 
 The genuine open question is not "is $T^i{}_j$ a tensor?" — it is, given the manifold assumption that the Lagrangian formulation already requires — but **what is the geometry of $S$?** What is its dimensionality? Its topology? Its curvature? These are empirical questions about the structure of the state spaces entities inhabit, and they determine the structure of the tensors defined on them. (See Part 5, Open Question 2.)
@@ -455,7 +476,7 @@ $$V(X) = \int \phi(X, X') \, \rho(X') \, dX'$$
 
 where $\phi(X, X')$ is the pairwise interaction kernel — how strongly an entity at state $X'$ influences position $X$ — and $\rho(X')$ is the density of entities at position $X'$ in state space. This is the **mean-field construction**: the field experienced by any one entity is the aggregate of all other entities' contributions, weighted by the interaction kernel and the density of sources.
 
-A cultural norm field is generated by the behavioral states of a population: each person's behavior contributes to the norm pressure felt by every other person. The interaction kernel $\phi$ encodes how influence decays with social distance — a close peer contributes more to the local field than a distant stranger. The field is real because its effects are measurable and its sources are identifiable. It is not a metaphor for social influence; it IS social influence, expressed in the mathematical language of field theory.
+A cultural norm field is generated by the behavioral states of a population: each person's behavior contributes to the norm pressure felt by every other person. The interaction kernel $\phi$ encodes how influence decays with social distance — a close peer contributes more to the local field than a distant stranger. The field is real because its effects are measurable and its sources are identifiable. It IS social influence, expressed in the mathematical language of field theory.
 
 An economic incentive field is generated by the aggregate of all agents' supply, demand, and pricing behavior. The field at a given point in behavioral space (a particular product, price, and market position) is the gradient of payoff created by all other agents' actions. The interaction kernel is the market mechanism itself.
 
@@ -514,7 +535,7 @@ $$S_{\text{ent}} = -\int \rho(X) \ln \rho(X) \, dX$$
 
 **Free energy** $\mathcal{F} = E_{\text{total}} - \mathcal{T} \cdot S_{\text{ent}}$: the capacity for *directed* state change — total energy minus energy locked in thermal fluctuations. This is the available energy that can do work on external systems. An organization's "usable energy" is its free energy: total capacity for change minus the portion absorbed by internal noise, disagreement, and undirected activity. [Friston's free energy principle](https://doi.org/10.1038/nrn2787) is the biological instantiation: organisms minimize variational free energy, maintaining themselves at the minimum of a free energy landscape.
 
-**Phase transitions**: At critical parameter values, the macro-state changes qualitatively. Consensus → polarization. Stable market → crash. Peace → revolution. Liquid → gas. The sociophysics literature has documented these rigorously: [Galam, Gefen & Shapir (1982)](https://doi.org/10.1007/BF01012507) showed that opinion dynamics exhibit the same phase transition behavior as magnetic spin systems, with critical exponents, order parameters, and universality classes. [Castellano, Fortunato & Loreto (*Reviews of Modern Physics*, 2009)](https://doi.org/10.1103/RevModPhys.81.591) survey the field comprehensively. Phase transitions in social state spaces are not metaphors for physical phase transitions — they are the same mathematical phenomenon (spontaneous symmetry breaking in a many-body system) occurring in a different state space.
+**Phase transitions**: At critical parameter values, the macro-state changes qualitatively. Consensus → polarization. Stable market → crash. Peace → revolution. Liquid → gas. The sociophysics literature has documented these rigorously: [Galam, Gefen & Shapir (1982)](https://doi.org/10.1007/BF01012507) showed that opinion dynamics exhibit the same phase transition behavior as magnetic spin systems, with critical exponents, order parameters, and universality classes. [Castellano, Fortunato & Loreto (*Reviews of Modern Physics*, 2009)](https://doi.org/10.1103/RevModPhys.81.591) survey the field fully. Phase transitions in social state spaces are the same mathematical phenomenon (spontaneous symmetry breaking in a many-body system) occurring in a different state space.
 
 ![Phase transition: order parameter (consensus) vs temperature (volatility), with early-warning signals diverging near the critical point](/docs/musings/existence_physics_and_life/physics-for-metaphysics/images/phase_transition.svg)
 
@@ -550,7 +571,8 @@ The transition from laminar to turbulent flow at a critical Reynolds number is a
 
 ![Laminar vs turbulent flow through state space: orderly parallel streamlines at low Reynolds number vs chaotic crossing trajectories at high Reynolds number](/docs/musings/existence_physics_and_life/physics-for-metaphysics/images/laminar_vs_turbulent.svg)
 
-*Note on the status of these equations*: The Navier-Stokes equation is derived in physics from the Boltzmann transport equation via the Chapman-Enskog expansion — a coarse-graining procedure that averages over microscopic dynamics to produce macroscopic fluid equations. The same derivation applies in principle to any system whose micro-dynamics satisfy the generalized mechanics of Sections 1-6: if many entities interact through pairwise interactions in a state space, and the dynamics are locally near equilibrium, the macro-level description will satisfy equations of the Navier-Stokes form. Whether this derivation goes through in specific social or cognitive domains depends on whether the local equilibrium assumption holds — which is an empirical question, not a mathematical one.
+> [!sidenote]
+> *Note on the status of these equations*: The Navier-Stokes equation is derived in physics from the Boltzmann transport equation via the Chapman-Enskog expansion — a coarse-graining procedure that averages over microscopic dynamics to produce macroscopic fluid equations. The same derivation applies in principle to any system whose micro-dynamics satisfy the generalized mechanics of Sections 1-6: if many entities interact through pairwise interactions in a state space, and the dynamics are locally near equilibrium, the macro-level description will satisfy equations of the Navier-Stokes form. Whether this derivation goes through in specific social or cognitive domains depends on whether the local equilibrium assumption holds — which is an empirical question, not a mathematical one.
 
 ---
 
@@ -560,7 +582,7 @@ The transition from laminar to turbulent flow at a critical Reynolds number is a
 |---|---|---|
 | Position | State of any system | $X \in S$ |
 | Velocity | Rate of state change | $\dot{X} = dX/dt$ |
-| Mass | Internal causal event density | $\mathcal{M} = \int_{\text{internal}} \rho_{\text{causal}} \, d\mu$ |
+| Mass | Total causal density | $\mathcal{M} = \int \rho_{\text{causal}} \, d\mu$ |
 | Momentum | Mass times velocity | $p = \mathcal{M} \cdot \dot{X}$ |
 | Force | Rate of change of momentum (full product rule) | $F = \mathcal{M}\ddot{X} + \dot{\mathcal{M}}\dot{X}$ |
 | Kinetic energy | Energy of motion through state space | $T = \frac{1}{2}\mathcal{M}\lvert\dot{X}\rvert^2$ |
@@ -574,8 +596,9 @@ The transition from laminar to turbulent flow at a critical Reynolds number is a
 | Coupling tensor | Structured cross-domain sensitivity | $F_{\text{entity}}^i = T^i{}_j \, F_{\text{field}}^j$ |
 | Field | Any domain assigning influence across a space | $\Phi(x)$, $F^i = T^i{}_j \, \nabla^j\Phi(x)$ |
 | Field source (mean-field) | Field generated by aggregate of all entities | $V(X) = \int \phi(X,X') \rho(X') dX'$ |
-| Entity-ness | Continuous measure of how entity-like a structure is | $\mathcal{E} = \mathcal{M} \cdot \kappa_s \cdot \kappa$ |
-| Entity boundary | Gradient where auto-causal density drops off | $\partial E = \{x : \kappa_s(x) = \kappa_c\}$ (threshold-dependent) |
+| Auto-causal density | How entity-like a region of state space is | $\rho_{\text{ac}}(x)$ = density of self-sustaining causal events |
+| Generalized mass (from $\rho_{\text{causal}}$) | Total causal content of an entity | $\mathcal{M} = \int \rho_{\text{causal}} \, d\mu$ |
+| Entity boundary | Gradient where auto-causal density drops to background | $\partial E = \{x : \rho_{\text{ac}}(x) = \rho_{\text{threshold}}\}$ |
 | Temperature | Average kinetic energy per entity | $\mathcal{T} \propto \langle \frac{1}{2}\mathcal{M}\lvert\dot{X}\rvert^2 \rangle$ |
 | Entropy | Accessible microstates of the ensemble | $S_{\text{ent}} = -\int \rho \ln \rho \, dX$ |
 | Free energy | Capacity for directed change | $\mathcal{F} = E - \mathcal{T} S_{\text{ent}}$ |
@@ -587,7 +610,7 @@ The transition from laminar to turbulent flow at a critical Reynolds number is a
 
 ![Concept dependency graph showing how every quantity in the framework derives from the state variable X and generalized mass M, through the Lagrangian and action principle, to thermodynamics and fluid dynamics](/docs/musings/existence_physics_and_life/physics-for-metaphysics/images/concept_dependency.svg)
 
-Physics, understood abstractly, is not a model of metaphysics. It is its skeleton.
+Physics, understood abstractly, is the skeleton of metaphysics.
 
 ---
 

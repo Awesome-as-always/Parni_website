@@ -94,9 +94,11 @@ export const Navigation: React.FC<NavigationProps> = ({
       className={`
         ${styles['navigation-container']} 
         ${headerVisible ? styles['navigation-container-with-header'] : ''}
-        ${behavior === 'slide' 
-          ? (isVisible ? 'translate-y-0' : 'translate-y-full')
-          : (isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none')
+        ${currentIsOpen
+          ? 'opacity-100'
+          : behavior === 'slide'
+            ? (isVisible ? 'translate-y-0' : 'translate-y-full')
+            : (isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none')
         }
         transition-all duration-300 ease-in-out
       `}

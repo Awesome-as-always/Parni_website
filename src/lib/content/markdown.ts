@@ -251,6 +251,56 @@ const remarkProcessHeadingIds = () => {
   };
 };
 
+// Custom plugin to process sidenotes: > [!sidenote] blockquotes → div[data-sidenote]
+const remarkProcessSidenotes = () => {
+  return (tree: Node) => {
+    let counter = 0;
+    visit(tree, (node: any) => {
+      if (
+        node.type === 'blockquote' &&
+        'children' in node &&
+        Array.isArray(node.children) &&
+        node.children.length > 0
+      ) {
+        const firstChild = node.children[0];
+        if (
+          firstChild &&
+          firstChild.type === 'paragraph' &&
+          'children' in firstChild &&
+          Array.isArray(firstChild.children) &&
+          firstChild.children.length > 0 &&
+          firstChild.children[0].type === 'text' &&
+          'value' in firstChild.children[0]
+        ) {
+          const text = firstChild.children[0].value;
+          const match = text.match(/^\[!sidenote\]/i);
+          if (match) {
+            counter++;
+            // Remove the [!sidenote] prefix from the text
+            firstChild.children[0].value = text.replace(/^\[!sidenote\]\s*/i, '');
+
+            // If the text node is now empty, remove it
+            if (firstChild.children[0].value === '') {
+              firstChild.children.shift();
+            }
+            // If the paragraph is now empty, remove it
+            if (firstChild.children.length === 0) {
+              node.children.shift();
+            }
+
+            // Convert blockquote to a div with sidenote data attributes
+            node.data = node.data || {};
+            node.data.hName = 'div';
+            node.data.hProperties = node.data.hProperties || {};
+            node.data.hProperties.dataSidenote = 'true';
+            node.data.hProperties.dataSidenoteId = `sn-${counter}`;
+          }
+        }
+      }
+    });
+  };
+};
+
 // Custom rehype plugin to ensure IDs don't have user-content- prefixes
 const rehypeCleanIds = () => {
   return (tree: Node) => {
@@ -298,11 +348,12 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
       .use(remarkProcessMermaid) // Process Mermaid diagrams
       .use(remarkProcessHeadingIds) // Process custom heading IDs
       // Add remarkMdLinks to convert markdown links from .md to .html
-      .use(remarkMdLinks, { 
-        rootDir: process.cwd(), 
+      .use(remarkMdLinks, {
+        rootDir: process.cwd(),
         currentFilePath: filePath || path.join(process.cwd(), 'content'),
         checkFiles: false // Don't check files to avoid fs usage in client components
       })
+      .use(remarkProcessSidenotes)
       .use(remarkGithubBetaBlockquoteAdmonitions)
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)
@@ -353,6 +404,8 @@ export async function markdownToHtml(content: string, filePath?: string): Promis
             'data-type',
             'data-warning-type',
             'data-mermaid',
+            'dataSidenote',
+            'dataSidenoteId',
             'id'
           ],
           blockquote: [

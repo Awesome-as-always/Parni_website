@@ -43,9 +43,14 @@ shareBlurbs:
   twitter: >-
     Intelligence is predictive accuracy. Consciousness includes self-modeling — but allo-representation
     and auto-modeling vary independently. Agency = coupling × consciousness. Part 3 of The Physics of Metaphysics. #Consciousness #AI
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
 ---
 
-We now have a framework for states, mass, momentum, forces, entities, and meta-entities. The mechanics are in place. Part 1 established that generalized mass $\mathcal{M}$ — the density of internal causal events maintaining a persistent structure — determines the relationship between velocity and momentum ($p = \mathcal{M}\dot{X}$), and that the full force equation $F = \mathcal{M}\ddot{X} + \dot{\mathcal{M}}\dot{X}$ includes an interaction term when internal structure changes during motion. But entities do not merely exist and exert forces — they *know* things, or at least behave as if they do. They have internal models of the state space $X$. They act on those models. This part asks: what does it mean, formally, for an entity to know something? To be conscious? To act with agency rather than to merely happen?
+We now have a framework for states, mass, momentum, forces, entities, and meta-entities. The mechanics are in place. Part 1 established that an entity is a region of locally high auto-causal density $\rho_{\text{ac}}$ — a self-sustaining causal loop — with generalized mass $\mathcal{M} = \int \rho_{\text{causal}} \, d\mu$ (total causal density) and dynamics governed by $F = \mathcal{M}\ddot{X} + \dot{\mathcal{M}}\dot{X}$. But entities do not merely exist and exert forces — they *know* things, or at least behave as if they do. They have internal models of the state space $X$. They act on those models. This part asks: what does it mean, formally, for an entity to know something? To be conscious? To act with agency rather than to merely happen?
 
 These are among the oldest questions in philosophy. They are also becoming urgently practical. The answers we give determine which systems we hold responsible, which we protect, and how we design the next generation of artificial minds.
 
@@ -59,7 +64,7 @@ Let an entity E have an internal model $M_E$ of the state space $X$. Intelligenc
 
 More precisely: for a given domain $D \subseteq X$ and prediction horizon $T$, intelligence is the expected accuracy of E's model $M_E$ in forecasting $X(t + T)$ given $X(t)$. This is domain-relative and in principle measurable.
 
-This definition connects directly to the foundational literature on machine intelligence. [Legg & Hutter (2007)](https://doi.org/10.3233/MIN-2007-2102) define universal intelligence as the expected reward an agent achieves across all computable environments, weighted by algorithmic simplicity (inversely proportional to Kolmogorov complexity). Crucially, maximizing expected reward across environments requires accurate prediction of state trajectories — reward depends on navigating state space successfully. Legg & Hutter's definition is broader than pure prediction (it includes action selection), but accurate state-trajectory modeling is a necessary component.
+This definition connects directly to the foundational literature on machine intelligence. [Legg & Hutter (2007)](https://doi.org/10.3233/MIN-2007-2102) define universal intelligence as the expected reward an agent achieves across all computable environments, weighted by algorithmic simplicity (inversely proportional to Kolmogorov complexity). The key point: maximizing expected reward across environments requires accurate prediction of state trajectories — reward depends on navigating state space successfully. Legg & Hutter's definition is broader than pure prediction (it includes action selection), but accurate state-trajectory modeling is a necessary component.
 
 [Schmidhuber's Formal Theory of Creativity, Fun, and Intrinsic Motivation (2010)](https://doi.org/10.1109/TAMD.2010.2056368) frames intelligence as *compression progress*: the rate at which an agent improves its world model, measured by reduction in description length (Minimum Description Length equivalence). Compression progress is precisely the rate of improving predictive accuracy — a more compressed model is one that captures more regularity in state trajectories with fewer bits. Schmidhuber's framework shows that intrinsic motivation to seek novel state regions is derivable from the drive to improve $M_E$.
 
@@ -67,7 +72,7 @@ This framework's definition is a special case: **passive prediction without acti
 
 **Consequences of this definition**:
 
-*Domain-relativity*: Intelligence is always intelligence over some domain $D$. A chess grandmaster has high $I$ over chess state trajectories, lower $I$ over geopolitical trajectories. There is no domain-independent scalar "general intelligence" — only aggregations over domains, weighted by some prior over which domains matter. This is not a weakness of the definition but a feature: the common intuition that someone can be brilliant in one area and obtuse in another is structurally predicted.
+*Domain-relativity*: Intelligence is always intelligence over some domain $D$. A chess grandmaster has high $I$ over chess state trajectories, lower $I$ over geopolitical trajectories. There is no domain-independent scalar "general intelligence" — only aggregations over domains, weighted by some prior over which domains matter. This is a feature of the definition: the common intuition that someone can be brilliant in one area and obtuse in another is structurally predicted.
 
 *Measurability in principle*: [Turchin's cliodynamics program](https://escholarship.org/uc/item/7j31h9zb) demonstrates that predictive accuracy over civilizational-scale state trajectories is measurable — not trivially, but formally. Models of historical dynamics can be scored against subsequent events. The domain is large and noisy, but the epistemics are no different in kind from weather forecasting.
 
@@ -111,7 +116,7 @@ Neuroimaging has localized allo-representational processing. [Saxe & Kanwisher (
 
 Auto-modeling is the capacity to include oneself in one's model of $X$ — to represent one's own state, position in the state space, and trajectory.
 
-[Kriegel's self-representational higher-order thought theory (2009)](https://doi.org/10.1093/acprof:oso/9780199542062.001.0001) provides the most precise philosophical account: a conscious state is one that contains within itself a meta-psychological component representing itself. Crucially, this is *intrinsic* — the self-representation is not a separate higher-order state (as in Rosenthal's classical HOT theory) but an internal structure of the state itself. This distinction matters for architectures: it means auto-modeling can be implemented as a feature of the primary representational process, not as a separate monitoring layer.
+[Kriegel's self-representational higher-order thought theory (2009)](https://doi.org/10.1093/acprof:oso/9780199542062.001.0001) provides the most precise philosophical account: a conscious state is one that contains within itself a meta-psychological component representing itself. The key point: this is *inherent* — the self-representation is not a separate higher-order state (as in Rosenthal's classical HOT theory) but an internal structure of the state itself. This distinction matters for architectures: it means auto-modeling can be implemented as a feature of the primary representational process, not as a separate monitoring layer.
 
 ### The independence of the two dimensions
 
@@ -121,7 +126,7 @@ An entity can have:
 - High both: the paradigm case of full-spectrum consciousness.
 - Low both: minimal consciousness by this framework.
 
-Neither dimension requires the other. The allo/auto distinction captures the most fundamental structural division in representational cognition. But it is a first-order approximation — both dimensions are themselves subspaces with multiple dissociable axes.
+Neither dimension requires the other. The allo/auto distinction captures a major structural division in representational cognition. But it is a first-order approximation — both dimensions are themselves subspaces with multiple dissociable axes.
 
 **Allo-representation is not a single capacity.** Belief attribution recruits the right temporoparietal junction ([Saxe & Kanwisher 2003](https://doi.org/10.1016/S1053-8119(03)00230-1)) and is dissociable from desire attribution, which involves ventromedial prefrontal cortex ([Frith & Frith 2006](https://doi.org/10.1126/science.1137396)). Affective empathy (feeling what others feel) and cognitive empathy (representing what others think) are doubly dissociated — patients with vmPFC damage lose affective empathy while retaining cognitive mentalizing ([Shamay-Tsoory 2011](https://doi.org/10.1177/1073858410374741)). Modeling individual agents is also distinct from modeling collective intentionality — the beliefs, norms, and goals of groups — a capacity that may not reduce to iterated individual theory of mind ([Searle 1990](https://doi.org/10.1017/S0140525X00061495); [Tomasello 1999](https://doi.org/10.1017/S0140525X00005525)).
 
@@ -159,7 +164,7 @@ This recovers the 2D approximation as a marginal, making explicit that it discar
 
 Nothing here closes that gap. This is a theory of **functional consciousness** — defined by what the representational model *does*, not what it *feels like* to run. The hard problem asks whether functional consciousness is necessarily accompanied by phenomenal consciousness: whether there is an experiential "what it's like" attached to these processes. The framework does not answer this. It cannot, because the hard problem is precisely the question of what connects the functional description to the phenomenal one — and no functional description, however precise, can answer it from within.
 
-This is a deliberate limitation, not an oversight. Functional consciousness is what we can measure, model, and engineer. Phenomenal consciousness may require a different mode of inquiry entirely. The framework handles the former and is honest about the latter.
+This is a deliberate limitation. Functional consciousness is what we can measure, model, and engineer. Phenomenal consciousness may require a different mode of inquiry entirely. The framework handles the former and is honest about the latter.
 
 ---
 
@@ -191,7 +196,7 @@ The normalized, dimensionless form used in the agency formula is:
 
 $$C_{\text{coupling}}^{(\mathcal{D})} = \frac{\mathcal{P}_E^{(\mathcal{D})}}{\max_E \mathcal{P}_E^{(\mathcal{D})}}$$
 
-This is exactly the outgoing coupling that Part 4 formalizes as the representational footprint $\mathbf{R}(E,t)$ — the cumulative integral of $\mathcal{P}_{E \to j}$ weighted by coupling tensors $\mathbf{K}_{Ej}$.
+This is the outgoing coupling that Part 4 formalizes as the representational footprint $\mathbf{R}(E,t)$ — the cumulative integral of $\mathcal{P}_{E \to j}$ weighted by coupling tensors $\mathbf{K}_{Ej}$.
 
 **$C_{\text{consciousness}}^{(\mathcal{D})}$** is the entity's representational capacity as defined in Section 2, projected onto domain $\mathcal{D}$. Since consciousness is formally the tensor $\mathbf{C} \in \mathbb{R}^{n_i \times n_j \times n_k}$, the scalar $C_{\text{consciousness}}^{(\mathcal{D})}$ is a domain-weighted norm:
 
@@ -205,7 +210,7 @@ Both factors are domain-relative and normalized within their domain, so $A^{(\ma
 
 A hurricane has enormous causal power over state trajectories — it reshapes coastlines, redirects human populations, destroys and creates. $C_{\text{coupling}}$ for a hurricane is very large. But the hurricane has no model of $X$. It does not track the state space. It does not predict or respond to representations. $C_{\text{consciousness}} = 0$.
 
-An additive formula $A = C_{\text{coupling}} + C_{\text{consciousness}}$ would assign the hurricane nonzero agency. That is wrong — the hurricane does not *act*, it *happens*. The product form correctly classifies blind causal force: if either factor is zero, agency is zero. A hurricane is a force of nature, not an agent. This is not a semantic preference — it has consequences for moral and legal reasoning downstream.
+An additive formula $A = C_{\text{coupling}} + C_{\text{consciousness}}$ would assign the hurricane nonzero agency. That is wrong — the hurricane does not *act*, it *happens*. The product form correctly classifies blind causal force: if either factor is zero, agency is zero. A hurricane is a force of nature, not an agent. This has consequences for moral and legal reasoning downstream.
 
 ### Cross-terms and the self/other boundary
 
@@ -213,7 +218,7 @@ The allo/auto distinction treats self and other as clean, mutually exclusive tar
 
 **Second-order and mixed representations.** When an entity models itself modeling another agent — "I believe that she believes X" — the auto-model and allo-model are no longer independent. The representation of one's own belief state is a component of the allo-model. Conversely, social meta-cognition ("she believes that I believe X") requires allo-representing an agent's representation of oneself — the target is simultaneously other and self. These are **cross-terms** in the consciousness tensor that do not reduce to either the allo or auto marginals. They correspond to mixed-index entries $C_{ijk}$ where $i$ ranges over relational targets of the form (self-as-modeled-by-other) or (other-as-modeled-by-self-modeling-other). Empirically, these are associated with medial prefrontal cortex activity in conditions requiring reasoning about one's own reputation or social standing ([Amodio & Frith 2006](https://doi.org/10.1038/nrn1931)).
 
-**Meta-representation.** Genuine self-awareness requires more than an auto-model of one's states — it requires a model that **represents its own status as a model**. The system must represent the fact that $\mathbf{C}$ is a representation, subject to error, revision, and incompleteness. This is the meta-representational capacity: the fixed-point condition in which part of the content of $\mathbf{C}$ is a representation of $\mathbf{C}$ itself. Metzinger calls the absence of this capacity a "transparent" self-model — the entity mistakes its model for direct access to reality. Hofstadter's strange loops are this structure made explicit: a representational system that, at sufficient complexity, inevitably refers to itself.
+**Meta-representation.** Genuine self-awareness requires more than an auto-model of one's states — it requires a model that **represents its own status as a model**. The system must represent the fact that $\mathbf{C}$ is a representation, subject to error, revision, and incompleteness. This is the meta-representational capacity: the fixed-point condition in which part of the content of $\mathbf{C}$ is a representation of $\mathbf{C}$ itself. Metzinger calls the absence of this capacity a "transparent" self-model — the entity mistakes its model for direct access to reality. [Hofstadter's strange loops (*I Am a Strange Loop*, 2007)](https://en.wikipedia.org/wiki/I_Am_a_Strange_Loop) are this structure made explicit: a representational system that, at sufficient complexity, inevitably refers to itself. In the framework's terms, an entity (a region of high auto-causal density $\rho_{\text{ac}}$) is already a strange loop at the physical level — its causal events sustain themselves. Meta-representation is a strange loop at the *representational* level — the model models itself. The two are structurally identical: auto-causal loops at different levels of description.
 
 Meta-representational capacity is not captured by the Frobenius norm $\|\mathbf{C}\|_F$ — a system could have high norm (broad representational coverage) while entirely lacking the ability to represent its model as a model. For moral accountability specifically, this matters: a system that mistakes its representations for direct reality cannot genuinely be said to know what it is doing in the morally relevant sense. The framework handles this via a continuous meta-representation weight $\mu_{\text{meta}} \in [0,1]$ that enters the agency formula:
 
@@ -221,7 +226,7 @@ $$A^{(\mathcal{D})} = C_{\text{coupling}}^{(\mathcal{D})} \times \mu_{\text{meta
 
 $\mu_{\text{meta}} = 0$ for systems with purely transparent self-models (rocks, thermostats, simple organisms); $\mu_{\text{meta}} \approx 1$ for systems with well-developed meta-representational capacity (adult humans, possibly some large language models). The parameter is continuous rather than binary because meta-representation admits of degree — a child's developing theory of mind shows partial meta-representation, not its complete absence or presence. Whether $\mu_{\text{meta}}$ can be operationalized independently of $\mathbf{C}$ is an open research question.
 
-**Collective entities.** For meta-entities (Part 2), the self/other boundary is not given by substrate but by the causal grain at which the entity is individuated. A religion's auto-model — its doctrine of what kind of thing it is — is partly constituted by what practitioners believe about what other practitioners believe. The boundary between a meta-entity's "self-model" and its "allo-model of its members" is not a fact about neurons or individuals; it is a fact about which causal structure is being tracked. The appropriate criterion is the same one that individuates the meta-entity: self-representations are those that track causes within the entity's causal boundary (defined by the Hoel emergence criterion), and cross-terms arise wherever the causal structure requires modeling the boundary itself.
+**Collective entities.** For meta-entities (Part 2), the self/other boundary is not given by substrate but by the causal grain at which the entity is individuated. A religion's auto-model — its doctrine of what kind of thing it is — is partly constituted by what practitioners believe about what other practitioners believe. The boundary between a meta-entity's "self-model" and its "allo-model of its members" is not a fact about neurons or individuals; it is a fact about which causal structure is being tracked. The appropriate criterion is the same one that individuates the meta-entity: self-representations are those that track causes within the region of elevated $\rho_{\text{ac}}$ (the auto-causal boundary, defined by where auto-causal density drops to background), and cross-terms arise wherever the causal structure requires modeling that boundary itself.
 
 ### On moral responsibility
 
@@ -235,7 +240,7 @@ The enactivist tradition defines minimal agency differently. [Barandiaran, Di Pa
 
 Under the present formula, bacteria have $A \approx 0$ because $C_{\text{consciousness}} \approx 0$.
 
-The reconciliation: this framework's agency is **deliberate or moral agency** — agency that is accountable, attributable, and capable of normative evaluation beyond mere self-maintenance. Minimal biological agency (autopoietic self-maintenance, Maturana & Varela's *autopoiesis*) is real. It is not the same concept. The bacterium maintains itself; it does not model what it is doing. Both are real phenomena. They are tracking different things: one tracks the self-organizing capacity of living systems; the other tracks the normatively relevant capacity to be held responsible. The framework claims the latter, not the former.
+The reconciliation: this framework's agency is **deliberate or moral agency** — agency that is accountable, attributable, and capable of normative evaluation beyond mere self-maintenance. Minimal biological agency (Maturana & Varela's *autopoiesis*) is real — and in this framework's terms, autopoiesis IS auto-causal density. A bacterium has nonzero $\rho_{\text{ac}}$; its metabolic processes sustain themselves. It is an entity. But it has near-zero $C_{\text{consciousness}}$ — it does not model what it is doing. Agency requires both the auto-causal loop (entity-ness) *and* a representational model of that loop (consciousness). The bacterium has the first but not the second. Both are real phenomena at different levels: autopoiesis is the physical strange loop; consciousness is the representational strange loop; agency requires both.
 
 ### AI agency
 

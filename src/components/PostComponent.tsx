@@ -381,7 +381,7 @@ export default function PostComponent({ post }: PostComponentProps) {
         </div>
       )}
 
-      <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm">
+      <article className="bg-white dark:bg-gray-900 rounded-lg overflow-hidden xl:overflow-visible shadow-sm">
         <div className="post-header">
           <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-50">
             {post.metadata.title}

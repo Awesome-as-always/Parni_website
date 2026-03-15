@@ -66,6 +66,45 @@ function remarkProcessMermaid() {
   };
 }
 
+// Remark plugin to process sidenotes: > [!sidenote] blockquotes → div[data-sidenote]
+function remarkProcessSidenotes() {
+  return (tree) => {
+    let counter = 0;
+    walkTree(tree, 'blockquote', (node) => {
+      if (node.children && node.children.length > 0) {
+        const firstChild = node.children[0];
+        if (
+          firstChild &&
+          firstChild.type === 'paragraph' &&
+          firstChild.children &&
+          firstChild.children.length > 0 &&
+          firstChild.children[0].type === 'text'
+        ) {
+          const text = firstChild.children[0].value;
+          const match = text.match(/^\[!sidenote\]/i);
+          if (match) {
+            counter++;
+            // Remove the [!sidenote] prefix
+            firstChild.children[0].value = text.replace(/^\[!sidenote\]\s*/i, '');
+            if (firstChild.children[0].value === '') {
+              firstChild.children.shift();
+            }
+            if (firstChild.children.length === 0) {
+              node.children.shift();
+            }
+            // Convert blockquote to div with sidenote data attributes
+            node.data = node.data || {};
+            node.data.hName = 'div';
+            node.data.hProperties = node.data.hProperties || {};
+            node.data.hProperties.dataSidenote = 'true';
+            node.data.hProperties.dataSidenoteId = `sn-${counter}`;
+          }
+        }
+      }
+    });
+  };
+}
+
 // Simple markdown to HTML converter
 async function markdownToHtml(markdown, relativePath) {
   try {
@@ -74,6 +113,7 @@ async function markdownToHtml(markdown, relativePath) {
       .use(remarkGfm)
       .use(remarkMath)
       .use(remarkProcessMermaid)
+      .use(remarkProcessSidenotes)
       .use(remarkResolveMdLinks, { relativePath: relativePath || '' })
       .use(remarkRehype, { allowDangerousHtml: true })
       .use(rehypeRaw)

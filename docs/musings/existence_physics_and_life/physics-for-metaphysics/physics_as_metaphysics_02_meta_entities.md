@@ -40,13 +40,18 @@ shareBlurbs:
     A religion is not a person, a text, or an institution. It is all three at once.
     The coupling among those substrates is what gives it causal power.
     Part 2 of The Physics of Metaphysics. #Philosophy #SystemsThinking
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
 ---
 
-[Part 1](./physics_as_metaphysics_01_generalized_mechanics.md) established the skeleton: any entity in any domain has a state $X$, a generalized mass $\mathcal{M}$ (the density of internal causal events maintaining its structure), a generalized momentum $p = \mathcal{M}\dot{X}$, and is subject to forces $F = dp/dt = \mathcal{M}\ddot{X} + \dot{\mathcal{M}}\dot{X}$ that change that momentum. Entities differ from each other not in whether they follow this structure but in how strongly they couple to various domains of reality — captured by a scalar $\kappa$ for simple cases, or a coupling tensor $T^i{}_j$ for the full multi-dimensional structure where economic stress cascades into psychological state cascades into physical health outcomes. Fields $\Phi(x)$ assign force values across domains; entities at different positions in a field experience different forces even with identical coupling structure.
+[Part 1](./physics_as_metaphysics_01_generalized_mechanics.md) established the skeleton: an entity is a region of locally high auto-causal density $\rho_{\text{ac}}$ — a structure whose causal events sustain themselves. Its generalized mass $\mathcal{M} = \int \rho_{\text{causal}} \, d\mu$ measures total causal content, its momentum is $p = \mathcal{M}\dot{X}$, and it is subject to forces $F = \mathcal{M}\ddot{X} + \dot{\mathcal{M}}\dot{X}$. Entities differ in how strongly they couple to various domains — captured by a scalar $\kappa$ or a coupling tensor $T^i{}_j$. Fields $\Phi(x)$ assign force values across domains; entities at different positions experience different forces even with identical coupling structure.
 
-That framework handles most entities straightforwardly. A rock, a person, a protein, a market price — each has a well-defined X, a state space, and coupling constants to various fields. But some entities resist this description. They are distributed. They have no single location. They persist after their original instantiation dissolves. They exert causal force through mechanisms no individual part possesses. The scientific method is not a person or a text. A religion is not its founder or its scripture. A market is not any of the traders who constitute it. What are these things?
+That framework handles most entities straightforwardly. A rock, a person, a protein, a market price — each has a well-defined auto-causal region, a state space, and coupling to fields. But some structures resist this description. They are distributed. They have no single location. They persist after their original instantiation dissolves. They exert causal force through mechanisms no individual part possesses. The scientific method is not a person or a text. A religion is not its founder or its scripture. A market is not any of the traders who constitute it. What are these things?
 
-The question is foundational: **when does an aggregate of entities earn its own state variable X — its own causal standing as an entity — rather than being merely the sum of its parts?**
+The question is: **when does an aggregate of entities develop its own auto-causal density — its own self-sustaining loop — rather than depending entirely on the loops of its parts?**
 
 ---
 
@@ -62,7 +67,7 @@ The mechanics: consider a system with micro-level components (neurons, people, p
 
 The result: "Although the macro level supervenes upon the micro, it can supersede it causally, leading to genuine causal emergence."
 
-Applied here: a religion earns its own state variable X when describing it at the macro level — membership dynamics, institutional behavior, theological attractors, conflict with competing systems — captures more causal structure than describing its individual adherents. The adherents are the substrate. The religion is causally real at a higher level of description. This is not mysticism; it is an information-theoretic criterion.
+Applied here: a religion earns its own state variable X when describing it at the macro level — membership dynamics, institutional behavior, theological attractors, conflict with competing systems — captures more causal structure than describing its individual adherents. The adherents are the substrate. The religion is causally real at a higher level of description. This is an information-theoretic criterion.
 
 The same logic applies to markets, nations, languages, ideologies, and scientific fields. Each earns entity status — or fails to — by whether macro-level description outperforms micro-level description on EI.
 
@@ -138,7 +143,7 @@ This is what is meant by "the coupling among substrates is what gives meta-entit
 
 ### 3.1 A Major World Religion
 
-A major world religion is not a person, not a text, not an institution, and not a set of ideas. It is all four simultaneously, coupled across all three substrates, with the coupling among them constituting its causal power.
+A major world religion is all four — person, text, institution, and set of ideas — simultaneously, coupled across all three substrates, with the coupling among them constituting its causal power.
 
 The physical substrate: hundreds of millions to billions of practitioners, a global infrastructure of worship spaces, educational institutions, hospitals, and media organizations, and a continuous generational transfer of practitioners through birth, socialization, and conversion.
 
@@ -206,7 +211,7 @@ For meta-entities, this means the entity's boundary is the manifold in (physical
 
 ### 5.1 The Cost of Misidentifying the Level of Analysis
 
-Treating meta-entities as mere aggregates of individuals is not just philosophically incorrect — it is causally impoverishing. Hoel's EI criterion establishes that macro-level descriptions can capture more causal structure than micro-level ones. Doing policy analysis, legal analysis, or AI analysis at the individual level when the causally active entity is a meta-entity means modeling at the wrong level of abstraction.
+Treating meta-entities as mere aggregates of individuals is causally impoverishing. Hoel's EI criterion establishes that macro-level descriptions can capture more causal structure than micro-level ones. Doing policy analysis, legal analysis, or AI analysis at the individual level when the causally active entity is a meta-entity means modeling at the wrong level of abstraction.
 
 The practical consequences are significant:
 
@@ -243,7 +248,7 @@ This has direct implications for:
 
 The framework now has two layers: the generalized mechanics of Part 1 ($X$, $\dot{X}$, $\mathcal{M}$, $p = \mathcal{M}\dot{X}$, $F$, $W$, $T^i{}_j$, $\Phi$) and the meta-entity theory of this part (three substrates, three entity criteria, distributed coupling as the source of causal power).
 
-Together they describe not just individual entities acting in fields but the emergence of higher-level entities from lower-level ones — entities with their own state variables, their own coupling structures, their own local time, and their own causal standing. The physical practitioners, the informational infrastructure, and the mimetic patterns are the substrate. The meta-entity is what emerges from their mutual coupling — and by the three criteria above, that emergence is not metaphorical but causal.
+Together they describe how higher-level auto-causal loops emerge from lower-level ones — how the mutual coupling of practitioners, informational infrastructure, and mimetic patterns can produce a new region of elevated $\rho_{\text{ac}}$ at the macro scale, with its own state variables, its own mass, its own local time. The meta-entity is the emergent auto-causal loop — and by the three criteria above, that emergence is causal.
 
 The next question follows naturally: what do these entities — individual and meta — know? How do they model the world? What are they trying to do? That requires the concepts of intelligence, consciousness, and agency.
 

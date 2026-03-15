@@ -43,29 +43,34 @@ shareBlurbs:
   twitter: >-
     Soul = R(E,t) — the complete causal biography of an entity's representation in others across all time.
     It has sign (positive or negative), three dimensions, and a formal definition. Part 4 of The Physics of Metaphysics. #Philosophy
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
 ---
 
 We have mechanics, entity-criteria, and behavioral properties. We know how to identify an entity in state space $X$, how it exerts forces on other entities, how intelligence and consciousness and agency characterize its inner life. The final question about any entity is not what it does or knows, but what it *is* across time — and what it *leaves*.
 
 These are not the same question. How long an entity maintains causal coherence is one thing. How long it matters beyond that coherence is another. A human body coheres for decades. The patterns it instantiates — beliefs carried by others, institutions it founded, texts it authored, habits it taught — can persist for centuries or millennia. A corporation may dissolve legally while its culture persists in the people it trained. A meme may outlast every individual who ever held it.
 
-What is the formal structure of this persistence? This part constructs it rigorously, ending with a definition of soul that is not a metaphor.
+What is the formal structure of this persistence? This part constructs it rigorously, ending with a formal definition of soul.
 
 ---
 
 ## Section 1: Local Time $T_{\text{local}}$
 
-Part 1 introduced $\kappa$ as the coupling strength between an entity and an external field — how strongly a field force acts on the entity. Part 1 also identified that entities can be coupled to each other, not just to fields: each entity has coupling values to every domain and every other entity it interacts with. $T_{\text{local}}$ requires a specific instance of this: the entity's coupling to *itself* — its capacity to maintain its own pattern against entropic dissolution.
+Part 1 defined an entity as a region of locally high auto-causal density $\rho_{\text{ac}}$ — a structure whose causal events sustain themselves. The generalized mass $\mathcal{M} = \int \rho_{\text{causal}} \, d\mu$ measures the total causal content (which includes but is not limited to the auto-causal events). $T_{\text{local}}$ asks: for how long does that auto-causal loop persist?
 
-Define $\kappa_s(E,t)$ as the **self-coupling** of entity $E$ at time $t$: the strength of causal connection between $E$'s state at $t$ and $E$'s state at $t + dt$. When $\kappa_s$ is high, the entity actively maintains its own configuration — it is a dissipative structure, an organism, a functioning institution. When $\kappa_s \to 0$, the entity's future states are no longer causally connected to its past states through its own internal dynamics: it has dissolved, died, or been repealed.
+Define $\kappa_s(E,t)$ as the **temporal persistence** of entity $E$'s auto-causal density at time $t$ — the strength of causal connection between $E$'s state at $t$ and $E$'s state at $t + dt$ through its own internal dynamics. This is a derived quantity from $\rho_{\text{ac}}$: it measures how well the auto-causal loop sustains itself over time. When $\kappa_s$ is high, the entity actively maintains its configuration — the strange loop is tightly closed. When $\kappa_s \to 0$, the entity's future states are no longer causally connected to its past states through its own dynamics: it has dissolved, died, or been repealed.
 
-Local time is the duration of an entity's causal coherence — the span over which $\kappa_s(E,t)$ remains above a persistence threshold and its internal state maintains self-consistency.
+Local time is the duration of an entity's causal coherence — the span over which $\kappa_s(E,t)$ remains above a persistence threshold:
 
 $$T_{\text{local}}(E) = \int_0^{\infty} \mathbf{1}[\kappa_s(E,t) > 0]\, dt$$
 
-where $\mathbf{1}[\cdot]$ is the indicator function and $\kappa_s(E,t)$ is the self-coupling — the entity's causal coupling to its own continuation in its primary substrate. When $\kappa_s$ drops to zero, the entity no longer maintains itself: $T_{\text{local}}$ has ended.
+where $\mathbf{1}[\cdot]$ is the indicator function. When $\kappa_s$ drops to zero, the auto-causal loop has broken: $T_{\text{local}}$ has ended.
 
-*Connection to generalized mass*: Self-coupling $\kappa_s$ and generalized mass $\mathcal{M}$ (Part 1) are related but distinct. $\kappa_s > 0$ means the entity maintains coherence — its internal causal connections sustain its configuration. $\mathcal{M}$ measures how *dense* those connections are — how much force is needed to change the entity's state while it persists. When $\kappa_s$ begins to fall, $\mathcal{M}$ typically falls with it ($\dot{\mathcal{M}} < 0$): the entity is losing internal causal structure. If the entity is simultaneously moving through state space ($\dot{X} \neq 0$), the $\dot{\mathcal{M}}\dot{X}$ cross-term from the force equation produces an unraveling acceleration — the entity moves faster through state space precisely because it is losing the internal structure that would resist that motion. This positive feedback between $\dot{\mathcal{M}} < 0$ and increasing $|\dot{X}|$ is the formal signature of cascading dissolution.
+*Connection to generalized mass*: Since $\mathcal{M} = \int \rho_{\text{causal}} \, d\mu$ and $\kappa_s$ is the temporal persistence of the auto-causal component $\rho_{\text{ac}}$, they co-vary: when $\kappa_s$ falls, $\mathcal{M}$ typically falls with it ($\dot{\mathcal{M}} < 0$) as the entity loses causal density. If the entity is simultaneously moving through state space ($\dot{X} \neq 0$), the $\dot{\mathcal{M}}\dot{X}$ cross-term from the force equation produces an unraveling acceleration — the entity moves faster through state space precisely because it is losing the auto-causal structure that would resist that motion. This positive feedback between $\dot{\mathcal{M}} < 0$ and increasing $|\dot{X}|$ is the formal signature of cascading dissolution.
 
 Three cases clarify the range of this concept:
 
@@ -77,7 +82,7 @@ For a rock, a star, or a biological organism, $T_{\text{local}}$ is simply the l
 
 Laws, norms, programs, and other informational entities have $T_{\text{local}}$ equal to the duration of their *specific instantiation* — not the survival of their textual form, but the active instantiation of their pattern in a functioning substrate.
 
-A law that is repealed ends its $T_{\text{local}}$ even if its text survives in archives, law reviews, and historical databases. The text is not the entity — the pattern-as-instantiated-in-governing-practice is the entity. Reinstantiation (re-enacting the same law) creates a new entity. This resolves the Ship of Theseus problem: the question is not whether the material substrate is continuous but whether the causal self-maintenance function $\kappa_s$ is continuously above threshold. If it drops to zero and then restarts, two entities exist — separated in time — rather than one entity that paused.
+A law that is repealed ends its $T_{\text{local}}$ even if its text survives in archives, law reviews, and historical databases. The text is not the entity — the pattern-as-instantiated-in-governing-practice is the entity. Reinstantiation (re-enacting the same law) creates a new entity. This resolves the Ship of Theseus problem: the question is not whether the material substrate is continuous but whether the auto-causal loop ($\kappa_s$ continuously above threshold) persists. If auto-causal density drops to zero and then restarts, two entities exist — separated in time — rather than one entity that paused.
 
 ### (c) Meta-entities
 
@@ -122,7 +127,7 @@ Non-local time is measurable. Several independent research programs have charact
 
 [Michel et al. (*Science*, 2011)](https://doi.org/10.1126/science.1199644) used Google Ngrams — a corpus of ~4% of all books ever printed — to track the frequency of individual names over time. They found an approximately 73-year half-life of fame in cultural memory: the frequency of a person's name in the textual corpus decays exponentially with time after peak recognition. This is a direct empirical measurement of $R$ decaying — the coupling $\kappa_{Ej}(t)$ weakening as the pattern becomes less actively instantiated in cultural transmission chains.
 
-[Weng et al. (*Scientific Reports*, 2012)](https://doi.org/10.1038/srep00335) characterized meme lifetime distributions on social networks. The distribution is heavy-tailed: the vast majority of memes have $R = 0$ within days of origination; a small fraction persist indefinitely. This is precisely what the framework predicts — most entities' patterns have low mimetic fitness and decay rapidly; a few have patterns with structural properties that sustain replication.
+[Weng et al. (*Scientific Reports*, 2012)](https://doi.org/10.1038/srep00335) characterized meme lifetime distributions on social networks. The distribution is heavy-tailed: the vast majority of memes have $R = 0$ within days of origination; a small fraction persist indefinitely. This is what the framework predicts — most entities' patterns have low mimetic fitness and decay rapidly; a few have patterns with structural properties that sustain replication.
 
 [Lorenz-Spreen et al. (*Nature Communications*, 2019)](https://doi.org/10.1038/s41467-019-09311-w) demonstrated that the attention half-life of cultural content has been shortening systematically over recent decades across multiple platforms and media. The rate at which $\kappa_{Ej}(t)$ decays has accelerated — $R$ decays faster, $T_{\text{nonlocal}}$ shrinks, for a given amplitude. This is a structural change in the medium of cultural transmission.
 
@@ -182,11 +187,11 @@ $$\text{signed scalar summary} = \mathbf{v}^\top \mathbf{R}(E,t)$$
 
 **(iii) $\mathbf{v}$ as an open parameter**: The framework provides the formal machinery — $\mathbf{R}(E,t)$, its dimensions, its norm — but does not itself determine $\mathbf{v}$. Soul-*amplitude* ($\|\mathbf{R}\|$) is objective and measurable in principle. Soul-*sign* is evaluative input, not a structural property of $\mathbf{R}$. Different evaluators apply different $\mathbf{v}$ and reach different verdicts; the framework makes those differences explicit and comparable rather than hiding them in definitional choices.
 
-This framework adopts position **(iii)**: the apparatus is descriptive; the evaluation is the responsibility of the evaluator. "Positive soul" is always shorthand for "positive soul *relative to value basis* $\mathbf{v}$." Making $\mathbf{v}$ explicit is not a limitation of the framework — it is a feature that prevents the machinery from smuggling in normative conclusions under the guise of formal neutrality. Different value systems $\mathbf{v}$ can be stated, compared, and debated. A scalar soul that appears to have sign built in is merely concealing which $\mathbf{v}$ was chosen.
+This framework adopts position **(iii)**: the apparatus is descriptive; the evaluation is the responsibility of the evaluator. "Positive soul" is always shorthand for "positive soul *relative to value basis* $\mathbf{v}$." Making $\mathbf{v}$ explicit is a feature that prevents the machinery from smuggling in normative conclusions under the guise of formal neutrality. Different value systems $\mathbf{v}$ can be stated, compared, and debated. A scalar soul that appears to have sign built in is merely concealing which $\mathbf{v}$ was chosen.
 
 Different value vectors $\mathbf{v}$ can disagree — a pattern that improves predictive accuracy in scientific domains ($\mathbf{v}_{\text{epistemic}}^\top \mathbf{R} > 0$) while entrenching harmful power structures ($\mathbf{v}_{\text{welfare}}^\top \mathbf{R} < 0$) is simultaneously positive and negative under different evaluations. These do not cancel — they coexist as different components. A scalar framework that adds or averages these commits a type error: harm is not erased by benefit, it is recorded in a different dimension.
 
-**Zero soul**: An entity can exist — have nonzero coupling during $T_{\text{local}}$ — and propagate nothing. $\mathbf{R}(E,t) = \mathbf{0}$ for $t > T_{\text{local}}$. This is not a judgment; it is a structural description. Many entities, perhaps most, have approximately zero soul in this formal sense.
+**Zero soul**: An entity can exist — have nonzero coupling during $T_{\text{local}}$ — and propagate nothing. $\mathbf{R}(E,t) = \mathbf{0}$ for $t > T_{\text{local}}$. This is a structural description. Many entities, perhaps most, have approximately zero soul in this formal sense.
 
 ### Three independent dimensions — corrected
 
@@ -224,7 +229,7 @@ Growth is maximized at the inflection point $X_j = 1/2$. If $j$'s unperturbed eq
 
 $$\frac{d^2}{d\|\delta X_j\|^2} \left[ \int_{t_0}^{\infty} \delta X_j(E,\tau)\, d\tau \right] > 0$$
 
-This is precisely [Calabrese & Baldwin's hormesis result (2003)](https://doi.org/10.1038/nrd1091): low-dose stressors produce adaptive responses that increase biological fitness above the unperturbed baseline — a nonlinear, convex dose-response relationship in the productive range.
+This matches [Calabrese & Baldwin's hormesis result (2003)](https://doi.org/10.1038/nrd1091): low-dose stressors produce adaptive responses that increase biological fitness above the unperturbed baseline — a nonlinear, convex dose-response relationship in the productive range.
 
 The full extended soul accounting therefore tracks the triple:
 
@@ -266,7 +271,7 @@ What determines whether $R$ persists after $T_{\text{local}}$? **Mimetic fitness
 
 These map directly onto the soul's formal dimensions: **longevity** determines the per-component duration $\mu(\{t : [\mathbf{R}]_k \neq 0\})$ — how long E's influence persists in each host before decaying. **Fecundity** determines breadth — the count of distinct entities $j$ with $\|\mathbf{K}_{Ej}\| > 0$. **Fidelity** determines the stability of the coupling tensor $\mathbf{K}_{Ej}$ across transmission cycles: low fidelity means $\mathbf{K}_{Ej}$ drifts with each copy, eventually producing $\delta X_j$ that is no longer attributable to E's original pattern. High fidelity means the tensor remains stable through long transmission chains — E's soul persists recognizably across centuries.
 
-*Pattern mass and mimetic fidelity*: The generalized mass $\mathcal{M}$ of the pattern itself — its internal causal density as a structure — is a fourth determinant of mimetic fitness not captured by Dawkins' original three dimensions. A causally dense pattern (a complex, internally consistent philosophical framework, a tightly integrated theological system) has high $\mathcal{M}$: its internal connections enforce consistency during transmission, making it resistant to mutation. A simple meme has low $\mathcal{M}$ — few internal connections, so nothing prevents drift during copying. High-$\mathcal{M}$ patterns have higher fidelity but lower fecundity: they are harder to transmit (the recipient must reconstruct the full internal structure) but more stable once transmitted. Low-$\mathcal{M}$ patterns spread easily but mutate rapidly. The most durable souls tend to combine a high-$\mathcal{M}$ core (dense doctrinal or theoretical structure that maintains fidelity) with low-$\mathcal{M}$ surface patterns (simple narratives, slogans, rituals) that serve as transmission vehicles — the surface meme carries the deep structure.
+*Pattern mass and mimetic fidelity*: The generalized mass $\mathcal{M}$ of the pattern itself — its causal density as a structure — is a fourth determinant of mimetic fitness not captured by Dawkins' original three dimensions. A causally dense pattern (a complex, internally consistent philosophical framework, a tightly integrated theological system) has high $\mathcal{M}$: its internal connections enforce consistency during transmission, making it resistant to mutation. A simple meme has low $\mathcal{M}$ — few internal connections, so nothing prevents drift during copying. High-$\mathcal{M}$ patterns have higher fidelity but lower fecundity: they are harder to transmit (the recipient must reconstruct the full internal structure) but more stable once transmitted. Low-$\mathcal{M}$ patterns spread easily but mutate rapidly. The most durable souls tend to combine a high-$\mathcal{M}$ core (dense doctrinal or theoretical structure that maintains fidelity) with low-$\mathcal{M}$ surface patterns (simple narratives, slogans, rituals) that serve as transmission vehicles — the surface meme carries the deep structure.
 
 The dynamics of propagation follow well-characterized mathematical forms. [Bass (1969)](https://doi.org/10.1287/mnsc.15.5.215) modeled innovation diffusion as a differential equation with two coefficients — innovation rate (adoption independent of others) and imitation rate (adoption driven by contact with existing adopters) — producing the characteristic S-curve of cumulative adoption. The S-curve structure describes the temporal shape of $R$'s rise: slow initial growth, accelerating spread, eventual saturation and decline.
 
@@ -312,7 +317,7 @@ If $C_{\text{AI}} > 0$, the calculus distributes. Some portion of $R$ is attribu
 
 The framework is now complete.
 
-**Soul** is not a metaphor. It is the full causal biography of an entity's representation in others across all time — a vector-valued function $\mathbf{R}(E,t) : [0,\infty) \to \mathbb{R}^m$ with dimensional structure, three independent structural axes, formal definition, and empirical measurability in principle. Sign requires specifying a value basis; curvature $\ddot{\mathbf{R}}$ is needed to detect antifragile structure where immediate negative effects enable greater positive long-run trajectories.
+**Soul** is the full causal biography of an entity's representation in others across all time — a vector-valued function $\mathbf{R}(E,t) : [0,\infty) \to \mathbb{R}^m$ with dimensional structure, three independent structural axes, formal definition, and empirical measurability in principle. Sign requires specifying a value basis; curvature $\ddot{\mathbf{R}}$ is needed to detect antifragile structure where immediate negative effects enable greater positive long-run trajectories.
 
 Local time is the duration of causal coherence. Non-local time is the integral of the soul. They can diverge arbitrarily. An entity can have a brief $T_{\text{local}}$ and a vast $T_{\text{nonlocal}}$. An entity can have a long $T_{\text{local}}$ and a negligible soul. The most consequential entities are often not the most enduring — but the ones whose patterns were structured, mimetically fit, and aimed at the right substrates.
 
