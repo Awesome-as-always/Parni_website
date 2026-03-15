@@ -12,9 +12,9 @@ import { Analytics } from '@/components/Analytics';
 import { loadSiteConfig } from '@/lib/server/config';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import { PersonSchema, WebSiteSchema } from '@/components/seo';
-import { AIChat } from '@/components/chat/AIChat';
-// TTSInit temporarily disabled for debugging build issues
-// import TTSInit from '@/components/TTSInitializer';
+// AIChat disabled - no LLM budget allocated for supernal interface chat
+// import { AIChat } from '@/components/chat/AIChat';
+import TTSInit from '@/components/TTSInitializer';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -69,10 +69,9 @@ export default async function RootLayout({
             <PageLayout sections={orderedSections} config={config}>
               {children}
             </PageLayout>
-            <AIChat />
           </Providers>
         </div>
-        {/* <TTSInit /> - temporarily disabled for build debugging */}
+        <TTSInit />
       </body>
     </html>
   );

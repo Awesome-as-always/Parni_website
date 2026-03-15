@@ -5,7 +5,7 @@ import { CoverImage } from '@/lib/imageUtils';
 import { CoverMedia } from '@/lib/mediaUtils';
 import { ViewType } from './ViewTypeSelector';
 import Breadcrumb from './Breadcrumb';
-import SafeHTML from './SafeHTML';
+import CollectionTTSContent from './CollectionTTSContent';
 import CollectionViewWrapper from './CollectionViewWrapper';
 import Media from './media/Media';
 import { DEFAULT_IMAGES } from '@/lib/constants';
@@ -149,13 +149,14 @@ const CollectionDisplay: React.FC<CollectionDisplayProps> = ({
 
       {/* Render Optional Index Post Content */}
       {hasIndexContent && (
-        <div className="prose-sm md:prose-base max-w-3xl mx-auto dark:prose-invert mt-6 p-4 md:p-6 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
-          {/* Only show title if it's not an index page and title is not hidden */}
-          {indexPost.metadata.title && !isIndex && !indexPost.metadata.hide?.includes('title') && (
-            <h1 className="text-3xl md:text-4xl font-bold mb-6 font-display">{indexPost.metadata.title}</h1>
-          )}
-          <SafeHTML html={indexPost.html} />
-        </div>
+        <CollectionTTSContent
+          html={indexPost.html}
+          content={indexPost.content}
+          tts={indexPost.metadata.tts}
+          title={indexPost.metadata.title}
+          isIndex={isIndex}
+          hide={indexPost.metadata.hide}
+        />
       )}
 
       {/* Render Collection Items with View Switching */}

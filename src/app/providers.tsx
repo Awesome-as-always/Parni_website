@@ -5,7 +5,8 @@ import React, { useEffect, useState } from 'react';
 import { Post } from '@/lib/content';
 import { MobileMenuProvider } from '@/contexts/MobileMenuContext';
 import { cachedFetch } from '@/lib/clientCache';
-import { ChatProvider } from '@/architecture/ChatProvider';
+// ChatProvider disabled - no LLM budget allocated
+// import { ChatProvider } from '@/architecture/ChatProvider';
 
 interface BlogContextType {
   posts: Post[];
@@ -74,11 +75,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeWrapper>
         <MobileMenuProvider>
           <BlogContext.Provider value={contextValue}>
-            <ChatProvider>
               <PostsLoader>
                 {children}
               </PostsLoader>
-            </ChatProvider>
           </BlogContext.Provider>
         </MobileMenuProvider>
       </ThemeWrapper>
