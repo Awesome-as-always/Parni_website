@@ -103,7 +103,7 @@ The deepest weakness is what the paper acknowledges but does not resolve. It sta
 
 This is a reasonable hypothesis. But the paper cannot specify what physical constitution would suffice. It gestures at "specific thermodynamic organizations," "autopoiesis," and "metabolic regulation" — but these are placeholders, not criteria. The framework rules out computation as a path to consciousness without providing any alternative path. It is a theory of what consciousness *isn't*, grounded in no theory of what consciousness *is*.
 
-From the perspective of [the generalized mechanics framework](../physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md), this is the wrong level of analysis. Consciousness defined as the *scope and accuracy of an entity's internal model of reality-states $X$* is a functional definition — deliberately so. It captures what we can measure, model, and engineer. Whether functional consciousness is accompanied by phenomenal consciousness (the hard problem) remains open, and the generalized mechanics framework is [explicit about this boundary](../physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md). Lerchner claims to resolve the hard problem by sidestepping it — arguing we only need an "ontology of computation." But what he actually does is assume a position on the hard problem (that phenomenal consciousness requires specific physical constitution) and encode it into his definition of computation.
+From the perspective of [Epimechanics](../epimechanics/epimechanics_03_intelligence_consciousness_agency.md), this is the wrong level of analysis. Consciousness defined as the *scope and accuracy of an entity's internal model of reality-states $X$* is a functional definition — deliberately so. It captures what we can measure, model, and engineer. Whether functional consciousness is accompanied by phenomenal consciousness (the hard problem) remains open, and Epimechanics is [explicit about this boundary](../epimechanics/epimechanics_03_intelligence_consciousness_agency.md). Lerchner claims to resolve the hard problem by sidestepping it — arguing we only need an "ontology of computation." But what he actually does is assume a position on the hard problem (that phenomenal consciousness requires specific physical constitution) and encode it into his definition of computation.
 
 ## The Evolutionary Counterargument
 
@@ -143,7 +143,7 @@ This is a general warning about how sophisticated philosophical papers can defea
 
 The Abstraction Fallacy paper participates in a pattern common to consciousness debates: using definitional moves to settle empirical questions. Functionalists define consciousness as functional organization and conclude it is substrate-independent. Lerchner defines computation as mapmaker-dependent and concludes it cannot produce consciousness. Both are playing the same game — the conclusion follows from the definition, not from the physics.
 
-The honest position — and the position the generalized mechanics framework takes — is that functional consciousness (representational scope and accuracy) is measurable and substrate-neutral by definition, while phenomenal consciousness (subjective experience) remains an open problem that no framework, including this one, has resolved from the armchair.
+The honest position — and the position Epimechanics takes — is that functional consciousness (representational scope and accuracy) is measurable and substrate-neutral by definition, while phenomenal consciousness (subjective experience) remains an open problem that no framework, including this one, has resolved from the armchair.
 
 Lerchner's paper is a sophisticated restatement of a very old intuition: that there is something it is like to be a biological organism that cannot be captured by formal description. That intuition may be correct. But restating it with new vocabulary — mapmaker, alphabetization, vehicle causality, content causality, causality gap — does not constitute a proof. It constitutes a tautology with better production values.
 
@@ -157,7 +157,7 @@ Evolution built mapmakers from non-mapmaking matter. Whether it can do so again 
 
 - [Lerchner, A. (2026). The Abstraction Fallacy: Why AI Can Simulate But Not Instantiate Consciousness. Google DeepMind.](https://philpapers.org/rec/LERTAF)
 - [Gemini discussion on the Abstraction Fallacy](./discussion-on-abstraction-fallacy.txt) — conversation surfacing evolutionary and neurocognitive counterarguments
-- [The Physics of Metaphysics — Part 3: Intelligence, Consciousness, and Agency](../physics-for-metaphysics/physics_as_metaphysics_03_intelligence_consciousness_agency.md)
+- [Epimechanics — Part 3: Intelligence, Consciousness, and Agency](../epimechanics/epimechanics_03_intelligence_consciousness_agency.md)
 - [Scales of Consciousness: The Energy Cost of Awareness](../scales-of-consciousness.md)
 - [Intelligence as Representation](../intelligence_as_representation.md)
 - Duch, W. (2017). Mind as a shadow of neurodynamics. *Physics of Life Reviews*, 21, 28–31.
