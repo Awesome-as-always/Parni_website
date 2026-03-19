@@ -27,7 +27,7 @@ mediaTypes:
   - "text"
 
 coverImage:
-  url: ./images/marketing-is-prompt-injection-for-people-1.png
+  url: ./images/marketing-is-prompt-injection-for-people-1-1.png
   alt: "A split image showing a human brain and a neural network side by side, both being fed the same manipulative input through a shared channel, with advertising slogans on one side and code injection on the other"
   caption: "Same exploit, different hardware"
 ---

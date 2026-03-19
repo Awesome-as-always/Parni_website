@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:numenta.com)",
+      "WebFetch(domain:www.ncbi.nlm.nih.gov)"
+    ]
+  }
+}

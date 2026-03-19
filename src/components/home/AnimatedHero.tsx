@@ -318,10 +318,10 @@ const AnimatedHero = ({
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-                  className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-6xl mx-auto px-3 w-full"
+                  className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto px-3 w-full"
                 >
                   {quick_links.map((link, index) => {
-                    // Define background images for each section with new custom images
+                    // Define background images for each section
                     const getBackgroundImage = (title: string) => {
                       if (title.includes('Educational Music') || title.includes('🎵')) {
                         return '/images/musings-bg.png';
@@ -335,18 +335,13 @@ const AnimatedHero = ({
                       return '/images/default-collection.jpg';
                     };
 
-                    // Get watermark icon for type
-                    const getWatermarkIcon = (type: 'music' | 'writing') => {
-                      return type === 'music' ? '♪' : '✎';
-                    };
-
                     return (
                       <motion.div
                         key={link.title}
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                        className="h-32 sm:h-40 lg:h-48 w-full"
+                        className="aspect-square w-full"
                       >
                         <Link
                           href={link.link}
@@ -365,17 +360,17 @@ const AnimatedHero = ({
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
                           </div>
 
-                          {/* Watermark Icon */}
-                          <div className="absolute top-3 right-3 text-white text-xl font-bold bg-black/40 rounded-full w-10 h-10 flex items-center justify-center backdrop-blur-sm">
-                            {getWatermarkIcon(link.type)}
-                          </div>
-
-                          {/* Content - Only Title (No Emoji) */}
-                          <div className="relative h-full flex items-center justify-center p-4 text-white">
+                          {/* Content */}
+                          <div className="relative h-full flex items-center justify-center p-4 sm:p-5 text-white">
                             <div className="text-center">
-                              <div className="text-lg sm:text-xl lg:text-2xl font-bold leading-tight text-white drop-shadow-lg">
-                                {link.title.replace(/^[^\s]+\s/, '')} {/* Remove emoji completely */}
+                              <div className="text-xl sm:text-2xl lg:text-3xl font-bold leading-tight text-white drop-shadow-lg">
+                                {link.title.replace(/^[^\s]+\s/, '')}
                               </div>
+                              {link.description && (
+                                <div className="text-xs sm:text-sm text-white/70 mt-2 drop-shadow">
+                                  {link.description}
+                                </div>
+                              )}
                             </div>
                           </div>
                         </Link>

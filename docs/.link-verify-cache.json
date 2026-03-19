@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "entries": {
+    "https://doi.org/10.1007/s11023-007-9079-x": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:46.637Z",
+      "relevance": {
+        "contentHash": "bf1825a0eed4"
+      }
+    },
+    "https://doi.org/10.1109/TAMD.2010.2056368": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:47.085Z",
+      "relevance": {
+        "contentHash": "1ff21dff0449"
+      }
+    },
+    "https://peterturchin.com/book/ages-of-discord/": {
+      "httpStatus": 403,
+      "httpError": "HTTP 403",
+      "httpCheckedAt": "2026-03-17T17:43:47.473Z"
+    },
+    "https://doi.org/10.1017/S0140525X00076512": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:48.786Z",
+      "relevance": {
+        "contentHash": "e755cefd13f9"
+      }
+    },
+    "https://doi.org/10.1016/0010-0277%2885%2990022-8": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:49.361Z",
+      "relevance": {
+        "contentHash": "32682312d17c"
+      }
+    },
+    "https://doi.org/10.1016/S1053-8119%2803%2900230-1": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:49.702Z",
+      "relevance": {
+        "contentHash": "32682312d17c"
+      }
+    },
+    "https://doi.org/10.1093/oso/9780199542062.001.0001": {
+      "httpStatus": 403,
+      "httpError": "HTTP 403",
+      "httpCheckedAt": "2026-03-17T17:43:50.115Z"
+    },
+    "https://doi.org/10.1016/j.neuron.2006.05.001": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:50.706Z",
+      "relevance": {
+        "contentHash": "32682312d17c"
+      }
+    },
+    "https://doi.org/10.1177/1073858410379268": {
+      "httpStatus": 403,
+      "httpError": "HTTP 403",
+      "httpCheckedAt": "2026-03-17T17:43:51.172Z"
+    },
+    "https://doi.org/10.1017/S0140525X00061495": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:52.965Z",
+      "relevance": {
+        "contentHash": "6de88ca0a302"
+      }
+    },
+    "https://doi.org/10.1017/S0140525X00005525": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:55.599Z",
+      "relevance": {
+        "contentHash": "b1035aef2431"
+      }
+    },
+    "https://mitpress.mit.edu/9780262134170/being-no-one/": {
+      "httpStatus": 403,
+      "httpError": "HTTP 403",
+      "httpCheckedAt": "2026-03-17T17:43:55.784Z"
+    },
+    "https://doi.org/10.1017/S0140525X07001975": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:43:57.969Z",
+      "relevance": {
+        "contentHash": "2cd350d0d1d8"
+      }
+    },
+    "https://doi.org/10.1098/rstb.2011.0417": {
+      "httpStatus": 403,
+      "httpError": "HTTP 403",
+      "httpCheckedAt": "2026-03-17T17:43:58.355Z"
+    },
+    "https://doi.org/10.1017/S0140525X00021610": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:00.035Z",
+      "relevance": {
+        "contentHash": "e4347d5dc71a"
+      }
+    },
+    "https://doi.org/10.1017/CBO9780511526664": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:01.302Z",
+      "relevance": {
+        "contentHash": "2f97e8f9b7dd"
+      }
+    },
+    "https://doi.org/10.1016/j.tics.2011.03.007": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:01.890Z",
+      "relevance": {
+        "contentHash": "32682312d17c"
+      }
+    },
+    "https://doi.org/10.1017/S0140525X00038188": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:03.725Z",
+      "relevance": {
+        "contentHash": "9b7f62c20604"
+      }
+    },
+    "https://global.oup.com/academic/product/consciousness-and-mind-9780199240623": {
+      "httpStatus": 202,
+      "httpCheckedAt": "2026-03-17T17:44:04.290Z",
+      "relevance": {
+        "contentHash": "79262a7fb91d"
+      }
+    },
+    "https://doi.org/10.1038/nrn2787": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:06.074Z",
+      "relevance": {
+        "contentHash": "e20fccb515e9"
+      }
+    },
+    "https://global.oup.com/academic/product/surfing-uncertainty-9780190933746": {
+      "httpStatus": 202,
+      "httpCheckedAt": "2026-03-17T17:44:06.258Z",
+      "relevance": {
+        "contentHash": "79262a7fb91d"
+      }
+    },
+    "https://www.penguinrandomhouse.com/books/566315/being-you-by-anil-seth/": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:06.797Z",
+      "relevance": {
+        "contentHash": "7badec543032"
+      }
+    },
+    "https://doi.org/10.1186/1471-2202-5-42": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:08.577Z",
+      "relevance": {
+        "contentHash": "c6569215fea8"
+      }
+    },
+    "https://doi.org/10.1038/nrn.2016.44": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:09.945Z",
+      "relevance": {
+        "contentHash": "8cca3708f0fe"
+      }
+    },
+    "https://global.oup.com/academic/product/the-conscious-mind-9780195117899": {
+      "httpStatus": 202,
+      "httpCheckedAt": "2026-03-17T17:44:10.120Z",
+      "relevance": {
+        "contentHash": "79262a7fb91d"
+      }
+    },
+    "https://doi.org/10.1038/nrn1931": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:11.922Z",
+      "relevance": {
+        "contentHash": "b1cd5ee2f5af"
+      }
+    },
+    "https://en.wikipedia.org/wiki/I_Am_a_Strange_Loop": {
+      "httpStatus": 200,
+      "httpCheckedAt": "2026-03-17T17:44:12.241Z",
+      "relevance": {
+        "contentHash": "8783fcca190a"
+      }
+    },
+    "https://doi.org/10.1177/1059712309343819": {
+      "httpStatus": 403,
+      "httpError": "HTTP 403",
+      "httpCheckedAt": "2026-03-17T17:44:12.678Z"
+    }
+  }
+}
