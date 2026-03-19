@@ -33,9 +33,11 @@ tts:
 
 ## This Project Has Moved
 
-**Epiphysics** — the full theory, applications, research, and experimental program — now lives as a standalone open-source project:
+**Epiphysics** — the full theory, applications, research, and experimental program — now lives at:
 
-**[github.com/ianderrington/epiphysics](https://github.com/ianderrington/epiphysics)**
+**[epiphysics.xyz](https://epiphysics.xyz)**
+
+Source code: [github.com/ianderrington/epiphysics](https://github.com/ianderrington/epiphysics)
 
 The project includes:
 
